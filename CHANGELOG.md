@@ -3,7 +3,7 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
-## [Unreleased]
+## [2.11.0] — 2026-12-10
 
 ### Added
 - **Build-time generator: ship only the CSS you use, arbitrary values
