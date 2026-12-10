@@ -730,38 +730,17 @@ const santy = require('santycss');
         </div>
         <p class="text-size-14 color-gray-500 margin-bottom-12">Drop one line into any HTML file — no download, no npm, works instantly anywhere.</p>
 
-        <!-- Recommended -->
+        <!-- The starting file -->
         <div style="border:2px solid #2563eb;border-radius:10px;overflow:hidden;margin-bottom:10px;">
           <div style="background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;">
-            FULL — Everything, minified <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy.min.css">1.68 MB</span> · <span data-stat="gz:santy.min.css">196 KB</span> gzipped)</span>
+            START HERE — theme, components and every utility, one file <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy-next.css">587 KB</span> · <span data-stat="gz:santy-next.css">71 KB</span> gzipped; a few KB once built)</span>
           </div>
           <div class="code-block" style="border-radius:0;border:none;margin:0;">
 <pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
-      <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span></pre>
+      <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span></pre>
           </div>
         </div>
-
-        <!-- Starter -->
-        <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:10px;">
-          <div style="background:#f8fafc;color:#475569;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;">
-            ⭐ RECOMMENDED — Starter: utilities + components, no xl/xxl/motion/RTL variants <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy-start.css">898 KB</span> · <span data-stat="gz:santy-start.css">120 KB</span> gzipped)</span>
-          </div>
-          <div class="code-block" style="border-radius:0;border:none;margin:0;">
-<pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
-      <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css"</span><span class="c-tag">&gt;</span></pre>
-          </div>
-        </div>
-
-        <!-- Split build -->
-        <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:12px;">
-          <div style="background:#f8fafc;color:#475569;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;">
-            SPLIT BUILD — Full coverage, load variants separately (better caching)
-          </div>
-          <div class="code-block" style="border-radius:0;border:none;margin:0;">
-<pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-core.css"</span><span class="c-tag">&gt;</span>  <span class="c-com">&lt;!-- <span data-stat="size:santy-core.css">538 KB</span> --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-variants.css"</span><span class="c-tag">&gt;</span>  <span class="c-com">&lt;!-- <span data-stat="size:santy-variants.css">998 KB</span> --&gt;</span></pre>
-          </div>
-        </div>
+        <p class="text-size-13 color-gray-500 margin-bottom-12">For production, <code>npx santycss generate</code> or the Vite/PostCSS plugin builds the same file down to the classes your pages use. Sites already on the classic build keep <code>santy-start.css</code> or <code>santy.min.css</code>; see <a href="docs.html#cdn">other files</a>.</p>
         <div class="display-flex gap-10 flex-wrap">
           <a href="https://www.jsdelivr.com/package/npm/santycss" target="_blank" rel="noopener" class="chip chip-purple">jsDelivr ↗</a>
           <a href="https://unpkg.com/browse/santycss/" target="_blank" rel="noopener" class="chip chip-blue">unpkg ↗</a>
@@ -777,7 +756,7 @@ const santy = require('santycss');
         </div>
         <div class="code-block margin-bottom-8">
 <pre><span class="c-com">&lt;!-- In your &lt;head&gt; --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.css"</span><span class="c-tag">&gt;</span></pre>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-next.css"</span><span class="c-tag">&gt;</span></pre>
         </div>
       </div>
 

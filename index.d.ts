@@ -94,6 +94,12 @@ declare namespace santy {
     arbitrary?: boolean;
     /** Drop bundle rules no class uses. Default true. */
     purge?: boolean;
+    /**
+     * Wrap the output in a cascade layer. `true` uses the name "santy" and
+     * first declares `@layer theme, base, santy, components, utilities;` so
+     * SantyCSS runs alongside Tailwind v4. A string is used as the layer name.
+     */
+    layer?: boolean | string;
   }
 
   interface GenerateResult {

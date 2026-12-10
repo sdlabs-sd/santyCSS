@@ -31,6 +31,8 @@
  *   cssFile    always use this CSS file as the base, whatever was imported
  *   devMode    'full' (default) | 'purge': purge in dev too
  *   arbitrary  false: only take classes from the bundle, generate nothing
+ *   layer      true | 'name': wrap SantyCSS in a cascade layer (see README,
+ *              "Running alongside Tailwind")
  */
 
 const path = require('path');
@@ -58,6 +60,7 @@ module.exports = function santycssVitePlugin(opts = {}) {
     cssFile   = null,   // optional: always use this file as the base
     devMode   = 'full', // 'full' = whole bundle + generated in dev | 'purge' = purge in dev too
     arbitrary = true,
+    layer     = false,
   } = opts;
   const contentList = Array.isArray(content) ? content : [content];
 
@@ -75,7 +78,7 @@ module.exports = function santycssVitePlugin(opts = {}) {
       return { css: fs.readFileSync(source, 'utf8'), signature: '' };
     }
     const { css, stats } = generate({
-      base: source, content: contentList, safelist, arbitrary, purge, minify: isBuild,
+      base: source, content: contentList, safelist, arbitrary, purge, minify: isBuild, layer,
     });
     if (isBuild) {
       const gen = stats.generated.length ? `, ${stats.generated.length} generated` : '';

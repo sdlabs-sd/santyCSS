@@ -7,8 +7,8 @@
 SantyCSS is a utility-first CSS framework whose classes are whole words with literal pixel values, plus its own theme ("Persimmon") and components. No build step is needed: link the CSS and use the classes.
 
 Install: `npm install santycss`
-CDN (new projects): `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css">`
-CDN (classic build, old + new names): `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css">`
+CDN, the one file to start from: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css">` (or `import 'santycss/css/next'`). With a build step (`npx santycss generate`, `santycss/vite`, `santycss/postcss`) any number, any variant chain (`dark:on-hover:background-gray-800`) and `[…]` values (`width-[calc(100%-32px)]`) work.
+Only for sites already on the classic build (old + new names): `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css">`
 
 ---
 

@@ -43,6 +43,19 @@ The full illustrated changelog lives at [santycss.santy.in/changelog.html](https
   - Converted classes that only the generator can build are listed at the
     end, with the `santycss generate` command to build them. Every Tailwind
     conversion is checked against `santy-next.css` and the generator.
+- **Cascade layers, to run SantyCSS next to Tailwind during a switch.**
+  `layer: true` in the Vite and PostCSS plugins and `generate()`, or
+  `npx santycss generate … --layer`, wraps SantyCSS in `@layer santy` and
+  declares `@layer theme, base, santy, components, utilities;`. Checked in a
+  browser against Tailwind v4: Tailwind's preflight no longer undoes SantyCSS
+  components, and SantyCSS's reset no longer undoes Tailwind utilities.
+  Without a layer, `svg { height: auto }` made an icon with `size-4` 4px tall.
+  Where an element carries classes from both, Tailwind's class wins.
+  `layer: 'name'` uses your own layer name and order. The PostCSS plugin
+  wraps only SantyCSS, and keeps your `@layer` order statement and `@import`s
+  on top. From the CDN:
+  `@import url(…/santy-next.css) layer(santy);`. With Tailwind v3, whose CSS
+  isn't layered, load SantyCSS first and don't layer it. The README says so.
 - **The generator puts any variant on any bundle class**, using the bundle's
   own declarations: `dark:on-hover:shadow-md`, `md:before:inset-0` and
   `on-disabled:pointer-events-none` are generated with the same values as
@@ -55,6 +68,11 @@ The full illustrated changelog lives at [santycss.santy.in/changelog.html](https
   `radius-top-left-*` and more.
 
 ### Changed
+- **One documented starting file.** The README, docs, homepage and AI prompt
+  now start every project from `santy-next.css`, by CDN or through the
+  generator. `santy-start.css`, `santy-core.css`, `santy.min.css` and the
+  split builds are listed under "Other files" for sites that already use
+  them. Nothing was removed.
 - `ring-0` … `ring-8` take their colour from `--santy-ring-color` (set by
   `ring-color-*`), falling back to the primary colour as before.
 - `gradient-to-*` reads `--grad-stops` when a `via-*` class sets it, so

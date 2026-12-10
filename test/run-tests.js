@@ -1439,6 +1439,37 @@ test('migrate tailwind: a whole project converts ≥95% and leaves non-classes a
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
+// ── v2.12: cascade layers ────────────────────────────────────────────────────
+test('generate layer: true wraps in @layer santy after Tailwind-compatible order', () => {
+  const { generate, wrapLayer } = require(path.join(ROOT, 'lib', 'generate.js'));
+  const { css } = generate({ content: ['<a class="button padding-137">'], layer: true });
+  assert(css.startsWith('@layer theme, base, santy, components, utilities;\n@layer santy{'), css.slice(0, 80));
+  assert(css.trim().endsWith('}') && css.includes('.padding-137{padding:137px}'), 'content inside the layer');
+  const named = generate({ content: ['<a class="button">'], layer: 'vendor.santy' }).css;
+  assert(named.startsWith('@layer vendor.santy{'), 'a named layer has no order statement');
+  assert(wrapLayer('@charset "utf-8";\n@import url(x.css);\n.a{b:c}', 'x') === '@charset "utf-8";\n@import url(x.css);\n@layer x{\n.a{b:c}\n}\n', 'charset/import stay outside');
+  let threw = false; try { wrapLayer('.a{}', 'bad name;'); } catch (e) { threw = true; }
+  assert(threw, 'invalid layer names are refused');
+  assert(generate({ content: ['<a class="button">'] }).css.indexOf('@layer santy') < 0, 'no layer unless asked');
+});
+
+test('cli generate --layer and the Vite plugin layer option', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-layer-'));
+  fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="display-flex padding-137"></div>');
+  execFileSync('node', [path.join(ROOT, 'cli.js'), 'generate', path.join(tmp, 'index.html'), `--out=${path.join(tmp, 'a.css')}`, '--layer']);
+  execFileSync('node', [path.join(ROOT, 'cli.js'), 'generate', path.join(tmp, 'index.html'), `--out=${path.join(tmp, 'b.css')}`, '--layer=legacy']);
+  assert(fs.readFileSync(path.join(tmp, 'a.css'), 'utf8').includes('@layer santy{'), '--layer');
+  assert(fs.readFileSync(path.join(tmp, 'b.css'), 'utf8').startsWith('@layer legacy{'), '--layer=legacy');
+  const vite = require(path.join(ROOT, 'vite-plugin-santycss.js'));
+  const plugin = vite({ content: [path.join(tmp, 'index.html')], layer: true });
+  plugin.configResolved({ command: 'build', logger: { info() {}, warn() {} } });
+  const out = plugin.load('\0santycss:' + path.join(DIST, 'santy-next.css'));
+  assert(out && out.includes('@layer santy{'), 'vite output not layered');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
 // ── Report ───────────────────────────────────────────────────────────────────
 // Async checks (the Vite plugin's resolveId) push a promise to `pending`.
 Promise.all(pending).catch(e => { failed++; fails.push(`✗ async test crashed\n    ${e.stack}`); }).then(() => {

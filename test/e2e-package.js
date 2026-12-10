@@ -64,6 +64,20 @@ try {
   if (!pc.mine) fail('postcss dropped or reordered the author\'s own rules');
   console.log(`✓ postcss: purged to ${(pc.len / 1024).toFixed(1)} KB, author rules kept last`);
 
+  // layer: SantyCSS goes in @layer santy; the author's own layer order and
+  // rules stay outside it (order statement first, rules last).
+  fs.writeFileSync(path.join(app, 'postcss-layer.cjs'),
+    "const postcss = require('postcss');\n" +
+    "const santy = require('santycss/postcss');\n" +
+    "postcss([santy({ content: ['./index.html'], base: 'next', layer: true })]).process('@layer theme, base, santy, components, utilities;\\n.mine{color:red}', { from: undefined })\n" +
+    "  .then(r => { process.stdout.write(JSON.stringify({ first: r.css.split('\\n')[0], wrapped: /@layer santy\\s*\\{[\\s\\S]*\\.display-flex/.test(r.css), mine: /\\}\\s*\\.mine\\s*\\{color:red\\}$/.test(r.css) })); })\n" +
+    "  .catch(e => { console.error(e.stack); process.exit(1); });\n");
+  const pl = JSON.parse(run('node', ['postcss-layer.cjs'], app));
+  if (!pl.first.startsWith('@layer theme, base, santy, components, utilities;')) fail(`postcss layer: order statement not first: ${pl.first}`);
+  if (!pl.wrapped) fail('postcss layer: SantyCSS is not inside @layer santy');
+  if (!pl.mine) fail('postcss layer: the author\'s rules should stay last, outside the layer');
+  console.log('✓ postcss: layer: true wraps SantyCSS only, author layer order kept on top');
+
   // ── CLI from the installed package ──
   run('npx', ['santycss', 'init', path.join(app, 'starter')], app);
   if (!fs.readFileSync(path.join(app, 'starter', 'index.html'), 'utf8').includes('santy-next.css')) fail('init starter should load santy-next.css');

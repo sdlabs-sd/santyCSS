@@ -257,6 +257,7 @@
       <a href="#package-structure" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>Package Structure</a>
       <a href="#import-options" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>Import Options</a>
       <a href="#cdn" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>CDN Links</a>
+      <a href="#tailwind" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>Moving from Tailwind</a>
       <a href="#configuration" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>Configuration</a>
     </div>
 
@@ -564,11 +565,15 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
       <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Once published on npm, jsDelivr and unpkg serve the files instantly — no setup needed.</p>
 
       <div class="code-block margin-bottom-16">
-<pre><span class="c-com">&lt;!-- Full minified bundle — recommended for production --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
+<pre><span class="c-com">&lt;!-- The starting file: theme, components and every utility --&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
-<span class="c-com">&lt;!-- Version-pinned (best practice for production) --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@1.7.0/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
+<span class="c-com">&lt;!-- Version-pinned --&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2.11.0/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
+
+<span class="c-com">&lt;!-- Other files, for sites already on the classic build --&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Utilities only --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-core.css"</span><span class="c-tag">&gt;</span>
@@ -585,6 +590,31 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
 <span class="c-com">&lt;!-- unpkg alternative --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://unpkg.com/santycss@2/dist/santy.css"</span><span class="c-tag">&gt;</span></pre>
       </div>
+    </section>
+
+    <!-- ── Tailwind ─────────────────────────────────────────────────────── -->
+    <section id="tailwind" class="doc-section">
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Moving from Tailwind</h2>
+      <p class="text-size-15 color-gray-500 margin-bottom-16 line-height-relaxed"><strong>1. Convert the class names.</strong> The migrator rewrites class attributes, <code class="chip">className</code> expressions, <code class="chip">cn()</code> / <code class="chip">clsx()</code> / <code class="chip">cva()</code> calls, <code class="chip">classList</code> calls, <code class="chip">@apply</code> lines, and class lists in plain JS strings (theme objects, variant maps). Variants chain, and <code class="chip">!important</code>, <code class="chip">/opacity</code>, <code class="chip">[arbitrary]</code> values and arbitrary variants are kept. On eight public Tailwind projects it converted 97.7% of classes. Classes it can't convert are listed for you.</p>
+      <div class="code-block margin-bottom-16">
+<pre>npx santycss migrate --from=tailwind src/ --dry-run --diff   <span class="c-com"># preview</span>
+npx santycss migrate --from=tailwind src/                    <span class="c-com"># write (--tw=3 for Tailwind v3, --strict for attributes only)</span>
+npx santycss generate src --out=public/santy.css             <span class="c-com"># build the classes the CDN file doesn't ship</span></pre>
+      </div>
+      <p class="text-size-15 color-gray-500 margin-bottom-16 line-height-relaxed"><strong>2. Run both while you switch (Tailwind v4).</strong> Put SantyCSS in a cascade layer between Tailwind's base and utilities. Tailwind's preflight then can't undo SantyCSS components, SantyCSS's reset can't undo Tailwind utilities, and Tailwind wins where an element still has both. Load SantyCSS first, or start your CSS with the <code class="chip">@layer</code> line: the first mention sets the order.</p>
+      <div class="code-block margin-bottom-16">
+<pre><span class="c-com">/* CSS, from the CDN */</span>
+@layer theme, base, santy, components, utilities;
+@import url("https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css") layer(santy);
+@import "tailwindcss";
+
+<span class="c-com">// Vite or PostCSS</span>
+santycss({ content: [<span class="c-str">'./src/**/*.{html,jsx,tsx,vue}'</span>], layer: <span class="c-key">true</span> })
+
+<span class="c-com"># CLI</span>
+npx santycss generate src --out=public/santy.css --layer</pre>
+      </div>
+      <p class="text-size-15 color-gray-500 line-height-relaxed">With <strong>Tailwind v3</strong>, don't layer SantyCSS: v3's CSS isn't layered, so its preflight would override everything in the layer. Load SantyCSS first and Tailwind after it.</p>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════
@@ -760,12 +790,10 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
 
       <div class="code-block">
 <pre><span class="c-com">&lt;!-- HTML --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.css"</span><span class="c-tag">&gt;</span>
-<span class="c-com">&lt;!-- or --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">// JS</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;</pre>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;</pre>
       </div>
     </section>
 
@@ -1906,9 +1934,9 @@ npm install santycss
   <span class="c-tag">&lt;meta</span> <span class="c-attr">name</span>=<span class="c-str">"viewport"</span> <span class="c-attr">content</span>=<span class="c-str">"width=device-width, initial-scale=1.0"</span><span class="c-tag">&gt;</span>
   <span class="c-com">&lt;!-- Option 1: CDN --&gt;</span>
   <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
-        <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
+        <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
   <span class="c-com">&lt;!-- Option 2: Local file --&gt;</span>
-  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-next.css"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;/head&gt;</span>
 <span class="c-tag">&lt;body</span> <span class="c-attr">class</span>=<span class="c-str">"background-gray-50"</span><span class="c-tag">&gt;</span>
   <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"container padding-y-64"</span><span class="c-tag">&gt;</span>

@@ -21,7 +21,7 @@
 const path = require('path');
 const fs   = require('fs');
 const { EXTS } = require('../lib/purge-core');
-const { generate, resolveBase } = require('../lib/generate');
+const { generate, resolveBase, wrapLayer } = require('../lib/generate');
 const { buildIndex, expandApply } = require('../lib/apply');
 
 function expandGlobs(patterns) {
@@ -57,7 +57,8 @@ function utilityIndex(sourceCSS) {
 
 module.exports = (opts = {}) => {
   // base: 'full' (santy.css, the default for compatibility) | 'next' | 'start' | 'core' | a CSS file.
-  const { content = [], safelist = [], sourceFile = null, base = 'full', apply = true, arbitrary = true } = opts;
+  // layer: true | 'name' wraps SantyCSS (not your own rules) in a cascade layer.
+  const { content = [], safelist = [], sourceFile = null, base = 'full', apply = true, arbitrary = true, layer = false } = opts;
   const baseFile = sourceFile ? path.resolve(sourceFile) : resolveBase(base);
 
   return {
@@ -89,9 +90,9 @@ module.exports = (opts = {}) => {
       // Rules for used classes from the base bundle, plus generated rules for
       // arbitrary values the bundle doesn't have (padding-137, md:top-13).
       const generated = files.length
-        ? generate({ base: baseFile, content: files, safelist, arbitrary, minify: false })
+        ? generate({ base: baseFile, content: files, safelist, arbitrary, minify: false, layer })
         : null;
-      const purged = generated ? generated.css : sourceCSS;
+      const purged = generated ? generated.css : wrapLayer(sourceCSS, layer);
       if (generated && generated.stats.unknown.length) {
         result.warn(`Not SantyCSS classes, maybe typos: ${generated.stats.unknown.slice(0, 10).join(', ')}`, { plugin: 'postcss-santycss' });
       }
@@ -100,11 +101,16 @@ module.exports = (opts = {}) => {
       // so their declarations still win. Before v2.9.0 this step dropped them
       // outright, which made @apply (and any hand-written CSS) disappear.
       const authored = root.nodes.map(n => n.clone());
+      // @charset, @import and layer-order statements (@layer a, b;) must come
+      // before the framework to take effect, so they stay on top.
+      const isHead = n => n.type === 'atrule' && (n.name === 'charset' || n.name === 'import' || (n.name === 'layer' && !n.nodes));
+      const head = authored.filter(isHead);
 
       root.removeAll();
       const postcss = require('postcss');
+      head.forEach(node => root.append(node));
       postcss.parse(purged).each(node => root.append(node.clone()));
-      authored.forEach(node => root.append(node));
+      authored.filter(n => !isHead(n)).forEach(node => root.append(node));
 
       result.messages.push({
         type: 'santycss',
