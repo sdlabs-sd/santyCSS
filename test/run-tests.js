@@ -1470,6 +1470,18 @@ test('cli generate --layer and the Vite plugin layer option', () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
+test('stability: every class name a v2 release shipped is still shipped (STABILITY.md)', () => {
+  const baseline = require(path.join(ROOT, 'scripts', 'class-baseline.js'));
+  assert(baseline.load(), 'no baseline for this major: run node scripts/class-baseline.js --update');
+  const gone = baseline.missing();
+  const list = Object.entries(gone).map(([f, l]) => `${f}: ${l.slice(0, 10).join(' ')}`);
+  assert(!list.length, 'released names removed or renamed outside a major version:\n    ' + list.join('\n    '));
+  const renames = JSON.parse(fs.readFileSync(path.join(DIST, 'santy-renames.json'), 'utf8')).renames;
+  const full = new Set(JSON.parse(fs.readFileSync(path.join(DIST, 'santy-classmap.json'), 'utf8')).classes);
+  const dead = Object.entries(renames).filter(([o, n]) => !full.has(o) || !full.has(n));
+  assert(!dead.length, 'deprecated alias or its new name missing: ' + dead.slice(0, 5).join(' '));
+});
+
 // ── Report ───────────────────────────────────────────────────────────────────
 // Async checks (the Vite plugin's resolveId) push a promise to `pending`.
 Promise.all(pending).catch(e => { failed++; fails.push(`✗ async test crashed\n    ${e.stack}`); }).then(() => {

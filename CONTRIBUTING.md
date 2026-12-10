@@ -45,9 +45,24 @@ There are no runtime dependencies; Node 18+ is all you need.
 
 ## Naming conventions
 
-Class names are **plain English, verb-first** where natural:
-`make-flex`, `add-padding-16`, `round-corners-8`, `set-text-20`, `on-mobile:make-hidden`.
-New utilities should read like an instruction, not an abbreviation.
+Class names follow the grammar `property-[modifier]-value`, with the CSS
+property first and literal pixel values: `display-flex`, `padding-16`,
+`text-20`, `md:display-none`. [NAMING.md](NAMING.md) has the full rules.
+
+## Never rename or remove a class in a minor release
+
+See [STABILITY.md](STABILITY.md). `npm test` fails if a class name a v2
+release shipped is gone. To rename a class, add the new name and keep the old
+one as an alias with the same CSS (map it in `lib/naming.js`; `build.js` then emits both). The
+old name goes away in the next major.
+
+## Releasing
+
+1. Move the changelog's `[Unreleased]` section under the new version.
+2. Bump `version` in `package.json` and run `npm test`.
+3. Run `npm run baseline` so the new release's class names are protected too,
+   and commit `test/baseline/`.
+4. Push to `main`. The publish workflow tests and publishes to npm.
 
 ## Reporting bugs
 

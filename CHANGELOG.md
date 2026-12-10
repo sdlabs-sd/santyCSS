@@ -67,6 +67,13 @@ The full illustrated changelog lives at [santycss.santy.in/changelog.html](https
   `translate-x/y-*`, `transition-duration-*`, `ring-color-*`,
   `radius-top-left-*` and more.
 
+- **A stability promise, checked in CI** ([STABILITY.md](STABILITY.md)).
+  Class names are renamed or removed only in a major version. Renamed names
+  stay as deprecated aliases until then. `test/baseline/classes-v2.json.gz`
+  records every class name each `dist/` CSS file has shipped in v2.
+  `npm test` fails if one disappears; it was seeded from 2.11.0 and this
+  build. `npm run baseline` adds a release's names and never drops any.
+
 ### Changed
 - **One documented starting file.** The README, docs, homepage and AI prompt
   now start every project from `santy-next.css`, by CDN or through the
