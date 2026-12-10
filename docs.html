@@ -472,6 +472,7 @@
             <tr><td>santycss/css/email</td><td>dist/santy-email.css</td><td>HTML email templates</td></tr>
             <tr><td>santycss/postcss</td><td>postcss/index.js</td><td>PostCSS tree-shaking plugin</td></tr>
             <tr><td>santycss/vite</td><td>vite-plugin-santycss.js</td><td>Vite plugin</td></tr>
+            <tr><td>santycss/generate</td><td>lib/generate.js</td><td>Build-time generator: used classes + arbitrary values</td></tr>
           </tbody>
         </table>
       </div>
@@ -1799,7 +1800,7 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">Vite Plugin</h2>
             <span class="chip chip-purple">Vite / Rollup</span>
           </div>
-          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">First-class Vite integration — auto-purges unused classes during build, injects CSS in dev mode.</p>
+          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Ships only the CSS your files use. Classes come from the bundle you import; numbers it doesn't ship (<code class="chip">padding-137</code>, <code class="chip">md:top-13</code>) are generated. In dev, a new arbitrary value updates the page without a reload. Without Vite: <code class="chip">npx santycss generate index.html "src/**/*.jsx" --out=public/santy.css --watch</code></p>
         </div>
       </div>
       <div class="code-block">

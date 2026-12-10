@@ -1213,15 +1213,73 @@ test('purge: :where()/:not() conditions neither keep nor drop a dark: rule', () 
   assert(!used.includes('dark\\:background-red-500'), 'unused dark: rules survived');
 });
 
-test('postcss plugin calls purge with an options object (crashed before v2.10.1)', () => {
+// ── Build-time generator (lib/generate.js) ─────────────────────────────────
+const gen = require(path.join(ROOT, 'lib', 'generate.js'));
+
+test('JIT engine loads in Node and generates arbitrary values', () => {
+  const jit = require(path.join(ROOT, 'santy-jit.js'));
+  assert(jit.generateRule('padding-137') === '.padding-137{padding:137px}', jit.generateRule('padding-137'));
+  assert(/@media \(min-width:768px\)\{\.md\\:top-13\{top:13px\}\}/.test(jit.generateRule('md:top-13')), 'md:top-13');
+  assert(jit.generateRule('not-a-class') === null, 'unknown names must generate nothing');
+});
+
+test('generate: bundle classes verbatim, arbitrary values generated, typos reported', () => {
+  const html = '<div class="button button-primary padding-24 md:padding-24 padding-137 md:width-1-of-7 padding-abc">';
+  const { css, stats } = gen.generate({ content: [html], minify: false });
+  assert(css.includes('.button-primary') && css.includes('.padding-24'), 'bundle classes missing');
+  assert(css.includes('.padding-137{padding:137px}'), 'padding-137 not generated');
+  assert(css.includes('.md\\:width-1-of-7{width:14.285714%}'), 'md:width-1-of-7 not generated');
+  assert(stats.generated.join() === 'md:width-1-of-7,padding-137', `generated: ${stats.generated}`);
+  assert(stats.unknown.join() === 'padding-abc', `unknown: ${stats.unknown}`);
+  assert(!css.includes('.card-title'), 'unused bundle rules kept');
+});
+
+test('generate: generated base rules come before the bundle\'s variants', () => {
+  const { css } = gen.generate({ content: ['<div class="padding-137 md:padding-24">'], minify: false });
+  const base = css.indexOf('.padding-137{'), variant = css.indexOf('.md\\:padding-24');
+  assert(base > -1 && variant > -1 && base < variant, 'md:padding-24 must come after a generated padding-137 so it wins on wide screens');
+});
+
+test('generate: purge:false keeps the whole bundle and adds generated rules', () => {
+  const { css } = gen.generate({ content: ['<b class="padding-137">'], purge: false, minify: false });
+  assert(css.includes('.card-title') && css.includes('.padding-137{padding:137px}'), 'full bundle + generated expected');
+});
+
+test('generate: content globs and the --base option', () => {
+  const os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-gen-'));
+  fs.mkdirSync(path.join(tmp, 'src'));
+  fs.writeFileSync(path.join(tmp, 'src', 'a.jsx'), 'const A = () => <p className={`margin-top-77 ${x ? "make-flex" : ""}`} />;');
+  fs.writeFileSync(path.join(tmp, 'src', 'b.txt'), '<p class="margin-top-99">');
+  const { css, stats } = gen.generate({ content: [path.join(tmp, 'src', '**', '*.{jsx,tsx}')], base: 'start', minify: false });
+  assert(stats.files === 1, `expected 1 file, got ${stats.files}`);
+  assert(css.includes('margin-top-77') && !css.includes('margin-top-99'), 'glob extensions not respected');
+  assert(css.includes('make-flex'), 'legacy name from santy-start.css missing');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('cli generate writes a file and requires --out', () => {
+  const os = require('os');
+  const { execFileSync, spawnSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-gencli-'));
+  fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="display-flex padding-137">');
+  execFileSync('node', [path.join(ROOT, 'cli.js'), 'generate', 'index.html', '--out=out/s.css'], { cwd: tmp, stdio: 'ignore' });
+  const out = fs.readFileSync(path.join(tmp, 'out', 's.css'), 'utf8');
+  assert(out.includes('.display-flex') && out.includes('.padding-137{padding:137px}'), 'generate output incomplete');
+  assert(spawnSync('node', [path.join(ROOT, 'cli.js'), 'generate', 'index.html'], { cwd: tmp }).status === 2, 'missing --out should exit 2');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('postcss plugin generates from content and registers watch dependencies', () => {
   const src = fs.readFileSync(path.join(ROOT, 'postcss', 'index.js'), 'utf8');
-  assert(/purge\(\{\s*css:/.test(src), 'purge must be called as purge({ css, content, safelist })');
+  assert(/generate\(\{\s*base: baseFile/.test(src), 'postcss plugin should use the generator');
+  assert(src.includes("type: 'dependency'"), 'content files should be registered as dependencies');
 });
 
 {
   const vite = require(path.join(ROOT, 'vite-plugin-santycss.js'));
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'santy-vite-'));
-  fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="display-flex button button-primary"></div>');
+  fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="display-flex button button-primary padding-137"></div>');
   const plugin = vite({ content: [path.join(tmp, 'index.html')] });
   plugin.configResolved({ command: 'build', logger: { info() {}, warn() {} } });
   const next = path.join(DIST, 'santy-next.css');
@@ -1234,6 +1292,7 @@ test('postcss plugin calls purge with an options object (crashed before v2.10.1)
       assert(santyId && santyId.endsWith('santy-next.css'), `not intercepted: ${santyId}`);
       const out = plugin.load(santyId);
       assert(out.includes('.button-primary') && out.includes('.display-flex'), 'used classes missing');
+      assert(out.includes('.padding-137{padding:137px}'), 'arbitrary value not generated');
       assert(out.length < 30000, `not purged: ${out.length} bytes`);
     });
     test('vite plugin leaves the user\'s own stylesheets alone', () => assert(userId === null, `intercepted ${userId}`));

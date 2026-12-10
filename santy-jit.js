@@ -1019,6 +1019,13 @@ var SantyNaming = (function () {
     '.progress{width:100%;height:8px;background-color:#e5e7eb;border-radius:9999px;overflow:hidden}'+
     '.progress-bar{height:100%;background-color:#3b82f6;border-radius:9999px;transition:width .3s ease}';
 
+  // ─── Node: export the engine for the build-time generator ─────────────────
+  // lib/generate.js requires this file to generate arbitrary values at build
+  // time. Without a document there is nothing to observe, so stop here.
+  var engine = { generateRule: generateRule, baseProps: baseProps, esc: esc };
+  if (typeof module !== 'undefined' && module.exports) module.exports = engine;
+  if (typeof document === 'undefined') return;
+
   // ─── Setup style element ──────────────────────────────────────────────────
   var cfg   = (root.SantyJIT) || {};
   var sheet = document.createElement('style');
@@ -1098,4 +1105,4 @@ var SantyNaming = (function () {
     };
   };
 
-}(window));
+}(typeof window !== 'undefined' ? window : globalThis));

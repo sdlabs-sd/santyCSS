@@ -122,7 +122,8 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 
 - **Longer class names mean larger HTML.** Gzip removes most of the difference, but the source is wordier.
 - **The full bundles are large.** Use `santy-next.css`, `santy-start.css` or `santy-core.css`, or purge (see below).
-- **Not the best fit** if most of your styling is one-off arbitrary values (the JIT, `santy-jit.js`, covers occasional ones), or if your design system needs a Sass pipeline.
+- **Arbitrary values need a build step or `santy-jit.js`.** From the plain CDN file, only the values the bundle ships work; `npx santycss generate` or the Vite/PostCSS plugin generate any other number.
+- **Not the best fit** if your design system needs a Sass pipeline.
 
 ---
 
@@ -141,13 +142,27 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 
 With npm: `import 'santycss/css'` (everything), `'santycss/css/core'`, `'santycss/css/icons'`, and so on. PostCSS, Vite and every module import are in the [docs](https://santycss.santy.in/docs.html).
 
-**Vite:** add the plugin and it ships only the classes you use (a typical page is a few KB):
+### Ship only what you use
+
+With a build step, SantyCSS writes only the CSS your files use: a typical page is about 3KB gzipped. Classes come from the bundle exactly as the CDN serves them. Any number the bundle doesn't ship is generated on the spot: `padding-137`, `text-size-19`, `width-1-of-7`, `md:top-13`, `on-hover:margin-top-6`. No runtime JavaScript is involved.
+
+**Vite:**
 
 ```js
 // vite.config.js
 import santycss from 'santycss/vite';
 export default { plugins: [santycss({ content: ['./index.html', './src/**/*.{js,jsx,ts,tsx,vue}'] })] };
 ```
+
+Then `import 'santycss/css/next'` as usual. In dev every class works as soon as you type it, and a new arbitrary value updates the page without a reload.
+
+**Any other setup (CLI):**
+
+```bash
+npx santycss generate index.html "src/**/*.{jsx,tsx}" --out=public/santy.css --watch
+```
+
+`--base=start` builds from the classic bundle instead of `santy-next.css`. Names that look like SantyCSS but match nothing (`padding-abc`) are reported as likely typos. PostCSS (`santycss/postcss`) and Node (`require('santycss').generate`) work the same way.
 
 ### Sizes
 
@@ -164,11 +179,7 @@ export default { plugins: [santycss({ content: ['./index.html', './src/**/*.{js,
 
 The classic bundles carry both old and new class names until v3. Set `"legacyNames": false` in `santy.config.json` to build them with new names only.
 
-Purge to the classes you use:
-
-```bash
-npx santycss purge --input=src --css=node_modules/santycss/dist/santy.min.css --out=dist/santy.css
-```
+`npx santycss purge` still works for trimming a bundle without generating anything new.
 
 ---
 

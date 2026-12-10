@@ -37,6 +37,7 @@
     "./jit": "./santy-jit.js",
     "./vite": "./vite-plugin-santycss.js",
     "./purge": "./lib/purge-core.js",
+    "./generate": "./lib/generate.js",
     "./migrate": "./migrate.js",
     "./scroll": "./dist/santy-scroll.js",
     "./js": "./dist/santy.js",

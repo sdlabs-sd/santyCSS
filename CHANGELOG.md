@@ -3,6 +3,29 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
+## [Unreleased]
+
+### Added
+- **Build-time generator: ship only the CSS you use, arbitrary values
+  included.** `npx santycss generate <content…> --out=<file>` scans your
+  files and writes the rules your classes need: from the bundle (`santy-next.css`
+  by default, or `--base=start|core|full|<file>`) exactly as the CDN serves
+  them, plus generated rules for numbers the bundle doesn't ship
+  (`padding-137`, `text-size-19`, `width-1-of-7`, `md:top-13`,
+  `on-hover:margin-top-6`), with no runtime JavaScript. A typical page is
+  about 3 KB gzipped. `--watch` regenerates on change. Names that look like
+  SantyCSS but match nothing are reported as likely typos.
+- The **Vite plugin** uses the generator: builds include arbitrary values,
+  and in dev a new arbitrary value hot-updates the stylesheet without a page
+  reload.
+- The **PostCSS plugin** uses the generator, takes a `base` option, and
+  registers content files as dependencies so watchers rebuild when markup
+  changes.
+- `require('santycss').generate()` and `require('santycss/generate')`, with
+  TypeScript types.
+- `santy-jit.js` can be required from Node (it exports `generateRule`), so
+  the browser runtime and the generator share one engine.
+
 ## [2.10.1] — 2026-12-10
 
 Bug fixes from the adoption audit ([ADOPTION-AUDIT.md](ADOPTION-AUDIT.md)).

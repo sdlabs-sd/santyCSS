@@ -2,7 +2,7 @@
 /**
  * postcss-santycss
  *
- * PostCSS plugin that purges unused SantyCSS utilities.
+ * PostCSS plugin: writes only the SantyCSS your content uses, arbitrary values included.
  *
  * Usage in postcss.config.js:
  *
@@ -20,7 +20,8 @@
 
 const path = require('path');
 const fs   = require('fs');
-const { purge, extractClasses, EXTS } = require('../lib/purge-core');
+const { EXTS } = require('../lib/purge-core');
+const { generate, resolveBase } = require('../lib/generate');
 const { buildIndex, expandApply } = require('../lib/apply');
 
 function expandGlobs(patterns) {
@@ -55,14 +56,14 @@ function utilityIndex(sourceCSS) {
 }
 
 module.exports = (opts = {}) => {
-  const { content = [], safelist = [], sourceFile = null, apply = true } = opts;
+  // base: 'full' (santy.css, the default for compatibility) | 'next' | 'start' | 'core' | a CSS file.
+  const { content = [], safelist = [], sourceFile = null, base = 'full', apply = true, arbitrary = true } = opts;
+  const baseFile = sourceFile ? path.resolve(sourceFile) : resolveBase(base);
 
   return {
     postcssPlugin: 'postcss-santycss',
     async Once(root, { result }) {
-      const sourceCSS = sourceFile
-        ? fs.readFileSync(sourceFile, 'utf8')
-        : fs.readFileSync(path.join(__dirname, '../dist/santy.css'), 'utf8');
+      const sourceCSS = fs.readFileSync(baseFile, 'utf8');
 
       /* ── @apply: inline utility declarations into the author's own rules ──
          Runs before purging, so classes only referenced via @apply are
@@ -80,11 +81,20 @@ module.exports = (opts = {}) => {
       const files = expandGlobs(content);
       if (!files.length && !sourceFile) return;
 
-      // purge-core takes one options object. Before v2.10.1 this passed
-      // (css, html, opts) positionally, so every run with content crashed.
-      const purged = files.length
-        ? purge({ css: sourceCSS, content: files, safelist, minifyOutput: false }).css
-        : sourceCSS;
+      // Tell watchers (postcss-loader, Vite, Parcel…) to rebuild when markup changes.
+      for (const file of files) {
+        result.messages.push({ type: 'dependency', plugin: 'postcss-santycss', file: path.resolve(file), parent: result.opts.from });
+      }
+
+      // Rules for used classes from the base bundle, plus generated rules for
+      // arbitrary values the bundle doesn't have (padding-137, md:top-13).
+      const generated = files.length
+        ? generate({ base: baseFile, content: files, safelist, arbitrary, minify: false })
+        : null;
+      const purged = generated ? generated.css : sourceCSS;
+      if (generated && generated.stats.unknown.length) {
+        result.warn(`Not SantyCSS classes, maybe typos: ${generated.stats.unknown.slice(0, 10).join(', ')}`, { plugin: 'postcss-santycss' });
+      }
 
       // Keep the author's own rules and re-append them *after* the framework,
       // so their declarations still win. Before v2.9.0 this step dropped them
@@ -99,7 +109,8 @@ module.exports = (opts = {}) => {
       result.messages.push({
         type: 'santycss',
         plugin: 'postcss-santycss',
-        text: `Purged to ${(purged.length / 1024).toFixed(1)}KB from ${files.length} files`,
+        text: `Generated ${(purged.length / 1024).toFixed(1)}KB from ${files.length} files` +
+          (generated && generated.stats.generated.length ? ` (${generated.stats.generated.length} arbitrary values)` : ''),
       });
     },
   };

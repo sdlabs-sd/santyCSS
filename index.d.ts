@@ -64,6 +64,12 @@ declare const santy: {
     safelist?: string[];
     minifyOutput?: boolean;
   }) => santy.PurgeResult;
+  /**
+   * Write only the CSS a project uses: rules for used classes from a bundle
+   * (santy-next.css by default), plus generated rules for arbitrary values the
+   * bundle doesn't have (padding-137, md:width-1-of-7).
+   */
+  generate: (options?: santy.GenerateOptions) => santy.GenerateResult;
   /** Extract class names from HTML/JS/JSX source text. */
   extractClasses: (source: string) => Set<string>;
   /** Minify a CSS string. */
@@ -73,6 +79,39 @@ declare const santy: {
 };
 
 declare namespace santy {
+  interface GenerateOptions {
+    /** Files, folders, simple globs (`src/**\/*.{jsx,tsx}`) or raw markup. */
+    content?: string[];
+    /** 'next' (default) | 'start' | 'core' | 'full' | path to a CSS file. */
+    base?: 'next' | 'start' | 'core' | 'full' | (string & {});
+    /** Base CSS text, instead of `base`. */
+    css?: string;
+    /** Classes to always include, e.g. ones built at runtime. */
+    safelist?: string[];
+    /** Default true. */
+    minify?: boolean;
+    /** Generate classes the bundle lacks. Default true. */
+    arbitrary?: boolean;
+    /** Drop bundle rules no class uses. Default true. */
+    purge?: boolean;
+  }
+
+  interface GenerateResult {
+    css: string;
+    stats: {
+      files: number;
+      classesFound: number;
+      fromBundle: number;
+      /** Classes the generator wrote that the bundle doesn't have. */
+      generated: string[];
+      /** Names that look like SantyCSS classes but match nothing: likely typos. */
+      unknown: string[];
+      rulesKept: number | null;
+      baseSize: number;
+      outputSize: number;
+    };
+  }
+
   interface PurgeResult {
     css: string;
     stats: {

@@ -68,6 +68,9 @@ const js         = path.join(dist, 'santy.js');
 // Purge API (tree-shaking)
 const { purge, purgeFiles, extractClasses, minify, EXTS } = require('./lib/purge-core');
 
+// Build-time generator (v2.11.0): used classes from a bundle + arbitrary values
+const { generate } = require('./lib/generate');
+
 module.exports = {
   // Full bundles
   css, min, core, start, components, animations, variants, email,
@@ -83,4 +86,7 @@ module.exports = {
 
   // Purge API
   purge, purgeFiles, extractClasses, minify, EXTS,
+
+  // Generator
+  generate,
 };

@@ -4,6 +4,7 @@
  *
  *   init [dir]      Scaffold a starter index.html wired to the SantyCSS CDN
  *   build           Build custom CSS from santy.config.json (colors, prefix, breakpoints…)
+ *   generate [...]  Write only the CSS your content uses (see lib/generate-cli.js)
  *   purge [...]     Strip unused classes (same flags as before — see purge.js)
  *   migrate [...]   Convert Tailwind or Bootstrap classes (see migrate.js)
  *   classes         Print class count + classmap location
@@ -74,6 +75,9 @@ SantyCSS CLI
   npx santycss init [dir]     Scaffold a starter index.html (default: current dir)
   npx santycss build          Build custom CSS from santy.config.json in the current dir
                               (keys: colors, spacing, fontSizes, breakpoints, prefix, output)
+  npx santycss generate <content…> --out=<file> [--base=next|start|core|full] [--watch]
+                              Write only the CSS your files use, arbitrary values
+                              included (padding-137, md:width-1-of-7)
   npx santycss purge [flags]  Remove unused classes  (--input=, --out=, --css=, --keep=, …)
   npx santycss migrate [paths] [--dry-run --diff --check --components]
                               Update pre-2.10 SantyCSS names to the current grammar
@@ -114,6 +118,8 @@ if (cmd === 'init') {
     process.env.SANTY_CONFIG = cfgPath;
   }
   require('./build.js');
+} else if (cmd === 'generate') {
+  process.exitCode = require('./lib/generate-cli').main(args.slice(1));
 } else if (cmd === 'classes') {
   const mapPath = path.join(__dirname, 'dist', 'santy-classmap.json');
   if (!fs.existsSync(mapPath)) {
