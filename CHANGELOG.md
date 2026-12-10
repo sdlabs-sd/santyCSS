@@ -3,7 +3,7 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
-## [Unreleased]
+## [2.10.1] — 2026-12-10
 
 Bug fixes from the adoption audit ([ADOPTION-AUDIT.md](ADOPTION-AUDIT.md)).
 
