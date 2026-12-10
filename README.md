@@ -59,9 +59,9 @@ import 'santycss/css/next';
 
 That's it. `npx santycss init` scaffolds a starter page. When the site is ready to ship, add a build step ([below](#ship-only-what-you-use)) and the same file shrinks to what your pages use, about 3 KB gzipped. Every other file in the package is either optional (icons, `santy.js`) or for sites that already use an older bundle ([Other files](#other-files)).
 
-For full pages, see the [SaaS landing](examples/saas-landing.html) and [dashboard](examples/dashboard.html) examples, which are built with nothing but `santy-next.css`.
+For full pages, see the [SaaS landing](https://santycss.santy.in/examples/saas-landing.html) and [dashboard](https://santycss.santy.in/examples/dashboard.html) examples, which are built with nothing but `santy-next.css`.
 
-![SaaS landing page built with SantyCSS in the Persimmon theme](https://raw.githubusercontent.com/Santy-Labs/santyCSS/main/assest/example-saas-landing.jpg)
+![SaaS landing page built with SantyCSS in the Persimmon theme](https://raw.githubusercontent.com/Santy-Labs/santyCSS/main/site/assest/example-saas-landing.jpg)
 
 *A [SaaS landing page](https://santycss.santy.in/examples/saas-landing.html) built with nothing but `santy-next.css`. See also the [dashboard](https://santycss.santy.in/examples/dashboard.html), [every component](https://santycss.santy.in/examples/components.html) and the [template gallery](https://santycss.santy.in/templates.html).*
 

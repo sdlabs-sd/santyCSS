@@ -30,7 +30,7 @@ There are no runtime dependencies; Node 18+ is all you need.
 | `migrate.js` | Tailwind → SantyCSS migration tool |
 | `test/run-tests.js` | Regression suite (runs in CI) |
 | `dist/` | Files published to npm — generated, do not hand-edit |
-| `*.html` | Documentation site pages |
+| `site/` | The website (santycss.santy.in): docs pages, demo sites, images. `node scripts/build-site.js` assembles it with the CSS into `_site/` |
 
 ## Making a change
 

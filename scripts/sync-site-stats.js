@@ -55,7 +55,7 @@ const purgedSize = (gz) => {
   if (!purged) {
     const { css } = purge({
       css: fs.readFileSync(path.join(DIST, 'santy.css'), 'utf8'),
-      content: [path.join(ROOT, 'template-portfolio.html')],
+      content: [path.join(ROOT, 'site', 'template-portfolio.html')],
     });
     purged = { raw: Buffer.byteLength(css), gz: zlib.gzipSync(css, { level: 9 }).length };
   }
@@ -104,7 +104,7 @@ function renderTable(html) {
 
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.name.startsWith('.') || e.name === 'node_modules') return [];
+    if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === '_site' || e.name === 'site-build') return [];
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return htmlFiles(p);
     return e.name.endsWith('.html') ? [p] : [];

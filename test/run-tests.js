@@ -894,7 +894,7 @@ test('icon stylesheet defines the base classes and a full icon set', () => {
 });
 
 test('every icon icons.html requests actually exists in the stylesheet', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'icons.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'site', 'icons.html'), 'utf8');
   const css = read('santy-icons.css');
   const brand = new Set([...css.matchAll(/\.brand-icon-([a-z0-9-]+)\s*\{/g)].map(m => m[1]));
   const plain = new Set([...css.matchAll(/\.icon-([a-z0-9-]+)\s*\{/g)].map(m => m[1]));
@@ -929,7 +929,7 @@ test('icons.html is complete and its scripts parse', () => {
   // The deployed v2.6.1 build of this page was truncated mid-comment, which
   // made the whole inline script a syntax error — the grids stayed empty and
   // every icon "went missing". Cheap to assert, so assert it.
-  const html = fs.readFileSync(path.join(ROOT, 'icons.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'site', 'icons.html'), 'utf8');
   assert(/<\/html>\s*$/.test(html), 'icons.html does not end with </html> — file is truncated');
   const opens = (html.match(/\/\*/g) || []).length;
   const closes = (html.match(/\*\//g) || []).length;
@@ -1168,7 +1168,7 @@ test('the classic bundles do not change look: santy-start has no Persimmon token
 test('example pages use only classes SantyCSS ships', () => {
   const next = aliases.selectorClasses(read('santy-next.css'));
   for (const f of ['saas-landing.html', 'dashboard.html', 'components.html']) {
-    const html = fs.readFileSync(path.join(ROOT, 'examples', f), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT, 'site', 'examples', f), 'utf8');
     const used = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(Boolean));
     const unknown = [...used].filter(c => !next.has(c) && !/^is-/.test(c));
     assert(unknown.length === 0, `${f}: ${unknown.join(' ')}`);
@@ -1480,6 +1480,18 @@ test('stability: every class name a v2 release shipped is still shipped (STABILI
   const full = new Set(JSON.parse(fs.readFileSync(path.join(DIST, 'santy-classmap.json'), 'utf8')).classes);
   const dead = Object.entries(renames).filter(([o, n]) => !full.has(o) || !full.has(n));
   assert(!dead.length, 'deprecated alias or its new name missing: ' + dead.slice(0, 5).join(' '));
+});
+
+test('site build keeps every public URL (site/ + framework files → one tree)', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-site-'));
+  execFileSync('node', [path.join(ROOT, 'scripts', 'build-site.js'), out], { stdio: 'ignore' });
+  for (const f of ['index.html', 'docs.html', 'sitemap.xml', 'robots.txt', 'santy.css', 'santy-jit.js',
+    'santycss.context.md', 'dist/santy-next.css', 'school/index.html', 'examples/dashboard.html', 'assest/santy_css.png']) {
+    assert(fs.existsSync(path.join(out, f)), 'site build is missing /' + f);
+  }
+  fs.rmSync(out, { recursive: true, force: true });
 });
 
 // ── Report ───────────────────────────────────────────────────────────────────

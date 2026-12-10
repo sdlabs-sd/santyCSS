@@ -80,6 +80,12 @@ The full illustrated changelog lives at [santycss.santy.in/changelog.html](https
   generator. `santy-start.css`, `santy-core.css`, `santy.min.css` and the
   split builds are listed under "Other files" for sites that already use
   them. Nothing was removed.
+- **The website and demo sites moved into `site/`.** That covers the docs
+  pages, the real-estate, ecommerce, saloon, eye-vision, brewery and school
+  demos, the examples and the images. `node scripts/build-site.js`
+  assembles them with the CSS, the way Amplify serves them. Every public URL
+  stays the same: the served file set was compared against the old build.
+  Nothing in the npm package changed.
 - `ring-0` … `ring-8` take their colour from `--santy-ring-color` (set by
   `ring-color-*`), falling back to the primary colour as before.
 - `gradient-to-*` reads `--grad-stops` when a `via-*` class sets it, so
@@ -87,6 +93,8 @@ The full illustrated changelog lives at [santycss.santy.in/changelog.html](https
   `gradient-to-bottom-left`.
 
 ### Fixed
+- The homepage's "Download santycss.context.md" links returned 404 on the
+  website, and the school demo linked to a gallery page that doesn't exist.
 - `generate`, the Vite plugin and the PostCSS plugin found classes in
   multi-word JS strings (`{ base: 'display-flex gap-8' }`) only when they were
   in a `class=` attribute or template literal, so theme objects lost their
@@ -215,9 +223,9 @@ pre-2.10 class name still works, with byte-identical CSS.
   `--diff`, `--check` (for CI), `--exclude=` and `--components` (moves the
   classic components to the new layer).
 - `"legacyNames": false` in `santy.config.json` builds grammar names only.
-- Example pages: [SaaS landing](examples/saas-landing.html),
-  [dashboard](examples/dashboard.html) and
-  [component gallery](examples/components.html), built with nothing but
+- Example pages: [SaaS landing](site/examples/saas-landing.html),
+  [dashboard](site/examples/dashboard.html) and
+  [component gallery](site/examples/components.html), built with nothing but
   `santy-next.css`.
 - The JIT, `santycss/merge` and `santycss/sort` understand both spellings, so
   `cn('add-padding-24', 'padding-8')` → `'padding-8'`. The JIT also gained

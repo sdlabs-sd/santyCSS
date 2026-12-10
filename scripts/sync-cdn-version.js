@@ -33,7 +33,7 @@ const PATTERN = new RegExp(
 
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.name.startsWith('.') || e.name === 'node_modules') return [];
+    if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === '_site' || e.name === 'site-build') return [];
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return htmlFiles(p);
     return e.name.endsWith('.html') ? [p] : [];
