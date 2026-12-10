@@ -830,7 +830,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy-components.css</h2>
             <span class="chip chip-green">Components</span>
-            <span class="chip chip-gray">56KB</span>
+            <span class="chip chip-gray">62KB</span>
           </div>
           <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Pre-built UI components with full dark mode support. Load alongside <code class="chip">santy-core.css</code> for the complete design system.</p>
         </div>
@@ -1810,10 +1810,13 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
 <span class="c-key">export default</span> <span class="c-fn">defineConfig</span>({
   plugins: [
     <span class="c-fn">santycss</span>({
-      content: [<span class="c-str">'./src/**/*.{html,vue,jsx,tsx}'</span>],
+      content: [<span class="c-str">'./index.html'</span>, <span class="c-str">'./src/**/*.{html,vue,jsx,tsx}'</span>],
     }),
   ],
-});</pre>
+});
+
+<span class="c-com">// src/main.js: import any bundle; the plugin purges whichever one you import</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;</pre>
       </div>
     </section>
 
@@ -1827,15 +1830,18 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
 <pre><span class="c-key">const</span> { purge, purgeFiles } = <span class="c-fn">require</span>(<span class="c-str">'santycss'</span>);
 
 <span class="c-com">// Purge from a string of HTML/JS</span>
-<span class="c-key">const</span> purgedCSS = <span class="c-fn">purge</span>(originalCSS, htmlContent, {
+<span class="c-key">const</span> { css, stats } = <span class="c-fn">purge</span>({
+  css: originalCSS,
+  content: [htmlContent, <span class="c-str">'./src/App.jsx'</span>],  <span class="c-com">// raw markup or file paths</span>
   safelist: [<span class="c-str">'animation-spin'</span>],
 });
 
-<span class="c-com">// Purge from file globs</span>
-<span class="c-key">const</span> purgedCSS = <span class="c-fn">purgeFiles</span>(originalCSS, [
-  <span class="c-str">'./src/**/*.html'</span>,
-  <span class="c-str">'./src/**/*.jsx'</span>,
-], { safelist: [] });</pre>
+<span class="c-com">// Purge a CSS file against every source file in some folders</span>
+<span class="c-key">const</span> result = <span class="c-fn">purgeFiles</span>({
+  cssFile: <span class="c-str">'node_modules/santycss/dist/santy-next.css'</span>,
+  inputDirs: [<span class="c-str">'./src'</span>],
+  safelist: [],
+});</pre>
       </div>
     </section>
 

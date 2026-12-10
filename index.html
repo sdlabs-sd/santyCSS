@@ -733,7 +733,7 @@ const santy = require('santycss');
         <!-- Recommended -->
         <div style="border:2px solid #2563eb;border-radius:10px;overflow:hidden;margin-bottom:10px;">
           <div style="background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;">
-            FULL — Everything, minified <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy.min.css">1.60 MB</span> · <span data-stat="gz:santy.min.css">191 KB</span> gzipped)</span>
+            FULL — Everything, minified <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy.min.css">1.68 MB</span> · <span data-stat="gz:santy.min.css">196 KB</span> gzipped)</span>
           </div>
           <div class="code-block" style="border-radius:0;border:none;margin:0;">
 <pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
@@ -744,7 +744,7 @@ const santy = require('santycss');
         <!-- Starter -->
         <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:10px;">
           <div style="background:#f8fafc;color:#475569;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;">
-            ⭐ RECOMMENDED — Starter: utilities + components, no xl/xxl/motion/RTL variants <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy-start.css">805 KB</span> · <span data-stat="gz:santy-start.css">115 KB</span> gzipped)</span>
+            ⭐ RECOMMENDED — Starter: utilities + components, no xl/xxl/motion/RTL variants <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy-start.css">897 KB</span> · <span data-stat="gz:santy-start.css">120 KB</span> gzipped)</span>
           </div>
           <div class="code-block" style="border-radius:0;border:none;margin:0;">
 <pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
@@ -758,7 +758,7 @@ const santy = require('santycss');
             SPLIT BUILD — Full coverage, load variants separately (better caching)
           </div>
           <div class="code-block" style="border-radius:0;border:none;margin:0;">
-<pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-core.css"</span><span class="c-tag">&gt;</span>  <span class="c-com">&lt;!-- <span data-stat="size:santy-core.css">445 KB</span> --&gt;</span>
+<pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-core.css"</span><span class="c-tag">&gt;</span>  <span class="c-com">&lt;!-- <span data-stat="size:santy-core.css">537 KB</span> --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-variants.css"</span><span class="c-tag">&gt;</span>  <span class="c-com">&lt;!-- <span data-stat="size:santy-variants.css">998 KB</span> --&gt;</span></pre>
           </div>
         </div>
@@ -799,7 +799,7 @@ const santy = require('santycss');
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-animations.css"</span><span class="c-tag">&gt;</span></pre>
         </div>
         <div class="display-flex gap-12 margin-top-12 flex-wrap">
-          <span class="chip chip-blue">santy-core.css — <span data-stat="size:santy-core.css">445 KB</span></span>
+          <span class="chip chip-blue">santy-core.css — <span data-stat="size:santy-core.css">537 KB</span></span>
           <span class="chip chip-green">santy-components.css — <span data-stat="size:santy-components.css">360 KB</span></span>
           <span class="chip chip-purple">santy-animations.css — <span data-stat="size:santy-animations.css">78 KB</span></span>
         </div>
@@ -896,7 +896,7 @@ module.exports = {
   ],
 }
 
-<span class="c-com">// Result: <span data-stat="size:santy.css">1.81 MB</span> → ~<span data-stat="purged-gz">15 KB</span> gzipped for a typical page</span></pre></div>
+<span class="c-com">// Result: <span data-stat="size:santy.css">1.90 MB</span> → ~<span data-stat="purged-gz">11 KB</span> gzipped for a typical page</span></pre></div>
       </div>
       <div class="margin-top-20">
         <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">4. Use in components</p>
@@ -976,8 +976,8 @@ createApp(App).mount(<span class="c-str">'#app'</span>)</pre></div>
 <span class="c-com">// can intercept and serve purged CSS:</span>
 <span class="c-key">import</span> <span class="c-str">'santy.css'</span>
 
-<span class="c-com">// Dev  → serves full <span data-stat="size:santy.css">1.81 MB</span> CSS (all classes available)</span>
-<span class="c-com">// Build → inlines only used classes (~<span data-stat="purged-gz">15 KB</span> gzipped)</span></pre></div>
+<span class="c-com">// Dev  → serves full <span data-stat="size:santy.css">1.90 MB</span> CSS (all classes available)</span>
+<span class="c-com">// Build → inlines only used classes (~<span data-stat="purged-gz">11 KB</span> gzipped)</span></pre></div>
         </div>
       </div>
       <div class="margin-top-24">
@@ -987,7 +987,7 @@ vite
 
 <span class="c-com"># Production build — auto-purges to minimal CSS</span>
 vite build
-<span class="c-com"># → dist/assets/santy-[hash].css (~<span data-stat="purged">102 KB</span> raw, ~<span data-stat="purged-gz">15 KB</span> gzip for a full landing page)</span></pre></div>
+<span class="c-com"># → dist/assets/santy-[hash].css (~<span data-stat="purged">83 KB</span> raw, ~<span data-stat="purged-gz">11 KB</span> gzip for a full landing page)</span></pre></div>
       </div>
     </div>
 
@@ -1075,7 +1075,7 @@ node purge.js --input=./src --out=dist/santy.min.css
 <span class="c-com"># Then link the minified version:</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.min.css"</span><span class="c-tag">&gt;</span>
 
-<span class="c-com"># Result: <span data-stat="size:santy.css">1.81 MB</span> → ~<span data-stat="purged">102 KB</span> (<span data-stat="purged-gz">15 KB</span> gzip) for a full landing page</span></pre></div>
+<span class="c-com"># Result: <span data-stat="size:santy.css">1.90 MB</span> → ~<span data-stat="purged">83 KB</span> (<span data-stat="purged-gz">11 KB</span> gzip) for a full landing page</span></pre></div>
         </div>
       </div>
       <div class="margin-top-24">
@@ -1094,19 +1094,19 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <h3 class="text-size-18 text-semibold color-white margin-bottom-24">Production Size Summary</h3>
       <div class="display-grid grid-columns-4 gap-20">
         <div class="text-center">
-          <div class="text-size-32 text-bold color-red-400" style="line-height:1;"><span data-stat="size:santy.min.css">1.60 MB</span></div>
+          <div class="text-size-32 text-bold color-red-400" style="line-height:1;"><span data-stat="size:santy.min.css">1.68 MB</span></div>
           <div class="text-size-12 margin-top-6" style="color:#64748b;">Full (raw, minified)</div>
         </div>
         <div class="text-center">
-          <div class="text-size-32 text-bold color-orange-400" style="line-height:1;"><span data-stat="gz:santy.min.css">191 KB</span></div>
+          <div class="text-size-32 text-bold color-orange-400" style="line-height:1;"><span data-stat="gz:santy.min.css">196 KB</span></div>
           <div class="text-size-12 margin-top-6" style="color:#64748b;">Full (gzip)</div>
         </div>
         <div class="text-center">
-          <div class="text-size-32 text-bold color-yellow-400" style="line-height:1;"><span data-stat="purged">102 KB</span></div>
+          <div class="text-size-32 text-bold color-yellow-400" style="line-height:1;"><span data-stat="purged">83 KB</span></div>
           <div class="text-size-12 margin-top-6" style="color:#64748b;">Purged (raw)</div>
         </div>
         <div class="text-center">
-          <div class="text-size-32 text-bold color-green-400" style="line-height:1;"><span data-stat="purged-gz">15 KB</span></div>
+          <div class="text-size-32 text-bold color-green-400" style="line-height:1;"><span data-stat="purged-gz">11 KB</span></div>
           <div class="text-size-12 margin-top-6" style="color:#64748b;">Purged (gzip) ✦</div>
         </div>
       </div>
@@ -2952,7 +2952,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <div>
         <h5 class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Quick Stats</h5>
         <ul class="list-none display-flex flex-column gap-10">
-          <li class="text-size-14 color-gray-400">📦 <span data-stat="gz:santy.min.css">191 KB</span> full (gzip) · <span data-stat="gz:santy-core.css">56 KB</span> core · <span data-stat="purged-gz">15 KB</span> purged page</li>
+          <li class="text-size-14 color-gray-400">📦 <span data-stat="gz:santy.min.css">196 KB</span> full (gzip) · <span data-stat="gz:santy-core.css">61 KB</span> core · <span data-stat="purged-gz">11 KB</span> purged page</li>
           <li class="text-size-14 color-gray-400">🎨 20 color families</li>
           <li class="text-size-14 color-gray-400">🎬 120+ animations</li>
           <li class="text-size-14 color-gray-400">⚡ No build step</li>
@@ -3212,7 +3212,7 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
       <svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
       <span>
         <span style="display:block;">santy.css</span>
-        <span style="font-size:11px;color:#64748b;font-weight:400;">Full framework · <span data-stat="size:santy.css">1.81 MB</span></span>
+        <span style="font-size:11px;color:#64748b;font-weight:400;">Full framework · <span data-stat="size:santy.css">1.90 MB</span></span>
       </span>
     </button>
 
@@ -3220,7 +3220,7 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
       <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
       <span>
         <span style="display:block;">santy.min.css</span>
-        <span style="font-size:11px;color:#64748b;font-weight:400;">Minified, everything · <span data-stat="size:santy.min.css">1.60 MB</span></span>
+        <span style="font-size:11px;color:#64748b;font-weight:400;">Minified, everything · <span data-stat="size:santy.min.css">1.68 MB</span></span>
       </span>
     </button>
 
@@ -3228,7 +3228,7 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
       <svg width="16" height="16" fill="none" stroke="#a855f7" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
       <span>
         <span style="display:block;">santy-jit.js</span>
-        <span style="font-size:11px;color:#64748b;font-weight:400;">JIT runtime · <span data-stat="size:santy-jit.js">76 KB</span></span>
+        <span style="font-size:11px;color:#64748b;font-weight:400;">JIT runtime · <span data-stat="size:santy-jit.js">77 KB</span></span>
       </span>
     </button>
 

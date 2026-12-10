@@ -16,6 +16,7 @@ const DIST = path.join(ROOT, 'dist');
 let passed = 0;
 let failed = 0;
 const fails = [];
+const pending = [];
 
 function test(name, fn) {
   try {
@@ -1172,10 +1173,136 @@ test('example pages use only classes SantyCSS ships', () => {
   }
 });
 
-// ── Report ───────────────────────────────────────────────────────────────────
-console.log(`\n${passed} passed, ${failed} failed`);
-if (failed) {
-  console.log('\n' + fails.join('\n'));
-  process.exit(1);
+// ── v2.10.1 regressions ──────────────────────────────────────────────────────
+const purgeCore = require(path.join(ROOT, 'lib', 'purge-core.js'));
+
+test('dark: follows .dark / [data-theme="dark"], not only the OS setting', () => {
+  for (const f of ['santy-next.css', 'santy-start.css', 'santy.css']) {
+    const c = read(f);
+    assert(c.includes(':where(.dark, [data-theme="dark"]) .dark\\:background-gray-900'), `${f}: no class-based dark: rule`);
+    assert(c.includes(':where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\\:background-gray-900'), `${f}: OS dark: rule should step aside for an explicit theme`);
+  }
+});
+
+test('config darkMode: "class" lets the OS count only under data-theme="auto"', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-dark-'));
+  fs.writeFileSync(path.join(tmp, 'santy.config.json'), JSON.stringify({ darkMode: 'class', output: './out' }));
+  execFileSync('node', [path.join(ROOT, 'build.js')], { cwd: tmp, stdio: 'ignore' });
+  const out = fs.readFileSync(path.join(tmp, 'out', 'santy.css'), 'utf8');
+  assert(out.includes(':where(.dark, [data-theme="dark"]) .dark\\:color-white'), 'class rule missing');
+  assert(!out.includes(':root:not(.light'), 'no-theme OS rule should be gone with darkMode: "class"');
+  assert(out.includes(':where([data-theme="auto"]) .dark\\:color-white'), 'data-theme="auto" rule missing');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('purge: drops unused classes even when their names contain "body"', () => {
+  const { css: out } = purgeCore.purge({
+    css: '.card-body{a:1}.modal-body{a:1}html{a:1}*{a:1}.x > *{a:1}.used{a:1}',
+    content: ['<div class="used x">'], minifyOutput: false,
+  });
+  assert(!out.includes('.card-body') && !out.includes('.modal-body'), 'unused *-body rules kept');
+  assert(out.includes('html{') && out.includes('*{') && out.includes('.x > *') && out.includes('.used'), 'needed rules dropped');
+});
+
+test('purge: :where()/:not() conditions neither keep nor drop a dark: rule', () => {
+  const css = read('santy-next.css');
+  const used = purgeCore.purge({ css, content: ['<b class="dark:background-gray-900">'], minifyOutput: false }).css;
+  assert((used.match(/dark\\:background-gray-900/g) || []).length === 2, 'both dark: rules should survive when used');
+  assert(!used.includes('dark\\:background-red-500'), 'unused dark: rules survived');
+});
+
+test('postcss plugin calls purge with an options object (crashed before v2.10.1)', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'postcss', 'index.js'), 'utf8');
+  assert(/purge\(\{\s*css:/.test(src), 'purge must be called as purge({ css, content, safelist })');
+});
+
+{
+  const vite = require(path.join(ROOT, 'vite-plugin-santycss.js'));
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'santy-vite-'));
+  fs.writeFileSync(path.join(tmp, 'index.html'), '<div class="display-flex button button-primary"></div>');
+  const plugin = vite({ content: [path.join(tmp, 'index.html')] });
+  plugin.configResolved({ command: 'build', logger: { info() {}, warn() {} } });
+  const next = path.join(DIST, 'santy-next.css');
+  const ctx = { resolve: async id => ({ id: id === 'santycss/css/next' ? next : path.join(tmp, 'mine.css') }) };
+  pending.push(Promise.all([
+    plugin.resolveId.call(ctx, 'santycss/css/next', 'main.js', {}),
+    plugin.resolveId.call(ctx, './santy-overrides.css', 'main.js', {}),
+  ]).then(([santyId, userId]) => {
+    test('vite plugin resolves santycss/css/next to a purged virtual module', () => {
+      assert(santyId && santyId.endsWith('santy-next.css'), `not intercepted: ${santyId}`);
+      const out = plugin.load(santyId);
+      assert(out.includes('.button-primary') && out.includes('.display-flex'), 'used classes missing');
+      assert(out.length < 30000, `not purged: ${out.length} bytes`);
+    });
+    test('vite plugin leaves the user\'s own stylesheets alone', () => assert(userId === null, `intercepted ${userId}`));
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }));
 }
-console.log('✅ All tests passed');
+
+const migrateTw = require(path.join(ROOT, 'migrate.js'));
+function twConvert(src) { migrateTw.setSource('tailwind'); return migrateTw.convertContent(src).result; }
+
+test('migrate tailwind: variants, white/black, space-y', () => {
+  const out = twConvert('<div class="hover:bg-indigo-700 md:p-8 dark:bg-slate-800 text-white space-y-1">');
+  assert(out.includes('on-hover:background-indigo-700'), out);
+  assert(out.includes('md:padding-32') && out.includes('dark:background-slate-800'), out);
+  assert(out.includes('color-white') && out.includes('space-y-4') && !out.includes('gap-y'), out);
+});
+
+test('migrate tailwind: className template literals and cn()/cva() strings', () => {
+  const out = twConvert("<div className={`flex p-6 ${on ? 'ring-2 bg-white' : 'hidden'}`} />\nconst v = cva('items-center', { variants: { a: { b: 'px-4' } } });\nconst t = 'Click here to continue';");
+  assert(out.includes('`display-flex padding-24 ${on ?'), out);
+  assert(out.includes("'ring-2 background-white'") && out.includes("'display-none'"), out);
+  assert(out.includes("cva('align-center'") && out.includes("'padding-x-16'"), out);
+  assert(out.includes("'Click here to continue'"), 'plain strings must not change');
+});
+
+test('migrate tailwind: converts each string once (no gap-16 → gap-64)', () => {
+  const out = twConvert('<a className={cn("gap-4", x)} />');
+  assert(out.includes('"gap-16"') && !out.includes('gap-64'), out);
+});
+
+test('migrate tailwind: refuses to run without a path', () => {
+  const err = console.error; console.error = () => {};
+  try { assert(migrateTw.main(['--from=tailwind']) === 2, 'should exit 2 with no path'); }
+  finally { console.error = err; }
+});
+
+test('migrate tailwind: skips files that already use SantyCSS names', () => {
+  const os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-mig-'));
+  const f = path.join(tmp, 'a.html');
+  const src = '<div class="display-flex padding-24 gap-4 background-white">';
+  fs.writeFileSync(f, src);
+  const log = console.log; console.log = () => {};
+  try { migrateTw.main(['--from=tailwind', f]); } finally { console.log = log; }
+  assert(fs.readFileSync(f, 'utf8') === src, 'already-SantyCSS file was rewritten');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('cli init starter loads santy-next.css and uses only classes it ships', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-init-'));
+  execFileSync('node', [path.join(ROOT, 'cli.js'), 'init', tmp]);
+  const html = fs.readFileSync(path.join(tmp, 'index.html'), 'utf8');
+  assert(html.includes('/dist/santy-next.css'), 'starter should load santy-next.css');
+  const next = aliases.selectorClasses(read('santy-next.css'));
+  const used = [...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(Boolean);
+  const unknown = used.filter(c => !next.has(c));
+  assert(unknown.length === 0, `unknown classes: ${unknown.join(' ')}`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+// ── Report ───────────────────────────────────────────────────────────────────
+// Async checks (the Vite plugin's resolveId) push a promise to `pending`.
+Promise.all(pending).catch(e => { failed++; fails.push(`✗ async test crashed\n    ${e.stack}`); }).then(() => {
+  console.log(`\n${passed} passed, ${failed} failed`);
+  if (failed) {
+    console.log('\n' + fails.join('\n'));
+    process.exit(1);
+  }
+  console.log('✅ All tests passed');
+});

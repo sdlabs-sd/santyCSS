@@ -3,6 +3,51 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
+## [Unreleased]
+
+Bug fixes from the adoption audit ([ADOPTION-AUDIT.md](ADOPTION-AUDIT.md)).
+
+### Fixed
+- **The Vite plugin works when installed from npm.** It looked for
+  `santy.css` in the package root, which the package doesn't ship, and only
+  intercepted imports ending in `santy.css`, so `import 'santycss/css/next'`
+  was never purged. It now purges whichever SantyCSS bundle you import (a
+  small page went from 436 KB to 9 KB) and leaves your own stylesheets alone.
+  In dev it no longer forces a full page reload on every source edit.
+- **`santycss/postcss` no longer crashes.** It called `purge()` with
+  positional arguments, so every run with `content` threw.
+- **`dark:` utilities follow the theme switch.** They only followed the OS, so
+  a page with `class="dark"` or `data-theme="light"` got mixed themes. They
+  now apply under `.dark` / `[data-theme="dark"]`, and an explicit theme wins
+  over the OS. New `santy.config.json` option `darkMode`: `"both"` (default),
+  `"class"` (follow the theme tokens exactly) or `"media"` (OS only, the old
+  behaviour). Specificity is unchanged, so `on-hover:` still wins. The JIT
+  matches. The extra rules add about 5 KB gzipped to the unpurged bundles
+  (`santy-next.css` 66 → 71 KB); purging removes the ones you don't use.
+- **The purger drops what you don't use.** Any selector that merely
+  *contained* `body`, `html`, `*` or `:root` was always kept, so `.card-body`,
+  `.modal-body` and similar rules survived every purge. Classes inside
+  `:where()`, `:is()`, `:not()` and `:has()` are now treated as conditions.
+- **`migrate --from=tailwind` no longer rewrites files you didn't name.** A
+  path given without `--file=` / `--input=` was ignored and the whole current
+  directory was converted. Positional paths now work, a path is required,
+  `--check` and `--diff` work, and files that already use SantyCSS names are
+  skipped (Tailwind's `gap-4` is 16px; SantyCSS's is 4px) unless `--force`.
+- **The Tailwind migrator converts much more, correctly.** Variants
+  (`hover:`, `focus:`, `md:`, `dark:`, `group-hover:`, …), ``className={`…`}``
+  template literals, Vue `:class`, and strings in `cn()`, `clsx()`, `cva()`
+  and similar. `text-white` / `bg-black` and friends are mapped. `space-y-N`
+  now maps to SantyCSS's own `space-y-*`; it used to become `gap-y-*`, which
+  does nothing on a block container. Unmapped classes are listed by default.
+- **`npx santycss init`** loads `santy-next.css` and uses current class names.
+  It linked the 1.9 MB `santy.css` and advertised deprecated names.
+- `require('santycss/migrate')` no longer runs the CLI.
+- The docs' purge API example used the wrong call signature.
+
+### Added
+- `test/e2e-package.js` (`npm run test:e2e`, run in CI) installs the packed
+  tarball into a Vite + PostCSS project and builds it.
+
 ## [2.10.0] — 2026-11-13
 
 One naming grammar, and a look of its own. Fully backward compatible: every

@@ -83,6 +83,8 @@ Each component also exposes local variables for one-off tweaks, such as `--butto
 
 Light is the default when no attribute is set, so a page never flips to dark unexpectedly.
 
+`dark:` utilities (`dark:background-gray-900`) switch with the same attribute, so a theme toggle flips the tokens and the utilities together. With no attribute on `<html>`, `dark:` still follows the OS, as it always has. To make it follow only the theme, set `"darkMode": "class"` in `santy.config.json` and rebuild. The OS then counts only under `data-theme="auto"`.
+
 ## Files
 
 | File | Contents | Use with |

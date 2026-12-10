@@ -80,8 +80,11 @@ module.exports = (opts = {}) => {
       const files = expandGlobs(content);
       if (!files.length && !sourceFile) return;
 
-      const html = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
-      const purged = purge(sourceCSS, html, { safelist });
+      // purge-core takes one options object. Before v2.10.1 this passed
+      // (css, html, opts) positionally, so every run with content crashed.
+      const purged = files.length
+        ? purge({ css: sourceCSS, content: files, safelist, minifyOutput: false }).css
+        : sourceCSS;
 
       // Keep the author's own rules and re-append them *after* the framework,
       // so their declarations still win. Before v2.9.0 this step dropped them

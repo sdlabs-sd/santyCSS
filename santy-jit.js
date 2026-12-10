@@ -837,7 +837,11 @@ var SantyNaming = (function () {
       var inner = cls.slice(5);
       var props = baseProps(inner);
       if (!props) return null;
-      return '@media (prefers-color-scheme:dark){.'+esc(cls)+'{'+props+'}}';
+      // Same rule as the built CSS: the .dark / [data-theme="dark"] switch, or
+      // the OS setting unless <html> has .light or another explicit data-theme.
+      var sel = '.'+esc(cls);
+      return ':where(.dark,[data-theme="dark"]) '+sel+'{'+props+'}'+
+        '@media (prefers-color-scheme:dark){:where(:root:not(.light,[data-theme]:not([data-theme="dark"],[data-theme="auto"]))) '+sel+'{'+props+'}}';
     }
 
     // State variants (on-hover:, on-focus:, group-hover:, etc.)

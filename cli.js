@@ -29,40 +29,38 @@ const STARTER_HTML = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My SantyCSS App</title>
-  <!-- SantyCSS — no build step, just classes -->
-  <link rel="stylesheet" href="${CDN}/santy.css">
-  <!-- Optional: prebuilt themes (set data-theme="ocean|sunset|forest|midnight|mono" on <html>) -->
-  <link rel="stylesheet" href="${CDN}/santy-themes.css">
+  <!-- SantyCSS: Persimmon theme + components + utilities, one file, no build step -->
+  <link rel="stylesheet" href="${CDN}/santy-next.css">
 </head>
-<body class="background-surface color-text" style="margin:0;font-family:var(--santy-font-sans);">
+<body>
 
-  <section class="display-flex flex-column align-center justify-center text-center padding-y-96 padding-x-24">
+  <section class="shell display-flex flex-column align-center text-center padding-y-96">
     <span class="badge badge-primary margin-bottom-16">SantyCSS starter</span>
-    <h1 class="text-size-48 text-bold margin-bottom-16 on-mobile:text-size-32">
-      Plain-English CSS.<br>No build step.
+    <h1 class="text-size-36 md:text-size-48 margin-0 margin-bottom-16">
+      Plain-English CSS. No build step.
     </h1>
-    <p class="text-size-18 color-text-muted line-height-relaxed margin-bottom-32 max-width-readable">
-      Edit this file and refresh — class names read like sentences, so you already know them.
+    <p class="text-size-18 color-text-muted margin-0 margin-bottom-32 max-width-512">
+      Edit this file and refresh. Class names read like sentences: padding-24 is 24px of padding.
     </p>
-    <div class="display-flex gap-12 flex-wrap justify-center">
-      <button class="btn btn-primary btn-lg on-hover:scale-105 transition-all">Get started</button>
-      <a href="https://santycss.santy.in/classes.html" class="btn btn-outline btn-lg">Class reference</a>
+    <div class="display-flex flex-wrap justify-center gap-12">
+      <a class="button button-primary button-lg" href="https://santycss.santy.in/docs.html">Read the docs</a>
+      <a class="button button-outline button-lg" href="https://santycss.santy.in/classes.html">Class reference</a>
     </div>
   </section>
 
-  <section class="display-grid grid-columns-3 gap-24 padding-48 on-mobile:grid-columns-1 md:grid-columns-2 container">
-    <div class="card background-surface-raised padding-24 radius-16 shadow-sm on-hover:shadow-lg transition-all">
-      <h3 class="text-size-18 text-semibold margin-bottom-8">Utilities</h3>
-      <p class="text-size-14 color-text-muted line-height-relaxed">add-padding-24, make-flex, set-text-18 — 21,000+ classes.</p>
-    </div>
-    <div class="card background-surface-raised padding-24 radius-16 shadow-sm on-hover:shadow-lg transition-all">
-      <h3 class="text-size-18 text-semibold margin-bottom-8">Components</h3>
-      <p class="text-size-14 color-text-muted line-height-relaxed">Buttons, cards, modals, toasts, carousels — ready to use.</p>
-    </div>
-    <div class="card background-surface-raised padding-24 radius-16 shadow-sm on-hover:shadow-lg transition-all">
-      <h3 class="text-size-18 text-semibold margin-bottom-8">Themes</h3>
-      <p class="text-size-14 color-text-muted line-height-relaxed">Try &lt;html data-theme="ocean"&gt; — semantic colors flip instantly.</p>
-    </div>
+  <section class="shell display-grid gap-24 md:grid-columns-3 padding-bottom-96">
+    <article class="card">
+      <h3 class="card-title">Utilities</h3>
+      <p class="card-text">display-flex, padding-24, radius-12. Every class is property-value, and numbers are pixels.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Components</h3>
+      <p class="card-text">Button, card, navbar, input, badge, alert, modal, tabs and pricing. No JavaScript needed.</p>
+    </article>
+    <article class="card">
+      <h3 class="card-title">Dark mode</h3>
+      <p class="card-text">Add class="dark" to &lt;html&gt;. The theme and every dark: utility switch with it.</p>
+    </article>
   </section>
 
 </body>
@@ -131,7 +129,7 @@ if (cmd === 'init') {
   process.argv.splice(2, 1);
   // migrate.js defaults to the SantyCSS legacy-name rename and handles
   // --from=tailwind / --from=bootstrap itself.
-  require('./migrate.js');
+  process.exitCode = require('./migrate.js').main(process.argv.slice(2));
 } else if (cmd === 'purge' || (cmd && cmd.startsWith('--') && cmd !== '--help') || (!cmd && false)) {
   // `santycss purge --input=src` or legacy `santycss --input=src`
   if (cmd === 'purge') process.argv.splice(2, 1);

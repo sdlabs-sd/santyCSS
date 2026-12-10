@@ -107,6 +107,7 @@
   "scripts": {
     "build": "node build.js && node scripts/sync-site-stats.js",
     "test": "node build.js && node test/run-tests.js && node scripts/sync-site-stats.js --check",
+    "test:e2e": "node test/e2e-package.js",
     "purge": "node purge.js",
     "dev": "node build.js && echo 'Watching...'",
     "prepublishOnly": "node build.js && node test/run-tests.js",

@@ -4527,552 +4527,1104 @@ img, video, picture, svg { max-width: 100%; height: auto; }
 /* ═══════════════════════════════════════════════════════════════
    DARK MODE VARIANTS
    Usage: class="dark:background-gray-900 dark:color-white"
+   Applies under .dark / [data-theme="dark"], the same switch the theme
+   tokens use. santy.config.json "darkMode" decides what the OS setting does:
+     "both" (default)  with no theme on <html>, dark: follows the OS, as it did
+                       up to v2.10.0. An explicit theme (.light, data-theme=
+                       "ocean", …) wins over the OS.
+     "class"           dark: matches the tokens exactly: the OS only counts
+                       under data-theme="auto".
+     "media"           OS only, the v2.10.0 behaviour.
    ═══════════════════════════════════════════════════════════════ */
+:where(.dark, [data-theme="dark"]) .dark\:background-white { background-color:#ffffff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-black { background-color:#000000; }
+:where(.dark, [data-theme="dark"]) .dark\:color-white { color:#ffffff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-black { color:#000000; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-50 { background-color:#fef2f2; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-50 { color:#fef2f2; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-50 { border-color:#fef2f2; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-100 { background-color:#fee2e2; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-100 { color:#fee2e2; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-100 { border-color:#fee2e2; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-200 { background-color:#fecaca; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-200 { color:#fecaca; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-200 { border-color:#fecaca; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-300 { background-color:#fca5a5; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-300 { color:#fca5a5; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-300 { border-color:#fca5a5; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-400 { background-color:#f87171; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-400 { color:#f87171; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-400 { border-color:#f87171; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-500 { background-color:#ef4444; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-500 { color:#ef4444; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-500 { border-color:#ef4444; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-600 { background-color:#dc2626; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-600 { color:#dc2626; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-600 { border-color:#dc2626; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-700 { background-color:#b91c1c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-700 { color:#b91c1c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-700 { border-color:#b91c1c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-800 { background-color:#991b1b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-800 { color:#991b1b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-800 { border-color:#991b1b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-red-900 { background-color:#7f1d1d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-red-900 { color:#7f1d1d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-red-900 { border-color:#7f1d1d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-50 { background-color:#fff7ed; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-50 { color:#fff7ed; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-50 { border-color:#fff7ed; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-100 { background-color:#ffedd5; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-100 { color:#ffedd5; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-100 { border-color:#ffedd5; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-200 { background-color:#fed7aa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-200 { color:#fed7aa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-200 { border-color:#fed7aa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-300 { background-color:#fdba74; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-300 { color:#fdba74; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-300 { border-color:#fdba74; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-400 { background-color:#fb923c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-400 { color:#fb923c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-400 { border-color:#fb923c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-500 { background-color:#f97316; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-500 { color:#f97316; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-500 { border-color:#f97316; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-600 { background-color:#ea580c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-600 { color:#ea580c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-600 { border-color:#ea580c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-700 { background-color:#c2410c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-700 { color:#c2410c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-700 { border-color:#c2410c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-800 { background-color:#9a3412; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-800 { color:#9a3412; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-800 { border-color:#9a3412; }
+:where(.dark, [data-theme="dark"]) .dark\:background-orange-900 { background-color:#7c2d12; }
+:where(.dark, [data-theme="dark"]) .dark\:color-orange-900 { color:#7c2d12; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-orange-900 { border-color:#7c2d12; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-50 { background-color:#fffbeb; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-50 { color:#fffbeb; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-50 { border-color:#fffbeb; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-100 { background-color:#fef3c7; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-100 { color:#fef3c7; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-100 { border-color:#fef3c7; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-200 { background-color:#fde68a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-200 { color:#fde68a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-200 { border-color:#fde68a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-300 { background-color:#fcd34d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-300 { color:#fcd34d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-300 { border-color:#fcd34d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-400 { background-color:#fbbf24; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-400 { color:#fbbf24; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-400 { border-color:#fbbf24; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-500 { background-color:#f59e0b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-500 { color:#f59e0b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-500 { border-color:#f59e0b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-600 { background-color:#d97706; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-600 { color:#d97706; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-600 { border-color:#d97706; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-700 { background-color:#b45309; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-700 { color:#b45309; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-700 { border-color:#b45309; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-800 { background-color:#92400e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-800 { color:#92400e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-800 { border-color:#92400e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-amber-900 { background-color:#78350f; }
+:where(.dark, [data-theme="dark"]) .dark\:color-amber-900 { color:#78350f; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-amber-900 { border-color:#78350f; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-50 { background-color:#fefce8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-50 { color:#fefce8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-50 { border-color:#fefce8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-100 { background-color:#fef9c3; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-100 { color:#fef9c3; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-100 { border-color:#fef9c3; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-200 { background-color:#fef08a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-200 { color:#fef08a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-200 { border-color:#fef08a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-300 { background-color:#fde047; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-300 { color:#fde047; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-300 { border-color:#fde047; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-400 { background-color:#facc15; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-400 { color:#facc15; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-400 { border-color:#facc15; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-500 { background-color:#eab308; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-500 { color:#eab308; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-500 { border-color:#eab308; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-600 { background-color:#ca8a04; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-600 { color:#ca8a04; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-600 { border-color:#ca8a04; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-700 { background-color:#a16207; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-700 { color:#a16207; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-700 { border-color:#a16207; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-800 { background-color:#854d0e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-800 { color:#854d0e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-800 { border-color:#854d0e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-yellow-900 { background-color:#713f12; }
+:where(.dark, [data-theme="dark"]) .dark\:color-yellow-900 { color:#713f12; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-yellow-900 { border-color:#713f12; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-50 { background-color:#f7fee7; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-50 { color:#f7fee7; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-50 { border-color:#f7fee7; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-100 { background-color:#ecfccb; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-100 { color:#ecfccb; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-100 { border-color:#ecfccb; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-200 { background-color:#d9f99d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-200 { color:#d9f99d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-200 { border-color:#d9f99d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-300 { background-color:#bef264; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-300 { color:#bef264; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-300 { border-color:#bef264; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-400 { background-color:#a3e635; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-400 { color:#a3e635; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-400 { border-color:#a3e635; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-500 { background-color:#84cc16; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-500 { color:#84cc16; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-500 { border-color:#84cc16; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-600 { background-color:#65a30d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-600 { color:#65a30d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-600 { border-color:#65a30d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-700 { background-color:#4d7c0f; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-700 { color:#4d7c0f; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-700 { border-color:#4d7c0f; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-800 { background-color:#3f6212; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-800 { color:#3f6212; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-800 { border-color:#3f6212; }
+:where(.dark, [data-theme="dark"]) .dark\:background-lime-900 { background-color:#365314; }
+:where(.dark, [data-theme="dark"]) .dark\:color-lime-900 { color:#365314; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-lime-900 { border-color:#365314; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-50 { background-color:#f0fdf4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-50 { color:#f0fdf4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-50 { border-color:#f0fdf4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-100 { background-color:#dcfce7; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-100 { color:#dcfce7; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-100 { border-color:#dcfce7; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-200 { background-color:#bbf7d0; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-200 { color:#bbf7d0; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-200 { border-color:#bbf7d0; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-300 { background-color:#86efac; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-300 { color:#86efac; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-300 { border-color:#86efac; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-400 { background-color:#4ade80; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-400 { color:#4ade80; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-400 { border-color:#4ade80; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-500 { background-color:#22c55e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-500 { color:#22c55e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-500 { border-color:#22c55e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-600 { background-color:#16a34a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-600 { color:#16a34a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-600 { border-color:#16a34a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-700 { background-color:#15803d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-700 { color:#15803d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-700 { border-color:#15803d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-800 { background-color:#166534; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-800 { color:#166534; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-800 { border-color:#166534; }
+:where(.dark, [data-theme="dark"]) .dark\:background-green-900 { background-color:#14532d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-green-900 { color:#14532d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-green-900 { border-color:#14532d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-50 { background-color:#f0fdfa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-50 { color:#f0fdfa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-50 { border-color:#f0fdfa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-100 { background-color:#ccfbf1; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-100 { color:#ccfbf1; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-100 { border-color:#ccfbf1; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-200 { background-color:#99f6e4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-200 { color:#99f6e4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-200 { border-color:#99f6e4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-300 { background-color:#5eead4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-300 { color:#5eead4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-300 { border-color:#5eead4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-400 { background-color:#2dd4bf; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-400 { color:#2dd4bf; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-400 { border-color:#2dd4bf; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-500 { background-color:#14b8a6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-500 { color:#14b8a6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-500 { border-color:#14b8a6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-600 { background-color:#0d9488; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-600 { color:#0d9488; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-600 { border-color:#0d9488; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-700 { background-color:#0f766e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-700 { color:#0f766e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-700 { border-color:#0f766e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-800 { background-color:#115e59; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-800 { color:#115e59; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-800 { border-color:#115e59; }
+:where(.dark, [data-theme="dark"]) .dark\:background-teal-900 { background-color:#134e4a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-teal-900 { color:#134e4a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-teal-900 { border-color:#134e4a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-50 { background-color:#ecfeff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-50 { color:#ecfeff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-50 { border-color:#ecfeff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-100 { background-color:#cffafe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-100 { color:#cffafe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-100 { border-color:#cffafe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-200 { background-color:#a5f3fc; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-200 { color:#a5f3fc; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-200 { border-color:#a5f3fc; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-300 { background-color:#67e8f9; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-300 { color:#67e8f9; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-300 { border-color:#67e8f9; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-400 { background-color:#22d3ee; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-400 { color:#22d3ee; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-400 { border-color:#22d3ee; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-500 { background-color:#06b6d4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-500 { color:#06b6d4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-500 { border-color:#06b6d4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-600 { background-color:#0891b2; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-600 { color:#0891b2; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-600 { border-color:#0891b2; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-700 { background-color:#0e7490; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-700 { color:#0e7490; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-700 { border-color:#0e7490; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-800 { background-color:#155e75; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-800 { color:#155e75; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-800 { border-color:#155e75; }
+:where(.dark, [data-theme="dark"]) .dark\:background-cyan-900 { background-color:#164e63; }
+:where(.dark, [data-theme="dark"]) .dark\:color-cyan-900 { color:#164e63; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-cyan-900 { border-color:#164e63; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-50 { background-color:#eff6ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-50 { color:#eff6ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-50 { border-color:#eff6ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-100 { background-color:#dbeafe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-100 { color:#dbeafe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-100 { border-color:#dbeafe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-200 { background-color:#bfdbfe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-200 { color:#bfdbfe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-200 { border-color:#bfdbfe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-300 { background-color:#93c5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-300 { color:#93c5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-300 { border-color:#93c5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-400 { background-color:#60a5fa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-400 { color:#60a5fa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-400 { border-color:#60a5fa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-500 { background-color:#3b82f6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-500 { color:#3b82f6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-500 { border-color:#3b82f6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-600 { background-color:#2563eb; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-600 { color:#2563eb; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-600 { border-color:#2563eb; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-700 { background-color:#1d4ed8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-700 { color:#1d4ed8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-700 { border-color:#1d4ed8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-800 { background-color:#1e40af; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-800 { color:#1e40af; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-800 { border-color:#1e40af; }
+:where(.dark, [data-theme="dark"]) .dark\:background-blue-900 { background-color:#1e3a8a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-blue-900 { color:#1e3a8a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-blue-900 { border-color:#1e3a8a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-50 { background-color:#eef2ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-50 { color:#eef2ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-50 { border-color:#eef2ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-100 { background-color:#e0e7ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-100 { color:#e0e7ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-100 { border-color:#e0e7ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-200 { background-color:#c7d2fe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-200 { color:#c7d2fe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-200 { border-color:#c7d2fe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-300 { background-color:#a5b4fc; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-300 { color:#a5b4fc; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-300 { border-color:#a5b4fc; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-400 { background-color:#818cf8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-400 { color:#818cf8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-400 { border-color:#818cf8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-500 { background-color:#6366f1; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-500 { color:#6366f1; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-500 { border-color:#6366f1; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-600 { background-color:#4f46e5; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-600 { color:#4f46e5; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-600 { border-color:#4f46e5; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-700 { background-color:#4338ca; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-700 { color:#4338ca; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-700 { border-color:#4338ca; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-800 { background-color:#3730a3; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-800 { color:#3730a3; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-800 { border-color:#3730a3; }
+:where(.dark, [data-theme="dark"]) .dark\:background-indigo-900 { background-color:#312e81; }
+:where(.dark, [data-theme="dark"]) .dark\:color-indigo-900 { color:#312e81; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-indigo-900 { border-color:#312e81; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-50 { background-color:#f5f3ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-50 { color:#f5f3ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-50 { border-color:#f5f3ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-100 { background-color:#ede9fe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-100 { color:#ede9fe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-100 { border-color:#ede9fe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-200 { background-color:#ddd6fe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-200 { color:#ddd6fe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-200 { border-color:#ddd6fe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-300 { background-color:#c4b5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-300 { color:#c4b5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-300 { border-color:#c4b5fd; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-400 { background-color:#a78bfa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-400 { color:#a78bfa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-400 { border-color:#a78bfa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-500 { background-color:#8b5cf6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-500 { color:#8b5cf6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-500 { border-color:#8b5cf6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-600 { background-color:#7c3aed; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-600 { color:#7c3aed; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-600 { border-color:#7c3aed; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-700 { background-color:#6d28d9; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-700 { color:#6d28d9; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-700 { border-color:#6d28d9; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-800 { background-color:#5b21b6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-800 { color:#5b21b6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-800 { border-color:#5b21b6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-violet-900 { background-color:#4c1d95; }
+:where(.dark, [data-theme="dark"]) .dark\:color-violet-900 { color:#4c1d95; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-violet-900 { border-color:#4c1d95; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-50 { background-color:#faf5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-50 { color:#faf5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-50 { border-color:#faf5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-100 { background-color:#f3e8ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-100 { color:#f3e8ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-100 { border-color:#f3e8ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-200 { background-color:#e9d5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-200 { color:#e9d5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-200 { border-color:#e9d5ff; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-300 { background-color:#d8b4fe; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-300 { color:#d8b4fe; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-300 { border-color:#d8b4fe; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-400 { background-color:#c084fc; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-400 { color:#c084fc; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-400 { border-color:#c084fc; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-500 { background-color:#a855f7; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-500 { color:#a855f7; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-500 { border-color:#a855f7; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-600 { background-color:#9333ea; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-600 { color:#9333ea; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-600 { border-color:#9333ea; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-700 { background-color:#7e22ce; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-700 { color:#7e22ce; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-700 { border-color:#7e22ce; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-800 { background-color:#6b21a8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-800 { color:#6b21a8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-800 { border-color:#6b21a8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-purple-900 { background-color:#581c87; }
+:where(.dark, [data-theme="dark"]) .dark\:color-purple-900 { color:#581c87; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-purple-900 { border-color:#581c87; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-50 { background-color:#fdf2f8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-50 { color:#fdf2f8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-50 { border-color:#fdf2f8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-100 { background-color:#fce7f3; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-100 { color:#fce7f3; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-100 { border-color:#fce7f3; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-200 { background-color:#fbcfe8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-200 { color:#fbcfe8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-200 { border-color:#fbcfe8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-300 { background-color:#f9a8d4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-300 { color:#f9a8d4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-300 { border-color:#f9a8d4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-400 { background-color:#f472b6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-400 { color:#f472b6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-400 { border-color:#f472b6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-500 { background-color:#ec4899; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-500 { color:#ec4899; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-500 { border-color:#ec4899; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-600 { background-color:#db2777; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-600 { color:#db2777; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-600 { border-color:#db2777; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-700 { background-color:#be185d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-700 { color:#be185d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-700 { border-color:#be185d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-800 { background-color:#9d174d; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-800 { color:#9d174d; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-800 { border-color:#9d174d; }
+:where(.dark, [data-theme="dark"]) .dark\:background-pink-900 { background-color:#831843; }
+:where(.dark, [data-theme="dark"]) .dark\:color-pink-900 { color:#831843; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-pink-900 { border-color:#831843; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-50 { background-color:#fff1f2; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-50 { color:#fff1f2; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-50 { border-color:#fff1f2; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-100 { background-color:#ffe4e6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-100 { color:#ffe4e6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-100 { border-color:#ffe4e6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-200 { background-color:#fecdd3; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-200 { color:#fecdd3; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-200 { border-color:#fecdd3; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-300 { background-color:#fda4af; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-300 { color:#fda4af; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-300 { border-color:#fda4af; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-400 { background-color:#fb7185; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-400 { color:#fb7185; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-400 { border-color:#fb7185; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-500 { background-color:#f43f5e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-500 { color:#f43f5e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-500 { border-color:#f43f5e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-600 { background-color:#e11d48; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-600 { color:#e11d48; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-600 { border-color:#e11d48; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-700 { background-color:#be123c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-700 { color:#be123c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-700 { border-color:#be123c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-800 { background-color:#9f1239; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-800 { color:#9f1239; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-800 { border-color:#9f1239; }
+:where(.dark, [data-theme="dark"]) .dark\:background-rose-900 { background-color:#881337; }
+:where(.dark, [data-theme="dark"]) .dark\:color-rose-900 { color:#881337; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-rose-900 { border-color:#881337; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-50 { background-color:#f8fafc; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-50 { color:#f8fafc; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-50 { border-color:#f8fafc; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-100 { background-color:#f1f5f9; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-100 { color:#f1f5f9; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-100 { border-color:#f1f5f9; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-200 { background-color:#e2e8f0; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-200 { color:#e2e8f0; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-200 { border-color:#e2e8f0; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-300 { background-color:#cbd5e1; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-300 { color:#cbd5e1; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-300 { border-color:#cbd5e1; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-400 { background-color:#94a3b8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-400 { color:#94a3b8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-400 { border-color:#94a3b8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-500 { background-color:#64748b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-500 { color:#64748b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-500 { border-color:#64748b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-600 { background-color:#475569; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-600 { color:#475569; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-600 { border-color:#475569; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-700 { background-color:#334155; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-700 { color:#334155; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-700 { border-color:#334155; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-800 { background-color:#1e293b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-800 { color:#1e293b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-800 { border-color:#1e293b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-slate-900 { background-color:#0f172a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-slate-900 { color:#0f172a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-slate-900 { border-color:#0f172a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-50 { background-color:#f9fafb; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-50 { color:#f9fafb; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-50 { border-color:#f9fafb; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-100 { background-color:#f3f4f6; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-100 { color:#f3f4f6; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-100 { border-color:#f3f4f6; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-200 { background-color:#e5e7eb; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-200 { color:#e5e7eb; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-200 { border-color:#e5e7eb; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-300 { background-color:#d1d5db; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-300 { color:#d1d5db; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-300 { border-color:#d1d5db; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-400 { background-color:#9ca3af; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-400 { color:#9ca3af; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-400 { border-color:#9ca3af; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-500 { background-color:#6b7280; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-500 { color:#6b7280; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-500 { border-color:#6b7280; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-600 { background-color:#4b5563; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-600 { color:#4b5563; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-600 { border-color:#4b5563; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-700 { background-color:#374151; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-700 { color:#374151; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-700 { border-color:#374151; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-800 { background-color:#1f2937; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-800 { color:#1f2937; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-800 { border-color:#1f2937; }
+:where(.dark, [data-theme="dark"]) .dark\:background-gray-900 { background-color:#111827; }
+:where(.dark, [data-theme="dark"]) .dark\:color-gray-900 { color:#111827; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-gray-900 { border-color:#111827; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-50 { background-color:#fafafa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-50 { color:#fafafa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-50 { border-color:#fafafa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-100 { background-color:#f4f4f5; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-100 { color:#f4f4f5; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-100 { border-color:#f4f4f5; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-200 { background-color:#e4e4e7; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-200 { color:#e4e4e7; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-200 { border-color:#e4e4e7; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-300 { background-color:#d4d4d8; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-300 { color:#d4d4d8; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-300 { border-color:#d4d4d8; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-400 { background-color:#a1a1aa; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-400 { color:#a1a1aa; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-400 { border-color:#a1a1aa; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-500 { background-color:#71717a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-500 { color:#71717a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-500 { border-color:#71717a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-600 { background-color:#52525b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-600 { color:#52525b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-600 { border-color:#52525b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-700 { background-color:#3f3f46; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-700 { color:#3f3f46; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-700 { border-color:#3f3f46; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-800 { background-color:#27272a; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-800 { color:#27272a; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-800 { border-color:#27272a; }
+:where(.dark, [data-theme="dark"]) .dark\:background-zinc-900 { background-color:#18181b; }
+:where(.dark, [data-theme="dark"]) .dark\:color-zinc-900 { color:#18181b; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-zinc-900 { border-color:#18181b; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-50 { background-color:#fafaf9; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-50 { color:#fafaf9; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-50 { border-color:#fafaf9; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-100 { background-color:#f5f5f4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-100 { color:#f5f5f4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-100 { border-color:#f5f5f4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-200 { background-color:#e7e5e4; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-200 { color:#e7e5e4; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-200 { border-color:#e7e5e4; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-300 { background-color:#d6d3d1; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-300 { color:#d6d3d1; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-300 { border-color:#d6d3d1; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-400 { background-color:#a8a29e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-400 { color:#a8a29e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-400 { border-color:#a8a29e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-500 { background-color:#78716c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-500 { color:#78716c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-500 { border-color:#78716c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-600 { background-color:#57534e; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-600 { color:#57534e; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-600 { border-color:#57534e; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-700 { background-color:#44403c; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-700 { color:#44403c; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-700 { border-color:#44403c; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-800 { background-color:#292524; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-800 { color:#292524; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-800 { border-color:#292524; }
+:where(.dark, [data-theme="dark"]) .dark\:background-stone-900 { background-color:#1c1917; }
+:where(.dark, [data-theme="dark"]) .dark\:color-stone-900 { color:#1c1917; }
+:where(.dark, [data-theme="dark"]) .dark\:border-color-stone-900 { border-color:#1c1917; }
 @media (prefers-color-scheme: dark) {
-  .dark\:background-white { background-color:#ffffff; }
-  .dark\:background-black { background-color:#000000; }
-  .dark\:color-white { color:#ffffff; }
-  .dark\:color-black { color:#000000; }
-  .dark\:background-red-50 { background-color:#fef2f2; }
-  .dark\:color-red-50 { color:#fef2f2; }
-  .dark\:border-color-red-50 { border-color:#fef2f2; }
-  .dark\:background-red-100 { background-color:#fee2e2; }
-  .dark\:color-red-100 { color:#fee2e2; }
-  .dark\:border-color-red-100 { border-color:#fee2e2; }
-  .dark\:background-red-200 { background-color:#fecaca; }
-  .dark\:color-red-200 { color:#fecaca; }
-  .dark\:border-color-red-200 { border-color:#fecaca; }
-  .dark\:background-red-300 { background-color:#fca5a5; }
-  .dark\:color-red-300 { color:#fca5a5; }
-  .dark\:border-color-red-300 { border-color:#fca5a5; }
-  .dark\:background-red-400 { background-color:#f87171; }
-  .dark\:color-red-400 { color:#f87171; }
-  .dark\:border-color-red-400 { border-color:#f87171; }
-  .dark\:background-red-500 { background-color:#ef4444; }
-  .dark\:color-red-500 { color:#ef4444; }
-  .dark\:border-color-red-500 { border-color:#ef4444; }
-  .dark\:background-red-600 { background-color:#dc2626; }
-  .dark\:color-red-600 { color:#dc2626; }
-  .dark\:border-color-red-600 { border-color:#dc2626; }
-  .dark\:background-red-700 { background-color:#b91c1c; }
-  .dark\:color-red-700 { color:#b91c1c; }
-  .dark\:border-color-red-700 { border-color:#b91c1c; }
-  .dark\:background-red-800 { background-color:#991b1b; }
-  .dark\:color-red-800 { color:#991b1b; }
-  .dark\:border-color-red-800 { border-color:#991b1b; }
-  .dark\:background-red-900 { background-color:#7f1d1d; }
-  .dark\:color-red-900 { color:#7f1d1d; }
-  .dark\:border-color-red-900 { border-color:#7f1d1d; }
-  .dark\:background-orange-50 { background-color:#fff7ed; }
-  .dark\:color-orange-50 { color:#fff7ed; }
-  .dark\:border-color-orange-50 { border-color:#fff7ed; }
-  .dark\:background-orange-100 { background-color:#ffedd5; }
-  .dark\:color-orange-100 { color:#ffedd5; }
-  .dark\:border-color-orange-100 { border-color:#ffedd5; }
-  .dark\:background-orange-200 { background-color:#fed7aa; }
-  .dark\:color-orange-200 { color:#fed7aa; }
-  .dark\:border-color-orange-200 { border-color:#fed7aa; }
-  .dark\:background-orange-300 { background-color:#fdba74; }
-  .dark\:color-orange-300 { color:#fdba74; }
-  .dark\:border-color-orange-300 { border-color:#fdba74; }
-  .dark\:background-orange-400 { background-color:#fb923c; }
-  .dark\:color-orange-400 { color:#fb923c; }
-  .dark\:border-color-orange-400 { border-color:#fb923c; }
-  .dark\:background-orange-500 { background-color:#f97316; }
-  .dark\:color-orange-500 { color:#f97316; }
-  .dark\:border-color-orange-500 { border-color:#f97316; }
-  .dark\:background-orange-600 { background-color:#ea580c; }
-  .dark\:color-orange-600 { color:#ea580c; }
-  .dark\:border-color-orange-600 { border-color:#ea580c; }
-  .dark\:background-orange-700 { background-color:#c2410c; }
-  .dark\:color-orange-700 { color:#c2410c; }
-  .dark\:border-color-orange-700 { border-color:#c2410c; }
-  .dark\:background-orange-800 { background-color:#9a3412; }
-  .dark\:color-orange-800 { color:#9a3412; }
-  .dark\:border-color-orange-800 { border-color:#9a3412; }
-  .dark\:background-orange-900 { background-color:#7c2d12; }
-  .dark\:color-orange-900 { color:#7c2d12; }
-  .dark\:border-color-orange-900 { border-color:#7c2d12; }
-  .dark\:background-amber-50 { background-color:#fffbeb; }
-  .dark\:color-amber-50 { color:#fffbeb; }
-  .dark\:border-color-amber-50 { border-color:#fffbeb; }
-  .dark\:background-amber-100 { background-color:#fef3c7; }
-  .dark\:color-amber-100 { color:#fef3c7; }
-  .dark\:border-color-amber-100 { border-color:#fef3c7; }
-  .dark\:background-amber-200 { background-color:#fde68a; }
-  .dark\:color-amber-200 { color:#fde68a; }
-  .dark\:border-color-amber-200 { border-color:#fde68a; }
-  .dark\:background-amber-300 { background-color:#fcd34d; }
-  .dark\:color-amber-300 { color:#fcd34d; }
-  .dark\:border-color-amber-300 { border-color:#fcd34d; }
-  .dark\:background-amber-400 { background-color:#fbbf24; }
-  .dark\:color-amber-400 { color:#fbbf24; }
-  .dark\:border-color-amber-400 { border-color:#fbbf24; }
-  .dark\:background-amber-500 { background-color:#f59e0b; }
-  .dark\:color-amber-500 { color:#f59e0b; }
-  .dark\:border-color-amber-500 { border-color:#f59e0b; }
-  .dark\:background-amber-600 { background-color:#d97706; }
-  .dark\:color-amber-600 { color:#d97706; }
-  .dark\:border-color-amber-600 { border-color:#d97706; }
-  .dark\:background-amber-700 { background-color:#b45309; }
-  .dark\:color-amber-700 { color:#b45309; }
-  .dark\:border-color-amber-700 { border-color:#b45309; }
-  .dark\:background-amber-800 { background-color:#92400e; }
-  .dark\:color-amber-800 { color:#92400e; }
-  .dark\:border-color-amber-800 { border-color:#92400e; }
-  .dark\:background-amber-900 { background-color:#78350f; }
-  .dark\:color-amber-900 { color:#78350f; }
-  .dark\:border-color-amber-900 { border-color:#78350f; }
-  .dark\:background-yellow-50 { background-color:#fefce8; }
-  .dark\:color-yellow-50 { color:#fefce8; }
-  .dark\:border-color-yellow-50 { border-color:#fefce8; }
-  .dark\:background-yellow-100 { background-color:#fef9c3; }
-  .dark\:color-yellow-100 { color:#fef9c3; }
-  .dark\:border-color-yellow-100 { border-color:#fef9c3; }
-  .dark\:background-yellow-200 { background-color:#fef08a; }
-  .dark\:color-yellow-200 { color:#fef08a; }
-  .dark\:border-color-yellow-200 { border-color:#fef08a; }
-  .dark\:background-yellow-300 { background-color:#fde047; }
-  .dark\:color-yellow-300 { color:#fde047; }
-  .dark\:border-color-yellow-300 { border-color:#fde047; }
-  .dark\:background-yellow-400 { background-color:#facc15; }
-  .dark\:color-yellow-400 { color:#facc15; }
-  .dark\:border-color-yellow-400 { border-color:#facc15; }
-  .dark\:background-yellow-500 { background-color:#eab308; }
-  .dark\:color-yellow-500 { color:#eab308; }
-  .dark\:border-color-yellow-500 { border-color:#eab308; }
-  .dark\:background-yellow-600 { background-color:#ca8a04; }
-  .dark\:color-yellow-600 { color:#ca8a04; }
-  .dark\:border-color-yellow-600 { border-color:#ca8a04; }
-  .dark\:background-yellow-700 { background-color:#a16207; }
-  .dark\:color-yellow-700 { color:#a16207; }
-  .dark\:border-color-yellow-700 { border-color:#a16207; }
-  .dark\:background-yellow-800 { background-color:#854d0e; }
-  .dark\:color-yellow-800 { color:#854d0e; }
-  .dark\:border-color-yellow-800 { border-color:#854d0e; }
-  .dark\:background-yellow-900 { background-color:#713f12; }
-  .dark\:color-yellow-900 { color:#713f12; }
-  .dark\:border-color-yellow-900 { border-color:#713f12; }
-  .dark\:background-lime-50 { background-color:#f7fee7; }
-  .dark\:color-lime-50 { color:#f7fee7; }
-  .dark\:border-color-lime-50 { border-color:#f7fee7; }
-  .dark\:background-lime-100 { background-color:#ecfccb; }
-  .dark\:color-lime-100 { color:#ecfccb; }
-  .dark\:border-color-lime-100 { border-color:#ecfccb; }
-  .dark\:background-lime-200 { background-color:#d9f99d; }
-  .dark\:color-lime-200 { color:#d9f99d; }
-  .dark\:border-color-lime-200 { border-color:#d9f99d; }
-  .dark\:background-lime-300 { background-color:#bef264; }
-  .dark\:color-lime-300 { color:#bef264; }
-  .dark\:border-color-lime-300 { border-color:#bef264; }
-  .dark\:background-lime-400 { background-color:#a3e635; }
-  .dark\:color-lime-400 { color:#a3e635; }
-  .dark\:border-color-lime-400 { border-color:#a3e635; }
-  .dark\:background-lime-500 { background-color:#84cc16; }
-  .dark\:color-lime-500 { color:#84cc16; }
-  .dark\:border-color-lime-500 { border-color:#84cc16; }
-  .dark\:background-lime-600 { background-color:#65a30d; }
-  .dark\:color-lime-600 { color:#65a30d; }
-  .dark\:border-color-lime-600 { border-color:#65a30d; }
-  .dark\:background-lime-700 { background-color:#4d7c0f; }
-  .dark\:color-lime-700 { color:#4d7c0f; }
-  .dark\:border-color-lime-700 { border-color:#4d7c0f; }
-  .dark\:background-lime-800 { background-color:#3f6212; }
-  .dark\:color-lime-800 { color:#3f6212; }
-  .dark\:border-color-lime-800 { border-color:#3f6212; }
-  .dark\:background-lime-900 { background-color:#365314; }
-  .dark\:color-lime-900 { color:#365314; }
-  .dark\:border-color-lime-900 { border-color:#365314; }
-  .dark\:background-green-50 { background-color:#f0fdf4; }
-  .dark\:color-green-50 { color:#f0fdf4; }
-  .dark\:border-color-green-50 { border-color:#f0fdf4; }
-  .dark\:background-green-100 { background-color:#dcfce7; }
-  .dark\:color-green-100 { color:#dcfce7; }
-  .dark\:border-color-green-100 { border-color:#dcfce7; }
-  .dark\:background-green-200 { background-color:#bbf7d0; }
-  .dark\:color-green-200 { color:#bbf7d0; }
-  .dark\:border-color-green-200 { border-color:#bbf7d0; }
-  .dark\:background-green-300 { background-color:#86efac; }
-  .dark\:color-green-300 { color:#86efac; }
-  .dark\:border-color-green-300 { border-color:#86efac; }
-  .dark\:background-green-400 { background-color:#4ade80; }
-  .dark\:color-green-400 { color:#4ade80; }
-  .dark\:border-color-green-400 { border-color:#4ade80; }
-  .dark\:background-green-500 { background-color:#22c55e; }
-  .dark\:color-green-500 { color:#22c55e; }
-  .dark\:border-color-green-500 { border-color:#22c55e; }
-  .dark\:background-green-600 { background-color:#16a34a; }
-  .dark\:color-green-600 { color:#16a34a; }
-  .dark\:border-color-green-600 { border-color:#16a34a; }
-  .dark\:background-green-700 { background-color:#15803d; }
-  .dark\:color-green-700 { color:#15803d; }
-  .dark\:border-color-green-700 { border-color:#15803d; }
-  .dark\:background-green-800 { background-color:#166534; }
-  .dark\:color-green-800 { color:#166534; }
-  .dark\:border-color-green-800 { border-color:#166534; }
-  .dark\:background-green-900 { background-color:#14532d; }
-  .dark\:color-green-900 { color:#14532d; }
-  .dark\:border-color-green-900 { border-color:#14532d; }
-  .dark\:background-teal-50 { background-color:#f0fdfa; }
-  .dark\:color-teal-50 { color:#f0fdfa; }
-  .dark\:border-color-teal-50 { border-color:#f0fdfa; }
-  .dark\:background-teal-100 { background-color:#ccfbf1; }
-  .dark\:color-teal-100 { color:#ccfbf1; }
-  .dark\:border-color-teal-100 { border-color:#ccfbf1; }
-  .dark\:background-teal-200 { background-color:#99f6e4; }
-  .dark\:color-teal-200 { color:#99f6e4; }
-  .dark\:border-color-teal-200 { border-color:#99f6e4; }
-  .dark\:background-teal-300 { background-color:#5eead4; }
-  .dark\:color-teal-300 { color:#5eead4; }
-  .dark\:border-color-teal-300 { border-color:#5eead4; }
-  .dark\:background-teal-400 { background-color:#2dd4bf; }
-  .dark\:color-teal-400 { color:#2dd4bf; }
-  .dark\:border-color-teal-400 { border-color:#2dd4bf; }
-  .dark\:background-teal-500 { background-color:#14b8a6; }
-  .dark\:color-teal-500 { color:#14b8a6; }
-  .dark\:border-color-teal-500 { border-color:#14b8a6; }
-  .dark\:background-teal-600 { background-color:#0d9488; }
-  .dark\:color-teal-600 { color:#0d9488; }
-  .dark\:border-color-teal-600 { border-color:#0d9488; }
-  .dark\:background-teal-700 { background-color:#0f766e; }
-  .dark\:color-teal-700 { color:#0f766e; }
-  .dark\:border-color-teal-700 { border-color:#0f766e; }
-  .dark\:background-teal-800 { background-color:#115e59; }
-  .dark\:color-teal-800 { color:#115e59; }
-  .dark\:border-color-teal-800 { border-color:#115e59; }
-  .dark\:background-teal-900 { background-color:#134e4a; }
-  .dark\:color-teal-900 { color:#134e4a; }
-  .dark\:border-color-teal-900 { border-color:#134e4a; }
-  .dark\:background-cyan-50 { background-color:#ecfeff; }
-  .dark\:color-cyan-50 { color:#ecfeff; }
-  .dark\:border-color-cyan-50 { border-color:#ecfeff; }
-  .dark\:background-cyan-100 { background-color:#cffafe; }
-  .dark\:color-cyan-100 { color:#cffafe; }
-  .dark\:border-color-cyan-100 { border-color:#cffafe; }
-  .dark\:background-cyan-200 { background-color:#a5f3fc; }
-  .dark\:color-cyan-200 { color:#a5f3fc; }
-  .dark\:border-color-cyan-200 { border-color:#a5f3fc; }
-  .dark\:background-cyan-300 { background-color:#67e8f9; }
-  .dark\:color-cyan-300 { color:#67e8f9; }
-  .dark\:border-color-cyan-300 { border-color:#67e8f9; }
-  .dark\:background-cyan-400 { background-color:#22d3ee; }
-  .dark\:color-cyan-400 { color:#22d3ee; }
-  .dark\:border-color-cyan-400 { border-color:#22d3ee; }
-  .dark\:background-cyan-500 { background-color:#06b6d4; }
-  .dark\:color-cyan-500 { color:#06b6d4; }
-  .dark\:border-color-cyan-500 { border-color:#06b6d4; }
-  .dark\:background-cyan-600 { background-color:#0891b2; }
-  .dark\:color-cyan-600 { color:#0891b2; }
-  .dark\:border-color-cyan-600 { border-color:#0891b2; }
-  .dark\:background-cyan-700 { background-color:#0e7490; }
-  .dark\:color-cyan-700 { color:#0e7490; }
-  .dark\:border-color-cyan-700 { border-color:#0e7490; }
-  .dark\:background-cyan-800 { background-color:#155e75; }
-  .dark\:color-cyan-800 { color:#155e75; }
-  .dark\:border-color-cyan-800 { border-color:#155e75; }
-  .dark\:background-cyan-900 { background-color:#164e63; }
-  .dark\:color-cyan-900 { color:#164e63; }
-  .dark\:border-color-cyan-900 { border-color:#164e63; }
-  .dark\:background-blue-50 { background-color:#eff6ff; }
-  .dark\:color-blue-50 { color:#eff6ff; }
-  .dark\:border-color-blue-50 { border-color:#eff6ff; }
-  .dark\:background-blue-100 { background-color:#dbeafe; }
-  .dark\:color-blue-100 { color:#dbeafe; }
-  .dark\:border-color-blue-100 { border-color:#dbeafe; }
-  .dark\:background-blue-200 { background-color:#bfdbfe; }
-  .dark\:color-blue-200 { color:#bfdbfe; }
-  .dark\:border-color-blue-200 { border-color:#bfdbfe; }
-  .dark\:background-blue-300 { background-color:#93c5fd; }
-  .dark\:color-blue-300 { color:#93c5fd; }
-  .dark\:border-color-blue-300 { border-color:#93c5fd; }
-  .dark\:background-blue-400 { background-color:#60a5fa; }
-  .dark\:color-blue-400 { color:#60a5fa; }
-  .dark\:border-color-blue-400 { border-color:#60a5fa; }
-  .dark\:background-blue-500 { background-color:#3b82f6; }
-  .dark\:color-blue-500 { color:#3b82f6; }
-  .dark\:border-color-blue-500 { border-color:#3b82f6; }
-  .dark\:background-blue-600 { background-color:#2563eb; }
-  .dark\:color-blue-600 { color:#2563eb; }
-  .dark\:border-color-blue-600 { border-color:#2563eb; }
-  .dark\:background-blue-700 { background-color:#1d4ed8; }
-  .dark\:color-blue-700 { color:#1d4ed8; }
-  .dark\:border-color-blue-700 { border-color:#1d4ed8; }
-  .dark\:background-blue-800 { background-color:#1e40af; }
-  .dark\:color-blue-800 { color:#1e40af; }
-  .dark\:border-color-blue-800 { border-color:#1e40af; }
-  .dark\:background-blue-900 { background-color:#1e3a8a; }
-  .dark\:color-blue-900 { color:#1e3a8a; }
-  .dark\:border-color-blue-900 { border-color:#1e3a8a; }
-  .dark\:background-indigo-50 { background-color:#eef2ff; }
-  .dark\:color-indigo-50 { color:#eef2ff; }
-  .dark\:border-color-indigo-50 { border-color:#eef2ff; }
-  .dark\:background-indigo-100 { background-color:#e0e7ff; }
-  .dark\:color-indigo-100 { color:#e0e7ff; }
-  .dark\:border-color-indigo-100 { border-color:#e0e7ff; }
-  .dark\:background-indigo-200 { background-color:#c7d2fe; }
-  .dark\:color-indigo-200 { color:#c7d2fe; }
-  .dark\:border-color-indigo-200 { border-color:#c7d2fe; }
-  .dark\:background-indigo-300 { background-color:#a5b4fc; }
-  .dark\:color-indigo-300 { color:#a5b4fc; }
-  .dark\:border-color-indigo-300 { border-color:#a5b4fc; }
-  .dark\:background-indigo-400 { background-color:#818cf8; }
-  .dark\:color-indigo-400 { color:#818cf8; }
-  .dark\:border-color-indigo-400 { border-color:#818cf8; }
-  .dark\:background-indigo-500 { background-color:#6366f1; }
-  .dark\:color-indigo-500 { color:#6366f1; }
-  .dark\:border-color-indigo-500 { border-color:#6366f1; }
-  .dark\:background-indigo-600 { background-color:#4f46e5; }
-  .dark\:color-indigo-600 { color:#4f46e5; }
-  .dark\:border-color-indigo-600 { border-color:#4f46e5; }
-  .dark\:background-indigo-700 { background-color:#4338ca; }
-  .dark\:color-indigo-700 { color:#4338ca; }
-  .dark\:border-color-indigo-700 { border-color:#4338ca; }
-  .dark\:background-indigo-800 { background-color:#3730a3; }
-  .dark\:color-indigo-800 { color:#3730a3; }
-  .dark\:border-color-indigo-800 { border-color:#3730a3; }
-  .dark\:background-indigo-900 { background-color:#312e81; }
-  .dark\:color-indigo-900 { color:#312e81; }
-  .dark\:border-color-indigo-900 { border-color:#312e81; }
-  .dark\:background-violet-50 { background-color:#f5f3ff; }
-  .dark\:color-violet-50 { color:#f5f3ff; }
-  .dark\:border-color-violet-50 { border-color:#f5f3ff; }
-  .dark\:background-violet-100 { background-color:#ede9fe; }
-  .dark\:color-violet-100 { color:#ede9fe; }
-  .dark\:border-color-violet-100 { border-color:#ede9fe; }
-  .dark\:background-violet-200 { background-color:#ddd6fe; }
-  .dark\:color-violet-200 { color:#ddd6fe; }
-  .dark\:border-color-violet-200 { border-color:#ddd6fe; }
-  .dark\:background-violet-300 { background-color:#c4b5fd; }
-  .dark\:color-violet-300 { color:#c4b5fd; }
-  .dark\:border-color-violet-300 { border-color:#c4b5fd; }
-  .dark\:background-violet-400 { background-color:#a78bfa; }
-  .dark\:color-violet-400 { color:#a78bfa; }
-  .dark\:border-color-violet-400 { border-color:#a78bfa; }
-  .dark\:background-violet-500 { background-color:#8b5cf6; }
-  .dark\:color-violet-500 { color:#8b5cf6; }
-  .dark\:border-color-violet-500 { border-color:#8b5cf6; }
-  .dark\:background-violet-600 { background-color:#7c3aed; }
-  .dark\:color-violet-600 { color:#7c3aed; }
-  .dark\:border-color-violet-600 { border-color:#7c3aed; }
-  .dark\:background-violet-700 { background-color:#6d28d9; }
-  .dark\:color-violet-700 { color:#6d28d9; }
-  .dark\:border-color-violet-700 { border-color:#6d28d9; }
-  .dark\:background-violet-800 { background-color:#5b21b6; }
-  .dark\:color-violet-800 { color:#5b21b6; }
-  .dark\:border-color-violet-800 { border-color:#5b21b6; }
-  .dark\:background-violet-900 { background-color:#4c1d95; }
-  .dark\:color-violet-900 { color:#4c1d95; }
-  .dark\:border-color-violet-900 { border-color:#4c1d95; }
-  .dark\:background-purple-50 { background-color:#faf5ff; }
-  .dark\:color-purple-50 { color:#faf5ff; }
-  .dark\:border-color-purple-50 { border-color:#faf5ff; }
-  .dark\:background-purple-100 { background-color:#f3e8ff; }
-  .dark\:color-purple-100 { color:#f3e8ff; }
-  .dark\:border-color-purple-100 { border-color:#f3e8ff; }
-  .dark\:background-purple-200 { background-color:#e9d5ff; }
-  .dark\:color-purple-200 { color:#e9d5ff; }
-  .dark\:border-color-purple-200 { border-color:#e9d5ff; }
-  .dark\:background-purple-300 { background-color:#d8b4fe; }
-  .dark\:color-purple-300 { color:#d8b4fe; }
-  .dark\:border-color-purple-300 { border-color:#d8b4fe; }
-  .dark\:background-purple-400 { background-color:#c084fc; }
-  .dark\:color-purple-400 { color:#c084fc; }
-  .dark\:border-color-purple-400 { border-color:#c084fc; }
-  .dark\:background-purple-500 { background-color:#a855f7; }
-  .dark\:color-purple-500 { color:#a855f7; }
-  .dark\:border-color-purple-500 { border-color:#a855f7; }
-  .dark\:background-purple-600 { background-color:#9333ea; }
-  .dark\:color-purple-600 { color:#9333ea; }
-  .dark\:border-color-purple-600 { border-color:#9333ea; }
-  .dark\:background-purple-700 { background-color:#7e22ce; }
-  .dark\:color-purple-700 { color:#7e22ce; }
-  .dark\:border-color-purple-700 { border-color:#7e22ce; }
-  .dark\:background-purple-800 { background-color:#6b21a8; }
-  .dark\:color-purple-800 { color:#6b21a8; }
-  .dark\:border-color-purple-800 { border-color:#6b21a8; }
-  .dark\:background-purple-900 { background-color:#581c87; }
-  .dark\:color-purple-900 { color:#581c87; }
-  .dark\:border-color-purple-900 { border-color:#581c87; }
-  .dark\:background-pink-50 { background-color:#fdf2f8; }
-  .dark\:color-pink-50 { color:#fdf2f8; }
-  .dark\:border-color-pink-50 { border-color:#fdf2f8; }
-  .dark\:background-pink-100 { background-color:#fce7f3; }
-  .dark\:color-pink-100 { color:#fce7f3; }
-  .dark\:border-color-pink-100 { border-color:#fce7f3; }
-  .dark\:background-pink-200 { background-color:#fbcfe8; }
-  .dark\:color-pink-200 { color:#fbcfe8; }
-  .dark\:border-color-pink-200 { border-color:#fbcfe8; }
-  .dark\:background-pink-300 { background-color:#f9a8d4; }
-  .dark\:color-pink-300 { color:#f9a8d4; }
-  .dark\:border-color-pink-300 { border-color:#f9a8d4; }
-  .dark\:background-pink-400 { background-color:#f472b6; }
-  .dark\:color-pink-400 { color:#f472b6; }
-  .dark\:border-color-pink-400 { border-color:#f472b6; }
-  .dark\:background-pink-500 { background-color:#ec4899; }
-  .dark\:color-pink-500 { color:#ec4899; }
-  .dark\:border-color-pink-500 { border-color:#ec4899; }
-  .dark\:background-pink-600 { background-color:#db2777; }
-  .dark\:color-pink-600 { color:#db2777; }
-  .dark\:border-color-pink-600 { border-color:#db2777; }
-  .dark\:background-pink-700 { background-color:#be185d; }
-  .dark\:color-pink-700 { color:#be185d; }
-  .dark\:border-color-pink-700 { border-color:#be185d; }
-  .dark\:background-pink-800 { background-color:#9d174d; }
-  .dark\:color-pink-800 { color:#9d174d; }
-  .dark\:border-color-pink-800 { border-color:#9d174d; }
-  .dark\:background-pink-900 { background-color:#831843; }
-  .dark\:color-pink-900 { color:#831843; }
-  .dark\:border-color-pink-900 { border-color:#831843; }
-  .dark\:background-rose-50 { background-color:#fff1f2; }
-  .dark\:color-rose-50 { color:#fff1f2; }
-  .dark\:border-color-rose-50 { border-color:#fff1f2; }
-  .dark\:background-rose-100 { background-color:#ffe4e6; }
-  .dark\:color-rose-100 { color:#ffe4e6; }
-  .dark\:border-color-rose-100 { border-color:#ffe4e6; }
-  .dark\:background-rose-200 { background-color:#fecdd3; }
-  .dark\:color-rose-200 { color:#fecdd3; }
-  .dark\:border-color-rose-200 { border-color:#fecdd3; }
-  .dark\:background-rose-300 { background-color:#fda4af; }
-  .dark\:color-rose-300 { color:#fda4af; }
-  .dark\:border-color-rose-300 { border-color:#fda4af; }
-  .dark\:background-rose-400 { background-color:#fb7185; }
-  .dark\:color-rose-400 { color:#fb7185; }
-  .dark\:border-color-rose-400 { border-color:#fb7185; }
-  .dark\:background-rose-500 { background-color:#f43f5e; }
-  .dark\:color-rose-500 { color:#f43f5e; }
-  .dark\:border-color-rose-500 { border-color:#f43f5e; }
-  .dark\:background-rose-600 { background-color:#e11d48; }
-  .dark\:color-rose-600 { color:#e11d48; }
-  .dark\:border-color-rose-600 { border-color:#e11d48; }
-  .dark\:background-rose-700 { background-color:#be123c; }
-  .dark\:color-rose-700 { color:#be123c; }
-  .dark\:border-color-rose-700 { border-color:#be123c; }
-  .dark\:background-rose-800 { background-color:#9f1239; }
-  .dark\:color-rose-800 { color:#9f1239; }
-  .dark\:border-color-rose-800 { border-color:#9f1239; }
-  .dark\:background-rose-900 { background-color:#881337; }
-  .dark\:color-rose-900 { color:#881337; }
-  .dark\:border-color-rose-900 { border-color:#881337; }
-  .dark\:background-slate-50 { background-color:#f8fafc; }
-  .dark\:color-slate-50 { color:#f8fafc; }
-  .dark\:border-color-slate-50 { border-color:#f8fafc; }
-  .dark\:background-slate-100 { background-color:#f1f5f9; }
-  .dark\:color-slate-100 { color:#f1f5f9; }
-  .dark\:border-color-slate-100 { border-color:#f1f5f9; }
-  .dark\:background-slate-200 { background-color:#e2e8f0; }
-  .dark\:color-slate-200 { color:#e2e8f0; }
-  .dark\:border-color-slate-200 { border-color:#e2e8f0; }
-  .dark\:background-slate-300 { background-color:#cbd5e1; }
-  .dark\:color-slate-300 { color:#cbd5e1; }
-  .dark\:border-color-slate-300 { border-color:#cbd5e1; }
-  .dark\:background-slate-400 { background-color:#94a3b8; }
-  .dark\:color-slate-400 { color:#94a3b8; }
-  .dark\:border-color-slate-400 { border-color:#94a3b8; }
-  .dark\:background-slate-500 { background-color:#64748b; }
-  .dark\:color-slate-500 { color:#64748b; }
-  .dark\:border-color-slate-500 { border-color:#64748b; }
-  .dark\:background-slate-600 { background-color:#475569; }
-  .dark\:color-slate-600 { color:#475569; }
-  .dark\:border-color-slate-600 { border-color:#475569; }
-  .dark\:background-slate-700 { background-color:#334155; }
-  .dark\:color-slate-700 { color:#334155; }
-  .dark\:border-color-slate-700 { border-color:#334155; }
-  .dark\:background-slate-800 { background-color:#1e293b; }
-  .dark\:color-slate-800 { color:#1e293b; }
-  .dark\:border-color-slate-800 { border-color:#1e293b; }
-  .dark\:background-slate-900 { background-color:#0f172a; }
-  .dark\:color-slate-900 { color:#0f172a; }
-  .dark\:border-color-slate-900 { border-color:#0f172a; }
-  .dark\:background-gray-50 { background-color:#f9fafb; }
-  .dark\:color-gray-50 { color:#f9fafb; }
-  .dark\:border-color-gray-50 { border-color:#f9fafb; }
-  .dark\:background-gray-100 { background-color:#f3f4f6; }
-  .dark\:color-gray-100 { color:#f3f4f6; }
-  .dark\:border-color-gray-100 { border-color:#f3f4f6; }
-  .dark\:background-gray-200 { background-color:#e5e7eb; }
-  .dark\:color-gray-200 { color:#e5e7eb; }
-  .dark\:border-color-gray-200 { border-color:#e5e7eb; }
-  .dark\:background-gray-300 { background-color:#d1d5db; }
-  .dark\:color-gray-300 { color:#d1d5db; }
-  .dark\:border-color-gray-300 { border-color:#d1d5db; }
-  .dark\:background-gray-400 { background-color:#9ca3af; }
-  .dark\:color-gray-400 { color:#9ca3af; }
-  .dark\:border-color-gray-400 { border-color:#9ca3af; }
-  .dark\:background-gray-500 { background-color:#6b7280; }
-  .dark\:color-gray-500 { color:#6b7280; }
-  .dark\:border-color-gray-500 { border-color:#6b7280; }
-  .dark\:background-gray-600 { background-color:#4b5563; }
-  .dark\:color-gray-600 { color:#4b5563; }
-  .dark\:border-color-gray-600 { border-color:#4b5563; }
-  .dark\:background-gray-700 { background-color:#374151; }
-  .dark\:color-gray-700 { color:#374151; }
-  .dark\:border-color-gray-700 { border-color:#374151; }
-  .dark\:background-gray-800 { background-color:#1f2937; }
-  .dark\:color-gray-800 { color:#1f2937; }
-  .dark\:border-color-gray-800 { border-color:#1f2937; }
-  .dark\:background-gray-900 { background-color:#111827; }
-  .dark\:color-gray-900 { color:#111827; }
-  .dark\:border-color-gray-900 { border-color:#111827; }
-  .dark\:background-zinc-50 { background-color:#fafafa; }
-  .dark\:color-zinc-50 { color:#fafafa; }
-  .dark\:border-color-zinc-50 { border-color:#fafafa; }
-  .dark\:background-zinc-100 { background-color:#f4f4f5; }
-  .dark\:color-zinc-100 { color:#f4f4f5; }
-  .dark\:border-color-zinc-100 { border-color:#f4f4f5; }
-  .dark\:background-zinc-200 { background-color:#e4e4e7; }
-  .dark\:color-zinc-200 { color:#e4e4e7; }
-  .dark\:border-color-zinc-200 { border-color:#e4e4e7; }
-  .dark\:background-zinc-300 { background-color:#d4d4d8; }
-  .dark\:color-zinc-300 { color:#d4d4d8; }
-  .dark\:border-color-zinc-300 { border-color:#d4d4d8; }
-  .dark\:background-zinc-400 { background-color:#a1a1aa; }
-  .dark\:color-zinc-400 { color:#a1a1aa; }
-  .dark\:border-color-zinc-400 { border-color:#a1a1aa; }
-  .dark\:background-zinc-500 { background-color:#71717a; }
-  .dark\:color-zinc-500 { color:#71717a; }
-  .dark\:border-color-zinc-500 { border-color:#71717a; }
-  .dark\:background-zinc-600 { background-color:#52525b; }
-  .dark\:color-zinc-600 { color:#52525b; }
-  .dark\:border-color-zinc-600 { border-color:#52525b; }
-  .dark\:background-zinc-700 { background-color:#3f3f46; }
-  .dark\:color-zinc-700 { color:#3f3f46; }
-  .dark\:border-color-zinc-700 { border-color:#3f3f46; }
-  .dark\:background-zinc-800 { background-color:#27272a; }
-  .dark\:color-zinc-800 { color:#27272a; }
-  .dark\:border-color-zinc-800 { border-color:#27272a; }
-  .dark\:background-zinc-900 { background-color:#18181b; }
-  .dark\:color-zinc-900 { color:#18181b; }
-  .dark\:border-color-zinc-900 { border-color:#18181b; }
-  .dark\:background-stone-50 { background-color:#fafaf9; }
-  .dark\:color-stone-50 { color:#fafaf9; }
-  .dark\:border-color-stone-50 { border-color:#fafaf9; }
-  .dark\:background-stone-100 { background-color:#f5f5f4; }
-  .dark\:color-stone-100 { color:#f5f5f4; }
-  .dark\:border-color-stone-100 { border-color:#f5f5f4; }
-  .dark\:background-stone-200 { background-color:#e7e5e4; }
-  .dark\:color-stone-200 { color:#e7e5e4; }
-  .dark\:border-color-stone-200 { border-color:#e7e5e4; }
-  .dark\:background-stone-300 { background-color:#d6d3d1; }
-  .dark\:color-stone-300 { color:#d6d3d1; }
-  .dark\:border-color-stone-300 { border-color:#d6d3d1; }
-  .dark\:background-stone-400 { background-color:#a8a29e; }
-  .dark\:color-stone-400 { color:#a8a29e; }
-  .dark\:border-color-stone-400 { border-color:#a8a29e; }
-  .dark\:background-stone-500 { background-color:#78716c; }
-  .dark\:color-stone-500 { color:#78716c; }
-  .dark\:border-color-stone-500 { border-color:#78716c; }
-  .dark\:background-stone-600 { background-color:#57534e; }
-  .dark\:color-stone-600 { color:#57534e; }
-  .dark\:border-color-stone-600 { border-color:#57534e; }
-  .dark\:background-stone-700 { background-color:#44403c; }
-  .dark\:color-stone-700 { color:#44403c; }
-  .dark\:border-color-stone-700 { border-color:#44403c; }
-  .dark\:background-stone-800 { background-color:#292524; }
-  .dark\:color-stone-800 { color:#292524; }
-  .dark\:border-color-stone-800 { border-color:#292524; }
-  .dark\:background-stone-900 { background-color:#1c1917; }
-  .dark\:color-stone-900 { color:#1c1917; }
-  .dark\:border-color-stone-900 { border-color:#1c1917; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-white { background-color:#ffffff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-black { background-color:#000000; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-white { color:#ffffff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-black { color:#000000; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-50 { background-color:#fef2f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-50 { color:#fef2f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-50 { border-color:#fef2f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-100 { background-color:#fee2e2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-100 { color:#fee2e2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-100 { border-color:#fee2e2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-200 { background-color:#fecaca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-200 { color:#fecaca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-200 { border-color:#fecaca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-300 { background-color:#fca5a5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-300 { color:#fca5a5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-300 { border-color:#fca5a5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-400 { background-color:#f87171; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-400 { color:#f87171; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-400 { border-color:#f87171; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-500 { background-color:#ef4444; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-500 { color:#ef4444; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-500 { border-color:#ef4444; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-600 { background-color:#dc2626; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-600 { color:#dc2626; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-600 { border-color:#dc2626; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-700 { background-color:#b91c1c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-700 { color:#b91c1c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-700 { border-color:#b91c1c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-800 { background-color:#991b1b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-800 { color:#991b1b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-800 { border-color:#991b1b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-red-900 { background-color:#7f1d1d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-red-900 { color:#7f1d1d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-red-900 { border-color:#7f1d1d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-50 { background-color:#fff7ed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-50 { color:#fff7ed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-50 { border-color:#fff7ed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-100 { background-color:#ffedd5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-100 { color:#ffedd5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-100 { border-color:#ffedd5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-200 { background-color:#fed7aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-200 { color:#fed7aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-200 { border-color:#fed7aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-300 { background-color:#fdba74; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-300 { color:#fdba74; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-300 { border-color:#fdba74; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-400 { background-color:#fb923c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-400 { color:#fb923c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-400 { border-color:#fb923c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-500 { background-color:#f97316; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-500 { color:#f97316; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-500 { border-color:#f97316; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-600 { background-color:#ea580c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-600 { color:#ea580c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-600 { border-color:#ea580c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-700 { background-color:#c2410c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-700 { color:#c2410c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-700 { border-color:#c2410c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-800 { background-color:#9a3412; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-800 { color:#9a3412; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-800 { border-color:#9a3412; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-orange-900 { background-color:#7c2d12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-orange-900 { color:#7c2d12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-orange-900 { border-color:#7c2d12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-50 { background-color:#fffbeb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-50 { color:#fffbeb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-50 { border-color:#fffbeb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-100 { background-color:#fef3c7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-100 { color:#fef3c7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-100 { border-color:#fef3c7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-200 { background-color:#fde68a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-200 { color:#fde68a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-200 { border-color:#fde68a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-300 { background-color:#fcd34d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-300 { color:#fcd34d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-300 { border-color:#fcd34d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-400 { background-color:#fbbf24; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-400 { color:#fbbf24; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-400 { border-color:#fbbf24; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-500 { background-color:#f59e0b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-500 { color:#f59e0b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-500 { border-color:#f59e0b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-600 { background-color:#d97706; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-600 { color:#d97706; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-600 { border-color:#d97706; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-700 { background-color:#b45309; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-700 { color:#b45309; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-700 { border-color:#b45309; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-800 { background-color:#92400e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-800 { color:#92400e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-800 { border-color:#92400e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-amber-900 { background-color:#78350f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-amber-900 { color:#78350f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-amber-900 { border-color:#78350f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-50 { background-color:#fefce8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-50 { color:#fefce8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-50 { border-color:#fefce8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-100 { background-color:#fef9c3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-100 { color:#fef9c3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-100 { border-color:#fef9c3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-200 { background-color:#fef08a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-200 { color:#fef08a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-200 { border-color:#fef08a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-300 { background-color:#fde047; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-300 { color:#fde047; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-300 { border-color:#fde047; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-400 { background-color:#facc15; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-400 { color:#facc15; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-400 { border-color:#facc15; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-500 { background-color:#eab308; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-500 { color:#eab308; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-500 { border-color:#eab308; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-600 { background-color:#ca8a04; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-600 { color:#ca8a04; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-600 { border-color:#ca8a04; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-700 { background-color:#a16207; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-700 { color:#a16207; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-700 { border-color:#a16207; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-800 { background-color:#854d0e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-800 { color:#854d0e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-800 { border-color:#854d0e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-yellow-900 { background-color:#713f12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-yellow-900 { color:#713f12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-yellow-900 { border-color:#713f12; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-50 { background-color:#f7fee7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-50 { color:#f7fee7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-50 { border-color:#f7fee7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-100 { background-color:#ecfccb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-100 { color:#ecfccb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-100 { border-color:#ecfccb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-200 { background-color:#d9f99d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-200 { color:#d9f99d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-200 { border-color:#d9f99d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-300 { background-color:#bef264; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-300 { color:#bef264; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-300 { border-color:#bef264; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-400 { background-color:#a3e635; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-400 { color:#a3e635; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-400 { border-color:#a3e635; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-500 { background-color:#84cc16; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-500 { color:#84cc16; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-500 { border-color:#84cc16; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-600 { background-color:#65a30d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-600 { color:#65a30d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-600 { border-color:#65a30d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-700 { background-color:#4d7c0f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-700 { color:#4d7c0f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-700 { border-color:#4d7c0f; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-800 { background-color:#3f6212; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-800 { color:#3f6212; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-800 { border-color:#3f6212; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-lime-900 { background-color:#365314; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-lime-900 { color:#365314; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-lime-900 { border-color:#365314; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-50 { background-color:#f0fdf4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-50 { color:#f0fdf4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-50 { border-color:#f0fdf4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-100 { background-color:#dcfce7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-100 { color:#dcfce7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-100 { border-color:#dcfce7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-200 { background-color:#bbf7d0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-200 { color:#bbf7d0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-200 { border-color:#bbf7d0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-300 { background-color:#86efac; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-300 { color:#86efac; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-300 { border-color:#86efac; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-400 { background-color:#4ade80; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-400 { color:#4ade80; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-400 { border-color:#4ade80; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-500 { background-color:#22c55e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-500 { color:#22c55e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-500 { border-color:#22c55e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-600 { background-color:#16a34a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-600 { color:#16a34a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-600 { border-color:#16a34a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-700 { background-color:#15803d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-700 { color:#15803d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-700 { border-color:#15803d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-800 { background-color:#166534; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-800 { color:#166534; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-800 { border-color:#166534; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-green-900 { background-color:#14532d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-green-900 { color:#14532d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-green-900 { border-color:#14532d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-50 { background-color:#f0fdfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-50 { color:#f0fdfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-50 { border-color:#f0fdfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-100 { background-color:#ccfbf1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-100 { color:#ccfbf1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-100 { border-color:#ccfbf1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-200 { background-color:#99f6e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-200 { color:#99f6e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-200 { border-color:#99f6e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-300 { background-color:#5eead4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-300 { color:#5eead4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-300 { border-color:#5eead4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-400 { background-color:#2dd4bf; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-400 { color:#2dd4bf; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-400 { border-color:#2dd4bf; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-500 { background-color:#14b8a6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-500 { color:#14b8a6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-500 { border-color:#14b8a6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-600 { background-color:#0d9488; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-600 { color:#0d9488; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-600 { border-color:#0d9488; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-700 { background-color:#0f766e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-700 { color:#0f766e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-700 { border-color:#0f766e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-800 { background-color:#115e59; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-800 { color:#115e59; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-800 { border-color:#115e59; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-teal-900 { background-color:#134e4a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-teal-900 { color:#134e4a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-teal-900 { border-color:#134e4a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-50 { background-color:#ecfeff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-50 { color:#ecfeff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-50 { border-color:#ecfeff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-100 { background-color:#cffafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-100 { color:#cffafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-100 { border-color:#cffafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-200 { background-color:#a5f3fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-200 { color:#a5f3fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-200 { border-color:#a5f3fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-300 { background-color:#67e8f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-300 { color:#67e8f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-300 { border-color:#67e8f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-400 { background-color:#22d3ee; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-400 { color:#22d3ee; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-400 { border-color:#22d3ee; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-500 { background-color:#06b6d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-500 { color:#06b6d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-500 { border-color:#06b6d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-600 { background-color:#0891b2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-600 { color:#0891b2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-600 { border-color:#0891b2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-700 { background-color:#0e7490; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-700 { color:#0e7490; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-700 { border-color:#0e7490; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-800 { background-color:#155e75; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-800 { color:#155e75; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-800 { border-color:#155e75; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-cyan-900 { background-color:#164e63; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-cyan-900 { color:#164e63; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-cyan-900 { border-color:#164e63; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-50 { background-color:#eff6ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-50 { color:#eff6ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-50 { border-color:#eff6ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-100 { background-color:#dbeafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-100 { color:#dbeafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-100 { border-color:#dbeafe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-200 { background-color:#bfdbfe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-200 { color:#bfdbfe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-200 { border-color:#bfdbfe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-300 { background-color:#93c5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-300 { color:#93c5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-300 { border-color:#93c5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-400 { background-color:#60a5fa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-400 { color:#60a5fa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-400 { border-color:#60a5fa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-500 { background-color:#3b82f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-500 { color:#3b82f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-500 { border-color:#3b82f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-600 { background-color:#2563eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-600 { color:#2563eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-600 { border-color:#2563eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-700 { background-color:#1d4ed8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-700 { color:#1d4ed8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-700 { border-color:#1d4ed8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-800 { background-color:#1e40af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-800 { color:#1e40af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-800 { border-color:#1e40af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-blue-900 { background-color:#1e3a8a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-blue-900 { color:#1e3a8a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-blue-900 { border-color:#1e3a8a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-50 { background-color:#eef2ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-50 { color:#eef2ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-50 { border-color:#eef2ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-100 { background-color:#e0e7ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-100 { color:#e0e7ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-100 { border-color:#e0e7ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-200 { background-color:#c7d2fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-200 { color:#c7d2fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-200 { border-color:#c7d2fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-300 { background-color:#a5b4fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-300 { color:#a5b4fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-300 { border-color:#a5b4fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-400 { background-color:#818cf8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-400 { color:#818cf8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-400 { border-color:#818cf8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-500 { background-color:#6366f1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-500 { color:#6366f1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-500 { border-color:#6366f1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-600 { background-color:#4f46e5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-600 { color:#4f46e5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-600 { border-color:#4f46e5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-700 { background-color:#4338ca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-700 { color:#4338ca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-700 { border-color:#4338ca; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-800 { background-color:#3730a3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-800 { color:#3730a3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-800 { border-color:#3730a3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-indigo-900 { background-color:#312e81; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-indigo-900 { color:#312e81; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-indigo-900 { border-color:#312e81; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-50 { background-color:#f5f3ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-50 { color:#f5f3ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-50 { border-color:#f5f3ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-100 { background-color:#ede9fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-100 { color:#ede9fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-100 { border-color:#ede9fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-200 { background-color:#ddd6fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-200 { color:#ddd6fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-200 { border-color:#ddd6fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-300 { background-color:#c4b5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-300 { color:#c4b5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-300 { border-color:#c4b5fd; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-400 { background-color:#a78bfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-400 { color:#a78bfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-400 { border-color:#a78bfa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-500 { background-color:#8b5cf6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-500 { color:#8b5cf6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-500 { border-color:#8b5cf6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-600 { background-color:#7c3aed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-600 { color:#7c3aed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-600 { border-color:#7c3aed; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-700 { background-color:#6d28d9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-700 { color:#6d28d9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-700 { border-color:#6d28d9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-800 { background-color:#5b21b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-800 { color:#5b21b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-800 { border-color:#5b21b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-violet-900 { background-color:#4c1d95; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-violet-900 { color:#4c1d95; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-violet-900 { border-color:#4c1d95; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-50 { background-color:#faf5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-50 { color:#faf5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-50 { border-color:#faf5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-100 { background-color:#f3e8ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-100 { color:#f3e8ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-100 { border-color:#f3e8ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-200 { background-color:#e9d5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-200 { color:#e9d5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-200 { border-color:#e9d5ff; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-300 { background-color:#d8b4fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-300 { color:#d8b4fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-300 { border-color:#d8b4fe; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-400 { background-color:#c084fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-400 { color:#c084fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-400 { border-color:#c084fc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-500 { background-color:#a855f7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-500 { color:#a855f7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-500 { border-color:#a855f7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-600 { background-color:#9333ea; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-600 { color:#9333ea; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-600 { border-color:#9333ea; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-700 { background-color:#7e22ce; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-700 { color:#7e22ce; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-700 { border-color:#7e22ce; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-800 { background-color:#6b21a8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-800 { color:#6b21a8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-800 { border-color:#6b21a8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-purple-900 { background-color:#581c87; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-purple-900 { color:#581c87; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-purple-900 { border-color:#581c87; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-50 { background-color:#fdf2f8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-50 { color:#fdf2f8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-50 { border-color:#fdf2f8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-100 { background-color:#fce7f3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-100 { color:#fce7f3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-100 { border-color:#fce7f3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-200 { background-color:#fbcfe8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-200 { color:#fbcfe8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-200 { border-color:#fbcfe8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-300 { background-color:#f9a8d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-300 { color:#f9a8d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-300 { border-color:#f9a8d4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-400 { background-color:#f472b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-400 { color:#f472b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-400 { border-color:#f472b6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-500 { background-color:#ec4899; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-500 { color:#ec4899; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-500 { border-color:#ec4899; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-600 { background-color:#db2777; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-600 { color:#db2777; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-600 { border-color:#db2777; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-700 { background-color:#be185d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-700 { color:#be185d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-700 { border-color:#be185d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-800 { background-color:#9d174d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-800 { color:#9d174d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-800 { border-color:#9d174d; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-pink-900 { background-color:#831843; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-pink-900 { color:#831843; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-pink-900 { border-color:#831843; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-50 { background-color:#fff1f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-50 { color:#fff1f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-50 { border-color:#fff1f2; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-100 { background-color:#ffe4e6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-100 { color:#ffe4e6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-100 { border-color:#ffe4e6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-200 { background-color:#fecdd3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-200 { color:#fecdd3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-200 { border-color:#fecdd3; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-300 { background-color:#fda4af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-300 { color:#fda4af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-300 { border-color:#fda4af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-400 { background-color:#fb7185; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-400 { color:#fb7185; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-400 { border-color:#fb7185; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-500 { background-color:#f43f5e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-500 { color:#f43f5e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-500 { border-color:#f43f5e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-600 { background-color:#e11d48; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-600 { color:#e11d48; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-600 { border-color:#e11d48; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-700 { background-color:#be123c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-700 { color:#be123c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-700 { border-color:#be123c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-800 { background-color:#9f1239; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-800 { color:#9f1239; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-800 { border-color:#9f1239; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-rose-900 { background-color:#881337; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-rose-900 { color:#881337; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-rose-900 { border-color:#881337; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-50 { background-color:#f8fafc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-50 { color:#f8fafc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-50 { border-color:#f8fafc; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-100 { background-color:#f1f5f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-100 { color:#f1f5f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-100 { border-color:#f1f5f9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-200 { background-color:#e2e8f0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-200 { color:#e2e8f0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-200 { border-color:#e2e8f0; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-300 { background-color:#cbd5e1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-300 { color:#cbd5e1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-300 { border-color:#cbd5e1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-400 { background-color:#94a3b8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-400 { color:#94a3b8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-400 { border-color:#94a3b8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-500 { background-color:#64748b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-500 { color:#64748b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-500 { border-color:#64748b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-600 { background-color:#475569; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-600 { color:#475569; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-600 { border-color:#475569; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-700 { background-color:#334155; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-700 { color:#334155; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-700 { border-color:#334155; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-800 { background-color:#1e293b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-800 { color:#1e293b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-800 { border-color:#1e293b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-slate-900 { background-color:#0f172a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-slate-900 { color:#0f172a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-slate-900 { border-color:#0f172a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-50 { background-color:#f9fafb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-50 { color:#f9fafb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-50 { border-color:#f9fafb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-100 { background-color:#f3f4f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-100 { color:#f3f4f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-100 { border-color:#f3f4f6; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-200 { background-color:#e5e7eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-200 { color:#e5e7eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-200 { border-color:#e5e7eb; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-300 { background-color:#d1d5db; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-300 { color:#d1d5db; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-300 { border-color:#d1d5db; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-400 { background-color:#9ca3af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-400 { color:#9ca3af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-400 { border-color:#9ca3af; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-500 { background-color:#6b7280; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-500 { color:#6b7280; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-500 { border-color:#6b7280; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-600 { background-color:#4b5563; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-600 { color:#4b5563; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-600 { border-color:#4b5563; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-700 { background-color:#374151; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-700 { color:#374151; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-700 { border-color:#374151; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-800 { background-color:#1f2937; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-800 { color:#1f2937; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-800 { border-color:#1f2937; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-gray-900 { background-color:#111827; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-gray-900 { color:#111827; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-gray-900 { border-color:#111827; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-50 { background-color:#fafafa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-50 { color:#fafafa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-50 { border-color:#fafafa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-100 { background-color:#f4f4f5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-100 { color:#f4f4f5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-100 { border-color:#f4f4f5; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-200 { background-color:#e4e4e7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-200 { color:#e4e4e7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-200 { border-color:#e4e4e7; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-300 { background-color:#d4d4d8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-300 { color:#d4d4d8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-300 { border-color:#d4d4d8; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-400 { background-color:#a1a1aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-400 { color:#a1a1aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-400 { border-color:#a1a1aa; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-500 { background-color:#71717a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-500 { color:#71717a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-500 { border-color:#71717a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-600 { background-color:#52525b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-600 { color:#52525b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-600 { border-color:#52525b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-700 { background-color:#3f3f46; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-700 { color:#3f3f46; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-700 { border-color:#3f3f46; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-800 { background-color:#27272a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-800 { color:#27272a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-800 { border-color:#27272a; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-zinc-900 { background-color:#18181b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-zinc-900 { color:#18181b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-zinc-900 { border-color:#18181b; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-50 { background-color:#fafaf9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-50 { color:#fafaf9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-50 { border-color:#fafaf9; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-100 { background-color:#f5f5f4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-100 { color:#f5f5f4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-100 { border-color:#f5f5f4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-200 { background-color:#e7e5e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-200 { color:#e7e5e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-200 { border-color:#e7e5e4; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-300 { background-color:#d6d3d1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-300 { color:#d6d3d1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-300 { border-color:#d6d3d1; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-400 { background-color:#a8a29e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-400 { color:#a8a29e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-400 { border-color:#a8a29e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-500 { background-color:#78716c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-500 { color:#78716c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-500 { border-color:#78716c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-600 { background-color:#57534e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-600 { color:#57534e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-600 { border-color:#57534e; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-700 { background-color:#44403c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-700 { color:#44403c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-700 { border-color:#44403c; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-800 { background-color:#292524; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-800 { color:#292524; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-800 { border-color:#292524; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:background-stone-900 { background-color:#1c1917; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:color-stone-900 { color:#1c1917; }
+  :where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) .dark\:border-color-stone-900 { border-color:#1c1917; }
 }
 
 /* ═══════════════════════════════════════════════════════════════

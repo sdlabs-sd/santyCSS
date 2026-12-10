@@ -26,6 +26,9 @@ jobs:
         # Element, HTMLElement, IntersectionObserver and friends.
         run: npx --yes -p typescript@5 tsc index.d.ts --noEmit --strict --lib es2015,dom
 
+      - name: Package end-to-end (install the tarball into Vite + PostCSS)
+        run: node test/e2e-package.js
+
       - name: Check committed dist is in sync with build.js
         # The classmap embeds the build date, so it is excluded from the drift check.
         run: |

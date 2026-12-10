@@ -322,8 +322,16 @@ const DYNAMIC_PATTERNS = [
   { re: /^z-(\d+)$/, fn: m => `z-${m[1]}` },
 
   // space-x / space-y (approximate with gap)
-  { re: /^space-x-(\d+)$/, fn: m => `gap-${+m[1]*4}` },
-  { re: /^space-y-(\d+)$/, fn: m => `gap-y-${+m[1]*4}` },
+  // SantyCSS has its own space-x-/space-y- (margin between children), so these
+  // map one-to-one. Before v2.10.1 space-y-1 became gap-y-4, which does
+  // nothing on a block container.
+  { re: /^space-x-(\d+)$/, fn: m => `space-x-${+m[1]*4}` },
+  { re: /^space-y-(\d+)$/, fn: m => `space-y-${+m[1]*4}` },
+
+  // white / black / transparent have no shade number
+  { re: /^text-(white|black|transparent|current)$/,   fn: m => `color-${m[1]}` },
+  { re: /^bg-(white|black|transparent|current)$/,     fn: m => `background-${m[1]}` },
+  { re: /^border-(white|black|transparent|current)$/, fn: m => `border-color-${m[1]}` },
 
   // rounded-t / rounded-b etc (partial border radius) → round-{side}-{px}
   { re: /^rounded-([tblr])(?:-(sm|md|lg|xl|2xl|3xl))?$/,
@@ -381,30 +389,202 @@ function isPassthrough(cls) {
   return SOURCE === 'bootstrap' && bootstrap.convert(cls) === cls;
 }
 
-// ─── Convert all class= attributes in a string ───────────────────────────────
-function convertContent(source) {
-  const unmapped = new Set();
-  let convCount = 0;
+// ─── Variants (Tailwind prefix → SantyCSS prefix) ────────────────────────────
+// One variant per class, as SantyCSS ships them: `hover:bg-x` → `on-hover:background-x`.
+const TW_VARIANTS = {
+  hover: 'on-hover', focus: 'on-focus', 'focus-visible': 'on-focus-visible',
+  'focus-within': 'on-focus-within', active: 'on-active', disabled: 'on-disabled',
+  checked: 'on-checked', first: 'on-first', last: 'on-last', odd: 'on-odd', even: 'on-even',
+  placeholder: 'on-placeholder', 'placeholder-shown': 'on-placeholder-shown',
+  invalid: 'on-invalid', valid: 'on-valid', required: 'on-required', visited: 'on-visited',
+  empty: 'on-empty', open: 'on-open', 'read-only': 'on-read-only',
+  indeterminate: 'on-indeterminate', autofill: 'on-autofill',
+  'group-hover': 'group-hover',
+  'peer-checked': 'peer-checked', 'peer-focus': 'peer-focus',
+  'peer-hover': 'peer-hover', 'peer-disabled': 'peer-disabled',
+  dark: 'dark', print: 'print', 'motion-safe': 'motion-safe', 'motion-reduce': 'motion-reduce',
+  rtl: 'rtl', ltr: 'ltr',
+  sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', '2xl': 'xxl',
+  'max-sm': 'max-sm', 'max-md': 'max-md', 'max-lg': 'max-lg', 'max-xl': 'max-xl', 'max-2xl': 'max-xxl',
+};
+for (const a of ['busy', 'checked', 'current', 'disabled', 'expanded', 'hidden', 'invalid', 'pressed', 'selected']) {
+  TW_VARIANTS[`aria-${a}`] = `aria-${a}`;
+}
 
-  // Match class="..." or className="..."
-  const result = source.replace(/(\bclass(?:Name)?=["'])([^"']+)(["'])/g, (full, open, classes, close) => {
-    const converted = classes.split(/\s+/).map(cls => {
-      if (!cls) return cls;
-      const mapped = convertClass(cls);
-      if (mapped) { convCount++; return mapped; }
-      // Classes SantyCSS already understands are correct as-is; only flag
-      // the ones a human still has to deal with.
-      if (!isPassthrough(cls)) unmapped.add(cls);
-      return cls; // keep original if unmapped
-    }).join(' ');
-    return open + converted + close;
+/** Split `md:hover:bg-x` into ['md', 'hover'] and 'bg-x', ignoring colons inside [...]. */
+function splitVariants(cls) {
+  const parts = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < cls.length; i++) {
+    const c = cls[i];
+    if (c === '[') depth++;
+    else if (c === ']') depth--;
+    else if (c === ':' && depth === 0) { parts.push(cls.slice(start, i)); start = i + 1; }
+  }
+  parts.push(cls.slice(start));
+  return { variants: parts.slice(0, -1), base: parts[parts.length - 1] };
+}
+
+/** Convert one class token, variants included. Returns null when it can't be mapped. */
+function convertToken(cls) {
+  if (SOURCE !== 'tailwind' || !cls.includes(':')) return convertClass(cls);
+  const { variants, base } = splitVariants(cls);
+  if (variants.length !== 1) return null; // SantyCSS ships one variant per class
+  const v = TW_VARIANTS[variants[0]];
+  if (!v) return null;
+  const b = toGrammar(rawConvert(base));
+  if (!b) return null;
+  const out = b.split(' ').map(c => `${v}:${c}`).join(' ');
+  return exists(out) ? out : null;
+}
+
+// A string is treated as a class list only if every token looks like a
+// Tailwind class: lowercase, no spaces, no sentence punctuation.
+const CLASS_LIKE = /^!?-?[a-z0-9@][a-z0-9:\-[\]/._%#()]*$/;
+
+// Server/template syntax inside a class attribute: {{ x }}, <?php … ?>, <% … %>, {% … %}, ${…}
+const TEMPLATE_PART = /(\{\{[\s\S]*?\}\}|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{%[\s\S]*?%\}|\$\{[^}]*\})/;
+
+function convertList(text, ctx, opts = {}) {
+  if (opts.report !== false && TEMPLATE_PART.test(text)) {
+    return text.split(TEMPLATE_PART).map((part, i) => (i % 2 ? part : convertClassTokens(part, ctx, opts))).join('');
+  }
+  return convertClassTokens(text, ctx, opts);
+}
+
+function convertClassTokens(text, ctx, { report = true } = {}) {
+  // In an attribute every class-like token is converted (templating such as
+  // {{ x }} or <?php ?> is left alone). Inside JS expressions a string is
+  // only treated as a class list when every token looks like a class.
+  const tokens = text.split(/\s+/).filter(Boolean);
+  if (!report && (!tokens.length || !tokens.every(t => CLASS_LIKE.test(t)))) return text;
+  return text.replace(/\S+/g, cls => {
+    if (!CLASS_LIKE.test(cls)) return cls;
+    const mapped = convertToken(cls);
+    if (mapped && mapped !== cls) {
+      ctx.count++;
+      ctx.changes.push({ from: cls, to: mapped });
+      return mapped;
+    }
+    // Classes SantyCSS already understands are correct as-is; only flag the
+    // ones a human still has to deal with. Inside JS expressions, only flag
+    // tokens that are clearly classes (a bare 'primary' may be a prop value).
+    if (!mapped && !isPassthrough(cls) && (report || /[-:]/.test(cls))) ctx.unmapped.add(cls);
+    return cls;
   });
+}
 
-  return { result, unmapped: [...unmapped], convCount };
+/** Index just past the string literal that opens at `i` (', " or `). */
+function skipString(src, i) {
+  const q = src[i];
+  let j = i + 1;
+  while (j < src.length && src[j] !== q) j += src[j] === '\\' ? 2 : 1;
+  return j + 1;
+}
+
+/** Index just past the bracket that closes the one opening at `i`. */
+function matchBracket(src, i) {
+  const open = src[i], close = { '{': '}', '(': ')', '[': ']' }[open];
+  let depth = 0;
+  for (let j = i; j < src.length; j++) {
+    const c = src[j];
+    if (c === '"' || c === "'" || c === '`') { j = skipString(src, j) - 1; continue; }
+    if (c === open) depth++;
+    else if (c === close && --depth === 0) return j + 1;
+  }
+  return -1;
+}
+
+/** Convert class lists in every string literal of a JS expression. */
+function convertExpr(expr, ctx) {
+  let out = '';
+  let i = 0;
+  while (i < expr.length) {
+    const ch = expr[i];
+    if (ch === '"' || ch === "'") {
+      const end = skipString(expr, i);
+      out += ch + convertList(expr.slice(i + 1, end - 1), ctx, { report: false }) + ch;
+      i = end;
+    } else if (ch === '`') {
+      // Template literal: convert the static parts, recurse into ${...}.
+      let j = i + 1, seg = '';
+      out += '`';
+      while (j < expr.length && expr[j] !== '`') {
+        if (expr[j] === '\\') { seg += expr.slice(j, j + 2); j += 2; continue; }
+        if (expr[j] === '$' && expr[j + 1] === '{') {
+          out += convertList(seg, ctx); seg = '';
+          const end = matchBracket(expr, j + 1);
+          if (end < 0) { seg = expr.slice(j); j = expr.length; break; }
+          out += '${' + convertExpr(expr.slice(j + 2, end - 1), ctx) + '}';
+          j = end;
+          continue;
+        }
+        seg += expr[j++];
+      }
+      out += convertList(seg, ctx) + '`';
+      i = j + 1;
+    } else {
+      out += ch;
+      i++;
+    }
+  }
+  return out;
+}
+
+// class="…", className='…', className={…}, :class="…", and cn()/clsx()/cva()
+// calls anywhere. One pass, so a string is never converted twice.
+const SITE = /(?<![\w:-])(class(?:Name)?=)(["'{])|(?:\bv-bind|(?<![\w-])):class=(["'])|\b(cn|clsx|classnames|classNames|cx|twMerge|twJoin|cva|tv)\(/g;
+
+function convertContent(source) {
+  const ctx = { count: 0, unmapped: new Set(), changes: [] };
+  let out = '';
+  let last = 0;
+  SITE.lastIndex = 0;
+  let m;
+  while ((m = SITE.exec(source)) !== null) {
+    const start = m.index;
+    let head, body, tail, end;
+    if (m[1] && m[2] === '{') {                       // className={expr}
+      const open = start + m[0].length - 1;
+      end = matchBracket(source, open);
+      if (end < 0) continue;
+      head = source.slice(start, open + 1); body = convertExpr(source.slice(open + 1, end - 1), ctx); tail = '}';
+    } else if (m[1]) {                                // class="list"
+      const q = m[2];
+      const close = source.indexOf(q, start + m[0].length);
+      if (close < 0) continue;
+      end = close + 1;
+      head = m[0]; body = convertList(source.slice(start + m[0].length, close), ctx); tail = q;
+    } else if (m[3]) {                                // :class="expr" (Vue)
+      const q = m[3];
+      const close = source.indexOf(q, start + m[0].length);
+      if (close < 0) continue;
+      end = close + 1;
+      head = m[0]; body = convertExpr(source.slice(start + m[0].length, close), ctx); tail = q;
+    } else {                                          // cn(...), clsx(...), cva(...)
+      const open = start + m[0].length - 1;
+      end = matchBracket(source, open);
+      if (end < 0) continue;
+      head = m[0]; body = convertExpr(source.slice(open + 1, end - 1), ctx); tail = ')';
+    }
+    out += source.slice(last, start) + head + body + tail;
+    last = end;
+    SITE.lastIndex = end;
+  }
+  out += source.slice(last);
+  return { result: out, unmapped: [...ctx.unmapped], convCount: ctx.count, changes: ctx.changes };
+}
+
+// Tailwind and SantyCSS share some names with different meanings (`gap-4` is
+// 16px in Tailwind, 4px in SantyCSS). Converting a file that is already
+// SantyCSS would change its values, so such files are skipped unless --force.
+const SANTY_ONLY = /(?:^|[\s"'`])(?:[a-z-]+:)?(?:display|padding|margin|background|radius|text-size|text-weight|border-color|line-height|max-width|min-height)-[\w-]+/g;
+function looksLikeSantyCSS(source) {
+  return (source.match(SANTY_ONLY) || []).length >= 3;
 }
 
 // ─── File walker ─────────────────────────────────────────────────────────────
-const EXTS = new Set(['.html', '.jsx', '.tsx', '.vue', '.svelte', '.php', '.erb', '.astro']);
+const EXTS = new Set(['.html', '.htm', '.jsx', '.tsx', '.js', '.ts', '.vue', '.svelte', '.php', '.erb', '.astro', '.mdx']);
 
 function walkDir(dir) {
   const files = [];
@@ -418,66 +598,100 @@ function walkDir(dir) {
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
-const args      = process.argv.slice(2);
-const getArg    = (k, def) => { const m = args.find(a => a.startsWith(`--${k}=`)); return m ? m.slice(k.length+3) : def; };
-const hasFlag   = k => args.includes(`--${k}`);
-const isDryRun  = hasFlag('dry-run');
-const isReport  = hasFlag('report');
-SOURCE = (getArg('from', 'santycss') || 'santycss').toLowerCase();
-if (SOURCE !== 'tailwind' && SOURCE !== 'bootstrap') {
-  if (SOURCE === 'legacy' || SOURCE === 'santy' || SOURCE === 'santycss') {
-    process.exitCode = require('./scripts/migrate.js').main(args.filter(a => !a.startsWith('--from=')));
-    return;
+function main(args) {
+  const getArg  = (k, def) => { const m = args.find(a => a.startsWith(`--${k}=`)); return m ? m.slice(k.length + 3) : def; };
+  const hasFlag = k => args.includes(`--${k}`);
+
+  SOURCE = (getArg('from', 'santycss') || 'santycss').toLowerCase();
+  if (SOURCE !== 'tailwind' && SOURCE !== 'bootstrap') {
+    if (SOURCE === 'legacy' || SOURCE === 'santy' || SOURCE === 'santycss') {
+      return require('./scripts/migrate.js').main(args.filter(a => !a.startsWith('--from=')));
+    }
+    console.error('Unknown --from=' + SOURCE + '. Leave it out to update SantyCSS names, or use --from=tailwind / --from=bootstrap.');
+    return 1;
   }
-  console.error('Unknown --from=' + SOURCE + '. Leave it out to update SantyCSS names, or use --from=tailwind / --from=bootstrap.');
-  process.exit(1);
-}
 
-const inputDir  = getArg('input', null);
-const singleFile= getArg('file', null);
+  const isCheck  = hasFlag('check');
+  const isDryRun = hasFlag('dry-run') || isCheck;
+  const isReport = hasFlag('report');
+  const isDiff   = hasFlag('diff');
+  const isForce  = hasFlag('force');
 
-let files = [];
-if (singleFile) {
-  files = [path.resolve(singleFile)];
-} else if (inputDir) {
-  files = walkDir(path.resolve(inputDir));
-} else {
-  // default: scan current dir
-  files = walkDir(process.cwd());
-}
-
-if (files.length === 0) {
-  console.log('No HTML/JSX/TSX/Vue files found.');
-  process.exit(0);
-}
-
-let totalConverted = 0;
-let totalFiles = 0;
-const allUnmapped = new Set();
-
-for (const file of files) {
-  const source = fs.readFileSync(file, 'utf8');
-  const { result, unmapped, convCount } = convertContent(source);
-
-  unmapped.forEach(c => allUnmapped.add(c));
-
-  if (convCount === 0) continue;
-  totalConverted += convCount;
-  totalFiles++;
-
-  if (isDryRun) {
-    console.log(`  [dry-run] ${file}  (${convCount} replacements)`);
-  } else {
-    fs.writeFileSync(file, result, 'utf8');
-    console.log(`  ✔  ${file}  (${convCount} replacements)`);
+  // Paths can be given positionally (like the SantyCSS-name migrator) or with
+  // --input= / --file=. There is no default: before v2.10.1 a missing path,
+  // or a positional one, silently converted every file under the current
+  // directory.
+  const targets = args.filter(a => !a.startsWith('--'));
+  if (getArg('input')) targets.push(getArg('input'));
+  if (getArg('file'))  targets.push(getArg('file'));
+  if (!targets.length) {
+    console.error(`Name the files or folders to convert, e.g.\n  npx santycss migrate --from=${SOURCE} src/ --dry-run`);
+    return 2;
   }
+
+  const files = [];
+  for (const t of targets) {
+    if (!fs.existsSync(t)) { console.error(`  ✖ not found: ${t}`); return 2; }
+    if (fs.statSync(t).isDirectory()) files.push(...walkDir(path.resolve(t)));
+    else files.push(path.resolve(t));
+  }
+  if (files.length === 0) {
+    console.log('No HTML/JSX/TSX/Vue files found.');
+    return 0;
+  }
+
+  let totalConverted = 0;
+  let totalFiles = 0;
+  const skipped = [];
+  const allUnmapped = new Set();
+
+  for (const file of [...new Set(files)]) {
+    const source = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(process.cwd(), file) || file;
+    if (SOURCE === 'tailwind' && !isForce && looksLikeSantyCSS(source)) { skipped.push(rel); continue; }
+    const { result, unmapped, convCount, changes } = convertContent(source);
+
+    unmapped.forEach(c => allUnmapped.add(c));
+    if (convCount === 0) continue;
+    totalConverted += convCount;
+    totalFiles++;
+
+    console.log(`  ${isDryRun ? '[dry-run]' : '✔ '} ${rel}  (${convCount} replacements)`);
+    if (isDiff) changes.forEach(c => console.log(`      ${c.from} → ${c.to}`));
+    if (!isDryRun) fs.writeFileSync(file, result, 'utf8');
+  }
+
+  console.log(`\n  SantyCSS migrate (${SOURCE})${isDryRun ? ' — dry run, nothing written' : ' — done'}`);
+  console.log(`  Files changed : ${totalFiles}`);
+  console.log(`  Classes mapped: ${totalConverted}`);
+
+  if (skipped.length) {
+    console.log(`\n  Skipped ${skipped.length} file(s) that already use SantyCSS class names (pass --force to convert them anyway):`);
+    skipped.slice(0, 10).forEach(f => console.log(`    - ${f}`));
+    if (skipped.length > 10) console.log(`    … and ${skipped.length - 10} more`);
+  }
+
+  if (allUnmapped.size) {
+    const list = [...allUnmapped].sort();
+    const shown = isReport ? list : list.slice(0, 20);
+    console.log(`\n  Left unchanged (${list.length}) — no automatic mapping; check each by hand:`);
+    shown.forEach(c => console.log(`    - ${c}`));
+    if (shown.length < list.length) console.log(`    … and ${list.length - shown.length} more (--report lists all)`);
+    if (list.some(c => /\[/.test(c))) {
+      console.log('  Arbitrary values like w-[137px] can be written as width-137 when you load santy-jit.js.');
+    }
+  }
+
+  if (isCheck && totalConverted) return 1;
+  return 0;
 }
 
-console.log(`\n  SantyCSS migrate — done`);
-console.log(`  Files changed : ${totalFiles}`);
-console.log(`  Classes mapped: ${totalConverted}`);
+if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-if (isReport && allUnmapped.size) {
-  console.log(`\n  Unmapped ${SOURCE} classes (${allUnmapped.size}):`);
-  [...allUnmapped].sort().forEach(c => console.log(`    - ${c}`));
-}
+module.exports = {
+  main,
+  convertContent,
+  convertClass,
+  convertToken,
+  setSource(s) { SOURCE = s; },
+};

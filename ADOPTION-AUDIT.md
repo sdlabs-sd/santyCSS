@@ -2,6 +2,8 @@
 
 **Question:** what stops a Tailwind user from switching, and what would make SantyCSS popular?
 
+> **Status:** P0 #1–5 and the migrator's correctness problems in #6 are fixed on `main` (see the Unreleased section of [CHANGELOG.md](CHANGELOG.md)), along with two bugs found while fixing them: `santycss/postcss` crashed on every run, and the purger never dropped rules whose selectors contained `body`, `html`, `*` or `:root`. They reach npm users with the next version bump. #7–10 and P2 are still open.
+
 **Method:** I installed the packed npm tarball (`npm pack`) into a fresh Vite 6 project, ran the documented CLI commands against it, put a realistic React/Tailwind component through the migrator, and measured the shipped CSS. `npm test` passes (246/246). npm download figures and GitHub stars could not be fetched from this environment, so this audit has no adoption numbers. Add them before you set targets.
 
 ---

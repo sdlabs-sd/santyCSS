@@ -1111,8 +1111,16 @@ Object.entries(breakpoints).forEach(([prefix, mq]) => {
 add(`\n/* ═══════════════════════════════════════════════════════════════
    DARK MODE VARIANTS
    Usage: class="dark:background-gray-900 dark:color-white"
+   Applies under .dark / [data-theme="dark"], the same switch the theme
+   tokens use. santy.config.json "darkMode" decides what the OS setting does:
+     "both" (default)  with no theme on <html>, dark: follows the OS, as it did
+                       up to v2.10.0. An explicit theme (.light, data-theme=
+                       "ocean", …) wins over the OS.
+     "class"           dark: matches the tokens exactly: the OS only counts
+                       under data-theme="auto".
+     "media"           OS only, the v2.10.0 behaviour.
    ═══════════════════════════════════════════════════════════════ */`);
-add(`@media (prefers-color-scheme: dark) {`);
+const darkMode = ['class', 'media'].includes(userConfig.darkMode) ? userConfig.darkMode : 'both';
 const darkClasses = [
   ['background-white','background-color:#ffffff'],
   ['background-black','background-color:#000000'],
@@ -1126,8 +1134,21 @@ Object.entries(palette).forEach(([name, shades]) => {
     darkClasses.push([`border-color-${name}-${shade}`, `border-color:${hex}`]);
   });
 });
+// :where() keeps these at the specificity of a single class, as before, so
+// on-hover:/on-focus: still win over dark:.
+if (darkMode !== 'media') {
+  darkClasses.forEach(([cls, prop]) => {
+    add(`:where(.dark, [data-theme="dark"]) .dark\\:${cls} { ${prop}; }`);
+  });
+}
+const darkOsScope = {
+  both:  ':where(:root:not(.light, [data-theme]:not([data-theme="dark"], [data-theme="auto"]))) ',
+  class: ':where([data-theme="auto"]) ',
+  media: '',
+}[darkMode];
+add(`@media (prefers-color-scheme: dark) {`);
 darkClasses.forEach(([cls, prop]) => {
-  add(`  .dark\\:${cls} { ${prop}; }`);
+  add(`  ${darkOsScope}.dark\\:${cls} { ${prop}; }`);
 });
 add(`}`);
 

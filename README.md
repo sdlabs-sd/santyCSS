@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/santycss.svg?style=flat-square)](https://www.npmjs.com/package/santycss)
 [![weekly downloads](https://img.shields.io/npm/dw/santycss.svg?style=flat-square)](https://www.npmjs.com/package/santycss)
-[![core size](https://img.shields.io/badge/core-56KB_gzipped-blue?style=flat-square)](#sizes)
+[![core size](https://img.shields.io/badge/core-62KB_gzipped-blue?style=flat-square)](#sizes)
 [![CI](https://img.shields.io/github/actions/workflow/status/Santy-Labs/santyCSS/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Santy-Labs/santyCSS/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/santycss.svg?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Santy-Labs/santyCSS?style=flat-square)](https://github.com/Santy-Labs/santyCSS)
@@ -98,8 +98,9 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 - **Icons.** 2,100+ SVG icons as CSS classes: `<span class="icon icon-house"></span>`. [Browse them →](https://santycss.santy.in/icons.html)
 - **Animations.** 120+, including scroll-triggered effects and creature animations (`animation-butterfly`). [See them →](https://santycss.santy.in/animations.html)
 - **Themes.** Persimmon by default (warm paper, ink, serif headlines), with light and dark modes. Every value is a `--santy-*` variable, and there are 5 prebuilt presets.
-- **Config and plugins.** `santy.config.json` for colours, spacing, breakpoints and a prefix; a plugin API; `@apply` via `santycss/postcss`.
-- **Migrator.** `npx santycss migrate` updates pre-2.10 SantyCSS names to the current grammar. `--from=tailwind` and `--from=bootstrap` convert other frameworks.
+- **Dark mode.** `<html class="dark">` or `data-theme="dark"` switches the theme and every `dark:` utility together. With no theme set, `dark:` follows the OS; set `"darkMode": "class"` in `santy.config.json` to make it follow only the theme.
+- **Config and plugins.** `santy.config.json` for colours, spacing, breakpoints, `darkMode` and a prefix; a plugin API; `@apply` via `santycss/postcss`.
+- **Migrator.** `npx santycss migrate src/` updates pre-2.10 SantyCSS names to the current grammar. `npx santycss migrate --from=tailwind src/ --dry-run --diff` previews a Tailwind conversion (variants, `className` template literals and `cn()`/`clsx()`/`cva()` strings included). Drop `--dry-run` to write; `--from=bootstrap` works the same way.
 - **Tooling.** Prettier class sorting (`santycss/prettier`), a [VS Code extension](vscode-santycss/) and a Figma plugin.
 
 ---
@@ -115,7 +116,7 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 | JS behaviour | Optional `santy.js` for focus traps, Esc-to-close and ARIA. The new components need no JS |
 | Icons | 2,100+ included |
 | AI tools | Readable without a lookup table; [`santycss.context.md`](santycss.context.md) is a ready-made prompt |
-| CSS shipped | 65KB gz for `santy-next.css`, ~15KB gz purged on a real page |
+| CSS shipped | 71KB gz for `santy-next.css`, ~11KB gz purged on a real page |
 
 ### Trade-offs
 
@@ -140,18 +141,26 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 
 With npm: `import 'santycss/css'` (everything), `'santycss/css/core'`, `'santycss/css/icons'`, and so on. PostCSS, Vite and every module import are in the [docs](https://santycss.santy.in/docs.html).
 
+**Vite:** add the plugin and it ships only the classes you use (a typical page is a few KB):
+
+```js
+// vite.config.js
+import santycss from 'santycss/vite';
+export default { plugins: [santycss({ content: ['./index.html', './src/**/*.{js,jsx,ts,tsx,vue}'] })] };
+```
+
 ### Sizes
 
 | File | Raw | Gzipped |
 |---|---|---|
-| `santy-next.css` (new projects: theme + components + utilities) | 494KB | 65KB |
-| `santy-ui.css` (theme + components only) | 45KB | 9KB |
-| `santy-core.css` | 445KB | 56KB |
-| `santy-start.css` | 805KB | 115KB |
-| `santy.min.css` (everything) | 1.6MB | 192KB |
-| `santy-icons.css` | 1.3MB | 247KB |
+| `santy-next.css` (new projects: theme + components + utilities) | 586KB | 71KB |
+| `santy-ui.css` (theme + components only) | 44KB | 8KB |
+| `santy-core.css` | 537KB | 62KB |
+| `santy-start.css` | 897KB | 121KB |
+| `santy.min.css` (everything) | 1.7MB | 199KB |
+| `santy-icons.css` | 1.3MB | 246KB |
 | `santy.js` | 71KB | 18KB |
-| Purged, real page ([portfolio template](https://santycss.santy.in/template-portfolio.html)) | 102KB | **15KB** |
+| Purged, real page ([portfolio template](https://santycss.santy.in/template-portfolio.html)) | 83KB | **11KB** |
 
 The classic bundles carry both old and new class names until v3. Set `"legacyNames": false` in `santy.config.json` to build them with new names only.
 
