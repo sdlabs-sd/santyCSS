@@ -359,15 +359,79 @@ function exists(out) {
   return !KNOWN || out.split(' ').every(c => KNOWN.has(c));
 }
 
+// ─── Classes the generator can build ─────────────────────────────────────────
+// Anything the bundle lacks but `santycss generate` (or the Vite / PostCSS
+// plugin, or santy-jit.js in the browser) can write: padding-10,
+// dark:on-hover:background-neutral-800, width-[calc(100%-32px)]. The engine is
+// the generator's own, with the bundle's rules as a fallback for any base
+// class, so a class accepted here is one the build will produce.
+// Tailwind conversions target santy-next.css, the recommended bundle and the
+// generator's default base, so a converted class works there.
+let JIT = null;
+function jit() {
+  if (!JIT) {
+    const engine = require('./santy-jit.js');
+    let simple = new Map();
+    let next = null;
+    try {
+      const { simpleRules, resolveBase, fullSimple } = require('./lib/generate');
+      const { selectorClasses } = require('./lib/aliases');
+      const css = fs.readFileSync(resolveBase('next'), 'utf8');
+      simple = simpleRules(css);
+      next = selectorClasses(css);
+    } catch (e) { /* bundle not built: the engine alone */ }
+    const full = (() => { try { return require('./lib/generate').fullSimple(); } catch (e) { return new Map(); } })();
+    JIT = { engine, next, lookup: name => simple.get(name) || full.get(name) || null, cache: new Map() };
+  }
+  return JIT;
+}
+function jitRule(cls) {
+  const j = jit();
+  if (!j.cache.has(cls)) j.cache.set(cls, j.engine.generateRule(cls, { lookup: j.lookup }));
+  return j.cache.get(cls);
+}
+const inNext = c => { const n = jit().next; return n ? n.has(c) : !!(KNOWN && KNOWN.has(c)); };
+
+/** Every class in `out` is in santy-next.css, or the generator can build it. */
+function producible(out) {
+  return out.split(' ').every(c => inNext(c) || !!jitRule(c));
+}
+/** Classes in `out` that only exist once the generator has run. */
+function needsBuild(out) {
+  return out.split(' ').filter(c => !inNext(c));
+}
+
 // ─── Convert a single class name ─────────────────────────────────────────────
 // Every mapping is written against the pre-2.10 names; the naming grammar
 // (lib/naming.js) turns them into current ones: make-flex → display-flex.
 const naming = require('./lib/naming');
+const tw = require('./lib/tailwind-map');
 const toGrammar = out => out && out.split(' ').map(c => naming.toNew(c) || c).join(' ');
 
-function convertClass(tw) {
-  const out = toGrammar(rawConvert(tw));
-  return out && exists(out) ? out : null; // null → unmapped
+// Set while converting a class list that has its own leading-* class.
+let LIST_HAS_LEADING = false;
+
+function convertClass(cls) {
+  const out = withLineHeight(cls, convertClassBase(cls));
+  return out;
+}
+
+function withLineHeight(cls, out) {
+  if (!out || SOURCE !== 'tailwind' || LIST_HAS_LEADING) return out;
+  const m = cls.match(/^text-(xl|[2-9]xl)$/);
+  return m ? `${out} ${tw.TEXT_LH[m[1]]}` : out;
+}
+
+function convertClassBase(cls) {
+  const out = toGrammar(rawConvert(cls));
+  if (SOURCE !== 'tailwind') return out && exists(out) ? out : null; // null → unmapped
+  if (out && producible(out)) return out;
+  const wide = tw.twToSanty(cls);
+  if (wide && producible(wide)) return wide;
+  // Same name, same meaning (group, peer, cursor-pointer, overflow-hidden…)
+  if (cls === 'group' || cls === 'peer') return cls;   // markers for group-*/peer-* variants; no CSS of their own
+  if ((tw.SAME.has(cls) || tw.SAME_PREFIX.test(cls)) && producible(cls)) return cls;
+  return null;
 }
 
 function rawConvert(tw) {
@@ -376,7 +440,7 @@ function rawConvert(tw) {
     // A passthrough (class already valid in SantyCSS) is not a conversion.
     return out === null || out === tw ? null : out;
   }
-  if (STATIC_MAP[tw]) return STATIC_MAP[tw];
+  if (Object.prototype.hasOwnProperty.call(STATIC_MAP, tw)) return STATIC_MAP[tw];
   for (const p of DYNAMIC_PATTERNS) {
     const m = tw.match(p.re);
     if (m) return p.fn(m);
@@ -425,22 +489,50 @@ function splitVariants(cls) {
   return { variants: parts.slice(0, -1), base: parts[parts.length - 1] };
 }
 
+/** Tailwind variant → SantyCSS variant, or null. */
+function convertVariant(v) {
+  if (Object.prototype.hasOwnProperty.call(TW_VARIANTS, v)) return TW_VARIANTS[v];
+  const { VARIANTS } = jit().engine;
+  if (VARIANTS['on-' + v]) return 'on-' + v;                       // focus-visible, first-of-type…
+  if (/^(group|peer)-/.test(v) && VARIANTS[v]) return v;            // group-focus, peer-checked…
+  if (['before', 'after'].includes(v)) return v;
+  if (['marker', 'selection', 'file', 'backdrop', 'first-letter', 'first-line'].includes(v)) return 'on-' + v;
+  if (v === '*') return 'children';
+  if (/^(group-|peer-)?(data|aria)-\[[\w-]+(=[\w-]+)?\]$/.test(v)) return v;
+  if (/^\[.*&.*\]$/.test(v)) return v;                              // [&>li]:, [&::-webkit-scrollbar]:
+  if (/^(group|peer|has)-\[[^\]{};]+\]$/.test(v)) return v;        // peer-[:not(:placeholder-shown)]:
+  return null;
+}
+
 /** Convert one class token, variants included. Returns null when it can't be mapped. */
 function convertToken(cls) {
-  if (SOURCE !== 'tailwind' || !cls.includes(':')) return convertClass(cls);
-  const { variants, base } = splitVariants(cls);
-  if (variants.length !== 1) return null; // SantyCSS ships one variant per class
-  const v = TW_VARIANTS[variants[0]];
-  if (!v) return null;
-  const b = toGrammar(rawConvert(base));
+  if (SOURCE !== 'tailwind') return convertClass(cls);
+  // Tailwind's important modifier: !flex (v3) or flex! (v4)
+  let important = false;
+  let body = cls;
+  if (/^!/.test(body)) { important = true; body = body.slice(1); }
+  const { variants, base: rawBase } = splitVariants(body);
+  let base = rawBase;
+  if (/^!/.test(base)) { important = true; base = base.slice(1); }
+  if (/!$/.test(base)) { important = true; base = base.slice(0, -1); }
+  if (!important && !variants.length) return convertClass(base);
+
+  const vs = [];
+  for (const v of variants) {
+    const sv = convertVariant(v);
+    if (!sv) return null;
+    vs.push(sv);
+  }
+  if (important) vs.unshift('important');
+  const b = convertClass(base);
   if (!b) return null;
-  const out = b.split(' ').map(c => `${v}:${c}`).join(' ');
-  return exists(out) ? out : null;
+  const out = b.split(' ').map(c => [...vs, c].join(':')).join(' ');
+  return producible(out) ? out : null;
 }
 
 // A string is treated as a class list only if every token looks like a
 // Tailwind class: lowercase, no spaces, no sentence punctuation.
-const CLASS_LIKE = /^!?-?[a-z0-9@][a-z0-9:\-[\]/._%#()]*$/;
+const CLASS_LIKE = /^!?-?[a-z0-9@*[][a-zA-Z0-9:\-[\]/._%#()&>*=,+!'~]*$/;
 
 // Server/template syntax inside a class attribute: {{ x }}, <?php … ?>, <% … %>, {% … %}, ${…}
 const TEMPLATE_PART = /(\{\{[\s\S]*?\}\}|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{%[\s\S]*?%\}|\$\{[^}]*\})/;
@@ -452,15 +544,18 @@ function convertList(text, ctx, opts = {}) {
   return convertClassTokens(text, ctx, opts);
 }
 
-function convertClassTokens(text, ctx, { report = true } = {}) {
+function convertClassTokens(text, ctx, { report = true, quiet = false } = {}) {
   // In an attribute every class-like token is converted (templating such as
   // {{ x }} or <?php ?> is left alone). Inside JS expressions a string is
   // only treated as a class list when every token looks like a class.
   const tokens = text.split(/\s+/).filter(Boolean);
   if (!report && (!tokens.length || !tokens.every(t => CLASS_LIKE.test(t)))) return text;
-  return text.replace(/\S+/g, cls => {
+  LIST_HAS_LEADING = tokens.some(t => /(^|:)!?leading-/.test(t));
+  const result = text.replace(/\S+/g, cls => {
     if (!CLASS_LIKE.test(cls)) return cls;
     const mapped = convertToken(cls);
+    ctx.tokens.push({ cls, ok: !!mapped });
+    if (mapped && SOURCE === 'tailwind') needsBuild(mapped).forEach(c => ctx.generated.add(c));
     if (mapped && mapped !== cls) {
       ctx.count++;
       ctx.changes.push({ from: cls, to: mapped });
@@ -469,9 +564,11 @@ function convertClassTokens(text, ctx, { report = true } = {}) {
     // Classes SantyCSS already understands are correct as-is; only flag the
     // ones a human still has to deal with. Inside JS expressions, only flag
     // tokens that are clearly classes (a bare 'primary' may be a prop value).
-    if (!mapped && !isPassthrough(cls) && (report || /[-:]/.test(cls))) ctx.unmapped.add(cls);
+    if (!mapped && !isPassthrough(cls) && ((report && !quiet) || /[-:]/.test(cls))) ctx.unmapped.add(cls);
     return cls;
   });
+  LIST_HAS_LEADING = false;
+  return result;
 }
 
 /** Index just past the string literal that opens at `i` (', " or `). */
@@ -531,18 +628,133 @@ function convertExpr(expr, ctx) {
   return out;
 }
 
+// ─── Loose mode: class lists in any string literal (JS-family files) ────────
+// Component libraries keep classes in theme objects and variant maps
+// ({ base: "flex items-center gap-2" }), not in class= attributes. In a
+// JS/TS/Vue/Svelte file, a string literal is converted when it reads as a
+// class list: every token looks like a class, at least two convert (or the
+// only one does and has a "-" or ":"), and two thirds or more convert.
+// CSS values that are also Tailwind class names ('inline-block',
+// 'ease-in-out', 'line-through') are left alone when they stand alone.
+const CSS_VALUES = new Set(['inline-block', 'inline-flex', 'inline-grid', 'inline-table', 'table-cell', 'table-row',
+  'table-column', 'table-caption', 'table-row-group', 'table-header-group', 'table-footer-group',
+  'table-column-group', 'flow-root', 'list-item', 'line-through', 'ease-in', 'ease-out', 'ease-in-out', 'break-all']);
+
+function convertLooseList(text, ctx) {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  if (!tokens.length || tokens.length > 80 || !tokens.every(t => CLASS_LIKE.test(t))) return text;
+  if (tokens.length === 1 && (CSS_VALUES.has(tokens[0]) || !/[-:]/.test(tokens[0]))) return text;
+  const ok = tokens.filter(t => convertToken(t)).length;
+  if (tokens.length === 1 ? ok !== 1 : ok < 2 || ok * 3 < tokens.length * 2) return text;
+  return convertClassTokens(text, ctx, { report: true, quiet: true });
+}
+
+/**
+ * A static stretch of a template literal: a class list itself, or markup /
+ * JSON holding quoted class lists (`{"toggleClasses": "flex gap-2 ${x}"}`).
+ */
+function convertLooseTemplatePart(seg, ctx) {
+  const whole = convertLooseList(seg, ctx);
+  if (whole !== seg || !/["']/.test(seg)) return whole;
+  const parts = seg.split(/(["'])/);
+  return parts.map((part, i) => {
+    if (i % 2) return part;
+    // The value of a class="…" attribute in markup: every token, as in HTML.
+    if (i >= 2 && /(?:^|[\s<])(?:class|className)=$/.test(parts[i - 2])) return convertList(part, ctx);
+    return convertLooseList(part, ctx);
+  }).join('');
+}
+
+/** [start, end) of each top-level string and template literal in JS source. */
+function templateRanges(code) {
+  const ranges = [];
+  let i = 0;
+  while (i < code.length) {
+    const ch = code[i];
+    if (ch === '/' && (code[i + 1] === '/' || code[i + 1] === '*')) {
+      const block = code[i + 1] === '*';
+      const end = code.indexOf(block ? '*/' : '\n', i + 2);
+      i = end < 0 ? code.length : end + (block ? 2 : 0);
+    } else if (ch === '"' || ch === "'") {
+      const end = skipString(code, i);
+      if (end > code.length || code.slice(i + 1, end - 1).includes('\n')) { i++; continue; }
+      ranges.push([i, end]);
+      i = end;
+    } else if (ch === '`') {
+      let j = i + 1;
+      while (j < code.length && code[j] !== '`') {
+        if (code[j] === '\\') { j += 2; continue; }
+        if (code[j] === '$' && code[j + 1] === '{') { const end = matchBracket(code, j + 1); j = end < 0 ? code.length : end; continue; }
+        j++;
+      }
+      ranges.push([i, j + 1]);
+      i = j + 1;
+    } else i++;
+  }
+  return ranges;
+}
+
+/** Convert class-list strings anywhere in a stretch of JS, skipping comments. */
+function convertLoose(code, ctx) {
+  let out = '';
+  let i = 0;
+  while (i < code.length) {
+    const ch = code[i];
+    if (ch === '/' && (code[i + 1] === '/' || code[i + 1] === '*')) {
+      const block = code[i + 1] === '*';
+      const end = code.indexOf(block ? '*/' : '\n', i + 2);
+      const j = end < 0 ? code.length : end + (block ? 2 : 0);
+      out += code.slice(i, j); i = j; continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const end = skipString(code, i);
+      const body = code.slice(i + 1, end - 1);
+      // Unterminated on its line: an apostrophe in text, not a string.
+      if (end > code.length || body.includes('\n')) { out += ch; i++; continue; }
+      out += ch + convertLooseTemplatePart(body, ctx) + ch;
+      i = end; continue;
+    }
+    if (ch === '`') {
+      let j = i + 1;
+      let seg = '';
+      out += '`';
+      while (j < code.length && code[j] !== '`') {
+        if (code[j] === '\\') { seg += code.slice(j, j + 2); j += 2; continue; }
+        if (code[j] === '$' && code[j + 1] === '{') {
+          out += convertLooseTemplatePart(seg, ctx); seg = '';
+          const end = matchBracket(code, j + 1);
+          if (end < 0) { seg += code.slice(j); j = code.length; break; }
+          out += '${' + convertLoose(code.slice(j + 2, end - 1), ctx) + '}';
+          j = end; continue;
+        }
+        seg += code[j++];
+      }
+      out += convertLooseTemplatePart(seg, ctx) + (j < code.length ? '`' : '');
+      i = j + 1; continue;
+    }
+    out += ch; i++;
+  }
+  return out;
+}
+
 // class="…", className='…', className={…}, :class="…", and cn()/clsx()/cva()
 // calls anywhere. One pass, so a string is never converted twice.
-const SITE = /(?<![\w:-])(class(?:Name)?=)(["'{])|(?:\bv-bind|(?<![\w-])):class=(["'])|\b(cn|clsx|classnames|classNames|cx|twMerge|twJoin|cva|tv)\(/g;
+const SITE = /(?<![\w:-])(class(?:Name)?=)(["'{])|(?:\bv-bind|(?<![\w-])):class=(["'])|\b(cn|clsx|classnames|classNames|cx|twMerge|twJoin|cva|tv|classList\.(?:add|remove|toggle|replace|contains))\(|(@apply\s+)/g;
 
-function convertContent(source) {
-  const ctx = { count: 0, unmapped: new Set(), changes: [] };
+function convertContent(source, { loose = false } = {}) {
+  const ctx = { count: 0, unmapped: new Set(), changes: [], tokens: [], generated: new Set() };
+  const gap = text => (loose ? convertLoose(text, ctx) : text);
+  // In loose mode a string or template literal is converted as a whole by
+  // convertLoose, so class="…" inside one ('<svg class="…">') is left to it.
+  const templates = loose ? templateRanges(source) : [];
+  const inTemplate = at => templates.some(([a, b]) => at > a && at < b);
   let out = '';
   let last = 0;
   SITE.lastIndex = 0;
   let m;
   while ((m = SITE.exec(source)) !== null) {
     const start = m.index;
+    if (templates.length && inTemplate(start)) continue;
     let head, body, tail, end;
     if (m[1] && m[2] === '{') {                       // className={expr}
       const open = start + m[0].length - 1;
@@ -561,18 +773,24 @@ function convertContent(source) {
       if (close < 0) continue;
       end = close + 1;
       head = m[0]; body = convertExpr(source.slice(start + m[0].length, close), ctx); tail = q;
+    } else if (m[5]) {                                // @apply a b c;
+      const rest = source.slice(start + m[0].length);
+      const len = rest.search(/[;}\n]/);
+      end = start + m[0].length + (len < 0 ? rest.length : len);
+      head = m[0]; body = convertList(source.slice(start + m[0].length, end), ctx); tail = '';
     } else {                                          // cn(...), clsx(...), cva(...)
       const open = start + m[0].length - 1;
       end = matchBracket(source, open);
       if (end < 0) continue;
       head = m[0]; body = convertExpr(source.slice(open + 1, end - 1), ctx); tail = ')';
     }
-    out += source.slice(last, start) + head + body + tail;
+    out += gap(source.slice(last, start)) + head + body + tail;
     last = end;
     SITE.lastIndex = end;
   }
-  out += source.slice(last);
-  return { result: out, unmapped: [...ctx.unmapped], convCount: ctx.count, changes: ctx.changes };
+  out += gap(source.slice(last));
+  return { result: out, unmapped: [...ctx.unmapped], convCount: ctx.count, changes: ctx.changes,
+    tokens: ctx.tokens, generated: [...ctx.generated] };
 }
 
 // Tailwind and SantyCSS share some names with different meanings (`gap-4` is
@@ -584,7 +802,9 @@ function looksLikeSantyCSS(source) {
 }
 
 // ─── File walker ─────────────────────────────────────────────────────────────
-const EXTS = new Set(['.html', '.htm', '.jsx', '.tsx', '.js', '.ts', '.vue', '.svelte', '.php', '.erb', '.astro', '.mdx']);
+const EXTS = new Set(['.html', '.htm', '.jsx', '.tsx', '.js', '.ts', '.mjs', '.cjs', '.vue', '.svelte', '.php', '.erb', '.astro', '.mdx', '.css']);
+// Files whose string literals may hold class lists (theme objects, variant maps).
+const LOOSE_EXTS = new Set(['.jsx', '.tsx', '.js', '.ts', '.mjs', '.cjs', '.vue', '.svelte', '.astro']);
 
 function walkDir(dir) {
   const files = [];
@@ -595,6 +815,25 @@ function walkDir(dir) {
     else if (EXTS.has(path.extname(entry.name))) files.push(full);
   }
   return files;
+}
+
+/** Major Tailwind version from the nearest package.json above `start` (default 3). */
+function detectTailwindVersion(start) {
+  let dir = path.resolve(start);
+  if (fs.existsSync(dir) && !fs.statSync(dir).isDirectory()) dir = path.dirname(dir);
+  for (;;) {
+    const pkg = path.join(dir, 'package.json');
+    if (fs.existsSync(pkg)) {
+      try {
+        const j = JSON.parse(fs.readFileSync(pkg, 'utf8'));
+        const v = { ...j.dependencies, ...j.devDependencies }.tailwindcss;
+        if (v) { const m = String(v).match(/(\d+)/); return m ? +m[1] : 3; }
+      } catch (e) { /* unreadable package.json */ }
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return 3;
+    dir = up;
+  }
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
@@ -610,6 +849,10 @@ function main(args) {
     console.error('Unknown --from=' + SOURCE + '. Leave it out to update SantyCSS names, or use --from=tailwind / --from=bootstrap.');
     return 1;
   }
+
+  // Tailwind v3 and v4 differ on a few names (rounded-sm, ring). --tw=3|4, or
+  // read from the nearest package.json.
+  if (SOURCE === 'tailwind') tw.setVersion(getArg('tw', null) || detectTailwindVersion(args.filter(a => !a.startsWith('--'))[0] || '.'));
 
   const isCheck  = hasFlag('check');
   const isDryRun = hasFlag('dry-run') || isCheck;
@@ -644,12 +887,15 @@ function main(args) {
   let totalFiles = 0;
   const skipped = [];
   const allUnmapped = new Set();
+  const allGenerated = new Set();
 
   for (const file of [...new Set(files)]) {
     const source = fs.readFileSync(file, 'utf8');
     const rel = path.relative(process.cwd(), file) || file;
     if (SOURCE === 'tailwind' && !isForce && looksLikeSantyCSS(source)) { skipped.push(rel); continue; }
-    const { result, unmapped, convCount, changes } = convertContent(source);
+    const loose = SOURCE === 'tailwind' && !hasFlag('strict') && LOOSE_EXTS.has(path.extname(file));
+    const { result, unmapped, convCount, changes, generated } = convertContent(source, { loose });
+    generated.forEach(c => allGenerated.add(c));
 
     unmapped.forEach(c => allUnmapped.add(c));
     if (convCount === 0) continue;
@@ -677,9 +923,13 @@ function main(args) {
     console.log(`\n  Left unchanged (${list.length}) — no automatic mapping; check each by hand:`);
     shown.forEach(c => console.log(`    - ${c}`));
     if (shown.length < list.length) console.log(`    … and ${list.length - shown.length} more (--report lists all)`);
-    if (list.some(c => /\[/.test(c))) {
-      console.log('  Arbitrary values like w-[137px] can be written as width-137 when you load santy-jit.js.');
-    }
+  }
+
+  if (allGenerated.size) {
+    const list = [...allGenerated].sort();
+    console.log(`\n  ${list.length} converted class(es) are not in the prebuilt CSS, e.g. ${list.slice(0, 3).join(', ')}.`);
+    console.log('  Build your CSS from your files so they exist (the Vite and PostCSS plugins do this too):');
+    console.log('    npx santycss generate "src/**/*.{html,jsx,tsx,vue}" --out=public/santy.css');
   }
 
   if (isCheck && totalConverted) return 1;
@@ -694,4 +944,6 @@ module.exports = {
   convertClass,
   convertToken,
   setSource(s) { SOURCE = s; },
+  setTailwindVersion: v => tw.setVersion(v),
+  detectTailwindVersion,
 };

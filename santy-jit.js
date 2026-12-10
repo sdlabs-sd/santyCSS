@@ -285,10 +285,91 @@ var SantyNaming = (function () {
   };
   var NC = { white:'#fff', black:'#000', transparent:'transparent', current:'currentColor' };
 
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
   function color(name, shade) {
-    if (NC[name]) return NC[name];
-    return P[name] && P[name][shade] ? P[name][shade] : null;
+    if (own(NC, name)) return NC[name];
+    return own(P, name) && own(P[name], shade) ? P[name][shade] : null;
   }
+
+  // Tailwind v3 colours SantyCSS didn't carry before v2.12, and the 950 shades.
+  P.neutral = {50:'#fafafa',100:'#f5f5f5',200:'#e5e5e5',300:'#d4d4d4',400:'#a3a3a3',500:'#737373',600:'#525252',700:'#404040',800:'#262626',900:'#171717'};
+  P.emerald = {50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b'};
+  P.sky     = {50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e'};
+  P.fuchsia = {50:'#fdf4ff',100:'#fae8ff',200:'#f5d0fe',300:'#f0abfc',400:'#e879f9',500:'#d946ef',600:'#c026d3',700:'#a21caf',800:'#86198f',900:'#701a75'};
+  var P950 = { red:'#450a0a', orange:'#431407', amber:'#451a03', yellow:'#422006', lime:'#1a2e05', green:'#052e16',
+    emerald:'#022c22', teal:'#042f2e', cyan:'#083344', sky:'#082f49', blue:'#172554', indigo:'#1e1b4b', violet:'#2e1065',
+    purple:'#3b0764', fuchsia:'#4a044e', pink:'#500724', rose:'#4c0519', slate:'#020617', gray:'#030712', zinc:'#09090b',
+    neutral:'#0a0a0a', stone:'#0c0a09' };
+  for (var p950 in P950) P[p950][950] = P950[p950];
+  NC.inherit = 'inherit';
+
+  /** red-500, white, red-500/40, white/10, [#2e026d], [#000]/50 → a CSS colour, or null. */
+  function colorValue(spec) {
+    var alpha = null, m = spec.match(/^(.+)\/(\d+)$/);
+    if (m) { spec = m[1]; alpha = +m[2]; if (alpha > 100) return null; }
+    var c = null;
+    if (/^\[.+\]$/.test(spec)) {
+      c = spec.slice(1, -1).replace(/_/g, ' ');
+      if (!/^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\([^;{}]*\)|var\(--[\w-]+\)|[a-z]+)$/.test(c)) return null;
+    } else if (own(NC, spec)) {
+      c = NC[spec];
+    } else if ((m = spec.match(/^([a-z]+)-(\d+)$/))) {
+      c = color(m[1], parseInt(m[2], 10));
+    }
+    if (!c) return null;
+    if (alpha === null) return c;
+    if (c === 'transparent' || c === 'inherit') return null;
+    return 'color-mix(in srgb,' + c + ' ' + alpha + '%,transparent)';
+  }
+
+  /** 13 → 13px, 1-of-2 → 50%, full → 100%, auto, screen; neg puts a minus in front. */
+  function len(v, neg) {
+    var out;
+    if (/^\d+(\.\d+)?$/.test(v)) out = v === '0' ? '0' : v + 'px';
+    else if (/^\d+-of-\d+$/.test(v)) {
+      var ab = v.split('-of-');
+      out = (parseInt(ab[0],10) / parseInt(ab[1],10) * 100).toFixed(6).replace(/\.?0+$/, '') + '%';
+    }
+    else if (v === 'full') out = '100%';
+    else if (v === 'auto' && !neg) return 'auto';
+    else if (v === 'screen' && !neg) return '100vw';
+    else if (v === 'px') out = '1px';
+    else return null;
+    return neg && out !== '0' ? '-' + out : out;
+  }
+
+  /**
+   * An [arbitrary] value as CSS: _ is a space, and + / - inside calc() get
+   * the spaces CSS requires (calc(100%-32px) → calc(100% - 32px)).
+   */
+  function arbValue(raw) {
+    var v = raw.replace(/_/g, ' ');
+    if (/[;{}]/.test(v)) return null;
+    return v.replace(/\b(calc|min|max|clamp)\(/g, '$1(').replace(/(calc|min|max|clamp)\(([^]*)\)/, function (all, fn, body) {
+      return fn + '(' + body.replace(/([\d%)]|[a-z](?=[+-]))([+-])(?=[\d(.]|var\()/g, '$1 $2 ') + ')';
+    });
+  }
+
+  // Property behind each family that takes an [arbitrary] value.
+  var ARB = {
+    width:'width', height:'height', 'min-width':'min-width', 'max-width':'max-width',
+    'min-height':'min-height', 'max-height':'max-height', size:'width,height',
+    top:'top', right:'right', bottom:'bottom', left:'left', inset:'inset',
+    padding:'padding', 'padding-x':'padding-left,padding-right', 'padding-y':'padding-top,padding-bottom',
+    'padding-top':'padding-top', 'padding-bottom':'padding-bottom', 'padding-left':'padding-left', 'padding-right':'padding-right',
+    margin:'margin', 'margin-x':'margin-left,margin-right', 'margin-y':'margin-top,margin-bottom',
+    'margin-top':'margin-top', 'margin-bottom':'margin-bottom', 'margin-left':'margin-left', 'margin-right':'margin-right',
+    gap:'gap', 'gap-x':'column-gap', 'gap-y':'row-gap', 'text-size':'font-size', radius:'border-radius',
+    'z-index':'z-index', opacity:'opacity', 'line-height':'line-height', 'letter-spacing':'letter-spacing',
+    rotate:'rotate', 'transition-duration':'transition-duration', 'transition-delay':'transition-delay',
+    shadow:'box-shadow', content:'content', aspect:'aspect-ratio', border:'border-width', flex:'flex',
+    order:'order', columns:'columns', 'transform-origin':'transform-origin', font:'font-family',
+    'flex-basis':'flex-basis', transition:'transition-property', 'max-lines':'-webkit-line-clamp',
+    'grid-area':'grid-area', 'col-span':'grid-column', 'row-span':'grid-row', translate:'translate',
+    'text-weight':'font-weight', cursor:'cursor', filter:'filter', 'backdrop-filter':'backdrop-filter',
+    'mask-image':'mask-image', 'background-size':'background-size', 'background-position':'background-position'
+  };
 
   // ─── Static (named) class lookup ────────────────────────────────────────────
   var STATIC = {
@@ -650,6 +731,41 @@ var SantyNaming = (function () {
 
   // ─── Numeric pattern rules ────────────────────────────────────────────────
   // Each rule: [regex, (matches...) => css_props_string | null]
+  // v2.12 additions (grammar names; mostly reached by the Tailwind migrator)
+  var STATIC_V212 = {
+    'float-left':'float:left', 'float-right':'float:right', 'float-none':'float:none',
+    'float-start':'float:inline-start', 'float-end':'float:inline-end',
+    'clear-both':'clear:both', 'clear-left':'clear:left', 'clear-right':'clear:right', 'clear-none':'clear:none',
+    'box-border':'box-sizing:border-box', 'box-content':'box-sizing:content-box',
+    'vertical-align-top':'vertical-align:top', 'vertical-align-middle':'vertical-align:middle',
+    'vertical-align-bottom':'vertical-align:bottom', 'vertical-align-baseline':'vertical-align:baseline',
+    'vertical-align-text-top':'vertical-align:text-top', 'vertical-align-text-bottom':'vertical-align:text-bottom',
+    'place-items-center':'place-items:center', 'place-items-start':'place-items:start',
+    'place-items-end':'place-items:end', 'place-items-stretch':'place-items:stretch',
+    'place-content-center':'place-content:center', 'place-content-between':'place-content:space-between',
+    'place-content-start':'place-content:start', 'place-content-end':'place-content:end',
+    'place-self-center':'place-self:center', 'place-self-start':'place-self:start', 'place-self-end':'place-self:end',
+    'auto-cols-auto':'grid-auto-columns:auto', 'auto-cols-fr':'grid-auto-columns:minmax(0,1fr)',
+    'auto-cols-min':'grid-auto-columns:min-content', 'auto-cols-max':'grid-auto-columns:max-content',
+    'auto-rows-auto':'grid-auto-rows:auto', 'auto-rows-fr':'grid-auto-rows:minmax(0,1fr)',
+    'auto-rows-min':'grid-auto-rows:min-content', 'auto-rows-max':'grid-auto-rows:max-content',
+    'tabular-nums':'font-variant-numeric:tabular-nums', 'proportional-nums':'font-variant-numeric:proportional-nums',
+    'shadow-2xl':'box-shadow:0 25px 50px -12px rgb(0 0 0/.25)', 'shadow-xs':'box-shadow:0 1px 2px 0 rgb(0 0 0/.05)',
+    'radius-full':'border-radius:9999px',
+    'text-pre-wrap':'white-space:pre-wrap', 'text-break-spaces':'white-space:break-spaces',
+    'text-break-normal':'overflow-wrap:normal;word-break:normal', 'text-break-keep':'word-break:keep-all',
+    'text-overline':'text-decoration-line:overline',
+    'decoration-solid':'text-decoration-style:solid', 'decoration-dashed':'text-decoration-style:dashed',
+    'decoration-dotted':'text-decoration-style:dotted', 'decoration-wavy':'text-decoration-style:wavy',
+    'outline-hidden':'outline:2px solid transparent;outline-offset:2px',
+    'transition-none':'transition-property:none', 'transform-none':'transform:none',
+    'gradient-to-top-left':'background-image:linear-gradient(to top left,var(--grad-stops,var(--grad-from,transparent),var(--grad-to,transparent)))',
+    'gradient-to-bottom-left':'background-image:linear-gradient(to bottom left,var(--grad-stops,var(--grad-from,transparent),var(--grad-to,transparent)))',
+    'list-outside':'list-style-position:outside',
+    'select-text':'user-select:text', 'grow':'flex-grow:1', 'shrink':'flex-shrink:1'
+  };
+  for (var s212 in STATIC_V212) if (!STATIC[s212]) STATIC[s212] = STATIC_V212[s212];
+
   var RULES = [
     // Padding
     [/^add-padding-(\d+(?:\.\d+)?)$/, function(n){ return 'padding:'+n+'px'; }],
@@ -765,27 +881,137 @@ var SantyNaming = (function () {
     // Rotate (arbitrary)
     [/^rotate-(\d+)$/, function(n){ return 'transform:rotate('+n+'deg)'; }],
     // Line height (numeric)
-    [/^line-height-(\d+(?:-\d+)?)$/, function(n){ return 'line-height:'+n.replace('-','.'); }],
+    [/^line-height-(\d+(?:-\d+)?)$/, function(n){ return 'line-height:'+n.replace('-','.'); }],    // ── v2.12: what a Tailwind project needs, in SantyCSS words ──
+    // Logical spacing
+    [/^(padding|margin)-(start|end)-(\d+(?:\.\d+)?)$/, function(p,s,n){ return p+'-inline-'+s+':'+n+'px'; }],
+    [/^margin-(start|end)-minus-(\d+(?:\.\d+)?)$/, function(s,n){ return 'margin-inline-'+s+':-'+n+'px'; }],
+    [/^margin-(start|end)-auto$/, function(s){ return 'margin-inline-'+s+':auto'; }],
+    // Offsets: top-13, top-minus-4, inset-x-0, start-1-of-2, top-full
+    [/^(top|right|bottom|left|inset-x|inset-y|inset|start|end)-(minus-)?(.+)$/, function(side,neg,v){
+      var val = len(v, neg);
+      if (!val) return null;
+      var props = { 'inset-x':['left','right'], 'inset-y':['top','bottom'], inset:['inset'],
+                    start:['inset-inline-start'], end:['inset-inline-end'] }[side] || [side];
+      return props.map(function(p){ return p+':'+val; }).join(';');
+    }],
+    [/^size-(.+)$/, function(v){ var val = len(v); return val ? 'width:'+val+';height:'+val : null; }],
+    [/^(width|height|min-width|max-width|min-height|max-height)-(\d+)-of-(\d+)$/, function(p,a,b){ return p+':'+len(a+'-of-'+b); }],
+    // Translate composes with rotate/scale: it uses the translate property.
+    [/^translate-(x|y)-(minus-)?(.+)$/, function(axis,neg,v){
+      var val = len(v, neg);
+      return val ? '--santy-translate-'+axis+':'+val+';translate:var(--santy-translate-x,0) var(--santy-translate-y,0)' : null;
+    }],
+    [/^rotate-minus-(\d+)$/, function(n){ return 'transform:rotate(-'+n+'deg)'; }],
+    [/^scale-(x|y)-(\d+)$/, function(a,n){ return 'transform:scale'+a.toUpperCase()+'('+parseFloat(n)/100+')'; }],
+    // Transitions
+    [/^transition-duration-(\d+)$/, function(n){ return 'transition-duration:'+n+'ms'; }],
+    [/^transition-delay-(\d+)$/, function(n){ return 'transition-delay:'+n+'ms'; }],
+    [/^transition-ease-(linear|in|out|in-out)$/, function(e){
+      return 'transition-timing-function:'+({ linear:'linear', 'in':'cubic-bezier(.4,0,1,1)', out:'cubic-bezier(0,0,.2,1)', 'in-out':'cubic-bezier(.4,0,.2,1)' })[e];
+    }],
+    // Rings and outlines take any colour
+    [/^ring-(\d+)$/, function(n){ return 'box-shadow:0 0 0 '+n+'px var(--santy-ring-color,var(--santy-primary))'; }],
+    [/^outline-(\d+)$/, function(n){ return 'outline-style:solid;outline-width:'+n+'px'; }],
+    [/^outline-offset-(\d+)$/, function(n){ return 'outline-offset:'+n+'px'; }],
+    [/^line-clamp-(\d+)$/, function(n){ return 'overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:'+n; }],
+    [/^flex-basis-(.+)$/, function(v){ var val = len(v); return val ? 'flex-basis:'+val : null; }],
+    [/^(col|row)-(start|end)-(\d+)$/, function(a,b,n){ return 'grid-'+(a==='col'?'column':'row')+'-'+b+':'+n; }],
+    [/^(flex-grow|flex-shrink)-(\d+)$/, function(p,n){ return p+':'+n; }],
+    // Any colour, with an optional /alpha: background-neutral-900, color-white/70, ring-color-blue-500
+    [/^(color|background|border-color|border-(?:top|bottom|left|right)-color|fill|stroke|outline-color|ring-color|caret-color|accent-color|decoration-color|from|to|via|shadow-color)-(.+)$/, function(f,c){
+      var v = colorValue(c);
+      if (!v) return null;
+      switch (f) {
+        case 'background':    return 'background-color:'+v;
+        case 'ring-color':    return '--santy-ring-color:'+v;
+        case 'decoration-color': return 'text-decoration-color:'+v;
+        case 'shadow-color':  return '--santy-shadow-color:'+v;
+        case 'from':          return '--grad-from:'+v;
+        case 'to':            return '--grad-to:'+v;
+        case 'via':           return '--grad-stops:var(--grad-from,transparent),'+v+',var(--grad-to,transparent)';
+        default:              return f+':'+v;
+      }
+    }],
+    [/^radius-(top-left|top-right|bottom-left|bottom-right|start|end|top|bottom|left|right)-(\d+(?:\.\d+)?|full)$/, function(c,n){
+      var v = n === 'full' ? '9999px' : n === '0' ? '0' : n + 'px';
+      var corners = { start:['start-start','end-start'], end:['start-end','end-end'], top:['top-left','top-right'],
+                      bottom:['bottom-left','bottom-right'], left:['top-left','bottom-left'], right:['top-right','bottom-right'] }[c] || [c];
+      return corners.map(function(k){ return 'border-'+k+'-radius:'+v; }).join(';');
+    }],
+    [/^underline-offset-(\d+)$/, function(n){ return 'text-underline-offset:'+n+'px'; }],
+    [/^decoration-(\d+)$/, function(n){ return 'text-decoration-thickness:'+n+'px'; }],
+    [/^border-(top|bottom|left|right|x|y|start|end)?-?(\d+(?:\.\d+)?)$/, function(s,n){
+      var p = { x:['left','right'], y:['top','bottom'], start:['inline-start'], end:['inline-end'] }[s] || (s ? [s] : ['']);
+      return p.map(function(k){ return 'border-'+(k ? k+'-' : '')+'width:'+n+'px;border-'+(k ? k+'-' : '')+'style:solid'; }).join(';');
+    }],
+    // Arbitrary properties: [scrollbar-width:none], [--anchor-gap:4px]
+    [/^\[([a-z-]+|--[\w-]+):([^;{}]+)\]$/, function(p,v){ return p+':'+arbValue(v); }],
+    // Arbitrary values: width-[calc(100%-32px)], color-[#2e026d], grid-cols-[1fr_2fr]
+    [/^([a-z-]+?)-\[(.+)\]$/, function(f,raw){
+      var v = arbValue(raw);
+      if (v === null) return null;
+      if (own(ARB, f)) return ARB[f].split(',').map(function(p){ return p+':'+v; }).join(';');
+      if (f === 'background') return (/^(url|linear-gradient|radial-gradient|conic-gradient)\(/.test(v) ? 'background-image:' : 'background-color:')+v;
+      if (f === 'translate-x' || f === 'translate-y') return '--santy-'+f+':'+v+';translate:var(--santy-translate-x,0) var(--santy-translate-y,0)';
+      if (f === 'grid-cols' || f === 'grid-rows') return 'grid-template-'+(f==='grid-cols'?'columns':'rows')+':'+v;
+      return null;
+    }],
   ];
 
-  // ─── State variant map ────────────────────────────────────────────────────
-  var STATES = {
-    'on-hover':        function(sel,props){ return '.'+sel+':hover{'+props+'}'; },
-    'on-focus':        function(sel,props){ return '.'+sel+':focus{'+props+'}'; },
-    'on-active':       function(sel,props){ return '.'+sel+':active{'+props+'}'; },
-    'on-disabled':     function(sel,props){ return '.'+sel+':disabled{'+props+'}'; },
-    'on-checked':      function(sel,props){ return '.'+sel+':checked{'+props+'}'; },
-    'on-first':        function(sel,props){ return '.'+sel+':first-child{'+props+'}'; },
-    'on-last':         function(sel,props){ return '.'+sel+':last-child{'+props+'}'; },
-    'on-odd':          function(sel,props){ return '.'+sel+':nth-child(odd){'+props+'}'; },
-    'on-even':         function(sel,props){ return '.'+sel+':nth-child(even){'+props+'}'; },
-    'on-placeholder':  function(sel,props){ return '.'+sel+'::placeholder{'+props+'}'; },
-    'on-focus-within': function(sel,props){ return '.'+sel+':focus-within{'+props+'}'; },
-    'on-focus-visible':function(sel,props){ return '.'+sel+':focus-visible{'+props+'}'; },
-    'group-hover':     function(sel,props){ return '.group:hover .'+sel+'{'+props+'}'; },
+  // ─── Variants ─────────────────────────────────────────────────────────────
+  // Each variant changes the selector, wraps the rule in a media query, or
+  // both, so they chain: dark:on-hover:background-gray-700,
+  // md:before:width-1-of-2, group-hover:important:color-white.
+  //   pseudo   appended to the element (states, [aria-…])
+  //   element  a pseudo-element, always last (::before, ::placeholder)
+  //   ancestor "X " in front (group-*, rtl:)
+  //   sibling  "X ~ " in front (peer-*)
+  //   media    wraps the rule in @media
+  var VARIANTS = {};
+  var PSEUDO = {
+    'hover':':hover', 'focus':':focus', 'active':':active', 'disabled':':disabled',
+    'enabled':':enabled', 'checked':':checked', 'indeterminate':':indeterminate',
+    'first':':first-child', 'last':':last-child', 'only':':only-child',
+    'odd':':nth-child(odd)', 'even':':nth-child(even)',
+    'first-of-type':':first-of-type', 'last-of-type':':last-of-type',
+    'focus-within':':focus-within', 'focus-visible':':focus-visible', 'visited':':visited',
+    'target':':target', 'invalid':':invalid', 'valid':':valid', 'required':':required',
+    'optional':':optional', 'empty':':empty', 'open':'[open]',
+    'placeholder-shown':':placeholder-shown', 'read-only':':read-only',
+    'read-write':':read-write', 'autofill':':autofill'
   };
+  for (var ps in PSEUDO) {
+    VARIANTS['on-' + ps]    = ['pseudo',   PSEUDO[ps]];
+    VARIANTS['group-' + ps] = ['ancestor', '.group' + PSEUDO[ps]];
+    VARIANTS['peer-' + ps]  = ['sibling',  '.peer' + PSEUDO[ps]];
+  }
+  var ARIA = { expanded:'true', selected:'true', checked:'true', pressed:'true', disabled:'true',
+               current:'page', hidden:'true', busy:'true', invalid:'true' };
+  for (var ar in ARIA) {
+    VARIANTS['aria-' + ar]       = ['pseudo',   '[aria-' + ar + '="' + ARIA[ar] + '"]'];
+    VARIANTS['group-aria-' + ar] = ['ancestor', '.group[aria-' + ar + '="' + ARIA[ar] + '"]'];
+  }
+  VARIANTS['on-placeholder'] = ['element', '::placeholder'];
+  VARIANTS['on-selection']   = ['element', '::selection'];
+  VARIANTS['on-marker']      = ['element', '::marker'];
+  VARIANTS['on-file']        = ['element', '::file-selector-button'];
+  VARIANTS['before']         = ['element', '::before'];
+  VARIANTS['on-backdrop']     = ['element', '::backdrop'];
+  VARIANTS['on-first-letter'] = ['element', '::first-letter'];
+  VARIANTS['on-first-line']   = ['element', '::first-line'];
+  VARIANTS['after']          = ['element', '::after'];
+  VARIANTS['rtl']            = ['ancestor', '[dir="rtl"]'];
+  VARIANTS['ltr']            = ['ancestor', '[dir="ltr"]'];
+  VARIANTS['print']          = ['media', 'print'];
+  VARIANTS['motion-safe']    = ['media', '(prefers-reduced-motion:no-preference)'];
+  VARIANTS['motion-reduce']  = ['media', '(prefers-reduced-motion:reduce)'];
+  VARIANTS['dark']           = ['dark'];
+  VARIANTS['important']      = ['important'];
+  var MAX = { 'max-sm':639, 'max-md':767, 'max-lg':1023, 'max-xl':1279, 'max-xxl':1535 };
+  for (var mx in MAX) VARIANTS[mx] = ['media', '(max-width:' + MAX[mx] + 'px)'];
 
-  // ─── Responsive variant map ───────────────────────────────────────────────
+  // Kept for code that read these maps before v2.12.
+  var STATES = {};
   var RESPONSIVE = {
     'on-mobile':  '@media (max-width:639px)',
     'on-tablet':  '@media (min-width:640px) and (max-width:1023px)',
@@ -798,10 +1024,11 @@ var SantyNaming = (function () {
     'xl':         '@media (min-width:1280px)',
     'xxl':        '@media (min-width:1536px)',
   };
+  for (var rp in RESPONSIVE) VARIANTS[rp] = ['media', RESPONSIVE[rp].replace(/^@media /, '')];
 
   // ─── Escape CSS selector ──────────────────────────────────────────────────
   function esc(cls) {
-    return cls.replace(/[:\[\]\/%.]/g, function(c){ return '\\'+c; });
+    return cls.replace(/[^\w-]/g, function(c){ return '\\'+c; });
   }
 
   // ─── Generate CSS props for a base class ─────────────────────────────────
@@ -819,7 +1046,7 @@ var SantyNaming = (function () {
   }
 
   function legacyProps(cls) {
-    if (STATIC[cls]) return STATIC[cls];
+    if (own(STATIC, cls)) return STATIC[cls];
     for (var i = 0; i < RULES.length; i++) {
       var m = cls.match(RULES[i][0]);
       if (m) {
@@ -830,44 +1057,106 @@ var SantyNaming = (function () {
     return null;
   }
 
+  /** Split "md:on-hover:padding-24" into variants and base, ignoring ":" inside [...]. */
+  function splitVariants(cls) {
+    var parts = [], depth = 0, start = 0;
+    for (var i = 0; i < cls.length; i++) {
+      var c = cls.charAt(i);
+      if (c === '[') depth++;
+      else if (c === ']') depth--;
+      else if (c === ':' && depth === 0) { parts.push(cls.slice(start, i)); start = i + 1; }
+    }
+    parts.push(cls.slice(start));
+    return parts;
+  }
+
+  // data-[state=open]:, group-data-[open]:, peer-data-[x]:, aria-[sort=asc]:,
+  // and a selector of your own: [&>li]:, [&::-webkit-scrollbar]: (_ is a space).
+  function arbitraryVariant(v) {
+    var m = v.match(/^(group-|peer-)?(data|aria)-\[([\w-]+)(?:=([\w-]+))?\]$/);
+    if (m) {
+      var attr = '[' + m[2] + '-' + m[3] + (m[4] ? '="' + m[4] + '"' : '') + ']';
+      if (m[1] === 'group-') return ['ancestor', '.group' + attr];
+      if (m[1] === 'peer-') return ['sibling', '.peer' + attr];
+      return ['pseudo', attr];
+    }
+    // group-[.is-open]:, peer-[:not(:placeholder-shown)]:, has-[:checked]:
+    m = v.match(/^(group|peer)-\[([^\]{};]+)\]$/);
+    if (m) {
+      var sel = m[2].replace(/_/g, ' ');
+      var target = sel.indexOf('&') >= 0 ? sel.replace(/&/g, '.' + m[1]) : '.' + m[1] + sel;
+      return m[1] === 'group' ? ['ancestor', target] : ['sibling', target];
+    }
+    m = v.match(/^has-\[([^\]{};]+)\]$/);
+    if (m) return ['pseudo', ':has(' + m[1].replace(/_/g, ' ') + ')'];
+    m = v.match(/^\[(.*&.*)\]$/);
+    if (m && !/[{};]/.test(m[1])) return ['nest', m[1].replace(/_/g, ' ')];
+    if (v === 'children') return ['nest', '&>*'];
+    return null;
+  }
+
+  // Utilities that style an element's children: space-x-16, divide-y,
+  // divide-color-gray-200. Same selector shape as Tailwind v4.
+  var KIDS = ':where(&>:not(:last-child))';
+  function childRule(base) {
+    var m = base.match(/^space-(x|y)-(minus-)?(\d+(?:\.\d+)?)$/);
+    if (m) return [KIDS, 'margin-' + (m[1] === 'x' ? 'inline' : 'block') + '-end:' + (m[2] ? '-' : '') + m[3] + 'px'];
+    m = base.match(/^divide-(x|y)(?:-(\d+))?$/);
+    if (m) {
+      var side = m[1] === 'x' ? 'inline' : 'block', w = (m[2] || '1') + 'px';
+      return [KIDS, 'border-' + side + '-start-width:0;border-' + side + '-end-width:' + w + ';border-' + side + '-end-style:solid'];
+    }
+    m = base.match(/^divide-color-(.+)$/);
+    if (m) { var c = colorValue(m[1]); return c ? [KIDS, 'border-color:' + c] : null; }
+    return null;
+  }
+
   // ─── Generate a full CSS rule string for a class name ────────────────────
-  function generateRule(cls) {
-    // Dark mode
-    if (cls.startsWith('dark:')) {
-      var inner = cls.slice(5);
-      var props = baseProps(inner);
-      if (!props) return null;
-      // Same rule as the built CSS: the .dark / [data-theme="dark"] switch, or
-      // the OS setting unless <html> has .light or another explicit data-theme.
-      var sel = '.'+esc(cls);
-      return ':where(.dark,[data-theme="dark"]) '+sel+'{'+props+'}'+
-        '@media (prefers-color-scheme:dark){:where(:root:not(.light,[data-theme]:not([data-theme="dark"],[data-theme="auto"]))) '+sel+'{'+props+'}}';
-    }
-
-    // State variants (on-hover:, on-focus:, group-hover:, etc.)
-    for (var state in STATES) {
-      if (cls.startsWith(state+':')) {
-        var inner = cls.slice(state.length+1);
-        var props = baseProps(inner);
-        if (!props) return null;
-        return STATES[state](esc(cls), props);
-      }
-    }
-
-    // Responsive variants
-    for (var bp in RESPONSIVE) {
-      if (cls.startsWith(bp+':')) {
-        var inner = cls.slice(bp.length+1);
-        var props = baseProps(inner);
-        if (!props) return null;
-        return RESPONSIVE[bp]+'{.'+esc(cls)+'{'+props+'}}';
-      }
-    }
-
-    // Base class
-    var props = baseProps(cls);
+  // opts.lookup(name) supplies the bundle's declarations for a base class (the
+  // generator passes them), so any bundle class can take any variant and looks
+  // the same with one as without.
+  function generateRule(cls, opts) {
+    var parts = splitVariants(cls);
+    var base = parts.pop();
+    // The bundle's own declarations win, so on-hover:shadow-md matches shadow-md.
+    var props = (opts && opts.lookup ? opts.lookup(base) : null) || baseProps(base);
+    var kid = props ? null : childRule(base);
+    if (kid) props = kid[1];
     if (!props) return null;
-    return '.'+esc(cls)+'{'+props+'}';
+
+    var suffix = '', element = '', prefix = '', medias = [], nests = [], dark = false, important = false;
+    for (var i = 0; i < parts.length; i++) {
+      var v = (own(VARIANTS, parts[i]) && VARIANTS[parts[i]]) || arbitraryVariant(parts[i]);
+      if (!v) return null;
+      if (v[0] === 'pseudo') suffix += v[1];
+      else if (v[0] === 'element') { if (element) return null; element = v[1]; }
+      else if (v[0] === 'ancestor') prefix += v[1] + ' ';
+      else if (v[0] === 'sibling') prefix += v[1] + ' ~ ';
+      else if (v[0] === 'media') medias.push(v[1]);
+      else if (v[0] === 'dark') { if (dark) return null; dark = true; }
+      else if (v[0] === 'important') important = true;
+      else if (v[0] === 'nest') nests.push(v[1]);
+    }
+    if (important) {
+      props = props.split(';').filter(function(d){ return d.trim(); })
+        .map(function(d){ return /!important\s*$/.test(d) ? d : d + ' !important'; }).join(';');
+    }
+    if ((element === '::before' || element === '::after') && !/(^|;)\s*content\s*:/.test(props)) {
+      props = "content:'';" + props;
+    }
+
+    var sel = '.' + esc(cls) + suffix;
+    for (var n = 0; n < nests.length; n++) sel = nests[n].replace(/&/g, sel);
+    if (kid) sel = kid[0].replace(/&/g, sel);
+    var core = prefix + sel + element + '{' + props + '}';
+    // Same dark rule as the built CSS: the .dark / [data-theme="dark"] switch,
+    // or the OS setting unless <html> has .light or another explicit data-theme.
+    var out = dark
+      ? ':where(.dark,[data-theme="dark"]) ' + core +
+        '@media (prefers-color-scheme:dark){:where(:root:not(.light,[data-theme]:not([data-theme="dark"],[data-theme="auto"]))) ' + core + '}'
+      : core;
+    for (var m = medias.length - 1; m >= 0; m--) out = '@media ' + medias[m] + '{' + out + '}';
+    return out;
   }
 
   // ─── Keyframes (injected once) ────────────────────────────────────────────
@@ -1022,7 +1311,7 @@ var SantyNaming = (function () {
   // ─── Node: export the engine for the build-time generator ─────────────────
   // lib/generate.js requires this file to generate arbitrary values at build
   // time. Without a document there is nothing to observe, so stop here.
-  var engine = { generateRule: generateRule, baseProps: baseProps, esc: esc };
+  var engine = { generateRule: generateRule, baseProps: baseProps, esc: esc, splitVariants: splitVariants, VARIANTS: VARIANTS };
   if (typeof module !== 'undefined' && module.exports) module.exports = engine;
   if (typeof document === 'undefined') return;
 

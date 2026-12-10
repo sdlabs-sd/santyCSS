@@ -833,10 +833,13 @@ test('Tailwind dynamic patterns convert to real classes or stay unmapped', () =>
     'row-span-3': 'span-row-3', 'text-blue-500': 'color-blue-500', 'bg-gray-100': 'background-gray-100',
     'rounded-t-lg': 'round-top-8', 'flex-col': 'flex-column', 'w-full': 'set-width-full',
     'mx-auto': 'add-margin-x-auto', 'object-cover': 'object-fit-cover',
+    // Not in the prebuilt CSS, but `santycss generate` builds them (v2.12).
+    'max-w-7xl': 'max-width-1280', 'duration-300': 'transition-duration-300',
+    'basis-full': 'flex-basis-full', 'col-start-2': 'col-start-2',
     // No SantyCSS equivalent: must be left as-is, not rewritten to a missing class.
-    'max-w-7xl': 'max-w-7xl', 'col-start-2': 'col-start-2', 'duration-300': 'duration-300',
-    'basis-full': 'basis-full', 'float-left': 'float-left',
+    'snap-mandatory': 'snap-mandatory', 'hs-open:p-4': 'hs-open:p-4',
   };
+  const jit = require(path.join(ROOT, 'santy-jit.js'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-tw-dyn-'));
   const file = path.join(tmp, 'page.html');
   fs.writeFileSync(file, Object.keys(input).map(c => `<i class="${c}"></i>`).join('\n'));
@@ -849,7 +852,7 @@ test('Tailwind dynamic patterns convert to real classes or stay unmapped', () =>
     const want = legacy.split(' ').map(c => naming.toNew(c) || c).join(' ');
     assert(out[i] === want, `${from} → "${out[i]}", expected "${want}"`);
     if (want !== from) {
-      const missing = want.split(' ').filter(c => !known.has(c));
+      const missing = want.split(' ').filter(c => !known.has(c) && !jit.generateRule(c));
       assert(missing.length === 0, `${from} expected output uses missing ${missing.join(', ')}`);
     }
   });
@@ -1352,6 +1355,87 @@ test('cli init starter loads santy-next.css and uses only classes it ships', () 
   const used = [...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(Boolean);
   const unknown = used.filter(c => !next.has(c));
   assert(unknown.length === 0, `unknown classes: ${unknown.join(' ')}`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+// ── v2.12: the migrator on a whole Tailwind project ─────────────────────────
+const jitEngine = require(path.join(ROOT, 'santy-jit.js'));
+
+test('JIT: variants chain (dark + hover, md + before, important, group, peer)', () => {
+  const r = c => jitEngine.generateRule(c);
+  assert(r('dark:on-hover:background-gray-700').includes('.dark\\:on-hover\\:background-gray-700:hover{background-color:#374151}'), r('dark:on-hover:background-gray-700'));
+  assert(r('md:before:width-1-of-2') === "@media (min-width:768px){.md\\:before\\:width-1-of-2::before{content:'';width:50%}}", r('md:before:width-1-of-2'));
+  assert(r('important:display-flex').includes('display:flex !important'), r('important:display-flex'));
+  assert(r('group-hover:color-white').startsWith('.group:hover .group-hover\\:color-white'), r('group-hover:color-white'));
+  assert(r('peer-focus:scale-90').startsWith('.peer:focus ~ .peer-focus\\:scale-90'), r('peer-focus:scale-90'));
+  assert(r('dark:dark:padding-4') === null && r('on-nope:padding-4') === null, 'unknown or repeated variants are refused');
+});
+
+test('JIT: arbitrary values, arbitrary variants, alpha colours and child utilities', () => {
+  const r = c => jitEngine.generateRule(c);
+  assert(r('width-[calc(100%-32px)]').includes('width:calc(100% - 32px)'), r('width-[calc(100%-32px)]'));
+  assert(r('color-[#2e026d]').includes('color:#2e026d'), r('color-[#2e026d]'));
+  assert(r('background-white/10').includes('color-mix(in srgb,#fff 10%,transparent)'), r('background-white/10'));
+  assert(r('[&>li]:padding-4').startsWith('.\\[\\&\\>li\\]\\:padding-4>li{'), r('[&>li]:padding-4'));
+  assert(r('data-[state=open]:display-block').includes('[data-state="open"]{display:block}'), r('data-[state=open]:display-block'));
+  assert(r('space-y-16') === ':where(.space-y-16>:not(:last-child)){margin-block-end:16px}', r('space-y-16'));
+  assert(r('background-neutral-950').includes('#0a0a0a'), 'neutral palette and 950 shades');
+  assert(r('constructor') === null && r('color-toString') === null, 'object prototype names are not classes');
+});
+
+test('generate: any bundle class takes any variant (lookup into the bundle)', () => {
+  const { generate } = require(path.join(ROOT, 'lib', 'generate.js'));
+  const { css, stats } = generate({ content: ['<div class="dark:on-hover:shadow-md md:before:inset-0 on-disabled:pointer-events-none">'], minify: false });
+  ['dark:on-hover:shadow-md', 'md:before:inset-0', 'on-disabled:pointer-events-none'].forEach(c =>
+    assert(stats.generated.includes(c), `${c} not generated: ${stats.generated}`));
+  assert(css.includes('box-shadow: var(--santy-shadow-md)'), 'bundle declarations reused');
+});
+
+test('migrate tailwind: a whole project converts ≥95% and leaves non-classes alone', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const fixture = path.join(ROOT, 'test', 'fixtures', 'tailwind-project');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-twproj-'));
+  fs.cpSync(fixture, tmp, { recursive: true });
+  // Coverage, measured on the untouched files.
+  const files = [];
+  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (!f.endsWith('.json')) files.push(f); } })(tmp);
+  migrateTw.setSource('tailwind'); migrateTw.setTailwindVersion(4);
+  let ok = 0, total = 0;
+  for (const f of files) {
+    const { tokens } = migrateTw.convertContent(fs.readFileSync(f, 'utf8'), { loose: /\.(tsx?|vue)$/.test(f) });
+    total += tokens.length; ok += tokens.filter(t => t.ok).length;
+  }
+  assert(total > 300 && ok / total >= 0.95, `converted ${ok}/${total} (${(100 * ok / total).toFixed(1)}%)`);
+
+  const log = execFileSync('node', [path.join(ROOT, 'migrate.js'), '--from=tailwind', tmp], { encoding: 'utf8' });
+  const readOut = f => fs.readFileSync(path.join(tmp, f), 'utf8');
+  const html = readOut('index.html'), btn = readOut('src/components/Button.tsx'), theme = readOut('src/components/theme.ts');
+  // Variants chain, ! and arbitrary values survive, Tailwind v4 scale detected from package.json.
+  for (const want of ['dark:on-hover:background-neutral-700', 'peer-focus:translate-y-minus-6', 'width-[calc(100%-2rem)]',
+    'md:text-size-48 md:line-height-none', '[&::-webkit-scrollbar-thumb]:background-gray-300', 'aria-[current=page]:color-blue-600',
+    'background-white/80', 'gradient-to-top-right from-blue-600 via-purple-500 to-pink-500']) {
+    assert(html.includes(want), `index.html lacks ${want}`);
+  }
+  assert(btn.includes("'display-inline-flex align-center justify-center gap-8") && btn.includes('[&_svg]:size-16'), 'cva base string');
+  assert(theme.includes("base: 'position-fixed inset-x-0 top-0 z-index-50"), 'theme object strings');
+  assert(theme.includes("el.classList.add('transition-opacity', 'transition-duration-300')"), 'classList calls');
+  // Not classes: left exactly as they were.
+  assert(btn.includes("{ display: 'inline-block', transition: 'opacity 150ms ease-in-out' }"), 'style object changed');
+  assert(btn.includes("// The default button. Don't change the radius here"), 'comment changed');
+  assert(btn.includes("import { cva, type VariantProps } from 'class-variance-authority';"), 'import changed');
+  assert(theme.includes("align: 'center',") && theme.includes("position: 'top-right',") && theme.includes("display: 'inline-block',"), 'non-class strings changed');
+  assert(/Left unchanged/.test(log) === false, `unconverted classes:\n${log}`);
+
+  // The converted project builds: every converted class gets a rule.
+  const { generate } = require(path.join(ROOT, 'lib', 'generate.js'));
+  const { css, stats } = generate({ content: [tmp], minify: false });
+  const converted = [html, btn, theme, readOut('src/components/Card.vue')].join('\n');
+  const missing = ['position-fixed', 'dark:on-hover:background-gray-600', 'peer-[:not(:placeholder-shown)]:translate-y-minus-6',
+    'space-x-8', 'max-height-[90dvh]', '[filter:blur(64px)]'].filter(c => converted.includes(c) && !css.includes('.' + jitEngine.esc(c)));
+  assert(missing.length === 0, `no CSS for ${missing.join(', ')}`);
+  const typos = stats.unknown.filter(c => !['opacity', 'top-left', 'top-right'].includes(c));
+  assert(typos.length === 0, `generate reports unknown classes: ${typos.join(' ')}`);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 

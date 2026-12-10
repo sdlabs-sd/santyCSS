@@ -984,12 +984,14 @@
 .background-clip-text, .bg-clip-text    { background-clip: text; -webkit-background-clip: text; }
 
 /* ── Gradients ── */
-.gradient-to-right  { background-image: linear-gradient(to right, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-left   { background-image: linear-gradient(to left, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-top    { background-image: linear-gradient(to top, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-bottom { background-image: linear-gradient(to bottom, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-top-right    { background-image: linear-gradient(to top right, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-bottom-right { background-image: linear-gradient(to bottom right, var(--grad-from, transparent), var(--grad-to, transparent)); }
+.gradient-to-right  { background-image: linear-gradient(to right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-left   { background-image: linear-gradient(to left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top    { background-image: linear-gradient(to top, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom { background-image: linear-gradient(to bottom, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top-right    { background-image: linear-gradient(to top right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom-right { background-image: linear-gradient(to bottom right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top-left     { background-image: linear-gradient(to top left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom-left  { background-image: linear-gradient(to bottom left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
 
 /* ── Caret Colors (full shade scale) ── */
 .caret-red-50 { caret-color: #fef2f2; }

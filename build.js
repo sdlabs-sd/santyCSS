@@ -645,12 +645,14 @@ add(`\n/* ── Background Position ── */
 .bg-clip-text    { background-clip: text; -webkit-background-clip: text; }
 
 /* ── Gradients ── */
-.gradient-to-right  { background-image: linear-gradient(to right, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-left   { background-image: linear-gradient(to left, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-top    { background-image: linear-gradient(to top, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-bottom { background-image: linear-gradient(to bottom, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-top-right    { background-image: linear-gradient(to top right, var(--grad-from, transparent), var(--grad-to, transparent)); }
-.gradient-to-bottom-right { background-image: linear-gradient(to bottom right, var(--grad-from, transparent), var(--grad-to, transparent)); }
+.gradient-to-right  { background-image: linear-gradient(to right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-left   { background-image: linear-gradient(to left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top    { background-image: linear-gradient(to top, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom { background-image: linear-gradient(to bottom, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top-right    { background-image: linear-gradient(to top right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom-right { background-image: linear-gradient(to bottom right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-top-left     { background-image: linear-gradient(to top left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
+.gradient-to-bottom-left  { background-image: linear-gradient(to bottom left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent))); }
 `);
 
 // ─── POSITION ────────────────────────────────────────────────────────────────
@@ -1257,11 +1259,11 @@ add(`
 .backdrop-brightness-110 { backdrop-filter: brightness(1.1); -webkit-backdrop-filter: brightness(1.1); }
 
 /* ── Ring (Focus Rings) ── */
-.ring-0 { box-shadow: 0 0 0 0px var(--santy-primary); }
-.ring-1 { box-shadow: 0 0 0 1px var(--santy-primary); }
-.ring-2 { box-shadow: 0 0 0 2px var(--santy-primary); }
-.ring-4 { box-shadow: 0 0 0 4px var(--santy-primary); }
-.ring-8 { box-shadow: 0 0 0 8px var(--santy-primary); }
+.ring-0 { box-shadow: 0 0 0 0px var(--santy-ring-color, var(--santy-primary)); }
+.ring-1 { box-shadow: 0 0 0 1px var(--santy-ring-color, var(--santy-primary)); }
+.ring-2 { box-shadow: 0 0 0 2px var(--santy-ring-color, var(--santy-primary)); }
+.ring-4 { box-shadow: 0 0 0 4px var(--santy-ring-color, var(--santy-primary)); }
+.ring-8 { box-shadow: 0 0 0 8px var(--santy-ring-color, var(--santy-primary)); }
 .ring-inset { --ring-inset: inset; }
 .ring-blue   { box-shadow: 0 0 0 3px rgba(59,130,246,.4); }
 .ring-green  { box-shadow: 0 0 0 3px rgba(34,197,94,.4); }

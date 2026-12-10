@@ -3,6 +3,72 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
+## [Unreleased]
+
+### Added
+- **The Tailwind migrator converts a real project, not just class
+  attributes.** Measured on 1,604 files from eight public Tailwind projects
+  and component libraries (create-next-app, create-t3-app, Flowbite, Flowbite
+  React, Preline, Tremor, Material Tailwind), it rewrites **97.7%** of
+  Tailwind class occurrences in place, up from 19.1%. It never rewrote a token
+  that isn't a Tailwind class. 89.7% of converted classes render identically to
+  Tailwind v4 in a browser. Most of the rest are known differences: Tailwind
+  v4's wider oklch palette versus the v3 hex values, and the line height of
+  `text-xs`…`text-lg`, which SantyCSS leaves to the base 1.5. What's new:
+  - **Variants chain**: `dark:hover:bg-neutral-800` →
+    `dark:on-hover:background-neutral-800`, `peer-focus:after:…`, `md:before:…`.
+  - **Important, opacity and arbitrary values**: `!flex` / `flex!` →
+    `important:display-flex`, `bg-white/10` → `background-white/10`,
+    `w-[calc(100%-32px)]` → `width-[calc(100%-32px)]`, `text-[13px]` →
+    `text-size-13`, `[scrollbar-width:none]` kept as is.
+  - **Arbitrary variants**: `[&>li]:`, `[&::-webkit-scrollbar]:`,
+    `data-[state=open]:`, `aria-[current=page]:`, `group-[.open]:`,
+    `peer-[:not(:placeholder-shown)]:`, `has-[:checked]:`, `*:`.
+  - **Most of Tailwind's vocabulary**: the 4px spacing scale with halves
+    (`px-2.5` → `padding-x-10`), fractions and negatives (`-translate-y-1/2`),
+    logical sides (`ms-`, `pe-`, `start-`), `size-`, `inset-x/y-`,
+    `space-x/y-`, `divide-`, `ring-` with any colour, gradients with `via-`,
+    `duration-` / `delay-` / `ease-`, `line-clamp-`, `basis-`, `grow` /
+    `shrink`, `col-start-`, `place-*`, the neutral / emerald / sky / fuchsia
+    palettes and every 950 shade.
+  - **Classes outside class attributes**: in JS, TS, Vue, Svelte and Astro
+    files it converts class lists in any string literal (theme objects,
+    `cva` variant maps, `classList.add(…)`, markup inside template strings),
+    and in CSS files it converts `@apply` lines. A string is only converted
+    when it reads as a class list, so `display: 'inline-block'`,
+    `position: 'top-right'` and prose are left alone. `--strict` turns this
+    off.
+  - **Tailwind v3 or v4**, read from your `package.json` (or `--tw=3|4`), for
+    the names whose meaning changed (`rounded-sm`, bare `ring`).
+  - Converted classes that only the generator can build are listed at the
+    end, with the `santycss generate` command to build them. Every Tailwind
+    conversion is checked against `santy-next.css` and the generator.
+- **The generator puts any variant on any bundle class**, using the bundle's
+  own declarations: `dark:on-hover:shadow-md`, `md:before:inset-0` and
+  `on-disabled:pointer-events-none` are generated with the same values as
+  `shadow-md`, `inset-0` and `pointer-events-none`. Every plain utility of the
+  full bundle can be generated on top of `santy-next.css`.
+- The JIT engine (`santy-jit.js`, also used by the generator) learned the same
+  grammar: chained variants, `important:`, `[…]` arbitrary values and
+  properties, `/alpha` colours, `space-*` / `divide-*` child utilities,
+  `translate-x/y-*`, `transition-duration-*`, `ring-color-*`,
+  `radius-top-left-*` and more.
+
+### Changed
+- `ring-0` … `ring-8` take their colour from `--santy-ring-color` (set by
+  `ring-color-*`), falling back to the primary colour as before.
+- `gradient-to-*` reads `--grad-stops` when a `via-*` class sets it, so
+  three-stop gradients work. Added `gradient-to-top-left` and
+  `gradient-to-bottom-left`.
+
+### Fixed
+- `generate`, the Vite plugin and the PostCSS plugin found classes in
+  multi-word JS strings (`{ base: 'display-flex gap-8' }`) only when they were
+  in a `class=` attribute or template literal, so theme objects lost their
+  styles.
+- Class names such as `constructor` or `toString` in scanned files could
+  crash the migrator or the JIT.
+
 ## [2.11.0] — 2026-12-10
 
 ### Added

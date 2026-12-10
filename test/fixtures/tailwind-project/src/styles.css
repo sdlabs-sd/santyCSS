@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.prose-link {
+  @apply font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800;
+}
