@@ -100,6 +100,8 @@ declare namespace santy {
      * SantyCSS runs alongside Tailwind v4. A string is used as the layer name.
      */
     layer?: boolean | string;
+    /** 'used' (default) drops @keyframes no kept rule names; 'all' keeps every one. */
+    keyframes?: 'used' | 'all';
   }
 
   interface GenerateResult {
@@ -112,6 +114,8 @@ declare namespace santy {
       generated: string[];
       /** Names that look like SantyCSS classes but match nothing: likely typos. */
       unknown: string[];
+      /** Content arguments that matched no file. */
+      unmatched?: string[];
       rulesKept: number | null;
       baseSize: number;
       outputSize: number;
