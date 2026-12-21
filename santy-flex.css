@@ -1,6 +1,6 @@
 /* SantyCSS — flex module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Flex Direction ── */
 .flex-row            { flex-direction: row; }

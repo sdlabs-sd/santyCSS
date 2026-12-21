@@ -1,6 +1,6 @@
 /* SantyCSS — spacing module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Padding ── */
 .padding-0, .add-padding-0        { padding: 0px; }

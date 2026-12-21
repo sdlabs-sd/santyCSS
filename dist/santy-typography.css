@@ -1,6 +1,6 @@
 /* SantyCSS — typography module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Font Size ── */
 .text-size-8, .set-text-8 { font-size: 8px; }

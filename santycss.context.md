@@ -441,4 +441,4 @@ Prebuilt themes (santy-themes.css): <html data-theme="ocean|sunset|forest|midnig
 
 ---
 
-*Generated from SantyCSS v2.7.0 · https://santycss.santy.in · https://github.com/Santy-Labs/santyCSS*
+*Generated from SantyCSS v2.7.0 · https://santycss.com · https://github.com/Santy-Labs/santyCSS*

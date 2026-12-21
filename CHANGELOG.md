@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to SantyCSS are documented here.
-The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
+The full illustrated changelog lives at [santycss.com/changelog.html](https://santycss.com/changelog.html).
 
 ## [2.13.0] — 2026-12-21
 
@@ -396,7 +396,7 @@ pre-2.10 class name still works, with byte-identical CSS.
   side-by-side comparison, sizes, trade-offs and deprecated names, and is now
   under 10,000 characters (it was ~70,000). The old "What's New" sections moved
   to the release notes archive at the end of this file. Browser support moved to
-  the [docs](https://santycss.santy.in/docs.html#browser-support).
+  the [docs](https://santycss.com/docs.html#browser-support).
 - **One count everywhere.** Icons are given as 2,100+, and classes as 5,100+ base
   classes (~22,600 with variants), across the README, site pages, context file
   and VS Code extension.
@@ -1204,7 +1204,7 @@ Four production-ready, full-page HTML templates built entirely with SantyCSS —
 
 All templates use SantyCSS utility classes + Unsplash images. Zero external UI dependencies.
 
-→ **[Browse all 13 templates](https://santycss.santy.in/templates.html)**
+→ **[Browse all 13 templates](https://santycss.com/templates.html)**
 
 ---
 
@@ -1552,7 +1552,7 @@ New category — **Essential UI** — adds 100 carefully selected icons to `sant
 | Files | `archive` `archive-fill` |
 | Arrows | `arrow-90deg-down` `arrow-90deg-left` `arrow-90deg-right` `arrow-90deg-up` `arrow-bar-down` `arrow-bar-left` `arrow-bar-right` `arrow-bar-up` `arrow-clockwise` `arrow-counterclockwise` `arrow-down` `arrow-down-circle` `arrow-down-circle-fill` `arrow-down-left` `arrow-down-left-circle` `arrow-down-left-circle-fill` `arrow-down-left-square` `arrow-down-left-square-fill` `arrow-down-right` `arrow-down-right-circle` `arrow-down-right-circle-fill` `arrow-down-right-square` `arrow-down-right-square-fill` `arrow-down-short` `arrow-down-square` `arrow-down-square-fill` `arrow-down-up` `arrow-left` `arrow-left-circle` `arrow-left-circle-fill` |
 
-> 🎨 **[Icon Browser](https://santycss.santy.in/icons.html)** — filter by "Essential UI" to browse all 100
+> 🎨 **[Icon Browser](https://santycss.com/icons.html)** — filter by "Essential UI" to browse all 100
 
 ---
 
@@ -1702,7 +1702,7 @@ Paste santycss.context.md → AI writes SantyCSS instead of Tailwind, every time
 <span class="animate-dragon-fire animate-fire-flicker">🔥</span>
 ```
 
-> 🎬 **[See all creature animations live →](https://santycss.santy.in/animations.html#creature-animations)**
+> 🎬 **[See all creature animations live →](https://santycss.com/animations.html#creature-animations)**
 
 ---
 
@@ -1768,7 +1768,7 @@ Inspect any Figma layer and get the exact SantyCSS classes in one click.
 
 **Download / Install:**
 
-> 🌐 **[Download from santycss.santy.in/docs.html](https://santycss.santy.in/docs.html#figma-plugin)** — full setup guide and one-click download
+> 🌐 **[Download from santycss.com/docs.html](https://santycss.com/docs.html#figma-plugin)** — full setup guide and one-click download
 
 **Local development install:**
 1. Clone this repo — the plugin lives in `figma-plugin-santycss/`
@@ -1923,7 +1923,7 @@ Social media, developer tools, platforms & payment services.
 <span class="icon icon-coins icon-spin icon-xl" style="color:#f59e0b;"></span>
 ```
 
-> 🎨 **[Icon Browser](https://santycss.santy.in/icons.html)** — search, filter, and copy-click any icon
+> 🎨 **[Icon Browser](https://santycss.com/icons.html)** — search, filter, and copy-click any icon
 
 ---
 

@@ -1,13 +1,13 @@
 # SantyCSS IntelliSense
 
-Autocomplete, hover docs, and CSS preview for [SantyCSS](https://santycss.santy.in) — the plain-English utility CSS framework.
+Autocomplete, hover docs, and CSS preview for [SantyCSS](https://santycss.com) — the plain-English utility CSS framework.
 
 ## Features
 
 ### Autocomplete
 Start typing any SantyCSS class inside `class=""` or `className=""` and get instant completions with CSS previews.
 
-![Autocomplete demo](https://santycss.santy.in/assets/vscode-autocomplete.gif)
+![Autocomplete demo](https://santycss.com/assets/vscode-autocomplete.gif)
 
 Works in: HTML, JSX, TSX, Vue, Svelte, PHP, ERB.
 
@@ -59,4 +59,4 @@ SantyCSS is a utility-first CSS framework with 5,100+ classes and no build step 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.css">
 ```
 
-→ [santycss.santy.in](https://santycss.santy.in)
+→ [santycss.com](https://santycss.com)

@@ -1,4 +1,4 @@
-/*! santy.js — SantyCSS behavior layer v2.13.0 | MIT | https://santycss.santy.in
+/*! santy.js — SantyCSS behavior layer v2.13.0 | MIT | https://santycss.com
  *
  * Zero-dependency interactive behaviour for SantyCSS components.
  * Drives the state classes the CSS already ships (.open / .active / .show),

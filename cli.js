@@ -57,8 +57,8 @@ const STARTER_HTML = `<!DOCTYPE html>
       Edit this file and refresh. Class names read like sentences: padding-24 is 24px of padding.
     </p>
     <div class="display-flex flex-wrap justify-center gap-12">
-      <a class="button button-primary button-lg" href="https://santycss.santy.in/docs.html">Read the docs</a>
-      <a class="button button-outline button-lg" href="https://santycss.santy.in/classes.html">Class reference</a>
+      <a class="button button-primary button-lg" href="https://santycss.com/docs.html">Read the docs</a>
+      <a class="button button-outline button-lg" href="https://santycss.com/classes.html">Class reference</a>
     </div>
   </section>
 
@@ -105,7 +105,7 @@ SantyCSS CLI
   npx santycss --version      Print the installed version
   npx santycss --help         This help
 
-Docs: https://santycss.santy.in
+Docs: https://santycss.com
 `);
 }
 
