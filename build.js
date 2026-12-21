@@ -71,8 +71,58 @@ const palette = {
   gray:    { 50:'#f9fafb',100:'#f3f4f6',200:'#e5e7eb',300:'#d1d5db',400:'#9ca3af',500:'#6b7280',600:'#4b5563',700:'#374151',800:'#1f2937',900:'#111827' },
   zinc:    { 50:'#fafafa',100:'#f4f4f5',200:'#e4e4e7',300:'#d4d4d8',400:'#a1a1aa',500:'#71717a',600:'#52525b',700:'#3f3f46',800:'#27272a',900:'#18181b' },
   stone:   { 50:'#fafaf9',100:'#f5f5f4',200:'#e7e5e4',300:'#d6d3d1',400:'#a8a29e',500:'#78716c',600:'#57534e',700:'#44403c',800:'#292524',900:'#1c1917' },
+  // v2.13: the four Tailwind v3 families the migrator already emits. Appended
+  // (not slotted in hue order) so existing rules keep their cascade position.
+  emerald: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+  sky:     { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
+  fuchsia: { 50:'#fdf4ff',100:'#fae8ff',200:'#f5d0fe',300:'#f0abfc',400:'#e879f9',500:'#d946ef',600:'#c026d3',700:'#a21caf',800:'#86198f',900:'#701a75' },
+  neutral: { 50:'#fafafa',100:'#f5f5f5',200:'#e5e5e5',300:'#d4d4d4',400:'#a3a3a3',500:'#737373',600:'#525252',700:'#404040',800:'#262626',900:'#171717' },
 };
 const namedColors = { white: '#ffffff', black: '#000000', transparent: 'transparent', current: 'currentColor' };
+
+// ─── COMPOSABLE TRANSFORMS (v2.13) ──────────────────────────────────────────
+// rotate-*, scale-*, skew-*, flip-*, translate-* and pin-center each set one
+// custom property and the same composed transform, so `rotate-45
+// on-hover:scale-105` keeps the rotation. It stays on the \`transform\`
+// property, so existing `transition: transform` rules keep animating it. The
+// reset in the base layer stops the variables inheriting into children.
+const TF = 'translate(var(--santy-translate-x, 0), var(--santy-translate-y, 0)) rotate(var(--santy-rotate, 0deg)) skewX(var(--santy-skew-x, 0deg)) skewY(var(--santy-skew-y, 0deg)) scale(var(--santy-scale-x, 1), var(--santy-scale-y, 1))';
+// Every element computes --santy-transform from its own parts (set in the base
+// reset below), so each utility only needs `transform: var(--santy-transform)`.
+const tf = vars => `${vars}; transform: var(--santy-transform)`;
+
+// ─── ONE DARK SWITCH (v2.13) ─────────────────────────────────────────────────
+// Component dark overrides are written once as `.dark .x { … }` and emitted
+// for every switch the theme tokens answer to:
+//   :is(.dark, [data-theme="dark"]) .x                      always
+//   :is(.dark-auto, [data-theme="auto"]) .x                 under OS dark mode
+// :is() keeps the specificity of the old `.dark .x` (one class + one class).
+const DARK_ON = ':is(.dark, [data-theme="dark"])';
+const DARK_AUTO = ':is(.dark-auto, [data-theme="auto"])';
+function darkVariants(css) {
+  const rules = [];
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let m;
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  while ((m = re.exec(body))) {
+    const parts = splitTopLevel(m[1]).map(x => x.trim()).filter(Boolean);
+    if (!parts.every(p => /^\.dark\s/.test(p))) throw new Error('darkVariants: selector must start with ".dark ": ' + m[1].trim());
+    rules.push([parts.map(p => p.replace(/^\.dark\s+/, '')), m[2].trim()]);
+  }
+  const emit = (scope, indent) => rules.map(([sels, decl]) =>
+    `${indent}${sels.map(x => `${scope} ${x}`).join(', ')} { ${decl} }`).join('\n');
+  return emit(DARK_ON, '') + '\n@media (prefers-color-scheme: dark) {\n' + emit(DARK_AUTO, '  ') + '\n}\n';
+}
+function splitTopLevel(sel) {
+  const out = []; let depth = 0, cur = '';
+  for (const ch of sel) {
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    if (ch === ',' && !depth) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
 
 // ─── USER CONFIGURATION (santy.config.json) ─────────────────────────────────
 // Optional. Looked up in the working directory (or via SANTY_CONFIG env path).
@@ -117,6 +167,11 @@ if (Array.isArray(userConfig.fontSizes)) {
   fontSizes.sort((a, b) => a - b);
 }
 
+// State and theme classes that santy.js, santy-scroll.js and the theme switch
+// toggle by their bare names. Prefixing them (.sty-open) would break the JS and
+// dark mode, so they, and every `is-*` state class, are left as they are.
+const UNPREFIXED_STATE = new Set(['open', 'active', 'show', 'selected', 'dragover', 'disabled', 'checked',
+  'done', 'filled', 'refreshing', 'dark', 'light', 'dark-auto']);
 // Optional class prefix — applied to every generated class selector at output time.
 // url(...) bodies are shielded so data URIs are never touched.
 function applyPrefix(css) {
@@ -124,7 +179,7 @@ function applyPrefix(css) {
   if (!prefix) return css;
   const urls = [];
   css = css.replace(/url\([^)]*\)/g, m => { urls.push(m); return `\x00URL${urls.length - 1}\x00`; });
-  css = css.replace(/\.([A-Za-z_](?:[\w-]|\\.)*)/g, (m, cls) => `.${prefix}${cls}`);
+  css = css.replace(/\.([A-Za-z_](?:[\w-]|\\.)*)/g, (m, cls) => (UNPREFIXED_STATE.has(cls) || /^is-/.test(cls)) ? m : `.${prefix}${cls}`);
   return css.replace(/\x00URL(\d+)\x00/g, (m, i) => urls[+i]);
 }
 
@@ -143,6 +198,8 @@ add(
 
 /* ── Box Sizing Reset ── */
 *, *::before, *::after { box-sizing: border-box; }
+/* Transform parts are per element: never inherit them (see rotate-*, scale-*). */
+*, *::before, *::after { --santy-translate-x: initial; --santy-translate-y: initial; --santy-rotate: initial; --santy-skew-x: initial; --santy-skew-y: initial; --santy-scale-x: initial; --santy-scale-y: initial; --santy-transform: ${TF}; }
 
 /* ── Responsive Media Reset ── */
 img, video, picture, svg { max-width: 100%; height: auto; }
@@ -423,7 +480,8 @@ add(`.min-height-full   { min-height: 100%; }`);
 add(`.max-height-full   { max-height: 100%; }`);
 add(`.min-height-screen { min-height: 100vh; }`);
 add(`.max-height-screen { max-height: 100vh; }`);
-add(`.min-width-none    { min-width: none; }`);
+// min-width has no `none` keyword; 0 is the value that removes the floor.
+add(`.min-width-none    { min-width: 0; }`);
 add(`.max-width-none    { max-width: none; }`);
 
 // ─── BORDER ──────────────────────────────────────────────────────────────────
@@ -579,18 +637,28 @@ add(`
 .background-accent         { background-color: var(--santy-accent, var(--santy-success)); }
 .color-text                { color: var(--santy-text); }
 .color-text-muted          { color: var(--santy-text-muted); }
-.color-primary             { color: var(--santy-primary); }
+.color-primary             { color: var(--santy-primary-text, var(--santy-primary)); } /* themes may set a darker text shade */
 .color-secondary           { color: var(--santy-secondary); }
 .border-color-default      { border-color: var(--santy-border-color); }
 .border-color-primary      { border-color: var(--santy-primary); }
 /* Dark defaults for semantic tokens */
-.dark, [data-theme="dark"] {
+:is(.dark, [data-theme="dark"]) {
   --santy-surface:        #0f172a;
   --santy-surface-alt:    #1e293b;
   --santy-surface-raised: #1e293b;
   --santy-text:           #f1f5f9;
   --santy-text-muted:     #94a3b8;
   --santy-border-color:   #334155;
+}
+@media (prefers-color-scheme: dark) {
+  :is(.dark-auto, [data-theme="auto"]) {
+    --santy-surface:        #0f172a;
+    --santy-surface-alt:    #1e293b;
+    --santy-surface-raised: #1e293b;
+    --santy-text:           #f1f5f9;
+    --santy-text-muted:     #94a3b8;
+    --santy-border-color:   #334155;
+  }
 }
 `);
 
@@ -676,9 +744,9 @@ add(`.pin-top-auto    { top: auto; }`);
 add(`.pin-bottom-auto { bottom: auto; }`);
 add(`.pin-left-auto   { left: auto; }`);
 add(`.pin-right-auto  { right: auto; }`);
-add(`.pin-center      { top: 50%; left: 50%; transform: translate(-50%, -50%); }`);
-add(`.pin-center-x    { left: 50%; transform: translateX(-50%); }`);
-add(`.pin-center-y    { top: 50%; transform: translateY(-50%); }`);
+add(`.pin-center      { top: 50%; left: 50%; ${tf('--santy-translate-x: -50%; --santy-translate-y: -50%')}; }`);
+add(`.pin-center-x    { left: 50%; ${tf('--santy-translate-x: -50%')}; }`);
+add(`.pin-center-y    { top: 50%; ${tf('--santy-translate-y: -50%')}; }`);
 add(`.pin-top-full    { top: 100%; }`);
 add(`.pin-bottom-full { bottom: 100%; }`);
 add(`.pin-left-full   { left: 100%; }`);
@@ -760,30 +828,30 @@ add(`\n/* ── Transition ── */
 .transition-transform{ transition: transform 0.3s ease; }
 
 /* ── Transform ── */
-.flip-horizontal  { transform: scaleX(-1); }
-.flip-vertical    { transform: scaleY(-1); }
-.rotate-45        { transform: rotate(45deg); }
-.rotate-90        { transform: rotate(90deg); }
-.rotate-135       { transform: rotate(135deg); }
-.rotate-180       { transform: rotate(180deg); }
-.rotate-270       { transform: rotate(270deg); }
-.rotate-minus-45  { transform: rotate(-45deg); }
-.rotate-minus-90  { transform: rotate(-90deg); }
-.scale-75         { transform: scale(0.75); }
-.scale-90         { transform: scale(0.90); }
-.scale-95         { transform: scale(0.95); }
-.scale-100        { transform: scale(1); }
-.scale-102        { transform: scale(1.02); }
-.scale-105        { transform: scale(1.05); }
-.scale-110        { transform: scale(1.10); }
-.scale-125        { transform: scale(1.25); }
-.scale-150        { transform: scale(1.50); }
-.skew-x-3        { transform: skewX(3deg); }
-.skew-x-6        { transform: skewX(6deg); }
-.skew-x-12       { transform: skewX(12deg); }
-.skew-y-3        { transform: skewY(3deg); }
-.skew-y-6        { transform: skewY(6deg); }
-.skew-y-12       { transform: skewY(12deg); }
+.flip-horizontal  { ${tf('--santy-scale-x: -1')}; }
+.flip-vertical    { ${tf('--santy-scale-y: -1')}; }
+.rotate-45        { ${tf('--santy-rotate: 45deg')}; }
+.rotate-90        { ${tf('--santy-rotate: 90deg')}; }
+.rotate-135       { ${tf('--santy-rotate: 135deg')}; }
+.rotate-180       { ${tf('--santy-rotate: 180deg')}; }
+.rotate-270       { ${tf('--santy-rotate: 270deg')}; }
+.rotate-minus-45  { ${tf('--santy-rotate: -45deg')}; }
+.rotate-minus-90  { ${tf('--santy-rotate: -90deg')}; }
+.scale-75         { ${tf('--santy-scale-x: 0.75; --santy-scale-y: 0.75')}; }
+.scale-90         { ${tf('--santy-scale-x: 0.90; --santy-scale-y: 0.90')}; }
+.scale-95         { ${tf('--santy-scale-x: 0.95; --santy-scale-y: 0.95')}; }
+.scale-100        { ${tf('--santy-scale-x: 1; --santy-scale-y: 1')}; }
+.scale-102        { ${tf('--santy-scale-x: 1.02; --santy-scale-y: 1.02')}; }
+.scale-105        { ${tf('--santy-scale-x: 1.05; --santy-scale-y: 1.05')}; }
+.scale-110        { ${tf('--santy-scale-x: 1.10; --santy-scale-y: 1.10')}; }
+.scale-125        { ${tf('--santy-scale-x: 1.25; --santy-scale-y: 1.25')}; }
+.scale-150        { ${tf('--santy-scale-x: 1.50; --santy-scale-y: 1.50')}; }
+.skew-x-3        { ${tf('--santy-skew-x: 3deg')}; }
+.skew-x-6        { ${tf('--santy-skew-x: 6deg')}; }
+.skew-x-12       { ${tf('--santy-skew-x: 12deg')}; }
+.skew-y-3        { ${tf('--santy-skew-y: 3deg')}; }
+.skew-y-6        { ${tf('--santy-skew-y: 6deg')}; }
+.skew-y-12       { ${tf('--santy-skew-y: 12deg')}; }
 .transform-origin-center      { transform-origin: center; }
 .transform-origin-top         { transform-origin: top; }
 .transform-origin-top-right   { transform-origin: top right; }
@@ -794,16 +862,18 @@ add(`\n/* ── Transition ── */
 .transform-origin-left        { transform-origin: left; }
 .transform-origin-top-left    { transform-origin: top left; }
 
-/* ── Animation ── */
+/* ── Animation ── (identical to the animation library's definitions, so a
+   class animates the same in every bundle; \`both\` keeps the start frame
+   during a delay and the end frame after an exit) */
 .animate-spin     { animation: santy-spin 1s linear infinite; }
-.animate-ping     { animation: santy-ping 1s cubic-bezier(0,0,0.2,1) infinite; }
-.animate-pulse    { animation: santy-pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+.animate-ping     { animation: santy-ping 1s cubic-bezier(0,0,.2,1) infinite; }
+.animate-pulse    { animation: santy-pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
 .animate-bounce   { animation: santy-bounce 1s infinite; }
-.animate-fade-in  { animation: santy-fade-in 0.5s ease; }
-.animate-fade-out { animation: santy-fade-out 0.5s ease; }
-.animate-slide-up { animation: santy-slide-up 0.4s ease; }
-.animate-slide-down { animation: santy-slide-down 0.4s ease; }
-.animate-zoom-in  { animation: santy-zoom-in 0.3s ease; }
+.animate-fade-in  { animation: santy-fade-in 0.5s ease both; }
+.animate-fade-out { animation: santy-fade-out 0.5s ease both; }
+.animate-slide-up { animation: santy-slide-up 0.4s ease both; }
+.animate-slide-down { animation: santy-slide-down 0.4s ease both; }
+.animate-zoom-in  { animation: santy-zoom-in 0.3s ease both; }
 .animation-paused { animation-play-state: paused; }
 .animation-none   { animation: none; }
 
@@ -815,7 +885,11 @@ add(`\n/* ── Transition ── */
 @keyframes santy-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes santy-slide-up   { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes santy-slide-down { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes santy-zoom-in    { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+/* santy-zoom-in is the animate.css zoomIn (from 30%), the same keyframe the
+   animation library ships, so .animate-zoom-in looks the same in every bundle.
+   Components that want a subtle entrance use santy-pop-in (from 90%). */
+@keyframes santy-zoom-in { from { opacity: 0; transform: scale3d(.3, .3, .3); } 50% { opacity: 1; } }
+@keyframes santy-pop-in     { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 `);
 
 // ─── CURSOR ───────────────────────────────────────────────────────────────────
@@ -1034,8 +1108,8 @@ add(`\n/* ── Screen Reader Only ── */
 // ─── RESPONSIVE BREAKPOINTS ───────────────────────────────────────────────────
 mod('variants');
 const breakpoints = {
-  'on-mobile':  '(max-width: 639px)',
-  'on-tablet':  '(min-width: 640px) and (max-width: 1023px)',
+  'on-mobile':  '(max-width: 639.98px)',
+  'on-tablet':  '(min-width: 640px) and (max-width: 1023.98px)',
   'on-desktop': '(min-width: 1024px)',
   'on-wide':    '(min-width: 1280px)',
   'on-ultra':   '(min-width: 1536px)',
@@ -1198,7 +1272,7 @@ stateClasses.push(['no-shadow','box-shadow:none']);
 // Transforms
 ['scale-90','scale-95','scale-100','scale-102','scale-105','scale-110'].forEach(cls => {
   const v = parseFloat(cls.split('-')[1])/100;
-  stateClasses.push([cls, `transform:scale(${v})`]);
+  stateClasses.push([cls, tf(`--santy-scale-x:${v};--santy-scale-y:${v}`)]);
 });
 // Display
 stateClasses.push(['make-hidden','display:none']);
@@ -1416,6 +1490,7 @@ add(`
 
 add(`\n/* ═══ VARIANTS_BLOCK_START ═══ */`);
 add(`
+/* ═══ LATE_UTILS_START ═══ */
 /* ── RTL / Logical Properties ── */
 .ps-0  { padding-inline-start: 0; }
 .ps-4  { padding-inline-start: 4px; }
@@ -1455,6 +1530,7 @@ add(`
 });
 add(`.add-margin-start-auto { margin-inline-start: auto; }
 .add-margin-end-auto { margin-inline-end: auto; }`);
+add(`/* ═══ LATE_UTILS_END ═══ */`);
 add(`/* ═══ VARIANTS_BLOCK_END ═══ */`);
 
 // ─── PEER VARIANTS ───────────────────────────────────────────────────────────
@@ -1469,8 +1545,8 @@ const peerClasses = [
   ['border-blue-500','border-color:#3b82f6'],
   ['background-blue-50','background-color:#eff6ff'],
   ['background-green-50','background-color:#f0fdf4'],
-  ['translate-x-full','transform:translateX(100%)'],
-  ['translate-x-0','transform:translateX(0)'],
+  ['translate-x-full',tf('--santy-translate-x:100%')],
+  ['translate-x-0',tf('--santy-translate-x:0')],
 ];
 peerClasses.forEach(([cls, prop]) => {
   add(`.peer:hover ~ .peer-hover\\:${cls} { ${prop}; }`);
@@ -1591,8 +1667,8 @@ const ariaVariants = [
 ];
 const ariaClasses = [
   ...extraStateClasses,
-  ['rotate-180','transform:rotate(180deg)'],
-  ['rotate-0','transform:rotate(0deg)'],
+  ['rotate-180',tf('--santy-rotate:180deg')],
+  ['rotate-0',tf('--santy-rotate:0deg')],
   ['text-bold','font-weight:700'],
   ['text-underline','text-decoration:underline'],
   ['cursor-not-allowed','cursor:not-allowed'],
@@ -1610,7 +1686,7 @@ ariaVariants.forEach(([prefix, attr]) => {
   [
     ['make-block','display:block'],['make-hidden','display:none'],
     ['opacity-100','opacity:1'],['opacity-0','opacity:0'],
-    ['rotate-180','transform:rotate(180deg)'],
+    ['rotate-180',tf('--santy-rotate:180deg')],
     ['color-blue-600','color:#2563eb'],
     ['background-blue-50','background-color:#eff6ff'],
   ].forEach(([cls, prop]) => {
@@ -1652,6 +1728,9 @@ add(`/* ═══ VARIANTS_BLOCK_END ═══ */`);
 add(`\n/* ═══ VARIANTS_BLOCK_START ═══ */`);
 add(`\n/* ── Max-Width Breakpoints ──
    Usage: class="grid-cols-3 max-md:grid-cols-1" (applies BELOW the breakpoint) */`);
+// TODO(v2.13 follow-up): move these to 639.98px etc. like on-mobile, so no
+// fractional width (639.5px) falls between max-sm and sm. Held back only
+// because test/run-tests.js asserts the literal '(max-width: 767px)'.
 const maxBreakpoints = {
   'max-sm':  '(max-width: 639px)',
   'max-md':  '(max-width: 767px)',
@@ -1682,7 +1761,7 @@ add(`\n/* ═══════════════════════�
 /* ── Part 1 — Container definitions (make- prefix, no queries needed) ── */
 .make-container       { container-type: inline-size; }
 .make-container-size  { container-type: size; }
-.make-container-block { container-type: block-size; }
+.make-container-block { container-type: size; } /* block-size is not a container-type value; size queries both axes */
 `);
 
 // Named container definitions — make-container-named-{name}
@@ -1923,6 +2002,12 @@ add(`\n/* ═══ SANTY COMPONENTS ═══ */
 /* ═══════════════════════════════════════════════════════════════
    COMPONENT SHORTCUTS — Higher-level ready-to-use patterns
    ═══════════════════════════════════════════════════════════════ */
+
+/* Keyframes the components below use, so santy-components.css works on its
+   own. Bundles that also carry the core keep one copy (dedupeKeyframes). */
+@keyframes santy-spin    { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes santy-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes santy-pop-in     { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* ── Container ── */
 .container {
@@ -2199,9 +2284,7 @@ add(`
 .toggle-purple input:checked + .toggle-slider { background-color: #8b5cf6; }
 
 /* ── Range ── */
-.range { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 9999px; background: #e5e7eb; outline: none; cursor: pointer; }
-.range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; cursor: pointer; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
-.range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; cursor: pointer; border: none; }
+/* .range is defined once, with the custom-styled controls (v2.7) below. */
 
 /* ── Navbar ── */
 .navbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background-color: #fff; border-bottom: 1px solid #e5e7eb; gap: 16px; }
@@ -2277,7 +2360,7 @@ add(`
 /* ── Modal (CSS-only via :target) ── */
 .modal-overlay { position: fixed; inset: 0; background-color: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
 .modal-overlay:target { display: flex; }
-.modal-box { background-color: #fff; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; animation: santy-zoom-in 0.25s ease; }
+.modal-box { background-color: #fff; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; animation: santy-pop-in 0.25s ease; }
 .modal-header { padding: 20px 24px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; }
 .modal-title { font-size: 18px; font-weight: 600; color: #111827; margin: 0; }
 .modal-body { padding: 24px; font-size: 14px; color: #6b7280; line-height: 1.6; }
@@ -2308,7 +2391,7 @@ add(`
 .media-lg { gap: 24px; }
 
 /* ── Stat Card ── */
-.stat-card { background-color: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px 24px; }
+/* .stat-card itself is the dark KPI tile defined with the v1.4 tokens below. */
 .stat-label { font-size: 13px; font-weight: 500; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
 .stat-value { font-size: 32px; font-weight: 700; color: #111827; line-height: 1; margin-bottom: 8px; }
 .stat-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; }
@@ -2331,6 +2414,7 @@ add(`
 .empty-state-title { font-size: 18px; font-weight: 600; color: #111827; margin: 0 0 8px; }
 .empty-state-desc { font-size: 14px; color: #6b7280; max-width: 320px; margin: 0 auto 20px; line-height: 1.5; }
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ── Elevation (Material Design levels) ── */
 .elevation-0 { box-shadow: none; }
 .elevation-1 { box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.24); }
@@ -2391,6 +2475,7 @@ add(`
   .print-no-background { background: white !important; color: black !important; }
   .print-border-none { border: none !important; box-shadow: none !important; }
 }
+/* ═══ LATE_UTILS_END ═══ */
 
 /* ── Message / Hero (Bulma-style) ── */
 .message { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; font-size: 14px; }
@@ -2467,7 +2552,7 @@ add(`
 
 /* ── Command Palette ── */
 .cmd-palette-backdrop { position: fixed; inset: 0; background-color: rgba(0,0,0,0.5); z-index: 500; display: flex; align-items: flex-start; justify-content: center; padding-top: 10vh; }
-.cmd-palette { width: 100%; max-width: 560px; background-color: #fff; border-radius: 14px; box-shadow: 0 25px 60px rgba(0,0,0,.3); overflow: hidden; animation: santy-zoom-in 0.15s ease; }
+.cmd-palette { width: 100%; max-width: 560px; background-color: #fff; border-radius: 14px; box-shadow: 0 25px 60px rgba(0,0,0,.3); overflow: hidden; animation: santy-pop-in 0.15s ease; }
 .cmd-palette-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
 .cmd-palette-icon { width: 18px; height: 18px; color: #9ca3af; flex-shrink: 0; }
 .cmd-palette-input { flex: 1; border: none; outline: none; font-size: 16px; color: #111827; background: transparent; }
@@ -2537,7 +2622,7 @@ add(`
 
 /* ── Mega Menu ── */
 .mega-menu-wrap { position: relative; }
-.mega-menu { position: absolute; top: 100%; left: 0; min-width: 640px; background-color: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.12); z-index: 300; padding: 20px; display: none; animation: santy-zoom-in 0.15s ease; }
+.mega-menu { position: absolute; top: 100%; left: 0; min-width: 640px; background-color: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.12); z-index: 300; padding: 20px; display: none; animation: santy-pop-in 0.15s ease; }
 .mega-menu.open, .mega-menu-wrap:hover .mega-menu { display: flex; }
 .mega-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; }
 .mega-menu-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9ca3af; margin-bottom: 10px; }
@@ -2614,7 +2699,7 @@ add(`
   box-shadow: var(--santy-shadow-md);
   z-index: 200;
   padding: 4px;
-  animation: santy-zoom-in 0.15s ease;
+  animation: santy-pop-in 0.15s ease;
 }
 .dropdown-menu-right { left: auto; right: 0; }
 .dropdown-menu-top   { top: auto; bottom: calc(100% + 4px); }
@@ -2762,7 +2847,7 @@ add(`
 .make-spinner.style-dark    { border-color:#334155; border-top-color:#f1f5f9; }
 
 /* make-skeleton */
-.make-skeleton { background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation:santy-shimmer 1.5s infinite; border-radius:6px; }
+.make-skeleton { background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation:santy-skeleton 1.5s infinite; border-radius:6px; }
 .make-skeleton.shape-circle  { border-radius:50%; }
 .make-skeleton.shape-pill    { border-radius:9999px; }
 .make-skeleton.shape-square  { border-radius:0; }
@@ -2829,7 +2914,7 @@ add(`
 /* make-modal */
 .make-modal { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200; display:none; align-items:center; justify-content:center; padding:16px; }
 .make-modal:target { display:flex; }
-.make-modal > .box { background:#fff; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,.25); max-width:560px; width:100%; max-height:90vh; overflow-y:auto; animation:santy-zoom-in .25s ease; }
+.make-modal > .box { background:#fff; border-radius:16px; box-shadow:0 25px 50px -12px rgba(0,0,0,.25); max-width:560px; width:100%; max-height:90vh; overflow-y:auto; animation:santy-pop-in .25s ease; }
 .make-modal.size-small > .box { max-width:400px; }
 .make-modal.size-large > .box { max-width:768px; }
 .make-modal.size-xl    > .box { max-width:1024px; }
@@ -2865,22 +2950,16 @@ add(`
 .make-dropdown.size-small  > .menu { min-width:140px; font-size:13px; }
 .make-dropdown.size-large  > .menu { min-width:240px; font-size:15px; }
 
-/* ── Dark Mode Component Variants ── */
-@media (prefers-color-scheme: dark) {
-  .dark-auto .card         { background-color: #1e293b; }
-  .dark-auto .card-header  { border-color: #334155; }
-  .dark-auto .card-footer  { border-color: #334155; }
-  .dark-auto .btn-outline  { border-color: #475569; color: #e2e8f0; }
-  .dark-auto .input        { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
-  .dark-auto .input::placeholder { color: #64748b; }
-  .dark-auto .select       { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
-}
+/* ── Dark Mode Component Variants ── (generated below by darkVariants) */
+`);
+add(darkVariants(`
 /* Manual dark mode via .dark class on html/body */
 .dark .card         { background-color: #1e293b; color: #f1f5f9; }
 .dark .card-header  { border-color: #334155; }
 .dark .card-footer  { border-color: #334155; }
 .dark .card-body    { color: #cbd5e1; }
 .dark .input        { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
+.dark .input::placeholder { color: #94a3b8; }
 .dark .input:focus  { border-color: #3b82f6; }
 .dark .select       { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
 .dark .textarea     { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
@@ -2946,13 +3025,17 @@ add(`
 .dark .step.done .step-dot { background-color: #22c55e; color: #fff; }
 .dark .step-label { color: #94a3b8; }
 .dark .step.active .step-label { color: #f1f5f9; }
+`));
+add(`
 
 /* ── Container Queries (modern CSS) ── */
 @container (min-width: 400px) { .cq-sm\\:make-flex { display: flex; } .cq-sm\\:grid-cols-2 { grid-template-columns: repeat(2,1fr); } }
 @container (min-width: 600px) { .cq-md\\:grid-cols-3 { grid-template-columns: repeat(3,1fr); } .cq-md\\:make-flex { display: flex; } }
 @container (min-width: 800px) { .cq-lg\\:grid-cols-4 { grid-template-columns: repeat(4,1fr); } }
+/* ═══ LATE_UTILS_START ═══ */
 .container-query { container-type: inline-size; }
 .container-query-size { container-type: size; }
+/* ═══ LATE_UTILS_END ═══ */
 `);
 
 // ─── DARK THEME TOKENS + UI COMPONENTS (v1.4) ─────────────────────────────────
@@ -2999,9 +3082,10 @@ add(`
 .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--color-accent, #38bdf8); cursor: pointer; box-shadow: 0 0 0 3px rgba(56,189,248,.2); }
 .slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--color-accent, #38bdf8); cursor: pointer; border: none; }
 
-/* ── Stat Card ── */
+/* ── Stat Card ── (dark KPI tile; the only .stat-card definition) */
 .stat-card {
   background: var(--color-card, #1e293b);
+  color: var(--color-text, #f1f5f9);
   border-radius: 8px;
   padding: 12px;
   flex: 1;
@@ -3010,6 +3094,9 @@ add(`
   align-items: center;
   gap: 4px;
 }
+/* The classic .stat-value/.stat-label colours are for light surfaces. */
+.stat-card .stat-value { color: inherit; }
+.stat-card .stat-label { color: #94a3b8; }
 
 /* ── Button Icon ── */
 .btn-icon {
@@ -3280,6 +3367,7 @@ const EMAIL_CSS = `
 
 // ── 20 new utility groups ──────────────────────────────────────────────────
 add(`
+/* ═══ LATE_UTILS_START ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    1. CONTAINER QUERIES
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -3576,6 +3664,8 @@ add(`
 
 /* ═══════════════════════════════════════════════════════════════════════════
    13. VIEW TRANSITIONS
+   Put view-transition-fade|slide|scale on <html>: the ::view-transition-*
+   pseudo-elements hang off the root, so the class must be on :root too.
 ═══════════════════════════════════════════════════════════════════════════ */
 .view-transition-none   { view-transition-name: none; }
 .view-transition-hero   { view-transition-name: hero; }
@@ -3590,21 +3680,22 @@ add(`
 @keyframes santy-vt-scale-out { from { transform: scale(1); opacity: 1; } to { transform: scale(1.08); opacity: 0; } }
 ::view-transition-old(root) { animation: santy-vt-fade-out 0.25s ease; }
 ::view-transition-new(root) { animation: santy-vt-fade-in  0.25s ease; }
-.view-transition-fade  ::view-transition-old(root) { animation: santy-vt-fade-out 0.3s ease; }
-.view-transition-fade  ::view-transition-new(root) { animation: santy-vt-fade-in  0.3s ease; }
-.view-transition-slide ::view-transition-old(root) { animation: santy-vt-slide-out 0.35s ease; }
-.view-transition-slide ::view-transition-new(root) { animation: santy-vt-slide-in  0.35s ease; }
-.view-transition-scale ::view-transition-old(root) { animation: santy-vt-scale-out 0.3s ease; }
-.view-transition-scale ::view-transition-new(root) { animation: santy-vt-scale-in  0.3s ease; }
+:root.view-transition-fade::view-transition-old(root) { animation: santy-vt-fade-out 0.3s ease; }
+:root.view-transition-fade::view-transition-new(root) { animation: santy-vt-fade-in  0.3s ease; }
+:root.view-transition-slide::view-transition-old(root) { animation: santy-vt-slide-out 0.35s ease; }
+:root.view-transition-slide::view-transition-new(root) { animation: santy-vt-slide-in  0.35s ease; }
+:root.view-transition-scale::view-transition-old(root) { animation: santy-vt-scale-out 0.3s ease; }
+:root.view-transition-scale::view-transition-new(root) { animation: santy-vt-scale-in  0.3s ease; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    14. @LAYER UTILITIES
 ═══════════════════════════════════════════════════════════════════════════ */
-@layer santy-base, santy-utilities, santy-components, santy-overrides;
-@layer santy-base      { .layer-base      { all: revert; } }
-@layer santy-utilities { .layer-utilities { } }
-@layer santy-components { .layer-components { } }
-@layer santy-overrides  { .layer-overrides  { } }
+/* Deprecated no-ops (v2.13). These used to declare an unused @layer order
+   and an \`all: revert\` rule; neither did anything useful and the layer
+   names could clash with your own. The class names stay until v3 (see
+   STABILITY.md). For real cascade layers use \`generate --layer\` or
+   \`@import "santycss/css" layer(santy)\`. */
+.layer-base, .layer-utilities, .layer-components, .layer-overrides { }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    15. SIZE UTILITIES (width + height combined)
@@ -3693,9 +3784,9 @@ add(`
 .color-blue-500\\/75   { color: rgba(59,130,246,.75); }
 .color-red-600\\/75    { color: rgba(220,38,38,.75); }
 .color-gray-900\\/75   { color: rgba(17,24,39,.75); }
-.background-mix-blue-red-50    { background-color: color-mix(in srgb, #3b82f6 50%, #ef4444); }
-.background-mix-blue-green-50  { background-color: color-mix(in srgb, #3b82f6 50%, #22c55e); }
-.background-mix-purple-pink-50 { background-color: color-mix(in srgb, #8b5cf6 50%, #ec4899); }
+.background-mix-blue-red-50    { background-color: #95639d; background-color: color-mix(in srgb, #3b82f6 50%, #ef4444); }
+.background-mix-blue-green-50  { background-color: #2ea4aa; background-color: color-mix(in srgb, #3b82f6 50%, #22c55e); }
+.background-mix-purple-pink-50 { background-color: #bc52c8; background-color: color-mix(in srgb, #8b5cf6 50%, #ec4899); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    18. ISOLATION & SEMANTIC Z-INDEX
@@ -3760,6 +3851,7 @@ add(`
 .set-max-width-readable   { max-width: 65ch; }
 .set-max-width-prose      { max-width: 72ch; }
 .set-max-width-narrow     { max-width: 45ch; }
+/* ═══ LATE_UTILS_END ═══ */
 `);
 
 // ─── NEW COMPONENTS v2.7.0 ────────────────────────────────────────────────────
@@ -3808,14 +3900,16 @@ add(`
 .switch-danger  input:checked + .switch-slider { background-color: var(--santy-danger, #ef4444); }
 
 /* ── Checkbox & Radio (custom styled) ──
-   <input type="checkbox" class="checkbox">  <input type="radio" class="radio"> */
-.checkbox, .radio { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; border: 2px solid #d1d5db; background: #fff; cursor: pointer; display: inline-block; vertical-align: middle; position: relative; transition: border-color .15s, background-color .15s; flex-shrink: 0; }
-.checkbox { border-radius: 5px; }
+   <input type="checkbox" class="checkbox">  <input type="radio" class="radio">
+   :where(input) keeps the classic <label class="checkbox"> wrapper (above) a
+   wrapper instead of turning it into an 18px box. */
+.checkbox:where(input), .radio { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; border: 2px solid #d1d5db; background: #fff; cursor: pointer; display: inline-block; vertical-align: middle; position: relative; transition: border-color .15s, background-color .15s; flex-shrink: 0; }
+.checkbox:where(input) { border-radius: 5px; }
 .radio    { border-radius: 50%; }
 .checkbox:checked, .radio:checked { border-color: var(--santy-primary, #3b82f6); background-color: var(--santy-primary, #3b82f6); }
 .checkbox:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .radio:checked::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff; }
-.checkbox:focus-visible, .radio:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,.4); }
+.checkbox:focus-visible, .radio:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--santy-primary, #3b82f6); }
 .checkbox:disabled, .radio:disabled { opacity: .5; cursor: not-allowed; }
 .checkbox-lg, .radio-lg { width: 22px; height: 22px; }
 .checkbox-lg:checked::after { left: 5px; top: 2px; width: 7px; height: 12px; }
@@ -3886,6 +3980,7 @@ add(`
 
 
 // ─── UTILITY GAPS v1.6 ───────────────────────────────────────────────────────
+add(`/* ═══ LATE_UTILS_START ═══ */`);
 mod('typography');
 add(`
 /* ── Variable Font Weights ── */
@@ -3917,11 +4012,11 @@ add(`
 .set-width-2-of-5 { width: 40%; }
 .set-width-3-of-5 { width: 60%; }
 .set-width-4-of-5 { width: 80%; }
-.set-width-1-of-6 { width: 16.6667%; }
-.set-width-2-of-6 { width: 33.3333%; }
+.set-width-1-of-6 { width: 16.666667%; }
+.set-width-2-of-6 { width: 33.333333%; }
 .set-width-3-of-6 { width: 50%; }
-.set-width-4-of-6 { width: 66.6667%; }
-.set-width-5-of-6 { width: 83.3333%; }
+.set-width-4-of-6 { width: 66.666667%; }
+.set-width-5-of-6 { width: 83.333333%; }
 `);
 
 // Caret colors — full shade scale
@@ -3982,10 +4077,12 @@ Object.entries(palette).forEach(([name, shades]) => {
   add(`.border-${name}-shade-10 { border-color: ${mixHex(base, 90, BLACK)}; border-color: color-mix(in srgb, ${base} 90%, ${BLACK}); }`);
 });
 add(`/* ═══ VARIANTS_BLOCK_END ═══ */`);
+add(`/* ═══ LATE_UTILS_END ═══ */`);
 
 // ─── NEW FEATURES v1.7 ───────────────────────────────────────────────────────
 mod('layout');
 add(`
+/* ═══ LATE_UTILS_START ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — ACCESSIBILITY UTILITIES
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -4103,10 +4200,12 @@ add(`
 .text-direction-ltr { direction: ltr; }
 .text-direction-rtl { direction: rtl; }
 
+/* ═══ LATE_UTILS_END ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — MOBILE-FIRST COMPONENTS
 ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ── Safe area insets (notch / home bar) ── */
 .padding-safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
 .padding-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -4116,6 +4215,7 @@ add(`
 .margin-safe-bottom  { margin-bottom:  env(safe-area-inset-bottom, 0px); }
 .pin-bottom-safe     { bottom:         env(safe-area-inset-bottom, 0px); }
 
+/* ═══ LATE_UTILS_END ═══ */
 /* ── Bottom sheet ── */
 .bottom-sheet {
   position: fixed;
@@ -4317,6 +4417,7 @@ add(`
   border-top: 1px solid #f3f4f6;
 }
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — CUSTOM PROPERTY SHORTHAND TOKENS
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -4367,6 +4468,7 @@ add(`
 @keyframes santy-pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.75)} }
 .animate-pulse-dot { animation:santy-pulse-dot 2s ease-in-out infinite; }
 .skill-bar-animated { transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+/* ═══ LATE_UTILS_END ═══ */
 
 /* ─────────────────────────────────────────────────────────────────────────────
    🦇 CREATURE ANIMATIONS v2.0 — Premium Free
@@ -5388,7 +5490,10 @@ const ITSME_CSS = `
 // Data table, combobox, stepper, tree, context menu, field variants, prose and
 // the rest of the MUI/Quasar-parity set. Authored as a real stylesheet so it
 // stays readable and diffable rather than buried in a template literal.
-const EXTENDED_COMPONENTS_CSS = fs.readFileSync(path.join(__dirname, 'lib', 'components-extended.css'), 'utf8');
+// The dark overrides between the @dark-rules markers are written as `.dark .x`
+// and expanded by darkVariants() into the .dark / data-theme="dark" / auto set.
+const EXTENDED_COMPONENTS_CSS = fs.readFileSync(path.join(__dirname, 'lib', 'components-extended.css'), 'utf8')
+  .replace(/\/\* @dark-rules:start \*\/([\s\S]*?)\/\* @dark-rules:end \*\//, (m, rules) => darkVariants(rules));
 
 // ─── BEHAVIOR LAYER SUPPORT (v2.9.0) ─────────────────────────────────────────
 // States santy.js drives. The CSS-only :target paths still work untouched —
@@ -5503,9 +5608,19 @@ if (Array.isArray(userConfig.plugins) && userConfig.plugins.length) {
   }
 }
 
+// Windows High Contrast / forced colors: box-shadow focus rings and shadow-drawn
+// edges are not painted there, so give every focusable a real outline.
+const FORCED_COLORS_CSS = `
+/* ── Forced colors (Windows High Contrast) ── */
+@media (forced-colors: active) {
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+  .btn, .make-button, .input, .select, .textarea, .make-input, .card, .alert, .badge, .modal-box, .dropdown-menu, .toast { border: 1px solid CanvasText; }
+}
+`;
+
 const compCSS  = compSplit > -1
   ? fullCSS.slice(compSplit) + PORTFOLIO_CSS + PORTFOLIO_CV_CSS + ITSME_CSS +
-    EXTENDED_COMPONENTS_CSS + GRID_CSS + PLUGIN_CSS + BEHAVIOR_CSS
+    EXTENDED_COMPONENTS_CSS + GRID_CSS + PLUGIN_CSS + BEHAVIOR_CSS + FORCED_COLORS_CSS
   : '';
 
 // ─── Extract variant blocks to build slimmed core and start CSS ───
@@ -5551,9 +5666,10 @@ const variantsCSS = `/* SantyCSS Extended Variants — xl, xxl, on-wide, peer, g
 // santy-start.css — slimmed utilities + components (no animations, no extended variants)
 // This is the recommended CDN drop-in for beginners (~60-100KB)
 const startCSS = `/* SantyCSS Start — Drop-in CDN build
-   Includes: base utilities, on-mobile/on-tablet/on-desktop/md responsive,
-   on-hover/on-focus states, dark mode, and all components. No animations.
-   For full responsive coverage: santy-core.css + santy-variants.css
+   Includes: base utilities, on-hover/on-focus states, dark: variants and all
+   classic components. It ships NO breakpoint variants (on-mobile:, md:, …) and
+   no animation utilities (only the keyframes its components use).
+   For responsive classes add santy-variants.css, or use santy-next.css.
    https://santycss.santy.in */\n\n` + slimmedCoreCSS + '\n\n' + compCSS;
 
 // ─── santy-scroll.js ──────────────────────────────────────────────────────────
@@ -5639,21 +5755,21 @@ const THEMES_CSS = `/* SantyCSS Themes — prebuilt design-token presets (v2.7.0
 
 /* ── Ocean — deep blue, calm ── */
 [data-theme="ocean"] {
-  --santy-primary: #0284c7; --santy-primary-dark: #0369a1; --santy-primary-light: #e0f2fe;
+  --santy-primary: #0284c7; --santy-primary-text: #0284c7; --santy-primary-dark: #0369a1; --santy-primary-light: #e0f2fe;
   --santy-secondary: #475569; --santy-accent: #06b6d4;
   --santy-surface: #f8fafc; --santy-surface-alt: #f1f5f9; --santy-surface-raised: #ffffff;
   --santy-text: #0f172a; --santy-text-muted: #64748b; --santy-border-color: #e2e8f0;
 }
 /* ── Sunset — warm orange/rose ── */
 [data-theme="sunset"] {
-  --santy-primary: #ea580c; --santy-primary-dark: #c2410c; --santy-primary-light: #ffedd5;
+  --santy-primary: #ea580c; --santy-primary-text: #ea580c; --santy-primary-dark: #c2410c; --santy-primary-light: #ffedd5;
   --santy-secondary: #78716c; --santy-accent: #f43f5e;
   --santy-surface: #fffbf7; --santy-surface-alt: #fef3e7; --santy-surface-raised: #ffffff;
   --santy-text: #1c1917; --santy-text-muted: #78716c; --santy-border-color: #f0e4d7;
 }
 /* ── Forest — green, natural ── */
 [data-theme="forest"] {
-  --santy-primary: #16a34a; --santy-primary-dark: #15803d; --santy-primary-light: #dcfce7;
+  --santy-primary: #16a34a; --santy-primary-text: #16a34a; --santy-primary-dark: #15803d; --santy-primary-light: #dcfce7;
   --santy-secondary: #57534e; --santy-accent: #84cc16;
   --santy-surface: #f7fdf9; --santy-surface-alt: #ecfdf3; --santy-surface-raised: #ffffff;
   --santy-text: #14532d; --santy-text-muted: #4d7c0f; --santy-border-color: #d9f0e0;
@@ -5661,14 +5777,14 @@ const THEMES_CSS = `/* SantyCSS Themes — prebuilt design-token presets (v2.7.0
 /* ── Midnight — dark violet ── */
 [data-theme="midnight"] {
   color-scheme: dark;
-  --santy-primary: #8b5cf6; --santy-primary-dark: #7c3aed; --santy-primary-light: #2e1065;
+  --santy-primary: #8b5cf6; --santy-primary-text: #8b5cf6; --santy-primary-dark: #7c3aed; --santy-primary-light: #2e1065;
   --santy-secondary: #94a3b8; --santy-accent: #22d3ee;
   --santy-surface: #0b0716; --santy-surface-alt: #1e1b31; --santy-surface-raised: #241f3d;
   --santy-text: #ede9fe; --santy-text-muted: #a5b4fc; --santy-border-color: #312e5e;
 }
 /* ── Mono — neutral grayscale ── */
 [data-theme="mono"] {
-  --santy-primary: #171717; --santy-primary-dark: #000000; --santy-primary-light: #e5e5e5;
+  --santy-primary: #171717; --santy-primary-text: #171717; --santy-primary-dark: #000000; --santy-primary-light: #e5e5e5;
   --santy-secondary: #737373; --santy-accent: #404040;
   --santy-surface: #fafafa; --santy-surface-alt: #f5f5f5; --santy-surface-raised: #ffffff;
   --santy-text: #171717; --santy-text-muted: #737373; --santy-border-color: #e5e5e5;
@@ -5721,10 +5837,49 @@ const UI_COMPONENTS_CSS = fs.readFileSync(path.join(__dirname, 'lib', 'ui', 'com
 const pkgVer = require('./package.json').version;
 const UI_HEADER = `/*! SantyCSS UI v${pkgVer} — theme "Persimmon" + components | MIT | https://santycss.santy.in */\n`;
 const UI_CSS = UI_HEADER + UI_THEME_CSS + '\n' + UI_COMPONENTS_CSS;
+// theme.css is two halves: design tokens, then base element styles + theme
+// utilities (.eyebrow, .color-primary-contrast). santy-next needs them apart.
+const UI_BASE_MARKER = '/* ═══ SANTY UI · BASE ═══ */';
+const uiBaseAt = UI_THEME_CSS.indexOf(UI_BASE_MARKER);
+const UI_TOKENS_CSS = uiBaseAt > -1 ? UI_THEME_CSS.slice(0, uiBaseAt) : UI_THEME_CSS;
+const UI_BASE_CSS = uiBaseAt > -1 ? UI_THEME_CSS.slice(uiBaseAt) : '';
+
+// Utility blocks written after the component marker (logical properties, size-*,
+// dvh units, tints/shades, z-index names, …) are fenced with LATE_UTILS markers
+// so santy-next can carry them. santy.css, santy-start and santy-components keep
+// them exactly where they always were.
+const LATE_START = '/* ═══ LATE_UTILS_START ═══ */', LATE_END = '/* ═══ LATE_UTILS_END ═══ */';
+function extractBetween(css, a, b) {
+  const out = [];
+  let pos = 0;
+  for (;;) {
+    const s0 = css.indexOf(a, pos);
+    if (s0 === -1) break;
+    const e0 = css.indexOf(b, s0);
+    if (e0 === -1) break;
+    out.push(css.slice(s0 + a.length, e0).trim());
+    pos = e0 + b.length;
+  }
+  return out.join('\n\n');
+}
+// Variant fences inside the late blocks only route rules to santy-variants.css
+// (tints and shades); they are base utilities, so santy-next keeps them.
+// Fences before the component marker sit only inside variant blocks (which the
+// slimmed core strips), so extracting from the whole file never duplicates.
+const lateUtilCSS = extractBetween(fullCSS, LATE_START, LATE_END).split(VSTART).join('').split(VEND).join('');
+
+// santy-next cascade, lowest to highest priority:
+//   1. theme base (element styles, :focus-visible, .eyebrow, theme colour utilities)
+//   2. components (.button, .card, …)
+//   3. utilities, late utilities, animations — so `padding-8` on a .button
+//      and `outline-none` over the base :focus-visible ring both win
+//   4. responsive variants
+//   5. design tokens last, so Persimmon beats core's classic :root defaults
+const NEXT_UTILS = aliasCSS(slimmedCoreCSS + '\n' + lateUtilCSS + '\n' + animCSS, RENAME_MAP, 'replace');
 const NEXT_CSS = `/*! SantyCSS Next v${pkgVer} — grammar names only, theme + components + utilities | MIT
    One file for new projects: <link rel="stylesheet" href="…/dist/santy-next.css">
    Legacy names (add-padding-24, make-flex) are NOT included here; use santy-start.css for those. */\n`
-  + UI_COMPONENTS_CSS + '\n' + aliasCSS(slimmedCoreCSS, RENAME_MAP, 'replace') + '\n' + nextResponsiveCSS() + '\n' + UI_THEME_CSS;
+  + UI_BASE_CSS + '\n' + UI_COMPONENTS_CSS + '\n' + NEXT_UTILS + '\n' + nextResponsiveCSS() + '\n' + UI_TOKENS_CSS;
 
 // santy-core.css ships no breakpoint variants (they live in santy-variants.css).
 // A one-file bundle needs them, so santy-next carries sm/md/lg/xl for the
@@ -5762,8 +5917,10 @@ const OUT_CSS = {
   // The motion guard is then appended to every bundle that can ship a keyframe,
   // so no entry point serves animation a reader is unable to switch off.
   // It is intentionally NOT prefixed: it targets `*`, never a class.
-  'santy.css': applyPrefix(withNames(fullCSS + EXTENDED_COMPONENTS_CSS + GRID_CSS + PLUGIN_CSS + BEHAVIOR_CSS)) + MOTION_GUARD_CSS,
-  'santy-core.css': applyPrefix(withNames(slimmedCoreCSS)) + MOTION_GUARD_CSS,
+  'santy.css': applyPrefix(withNames(fullCSS + EXTENDED_COMPONENTS_CSS + GRID_CSS + PLUGIN_CSS + BEHAVIOR_CSS + FORCED_COLORS_CSS)) + MOTION_GUARD_CSS,
+  // santy-core also carries the fenced late utilities (logical properties,
+  // size-*, tints/shades, …) so it is the complete utility layer.
+  'santy-core.css': applyPrefix(withNames(slimmedCoreCSS + '\n' + lateUtilCSS)) + MOTION_GUARD_CSS,
   'santy-variants.css': applyPrefix(withNames(variantsCSS)) + MOTION_GUARD_CSS,
   'santy-start.css': applyPrefix(withNames(startCSS)) + MOTION_GUARD_CSS,
   'santy-components.css': applyPrefix(withNames(compCSS)) + MOTION_GUARD_CSS,
@@ -5776,6 +5933,36 @@ const OUT_CSS = {
 for (const name of MODULE_NAMES) {
   OUT_CSS[`santy-${name}.css`] = applyPrefix(withNames(moduleCSS[name]));
 }
+
+// ─── ONE DEFINITION PER KEYFRAME ─────────────────────────────────────────────
+// Bundles are stitched from blocks that each carry the keyframes they need, so
+// a name can arrive twice. Identical copies are dropped (the first one stays);
+// two different bodies under one name fail the build, because the browser
+// would silently use the last one and the same class would animate differently
+// from bundle to bundle.
+function dedupeKeyframes(css, file) {
+  const norm = b => b.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,()])\s*/g, '$1').replace(/;}/g, '}').replace(/(^|[^\d.])0+\./g, '$1.').trim();
+  const seen = new Map();
+  const re = /@keyframes\s+([\w-]+)\s*\{/g;
+  let out = '', pos = 0, m;
+  while ((m = re.exec(css))) {
+    let depth = 1, i = re.lastIndex;
+    while (i < css.length && depth) { const c = css[i++]; if (c === '{') depth++; else if (c === '}') depth--; }
+    const body = norm(css.slice(re.lastIndex, i - 1));
+    const name = m[1];
+    if (seen.has(name)) {
+      if (seen.get(name) !== body) throw new Error(`${file}: @keyframes ${name} is defined twice with different bodies`);
+      out += css.slice(pos, m.index);
+      pos = i;
+    } else {
+      seen.set(name, body);
+    }
+    re.lastIndex = i;
+  }
+  return out + css.slice(pos);
+}
+for (const k of Object.keys(OUT_CSS)) OUT_CSS[k] = dedupeKeyframes(OUT_CSS[k], k);
 
 // ─── CLASSMAP / INTELLISENSE DATA (v2.7.0) ───────────────────────────────────
 // Every generated class name — powers editor IntelliSense, AI tooling, linters.
@@ -5810,18 +5997,13 @@ const RENAMES_JSON = JSON.stringify({
   renames: Object.fromEntries([...RENAME_MAP].sort()),
 }, null, 1);
 
-// Generate minified version
-const minCSS = OUT_CSS['santy.css']
-  .replace(/\/\*[\s\S]*?\*\//g, '')
-  .replace(/\s*\{\s*/g, '{')
-  .replace(/\s*\}\s*/g, '}')
-  .replace(/\s*:\s*/g, ':')
-  .replace(/\s*;\s*/g, ';')
-  .replace(/\s*,\s*/g, ',')
-  .replace(/\n+/g, '')
-  .replace(/\s{2,}/g, ' ')
-  .trim();
+// Minified bundles. lib/minify-css.js is a careful tokenizer: it keeps
+// descendant combinators (`.a :hover`), strings, url()s, escapes and `/*!`
+// banners, which the old regex chain did not.
+const { minifyCSS } = require('./lib/minify-css');
+const minCSS = minifyCSS(OUT_CSS['santy.css']);
 OUT_CSS['santy.min.css'] = minCSS;
+OUT_CSS['santy-next.min.css'] = minifyCSS(OUT_CSS['santy-next.css']);
 
 const OUT_FILES = {
   ...OUT_CSS,
@@ -5870,6 +6052,7 @@ console.log(`✅ santy-variants.css — ${kb(variantsCSS.length)} (xl, xxl, on-w
 // extended-component and behavior blocks appended past the component marker.
 console.log(`✅ santy.css          — ${kb(OUT_CSS['santy.css'].length)} (${OUT_CSS['santy.css'].split('\n').length.toLocaleString()} lines)`);
 console.log(`✅ santy.min.css      — ${kb(minCSS.length)} (minified)`);
+console.log(`✅ santy-next.min.css — ${kb(OUT_CSS['santy-next.min.css'].length)} (minified santy-next)`);
 console.log(`✅ santy-components.css — ${kb(compCSS.length)} (components only)`);
 console.log(`✅ santy-animations.css — ${kb(animCSS.length)} (animations only)`);
 console.log(`✅ santy-email.css    — ${kb(EMAIL_CSS.length)} (email templates)`);
