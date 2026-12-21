@@ -319,8 +319,9 @@ function updatePreview() {
   classes.forEach(function(c){ box.classList.add(c); });
   box.textContent = classes.join(' ');
   // Show generated rules
-  var sheet = document.getElementById('santy-jit');
-  var css   = sheet ? sheet.textContent : '';
+  // Since v2.13 the JIT writes rules through the CSSOM, so read them with getCSS().
+  if (window.SantyJIT && SantyJIT.scan) SantyJIT.scan(box);
+  var css   = window.SantyJIT && SantyJIT.getCSS ? SantyJIT.getCSS() : '';
   var shown = [];
   classes.forEach(function(c) {
     var esc = c.replace(/[:\\[\]/.]/g, function(x){ return '\\'+x; });

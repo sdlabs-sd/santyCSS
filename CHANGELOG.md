@@ -3,6 +3,81 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.santy.in/changelog.html](https://santycss.santy.in/changelog.html).
 
+## [2.13.0] — 2026-12-21
+
+The reliability release. Every finding of the v2.12 audit ([AUDIT-2.12.md](AUDIT-2.12.md)) is fixed, and each fix has a test: `npm test` now also runs `test/css.js` (every dist file parses with zero warnings), `test/tooling.js`, `test/jit-merge-prettier.js` and `test/browser-runtime.js` (Playwright). No class was renamed or removed. See [Upgrading to 2.13](README.md#upgrading-to-213) for the five behaviour changes.
+
+### Security
+- **JIT:** arbitrary values are refused when they contain `/*`, `*/`, `\`, `<`, `@`, control characters, unbalanced quotes or brackets, or `url(` / `image-set(` / `expression(` and similar. Arbitrary selector variants (`[&…]:`, `group-[…]:`, `peer-[…]:`) can't contain a top-level comma, so `[&,_body]:make-hidden` can no longer hide the page, and `width-[1px/*]` can no longer switch off every later rule. Each rule is inserted on its own, so one bad rule can't break the rest.
+- **WordPress builder 1.0.1:** every widget setting is validated against its control before render (selects must be one of their options, colours must be colours, numbers are numbers, URLs are sanitised), which closes stored XSS a Contributor could reach through the animated headline, contact form and CTA widgets. JSON inside `<script>` is encoded with `JSON_HEX_TAG`.
+- **CI:** npm releases run only after the full CI workflow passes, are published with provenance, and use actions pinned to commit SHAs with read-only default permissions. Local Claude settings are no longer committed.
+
+### Fixed: build step (generate, purge, Vite, PostCSS)
+- One-word classes (`card`, `button`, `badge`, `dark`) used in `className={…}`, `cn()` / `clsx()` / `cva()` / `tv()` / `twMerge()`, `classList` calls, `:class`, template literals and ternaries are no longer purged.
+- The dark theme is no longer purged when it is switched with `data-theme="dark"` or from JavaScript: each selector in a list is judged on its own, and theme roots are always kept.
+- Generated responsive rules win in the right order. `md:padding-137 lg:padding-99` is 99px at 1200px, not 137px.
+- Rules that start with `:root` are purged like any other rule, and `@keyframes` no kept rule names are dropped (`keyframes: 'all'` keeps them). Purged output uses a minifier that keeps the space in `.a :hover`.
+- PostCSS writes the framework once, where `@santycss;` is, instead of into every CSS file (CSS modules included). `content: ['./src/**/*']` now matches files, an empty match warns, and the default `base` is `'next'`, as documented.
+- `santycss --version` prints the version instead of running the purger and overwriting `santy.min.css`. Unknown flags exit 1.
+- `generate` and `purge` exit 1 when no content files match, instead of writing a stylesheet with no utilities. `npx santycss purge` defaults to the installed `santy-next.css`.
+
+### Fixed: migrators
+- Tailwind v4: `rounded-sm` → `radius-4`, `shadow-sm` → `shadow`, `shadow-xs` → `shadow-sm`, `blur-sm` / `backdrop-blur-sm` one step down to match SantyCSS's values.
+- Real Tailwind files are no longer skipped as "already SantyCSS" because a `<style>` block contains `margin-top`.
+- `@apply` lines get only classes `@apply` can expand; `@apply` falls back to the JIT for plain classes and arbitrary values it lacks, and keeps what it can't inline instead of dropping it.
+- Symbolic links inside the target are skipped, so nothing outside the folder is written. Huge or broken input is processed in linear time.
+
+### Fixed: santy.js, custom elements, React and Vue
+- Focus returns to the opener when a modal, drawer or bottom sheet closes.
+- Nested overlays work: a modal opened from a drawer can be used, and closing it keeps the drawer's background inert.
+- The background is inert even when the overlay isn't a direct child of `<body>` (React's and Vue's `#root`).
+- Removing an open overlay (route change, `{show && <Modal isOpen/>}`, `v-if`) no longer leaves the page scroll-locked, inert and with Tab swallowed.
+- Closing an accordion or dropdown inside `<santy-modal>`, React `<Modal>` or Vue `<SantyModal>` no longer closes the modal.
+- Menus close when one of their items opens a dialog. Dropdowns keep their side on scroll and resize.
+- Esc closes an open combobox. Combobox filtering matches the visible label, no longer replaces it with `data-value`, and shows `&` and `<` correctly.
+- Dragging a text selection out of a modal no longer closes it.
+- `Santy.theme.init()` keeps a `data-theme` or `.dark` the server rendered.
+- Tooltips add to an existing `aria-describedby` instead of replacing it, and disappear when their anchor is removed.
+- Carousels stop when removed, off-screen slides are `inert`, toasts pause on keyboard focus, the speed dial stays open while focused, `Santy.collapse.*` updates `aria-expanded`, and the number stepper fires real `input` / `change` events.
+- `define(prefix)` in santy-elements no longer throws; `<santy-tabs>.value` accepts quotes; `<santy-modal open>` opens on load; `app.use(SantyCSS)` works with the default Vue import; `ripple` works on Vue `<SantyButton>`.
+- `santy-scroll.js` picks up elements added later and shows everything when IntersectionObserver is missing.
+
+### Fixed: JIT, cn() and Prettier
+- JIT rules follow the cascade order, whatever order the page uses them in: `md:padding-8 padding-24` is 8px at 1024px. 4,000 classes take about 40 ms instead of 10 s.
+- `cn()`: `justify-content`, `justify-items` and `justify-self` no longer cancel each other; `z-`, `z-index-` and `layer-` conflict; arbitrary values conflict with their family; an all-sides class replaces earlier side or axis classes.
+- Prettier plugin: template literals are no longer corrupted (`` `make-flex ${cls}` `` stays as it is); `class` is sorted in HTML and Vue on Prettier 3; bound `:class` / `[ngClass]` expressions are left alone.
+
+### Fixed: CSS
+- Modals open in Safari 15.4–16 and Firefox 98–124 (`.modal:is([open], :target, :popover-open)`).
+- The 13 `on-hover:animate-*` rules were invalid and dropped by every browser.
+- `santy-next.css` was missing about 1,300 current utilities (`text-weight-600`, `size-*`, `z-index-modal`, logical properties, `height-dvh`, tints and shades, the animation library). It now ships every current utility.
+- Dark mode: with the OS in dark mode and no theme set, the Persimmon tokens follow it along with `dark:` utilities; `button-danger` / `button-success` are readable under `data-theme="auto"`; the classic bundles use one dark switch.
+- Contrast: the focus ring, input borders, navbar and pricing muted text, `.color-primary` and placeholders now meet WCAG, in light and dark. `forced-colors` styles added.
+- `color-mix()` has solid fallbacks for Safari 15.4–16.1.
+- `min-width-none` and `container-type-block` had invalid values; `view-transition-*` classes matched nothing.
+- `order-first` / `order-last`, `backdrop-blur`, `animate-zoom-in`, `animate-slide-up`, `.checkbox`, `.range`, `.stat-card` mean the same in every bundle. `.make-skeleton` animates, `animate-exit-flip-out` has its keyframe.
+- `on-mobile`, `on-tablet` and `max-*` end at `.98px`, so no fractional width falls between two breakpoints.
+- Prefixed builds no longer prefix the state classes `santy.js` toggles (`open`, `active`, `dark`, …).
+
+### Added
+- `santy-next.min.css` (`santycss/css/next/min`), and a license banner in both minified files.
+- Colour families emerald, sky, fuchsia and neutral (22 in all).
+- `Santy.modal.destroy(el)` (and on drawer, sheet, bottom sheet), `Santy.carousel.destroy(el)`, and a carousel pause button (`data-santy-carousel-toggle`).
+- `--santy-primary-text`, the primary colour for text ([THEME.md](THEME.md)).
+- TypeScript declarations for `santycss/js`, `/behavior`, `/elements`, `/scroll`, `/react` and `/vue`; `window.Santy` is typed.
+- PostCSS `entry` option; `generate({ keyframes })`; `stats.unmatched`.
+- WordPress builder: the contact form sends mail (it used to discard every submission), with a nonce, a signed recipient, a honeypot and a rate limit.
+
+### Changed
+- **Migrators preview by default**; pass `--write` to change files. The legacy-name migrator requires a path.
+- **Transforms compose** through `--santy-transform`, so `rotate-45 on-hover:scale-105` keeps the rotation.
+- **santy-next order:** theme base and components come before utilities, so utilities (`color-*` on `.eyebrow`, `outline-none` on focus) win.
+- **JIT** generated rules live in the CSSOM; use `SantyJIT.getCSS()`.
+- `santy-next.css` is larger (107 KB gzipped, 94 KB minified), because it now carries every utility. Built output is unaffected.
+- The `@layer santy-base, …` scaffold and `.layer-base { all: revert }` are gone from the classic bundles; the `.layer-*` names remain as empty rules.
+- `npm run purge` is removed from the repo scripts: it would have overwritten the committed `santy.min.css`.
+- Removed the unused root `postcss-santycss.js`.
+
 ## [2.12.0] — 2026-12-10
 
 ### Added

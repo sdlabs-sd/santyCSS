@@ -239,13 +239,40 @@
 
   <div class="timeline">
 
-    <!-- v2.7.0 -->
+    <!-- v2.13.0 -->
     <div class="timeline-entry">
       <div class="timeline-dot timeline-dot-latest">★</div>
       <div class="background-white round-corners-16 add-padding-32 add-shadow-sm add-border-1 border-color-gray-100">
         <div class="make-flex align-center gap-12 add-margin-bottom-4">
-          <h2 class="set-text-24 text-bold color-gray-900" style="margin:0;">v2.7.0</h2>
+          <h2 class="set-text-24 text-bold color-gray-900" style="margin:0;">v2.13.0</h2>
           <span class="version-badge version-latest">Latest</span>
+        </div>
+        <p class="set-text-13 color-gray-400 add-margin-bottom-20">Released December 2026 · the reliability release</p>
+        <ul class="change-list add-margin-bottom-20">
+          <li><span class="change-tag tag-fix">Fix</span>About 60 fixes from a full audit, each with a test. No class renamed or removed</li>
+          <li><span class="change-tag tag-fix">Fix</span>Build step: one-word classes in <code class="chip">cn()</code> / <code class="chip">clsx()</code> and the <code class="chip">data-theme="dark"</code> theme are no longer purged; responsive rules win in the right order</li>
+          <li><span class="change-tag tag-fix">Fix</span><code class="chip">santy.js</code>: focus returns to the opener when a modal closes, overlays nest, and removing an open modal no longer freezes the page</li>
+          <li><span class="change-tag tag-fix">Fix</span>Modals open in Safari 15.4–16 and Firefox 98–124; 13 <code class="chip">on-hover:animate-*</code> rules work again</li>
+          <li><span class="change-tag tag-fix">Fix</span>Persimmon focus ring, input borders and muted text meet WCAG contrast; <code class="chip">forced-colors</code> support</li>
+          <li><span class="change-tag tag-fix">Fix</span>Security: the JIT rejects class names that could inject CSS; the WordPress builder validates every widget setting</li>
+          <li><span class="change-tag tag-new">New</span><code class="chip">santy-next.css</code> ships every current utility; new <code class="chip">santy-next.min.css</code>; emerald, sky, fuchsia and neutral colours</li>
+          <li><span class="change-tag tag-new">New</span><code class="chip">Santy.modal.destroy(el)</code>, carousel pause button, TypeScript types for every export</li>
+          <li><span class="change-tag tag-new">New</span>Migrators preview by default (<code class="chip">--write</code> to apply); PostCSS writes the framework once, at <code class="chip">@santycss;</code></li>
+        </ul>
+        <p class="set-text-13 color-gray-500 add-margin-bottom-20" style="line-height:1.6;">Every change, and v2.8 to v2.12, is in the <a href="https://github.com/Santy-Labs/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">full changelog</a>.</p>
+        <div class="make-flex align-center gap-12 flex-wrap">
+          <a href="https://cdn.jsdelivr.net/npm/santycss@2.13.0/dist/santy-next.min.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
+          <a href="https://github.com/Santy-Labs/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="make-button style-outline size-small">Full changelog</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- v2.7.0 -->
+    <div class="timeline-entry">
+      <div class="timeline-dot timeline-dot-stable">★</div>
+      <div class="background-white round-corners-16 add-padding-32 add-shadow-sm add-border-1 border-color-gray-100">
+        <div class="make-flex align-center gap-12 add-margin-bottom-4">
+          <h2 class="set-text-24 text-bold color-gray-900" style="margin:0;">v2.7.0</h2>
         </div>
         <p class="set-text-13 color-gray-400 add-margin-bottom-20">Released July 2026</p>
         <ul class="change-list add-margin-bottom-20">

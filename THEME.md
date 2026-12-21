@@ -61,9 +61,16 @@ Change the brand in two lines:
 ```css
 :root {
   --santy-primary: #2f6f4f;  --santy-primary-dark: #245a40;  --santy-primary-light: #dcefe3;
+  --santy-primary-text: #2f6f4f;   /* primary as text: keep it at 4.5:1 on the page background */
   --santy-font-display: var(--santy-font-sans);   /* all-sans headings */
 }
 ```
+
+`--santy-primary-text` (new in 2.13) is what `.color-primary` and other primary-coloured text use. Persimmon's button orange (`#cc4520`) is 4.43:1 on paper, just under the 4.5:1 text minimum, so text uses `#c4421f` (4.74:1), and `#ff6f45` in dark mode. If your brand colour is light, set a darker `--santy-primary-text`.
+
+**Accessibility.** The focus ring is an opaque 2px ring in the primary colour (at least 3:1 against every surface), plus a transparent outline so Windows High Contrast shows focus too. Input borders (`--santy-border-strong`) are 3:1 or more, placeholder and muted text 4.5:1 or more, in light and dark. Components switch to system colours under `forced-colors: active`.
+
+**Dark mode.** With no `data-theme` or class on `<html>`, the tokens follow the OS (`prefers-color-scheme`). `data-theme="light"`, `data-theme="dark"` and `data-theme="auto"` (or the classes `.light` / `.dark`) override it.
 
 Re-theme one section only (tokens cascade):
 

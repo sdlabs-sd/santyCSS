@@ -2,6 +2,8 @@
 
 **Question:** what is broken, unsafe or untrue in v2.12.0, and what to fix first?
 
+> **Status:** every bug, security and accessibility finding below is fixed in **v2.13.0**, each with a test (see [CHANGELOG.md](CHANGELOG.md#2130--2026-12-21)). Two P2 items were handled differently from the suggested fix: `santy.css` keeps its classic theme (adding Persimmon would restyle existing sites), so the README now describes it accurately; and the `has-*` families stay in `santy-next.css` (the generator drops what a page doesn't use). The WordPress builder's widgets still use pre-v2.10 class names, which keep working until v3. **Still open (structural, not bugs):** the 29 CSS/JS files duplicated between the repo root and `dist/`, and the package size (icons and the classmap could move to separate packages). Both need a layout change that is better done in a major version.
+
 **Method:** I ran `npm test` (273/273 pass) and `test/e2e-package.js` (passes). I installed the `npm pack` tarball into scratch Vite 6 and PostCSS 8 projects and ran every documented CLI command. I drove `santy.js`, the JIT and the web components in Playwright/Chromium, and ran the Prettier plugin under Prettier 2.8 and 3.8. I parsed every `dist/` CSS file with lightningcss and csstree, checked 1,836 numeric class names against their CSS, and computed WCAG contrast for the Persimmon theme. I also read the WordPress builder's PHP. "Verified" means the finding was reproduced by running it. The rest come from reading the code and are marked "read".
 
 The test suite is green, but it tests what ships, not whether it behaves. Most of the findings below are things a user hits in a browser or a build, and none of them is covered by a test.
