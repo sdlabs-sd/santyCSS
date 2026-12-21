@@ -1,6 +1,6 @@
 {
   "name": "santycss",
-  "version": "2.12.0",
+  "version": "2.13.0",
   "description": "Utility-first CSS with plain-English class names. No build step required (optional build for customization).",
   "main": "index.js",
   "types": "index.d.ts",
@@ -108,12 +108,11 @@
   ],
   "scripts": {
     "build": "node build.js && node scripts/sync-site-stats.js",
-    "test": "node build.js && node test/run-tests.js && node scripts/sync-site-stats.js --check",
+    "test": "node build.js && node test/run-tests.js && node test/css.js && node test/tooling.js && node test/jit-merge-prettier.js && node test/browser-runtime.js && node scripts/sync-site-stats.js --check",
     "baseline": "node scripts/class-baseline.js --update",
     "test:e2e": "node test/e2e-package.js",
-    "purge": "node purge.js",
     "dev": "node build.js && echo 'Watching...'",
-    "prepublishOnly": "node build.js && node test/run-tests.js",
+    "prepublishOnly": "node build.js && node test/run-tests.js && node test/css.js && node test/tooling.js && node test/jit-merge-prettier.js && node test/browser-runtime.js",
     "version": "node scripts/sync-cdn-version.js && node scripts/sync-site-stats.js && git add -A -- '*.html'",
     "cdn:check": "node scripts/sync-cdn-version.js --check",
     "site:stats": "node scripts/sync-site-stats.js"

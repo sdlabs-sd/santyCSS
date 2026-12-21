@@ -141,7 +141,7 @@ var SantyNaming = (function () {
   ];
   PREFIX.sort(function (a, b) { return b[0].length - a[0].length; });
 
-  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone';
+  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone|emerald|sky|fuchsia|neutral';
 
   // Value-format rules (rule 3: whole numbers, minus-N, N-of-M, N-by-M).
   var PATTERN = [
@@ -1056,14 +1056,14 @@ var SantyNaming = (function () {
   VARIANTS['motion-reduce']  = ['media', '(prefers-reduced-motion:reduce)'];
   VARIANTS['dark']           = ['dark'];
   VARIANTS['important']      = ['important'];
-  var MAX = { 'max-sm':639, 'max-md':767, 'max-lg':1023, 'max-xl':1279, 'max-xxl':1535 };
+  var MAX = { 'max-sm':639.98, 'max-md':767.98, 'max-lg':1023.98, 'max-xl':1279.98, 'max-xxl':1535.98 };
   for (var mx in MAX) VARIANTS[mx] = ['media', '(max-width:' + MAX[mx] + 'px)'];
 
   // Kept for code that read these maps before v2.12.
   var STATES = {};
   var RESPONSIVE = {
-    'on-mobile':  '@media (max-width:639px)',
-    'on-tablet':  '@media (min-width:640px) and (max-width:1023px)',
+    'on-mobile':  '@media (max-width:639.98px)',
+    'on-tablet':  '@media (min-width:640px) and (max-width:1023.98px)',
     'on-desktop': '@media (min-width:1024px)',
     'on-wide':    '@media (min-width:1280px)',
     'on-ultra':   '@media (min-width:1536px)',
@@ -1190,7 +1190,7 @@ var SantyNaming = (function () {
     for (var i = 0; i < medias.length; i++) {
       var q = medias[i], m, r;
       if ((m = q.match(/min-width:\s*(\d+)px/))) r = 100000 + parseInt(m[1], 10);
-      else if ((m = q.match(/max-width:\s*(\d+)px/))) r = 200000 + (99999 - Math.min(parseInt(m[1], 10), 99999));
+      else if ((m = q.match(/max-width:\s*([\d.]+)px/))) r = 200000 + (99999 - Math.min(Math.round(parseFloat(m[1])), 99999));
       else r = 300000;
       if (r > rank) rank = r;
     }

@@ -1728,15 +1728,13 @@ add(`/* ═══ VARIANTS_BLOCK_END ═══ */`);
 add(`\n/* ═══ VARIANTS_BLOCK_START ═══ */`);
 add(`\n/* ── Max-Width Breakpoints ──
    Usage: class="grid-cols-3 max-md:grid-cols-1" (applies BELOW the breakpoint) */`);
-// TODO(v2.13 follow-up): move these to 639.98px etc. like on-mobile, so no
-// fractional width (639.5px) falls between max-sm and sm. Held back only
-// because test/run-tests.js asserts the literal '(max-width: 767px)'.
+// .98 so no fractional width (639.5px at a zoom level) falls between max-sm and sm.
 const maxBreakpoints = {
-  'max-sm':  '(max-width: 639px)',
-  'max-md':  '(max-width: 767px)',
-  'max-lg':  '(max-width: 1023px)',
-  'max-xl':  '(max-width: 1279px)',
-  'max-xxl': '(max-width: 1535px)',
+  'max-sm':  '(max-width: 639.98px)',
+  'max-md':  '(max-width: 767.98px)',
+  'max-lg':  '(max-width: 1023.98px)',
+  'max-xl':  '(max-width: 1279.98px)',
+  'max-xxl': '(max-width: 1535.98px)',
 };
 Object.entries(maxBreakpoints).forEach(([prefix, mq]) => {
   add(`\n@media ${mq} {`);
@@ -5696,7 +5694,7 @@ const SORT_JS = fs.readFileSync(path.join(__dirname, 'packages', 'sort', 'santy-
 // because the file only ever existed at the repo root.
 const ICONS_CSS = readSource('santy-icons.css');
 
-const SCROLL_JS = `/*! santy-scroll.js — SantyCSS Scroll Observer v2.1
+const SCROLL_JS = `/*! santy-scroll.js — SantyCSS Scroll Observer v2.2
  * Activates when-visible: viewport-entry animations via IntersectionObserver.
  *
  * CDN: <script src="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-scroll.js"></script>
@@ -5704,9 +5702,17 @@ const SCROLL_JS = `/*! santy-scroll.js — SantyCSS Scroll Observer v2.1
  * Modifiers read from element classes:
  *   enter-at-{15|25|50|75}  — threshold (default: 0.15)
  *   enter-repeat            — re-trigger on every viewport entry
+ *
+ * Elements added later (client-side rendering, infinite lists) are picked up
+ * automatically. Without IntersectionObserver every element is shown at once.
  */
 (function () {
   'use strict';
+  if (typeof document === 'undefined') return;
+
+  var SELECTOR = '[class*="when-visible:"]';
+  var observers = {};
+  var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
 
   function getThreshold(el) {
     if (el.classList.contains('enter-at-75')) return 0.75;
@@ -5715,24 +5721,46 @@ const SCROLL_JS = `/*! santy-scroll.js — SantyCSS Scroll Observer v2.1
     return 0.15;
   }
 
-  function makeObserver(threshold, repeat) {
-    return new IntersectionObserver(function (entries) {
+  function observerFor(threshold, repeat) {
+    var key = threshold + (repeat ? 'r' : '');
+    if (observers[key]) return observers[key];
+    var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          if (!repeat) this.unobserve(entry.target);
+          if (!repeat) obs.unobserve(entry.target);
         } else if (repeat) {
           entry.target.classList.remove('is-visible');
         }
-      }.bind(this));
+      });
     }, { threshold: threshold });
+    observers[key] = obs;
+    return obs;
+  }
+
+  function watch(el) {
+    if (seen) { if (seen.has(el)) return; seen.add(el); }
+    else { if (el.__santyScroll) return; el.__santyScroll = true; }
+    if (typeof IntersectionObserver !== 'function') { el.classList.add('is-visible'); return; }
+    observerFor(getThreshold(el), el.classList.contains('enter-repeat')).observe(el);
+  }
+
+  function scan(root) {
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1 && root.matches && root.matches(SELECTOR)) watch(root);
+    if (root.querySelectorAll) root.querySelectorAll(SELECTOR).forEach(watch);
   }
 
   function init() {
-    document.querySelectorAll('[class*="when-visible:"]').forEach(function (el) {
-      var obs = makeObserver(getThreshold(el), el.classList.contains('enter-repeat'));
-      obs.observe(el);
-    });
+    scan(document);
+    if (typeof MutationObserver === 'function' && document.body) {
+      new MutationObserver(function (records) {
+        records.forEach(function (r) {
+          if (r.type === 'attributes') scan(r.target);
+          else r.addedNodes.forEach(scan);
+        });
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -6001,9 +6029,11 @@ const RENAMES_JSON = JSON.stringify({
 // descendant combinators (`.a :hover`), strings, url()s, escapes and `/*!`
 // banners, which the old regex chain did not.
 const { minifyCSS } = require('./lib/minify-css');
-const minCSS = minifyCSS(OUT_CSS['santy.css']);
+const MIN_BANNER = `/*! SantyCSS v${require('./package.json').version} | MIT License | https://github.com/Santy-Labs/santyCSS */\n`;
+const withBanner = css => css.startsWith('/*!') ? css : MIN_BANNER + css;
+const minCSS = withBanner(minifyCSS(OUT_CSS['santy.css']));
 OUT_CSS['santy.min.css'] = minCSS;
-OUT_CSS['santy-next.min.css'] = minifyCSS(OUT_CSS['santy-next.css']);
+OUT_CSS['santy-next.min.css'] = withBanner(minifyCSS(OUT_CSS['santy-next.css']));
 
 const OUT_FILES = {
   ...OUT_CSS,

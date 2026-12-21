@@ -95,7 +95,12 @@ test('purge/generate: only @keyframes that kept or generated rules name survive'
   const out = purge({ css: '.a{animation:x 1s}@keyframes x{to{opacity:0}}@keyframes y{to{opacity:1}}.b{--anim:z}@keyframes z{to{opacity:1}}', content: ['<i class="a b">'] }).css;
   assert(out.includes('@keyframes x') && out.includes('@keyframes z') && !out.includes('@keyframes y'), out);
   const plain = generate({ content: ['<div class="padding-24">'] }).css;
-  assert(!/@keyframes/.test(plain), 'unused keyframes shipped');
+  // Keyframes a kept global rule names (::view-transition-*(root)) stay; ones no
+  // kept rule names (spin, bounce, zoom-in, skeleton, scroll-*) are dropped.
+  const names = [...plain.matchAll(/@keyframes\s+([^\s{]+)/g)].map(m => m[1]);
+  const body = plain.replace(/@keyframes[^{]+\{(?:[^{}]|\{[^{}]*\})*\}/g, '');
+  const orphans = names.filter(n => !body.includes(n));
+  assert(orphans.length === 0 && !names.some(n => /spin|bounce|zoom-in|skeleton|^scroll-/.test(n)), 'unused keyframes shipped: ' + names.join(' '));
   const anim = generate({ content: ['<div class="animate-spin dark:animate-ping">'] }).css;
   assert(/@keyframes santy-spin/.test(anim) && /@keyframes santy-ping/.test(anim), 'keyframes of used or generated classes dropped');
 });

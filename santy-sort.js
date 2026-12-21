@@ -146,7 +146,7 @@ var SantyNaming = (function () {
   ];
   PREFIX.sort(function (a, b) { return b[0].length - a[0].length; });
 
-  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone';
+  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone|emerald|sky|fuchsia|neutral';
 
   // Value-format rules (rule 3: whole numbers, minus-N, N-of-M, N-by-M).
   var PATTERN = [
@@ -273,7 +273,8 @@ var SantyNaming = (function () {
    */
   const GROUPS = [
     /* ── layout / display ── */
-    [/^(make-hidden|make-block|make-inline-block|make-inline-flex|make-inline|make-flex|make-grid|make-contents|make-table)$/, 10],
+    [/^(make-hidden|make-block|make-inline-block|make-inline-flex|make-inline-grid|make-inline|make-flex|make-grid|make-contents|make-table)$/, 10],
+    [/^display-/, 10],
     [/^(container|screen-reader-only|sr-only|not-sr-only)$/, 11],
     [/^(float-|clear-|isolate|isolation-)/, 12],
 
@@ -281,7 +282,7 @@ var SantyNaming = (function () {
     [/^position-/, 20],
     [/^pin-/, 21],
     [/^(inset-|top-|right-|bottom-|left-)/, 22],
-    [/^z-/, 23],
+    [/^(?:z|z-index|layer)-(?:minus-)?(?:\d+|auto)$|^(?:z|z-index)-[a-z]+$|^z-minus-/, 23],
 
     /* ── flex & grid containers ── */
     [/^(flex-row|flex-column|flex-wrap|flex-nowrap)/, 30],
@@ -305,7 +306,7 @@ var SantyNaming = (function () {
 
     /* ── typography ── */
     [/^set-text-/, 70],
-    [/^(set-font-weight-|text-bold|text-semibold|text-medium|text-light|text-thin|text-normal|text-extrabold|text-black)/, 71],
+    [/^(set-font-weight-|text-bold|text-semibold|text-medium|text-light|text-thin|text-normal|text-extra-bold|text-extra-light|text-black-weight)/, 71],
     [/^(font-|text-fluid-)/, 72],
     [/^(text-left|text-center|text-right|text-justify|text-start|text-end)$/, 73],
     [/^(line-height-|letter-space-|text-clamp-|text-truncate|text-nowrap|text-wrap|text-balance|text-pretty)/, 74],
@@ -322,7 +323,7 @@ var SantyNaming = (function () {
     [/^(round-corners-|make-circle|make-pill)/, 93],
 
     /* ── effects ── */
-    [/^add-shadow-/, 100],
+    [/^(add-shadow|no-shadow|shadow)(-|$)/, 100],
     [/^(opacity-|mix-blend-|blur-|brightness-|contrast-|grayscale|saturate-|backdrop-|glass)/, 101],
     [/^(ring-|focus-ring)/, 102],
 
@@ -356,13 +357,22 @@ var SantyNaming = (function () {
 
   const groupCache = Object.create(null);
 
+  function rankOf(name) {
+    var base = SantyNaming.toOld(name) || name;
+    // z-index-10's legacy spelling is layer-10; match the grammar name itself.
+    if (/^z-index-/.test(name)) base = name;
+    for (const [pattern, weight] of GROUPS) {
+      if (pattern.test(base)) return weight;
+    }
+    return null;
+  }
+
   function groupOf(name) {
     if (name in groupCache) return groupCache[name];
-    var base = SantyNaming.toOld(name) || name;
-    let rank = null;
-    for (const [pattern, weight] of GROUPS) {
-      if (pattern.test(base)) { rank = weight; break; }
-    }
+    let rank = rankOf(name);
+    // An arbitrary value sorts with its family: padding-[13px] beside padding-24.
+    const arb = rank === null && /^(?!\[)(.+?)-\[.+\]$/.exec(name);
+    if (arb) rank = rankOf(arb[1] + '-1');
     groupCache[name] = rank;
     return rank;
   }
@@ -403,7 +413,8 @@ var SantyNaming = (function () {
     const classes = input.split(/\s+/).filter(Boolean);
     const decorated = classes.map((cls, i) => {
       // Never reorder around a dynamic expression — it may concatenate.
-      const dynamic = /[${}(]/.test(cls);
+      // Brackets hold arbitrary values (width-[calc(100%-1px)]), not code.
+      const dynamic = /[${}(]/.test(cls.replace(/\[[^\]${}]*\]/g, '[]'));
       const { variants, base } = splitVariants(cls);
       const group = dynamic ? null : groupOf(base);
       return {

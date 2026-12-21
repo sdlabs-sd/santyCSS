@@ -109,12 +109,12 @@ test('classmap is valid JSON with >15k classes', () => {
 });
 
 // ── 8. Minified output is structurally sound ─────────────────────────────────
-test('santy.min.css braces balanced, no comments', () => {
+test('santy.min.css braces balanced, only the license banner kept', () => {
   const min = read('santy.min.css');
   const open = (min.match(/\{/g) || []).length;
   const close = (min.match(/\}/g) || []).length;
   assert(open === close, `braces unbalanced: ${open} open vs ${close} close`);
-  assert(!min.includes('/*'), 'comments not stripped');
+  assert(!min.replace(/\/\*![\s\S]*?\*\//g, '').includes('/*'), 'comments not stripped');
 });
 test('santy.css braces balanced', () => {
   const open = (css.match(/\{/g) || []).length;
@@ -178,7 +178,7 @@ test('rtl: rules keyed off [dir="rtl"]', () => {
 });
 test('max-md: wrapped in max-width media query', () => {
   const i = css.indexOf('.max-md\\:');
-  assert(i > -1 && css.lastIndexOf('@media (max-width: 767px)', i) > -1, 'max-md media query malformed');
+  assert(i > -1 && css.lastIndexOf('@media (max-width: 767.98px)', i) > -1, 'max-md media query malformed');
 });
 
 // ── 12. santy.config.json customization (colors, breakpoints, prefix) ───────

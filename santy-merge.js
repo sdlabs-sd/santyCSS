@@ -12,6 +12,9 @@
  *   cn('add-padding-24', 'add-padding-8')            → 'add-padding-8'
  *   cn('background-blue-500', 'background-red-500')  → 'background-red-500'
  *   cn('add-padding-24', 'add-padding-x-8')          → 'add-padding-24 add-padding-x-8'
+ *   cn('add-padding-x-8', 'add-padding-24')          → 'add-padding-24'
+ *   cn('padding-24', 'padding-[13px]')               → 'padding-[13px]'
+ *   cn('z-10', 'z-index-20')                         → 'z-index-20'
  *   cn('md:add-padding-24', 'add-padding-8')         → 'md:add-padding-24 add-padding-8'
  *
  * Variants are scoped: `md:add-padding-4` never conflicts with `add-padding-8`,
@@ -147,7 +150,7 @@ var SantyNaming = (function () {
   ];
   PREFIX.sort(function (a, b) { return b[0].length - a[0].length; });
 
-  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone';
+  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone|emerald|sky|fuchsia|neutral';
 
   // Value-format rules (rule 3: whole numbers, minus-N, N-of-M, N-by-M).
   var PATTERN = [
@@ -281,9 +284,16 @@ var SantyNaming = (function () {
     [/^add-padding-(top|bottom|left|right|start|end|block|inline)-/, 'p-$1'],
     [/^add-padding-(x|y)-/, 'p-$1'],
     [/^add-padding-\d/, 'p'],
+    [/^ps-/, 'p-start'],
+    [/^pe-/, 'p-end'],
     [/^add-margin-(top|bottom|left|right|start|end|block|inline)-/, 'm-$1'],
     [/^add-margin-(x|y)-/, 'm-$1'],
     [/^add-margin-(\d|auto)/, 'm'],
+    [/^center-margin$/, 'm-x'],
+    [/^ms-/, 'm-start'],
+    [/^me-/, 'm-end'],
+    [/^subtract-margin-(top|bottom|left|right|x|y)-/, 'm-$1'],
+    [/^subtract-margin-\d/, 'm'],
 
     /* ── sizing ── */
     [/^set-min-width-/, 'min-w'],
@@ -297,40 +307,54 @@ var SantyNaming = (function () {
     [/^set-font-weight-/, 'font-weight'],
 
     /* ── color ── */
-    [/^background-/, 'bg'],
+    // background-cover / background-repeat-x … are size/repeat keywords, not
+    // colours; their legacy spelling is bg-* so they never reach this rule.
+    [/^background-\[(?:url|linear-gradient|radial-gradient|conic-gradient)\(/, 'bg-image'],
+    [/^background-(?!size-|position-|repeat|clip-|origin-|blend-|attachment-|image-)/, 'bg'],
     [/^border-color-/, 'border-color'],
+    [/^border-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-(tint|shade)-/, 'border-color'],
     [/^color-/, 'color'],
     [/^caret-/, 'caret'],
 
     /* ── border ── */
-    [/^add-border-(top|bottom|left|right|start|end|block|inline)-/, 'border-$1'],
+    [/^add-border-(top|bottom|left|right|start|end|block|inline|x|y)-/, 'border-$1'],
     [/^add-border-\d/, 'border-w'],
+    [/^round-(top|bottom|left|right)-/, 'radius-$1'],
     [/^round-corners-/, 'radius'],
     [/^(make-circle|make-pill)$/, 'radius'],
 
     /* ── effects ── */
-    [/^add-shadow-/, 'shadow'],
+    [/^(add-shadow|no-shadow|shadow)(-|$)/, 'shadow'],
     [/^opacity-/, 'opacity'],
 
     /* ── layout ── */
-    [/^(make-flex|make-grid|make-block|make-inline-block|make-inline-flex|make-inline|make-hidden|make-contents|make-table)$/, 'display'],
+    [/^(make-flex|make-grid|make-block|make-inline-block|make-inline-flex|make-inline-grid|make-inline|make-hidden|make-contents|make-table)$/, 'display'],
+    [/^display-/, 'display'],
     [/^(flex-row|flex-row-reverse|flex-column|flex-column-reverse)$/, 'flex-dir'],
     [/^(flex-wrap|flex-nowrap|flex-wrap-reverse)$/, 'flex-wrap'],
-    [/^align-/, 'align-items'],
-    [/^justify-/, 'justify'],
+    [/^align-(start|end|center|stretch|baseline)$/, 'align-items'],
+    [/^align-items-/, 'align-items'],
+    // justify-content, justify-items and justify-self are three properties.
+    [/^justify-items-/, 'justify-items'],
+    [/^justify-self-/, 'justify-self'],
+    [/^justify-(content-)?(start|end|center|between|around|evenly|stretch|normal)$/, 'justify-content'],
     [/^grid-cols-/, 'grid-cols'],
     [/^grid-rows-/, 'grid-rows'],
     [/^gap-(x|y)-/, 'gap-$1'],
-    [/^gap-\d/, 'gap'],
+    [/^gap-(\d|\[)/, 'gap'],
     [/^position-/, 'position'],
+    [/^pin-all-/, 'inset'],
     [/^pin-(top|bottom|left|right)-/, 'pin-$1'],
-    [/^z-/, 'z'],
+    // z-10, z-index-10 and layer-10 are one property under three spellings.
+    [/^(?:z|z-index|layer)-(?:minus-)?(?:\d+|auto)$/, 'z'],
+    [/^(?:z|z-index)-[a-z]+$/, 'z'],
+    [/^z-minus-\d+$/, 'z'],
     [/^overflow-(x|y)-/, 'overflow-$1'],
     [/^overflow-/, 'overflow'],
 
     /* ── typography ── */
     [/^(text-left|text-center|text-right|text-justify|text-start|text-end)$/, 'text-align'],
-    [/^(text-bold|text-semibold|text-medium|text-light|text-thin|text-normal|text-extrabold|text-black)$/, 'font-weight'],
+    [/^(text-bold|text-semibold|text-medium|text-light|text-thin|text-normal|text-extra-light|text-extra-bold|text-black-weight)$/, 'font-weight'],
     [/^(text-uppercase|text-lowercase|text-capitalize|text-normal-case)$/, 'text-transform'],
     [/^line-height-/, 'leading'],
     [/^letter-space-/, 'tracking'],
@@ -346,6 +370,32 @@ var SantyNaming = (function () {
     [/^user-select-/, 'user-select'],
   ];
 
+  /**
+   * A class in the key group also overrides every class in the listed groups,
+   * as in tailwind-merge: `padding-x-24 padding-8` → `padding-8`, but
+   * `padding-8 padding-x-24` keeps both (the later axis refines the earlier
+   * all-sides value).
+   */
+  var OVERRIDES = {
+    'p':   ['p-x', 'p-y', 'p-top', 'p-bottom', 'p-left', 'p-right', 'p-start', 'p-end', 'p-block', 'p-inline'],
+    'p-x': ['p-left', 'p-right', 'p-start', 'p-end', 'p-inline'],
+    'p-inline': ['p-left', 'p-right', 'p-start', 'p-end', 'p-x'],
+    'p-y': ['p-top', 'p-bottom', 'p-block'],
+    'p-block': ['p-top', 'p-bottom', 'p-y'],
+    'm':   ['m-x', 'm-y', 'm-top', 'm-bottom', 'm-left', 'm-right', 'm-start', 'm-end', 'm-block', 'm-inline'],
+    'm-x': ['m-left', 'm-right', 'm-start', 'm-end', 'm-inline'],
+    'm-inline': ['m-left', 'm-right', 'm-start', 'm-end', 'm-x'],
+    'm-y': ['m-top', 'm-bottom', 'm-block'],
+    'm-block': ['m-top', 'm-bottom', 'm-y'],
+    'border-w': ['border-top', 'border-bottom', 'border-left', 'border-right', 'border-start', 'border-end', 'border-block', 'border-inline', 'border-x', 'border-y'],
+    'border-x': ['border-left', 'border-right', 'border-start', 'border-end'],
+    'border-y': ['border-top', 'border-bottom'],
+    'radius': ['radius-top', 'radius-bottom', 'radius-left', 'radius-right'],
+    'inset': ['pin-top', 'pin-bottom', 'pin-left', 'pin-right'],
+    'gap': ['gap-x', 'gap-y'],
+    'overflow': ['overflow-x', 'overflow-y'],
+  };
+
   var groupCache = Object.create(null);
 
   /**
@@ -354,7 +404,24 @@ var SantyNaming = (function () {
    */
   function groupOf(name) {
     if (name in groupCache) return groupCache[name];
+    var key = resolveGroup(name);
+    // An arbitrary value belongs to its family's group: padding-[13px] is a
+    // padding, so it conflicts with padding-24. The family is resolved
+    // through a stand-in class (padding-1) so every spelling works.
+    var arb = key === null && /^(?!\[)(.+?)-\[.+\]$/.exec(name);
+    if (arb && arb[1] !== 'background') key = resolveGroup(arb[1] + '-1');
+    // Arbitrary properties: [scrollbar-width:none] conflicts with itself only.
+    var prop = key === null && /^\[([a-z-]+|--[\w-]+):.+\]$/.exec(name);
+    if (prop) key = 'arb:' + prop[1];
+    groupCache[name] = key;
+    return key;
+  }
+
+  function resolveGroup(name) {
     var base = SantyNaming.toOld(name) || name;
+    // z-index-10 → layer-10 and z-index-base → z-base: test the raw grammar
+    // name first so all three z spellings land in one group.
+    if (/^z-index-/.test(name)) base = name;
     var key = null;
     for (var i = 0; i < GROUPS.length; i++) {
       var m = GROUPS[i][0].exec(base);
@@ -366,7 +433,6 @@ var SantyNaming = (function () {
         break;
       }
     }
-    groupCache[name] = key;
     return key;
   }
 
@@ -441,6 +507,9 @@ var SantyNaming = (function () {
       var id = parts.variants + '|' + group;
       if (seen[id]) { keep[i] = false; continue; }
       seen[id] = true;
+      // A later all-sides class also removes earlier side/axis classes.
+      var subs = Object.prototype.hasOwnProperty.call(OVERRIDES, group) ? OVERRIDES[group] : null;
+      if (subs) for (var s = 0; s < subs.length; s++) seen[parts.variants + '|' + subs[s]] = true;
       keep[i] = true;
     }
 

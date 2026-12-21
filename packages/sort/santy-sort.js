@@ -146,7 +146,7 @@ var SantyNaming = (function () {
   ];
   PREFIX.sort(function (a, b) { return b[0].length - a[0].length; });
 
-  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone';
+  var COLORS = 'red|orange|amber|yellow|lime|green|teal|cyan|blue|indigo|violet|purple|pink|rose|slate|gray|zinc|stone|emerald|sky|fuchsia|neutral';
 
   // Value-format rules (rule 3: whole numbers, minus-N, N-of-M, N-by-M).
   var PATTERN = [
