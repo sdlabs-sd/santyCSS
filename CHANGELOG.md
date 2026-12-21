@@ -3,6 +3,15 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.com/changelog.html](https://santycss.com/changelog.html).
 
+## [2.13.1] — 2026-12-21
+
+### Changed
+- **The website moved to [santycss.com](https://santycss.com).** The package homepage, the CLI starter page, the VS Code extension, the AI context file and the banners in every CSS and JS file now link there. `santycss.santy.in` redirects to it.
+- **The repository is [sdlabs-sd/santyCSS](https://github.com/sdlabs-sd/santyCSS).** `package.json` `repository` and `bugs` point there.
+- **Releases are published with npm provenance**, so npm shows which commit and workflow built each version.
+
+No CSS, class name or behaviour changed.
+
 ## [2.13.0] — 2026-12-21
 
 The reliability release. Every finding of the v2.12 audit ([AUDIT-2.12.md](AUDIT-2.12.md)) is fixed, and each fix has a test: `npm test` now also runs `test/css.js` (every dist file parses with zero warnings), `test/tooling.js`, `test/jit-merge-prettier.js` and `test/browser-runtime.js` (Playwright). No class was renamed or removed. See [Upgrading to 2.13](README.md#upgrading-to-213) for the five behaviour changes.
