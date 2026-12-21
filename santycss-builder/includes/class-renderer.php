@@ -35,7 +35,7 @@ class Renderer {
                  class="scb-section <?php echo esc_attr( $classes ); ?>"
                  style="<?php echo esc_attr( $style ); ?>">
             <div class="scb-section-inner<?php echo ! empty( $s['full_width'] ) ? '' : ' scb-container'; ?>">
-                <div class="scb-row make-flex gap-<?php echo esc_attr( $s['column_gap'] ?? '24' ); ?> flex-wrap">
+                <div class="scb-row make-flex gap-<?php echo absint( $s['column_gap'] ?? 24 ); ?> flex-wrap">
                     <?php foreach ( $section['columns'] ?? [] as $column ) : ?>
                         <?php self::render_column( $column ); ?>
                     <?php endforeach; ?>
@@ -49,7 +49,7 @@ class Renderer {
         $s       = $column['settings'] ?? [];
         $col_cls = self::col_width_class( $column['width'] ?? '1-of-1' );
         ?>
-        <div class="scb-column <?php echo esc_attr( $col_cls ); ?> add-padding-<?php echo esc_attr( $s['padding'] ?? '0' ); ?>">
+        <div class="scb-column <?php echo esc_attr( $col_cls ); ?> add-padding-<?php echo absint( $s['padding'] ?? 0 ); ?>">
             <?php foreach ( $column['widgets'] ?? [] as $widget_data ) : ?>
                 <?php self::render_widget( $widget_data ); ?>
             <?php endforeach; ?>
@@ -69,6 +69,7 @@ class Renderer {
 
         $widget = Widget_Manager::instance()->get( $type );
         if ( ! $widget ) return;
+        $settings = $widget->sanitize_settings( is_array( $settings ) ? $settings : [] );
 
         // ── Build wrapper attributes from Advanced-tab settings ────────────────
         $wrapper_style   = self::build_wrapper_style( $settings );
@@ -90,8 +91,9 @@ class Renderer {
     private static function render_inner_section( array $widget_data ): void {
         $s       = $widget_data['settings']      ?? [];
         $cols    = $widget_data['inner_columns'] ?? [];
-        $gap     = $s['column_gap']  ?? '20';
+        $gap     = absint( $s['column_gap'] ?? 20 );
         $align   = $s['align_items'] ?? 'stretch';
+        if ( ! in_array( $align, [ 'stretch', 'flex-start', 'center', 'flex-end', 'baseline', 'start', 'end' ], true ) ) $align = 'stretch';
         $cnt     = count($cols);
         $frac    = $cnt > 0 ? '1-of-' . $cnt : '1-of-2';
         echo '<div class="scb-inner-section make-flex flex-wrap gap-' . esc_attr($gap) . '" style="align-items:' . esc_attr($align) . ';">';
@@ -198,10 +200,10 @@ class Renderer {
 
     private static function section_classes( array $s ): string {
         $cls = [];
-        $cls[] = 'add-padding-y-' . ( $s['padding_y'] ?? '60' );
-        $cls[] = 'add-padding-x-' . ( $s['padding_x'] ?? '20' );
-        if ( ! empty( $s['bg_color'] ) )   $cls[] = 'background-' . $s['bg_color'];
-        if ( ! empty( $s['text_color'] ) ) $cls[] = 'color-'      . $s['text_color'];
+        $cls[] = 'add-padding-y-' . absint( $s['padding_y'] ?? 60 );
+        $cls[] = 'add-padding-x-' . absint( $s['padding_x'] ?? 20 );
+        if ( ! empty( $s['bg_color'] ) )   $cls[] = 'background-' . sanitize_html_class( $s['bg_color'] );
+        if ( ! empty( $s['text_color'] ) ) $cls[] = 'color-'      . sanitize_html_class( $s['text_color'] );
         return implode( ' ', $cls );
     }
 

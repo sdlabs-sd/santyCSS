@@ -100,6 +100,8 @@ declare namespace santy {
      * SantyCSS runs alongside Tailwind v4. A string is used as the layer name.
      */
     layer?: boolean | string;
+    /** 'used' (default) drops @keyframes no kept rule names; 'all' keeps every one. */
+    keyframes?: 'used' | 'all';
   }
 
   interface GenerateResult {
@@ -112,6 +114,8 @@ declare namespace santy {
       generated: string[];
       /** Names that look like SantyCSS classes but match nothing: likely typos. */
       unknown: string[];
+      /** Content arguments that matched no file. */
+      unmatched?: string[];
       rulesKept: number | null;
       baseSize: number;
       outputSize: number;
@@ -130,24 +134,44 @@ declare namespace santy {
   }
 
   /* ── Behavior layer (santy.js, v2.9.0) ─────────────────────────────────
-   * These describe the global `Santy` object created by dist/santy.js.
+   * These describe the global `Santy` object created by dist/santy.js
+   * (typed as `window.Santy`, and as the export of `santycss/js`).
    * They are not returned by `require('santycss')` — that export only hands
    * back the file path. Reference them via `santy.SantyRuntime`.
    */
 
   type ElementRef = string | Element;
 
+  /** The per-element controller santy.js keeps for an open/closed overlay. */
+  interface SantyOverlay {
+    el: HTMLElement;
+    isOpen(): boolean;
+    open(): SantyOverlay;
+    close(): SantyOverlay;
+    toggle(): SantyOverlay;
+    /** Close at once (no events, no transition) and release page state. */
+    destroy(): void;
+  }
+
   /** open / close / toggle façade shared by modal, drawer and bottom sheet. */
   interface OverlayAPI {
-    open(target: ElementRef): void;
-    close(target: ElementRef): void;
-    toggle(target: ElementRef): void;
+    /** Returns the overlay's controller, or null when `target` matches nothing. */
+    open(target: ElementRef): SantyOverlay | null;
+    close(target: ElementRef): SantyOverlay | null;
+    toggle(target: ElementRef): SantyOverlay | null;
     isOpen(target: ElementRef): boolean;
+    /**
+     * Close immediately, skipping the cancelable santy:hide event and the
+     * transition, and release the scroll lock, inert background and focus
+     * trap. Call it before removing an open overlay from the page. The React
+     * and Vue wrappers and the custom elements call it on unmount.
+     */
+    destroy(target: ElementRef): void;
   }
 
   interface ToastOptions {
     /** Visual variant; also decides whether the toast announces as alert or status. */
-    variant?: 'success' | 'error' | 'warning' | 'info' | 'light';
+    variant?: 'success' | 'error' | 'danger' | 'warning' | 'info' | 'light';
     /** Bold line above the message. */
     title?: string;
     /** Auto-dismiss delay in ms. `0` keeps it until dismissed. Default 4000. */
@@ -213,6 +237,7 @@ declare namespace santy {
     sheet: OverlayAPI;
     bottomSheet: OverlayAPI;
 
+    /** `target` may be the .dropdown root or anything inside it (toggle, menu). */
     dropdown: {
       open(target: ElementRef): void;
       close(target: ElementRef): void;
@@ -235,8 +260,12 @@ declare namespace santy {
       next(target: ElementRef): void;
       prev(target: ElementRef): void;
       go(target: ElementRef, index: number): void;
+      /** Start autoplay (and clear an explicit pause). */
       play(target: ElementRef): void;
+      /** Stop autoplay until play() is called; hovering out does not resume it. */
       pause(target: ElementRef): void;
+      /** Stop autoplay and remove every listener. */
+      destroy(target: ElementRef): void;
     };
 
     /** Data table sorting and row selection. */
@@ -344,6 +373,13 @@ declare namespace santy {
   type SantyPlugin =
     | ((api: PluginAPI, options?: unknown) => void)
     | { handler: (api: PluginAPI, options?: unknown) => void };
+}
+
+declare global {
+  interface Window {
+    /** The behavior layer, once dist/santy.js has loaded. */
+    Santy?: santy.SantyRuntime;
+  }
 }
 
 export = santy;

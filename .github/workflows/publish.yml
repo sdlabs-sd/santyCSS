@@ -3,6 +3,7 @@ name: Publish to NPM
 # Publishing to npm is what makes the jsDelivr / unpkg CDN links work, and the
 # site pages load the framework from there. So publish whenever main carries a
 # package.json version that npm doesn't have yet — no manual release needed.
+# The full CI workflow (tests, types, package e2e, dist drift) must pass first.
 on:
   push:
     branches: [main]
@@ -14,13 +15,23 @@ concurrency:
   group: npm-publish
   cancel-in-progress: false
 
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - uses: actions/setup-node@v4
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # npm provenance
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
@@ -47,7 +58,7 @@ jobs:
 
       - name: Publish to NPM
         if: steps.check.outputs.publish == 'true'
-        run: npm publish --access public
+        run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -57,9 +68,9 @@ jobs:
           V=${{ steps.check.outputs.version }}
           for f in dist/santy.css dist/santy.min.css dist/santy-variants.css dist/santy-components.css \
                    dist/santy-animations.css dist/santy-icons.css dist/santy-scroll.js santy-jit.js \
-                   dist/santy-next.css dist/santy-ui.css dist/santy-start.css; do
+                   dist/santy-next.css dist/santy-next.min.css dist/santy-ui.css dist/santy-start.css; do
             curl -fsS -o /dev/null "https://cdn.jsdelivr.net/npm/santycss@$V/$f" || echo "warn: $f not yet on CDN"
           done
-          for f in santy.min.css santy-start.css santy-next.css santy-ui.css; do
+          for f in santy.min.css santy-start.css santy-next.css santy-next.min.css santy-ui.css; do
             curl -fsS -o /dev/null "https://purge.jsdelivr.net/npm/santycss@2/dist/$f" || true
           done

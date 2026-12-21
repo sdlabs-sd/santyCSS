@@ -3,12 +3,14 @@
    https://santycss.santy.in */
 
 /* ============================================================
-   SantyCSS v2.12.0  —  Plain-English Utility CSS Framework
+   SantyCSS v2.13.0  —  Plain-English Utility CSS Framework
    https://github.com/Santy-Labs/santyCSS
    ============================================================ */
 
 /* ── Box Sizing Reset ── */
 *, *::before, *::after { box-sizing: border-box; }
+/* Transform parts are per element: never inherit them (see rotate-*, scale-*). */
+*, *::before, *::after { --santy-translate-x: initial; --santy-translate-y: initial; --santy-rotate: initial; --santy-skew-x: initial; --santy-skew-y: initial; --santy-scale-x: initial; --santy-scale-y: initial; --santy-transform: translate(var(--santy-translate-x, 0), var(--santy-translate-y, 0)) rotate(var(--santy-rotate, 0deg)) skewX(var(--santy-skew-x, 0deg)) skewY(var(--santy-skew-y, 0deg)) scale(var(--santy-scale-x, 1), var(--santy-scale-y, 1)); }
 
 /* ── Responsive Media Reset ── */
 img, video, picture, svg { max-width: 100%; height: auto; }

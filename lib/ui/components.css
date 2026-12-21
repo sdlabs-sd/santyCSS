@@ -41,7 +41,9 @@
 }
 .button:hover { background: var(--button-hover-bg); text-decoration: none; }
 .button:active { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
-.button:focus-visible { outline: none; box-shadow: var(--button-shadow), 0 0 0 3px var(--santy-surface), 0 0 0 5px var(--santy-focus); }
+/* Opaque 2px ring with a 2px paper gap (WCAG 1.4.11, 3:1+ on every surface).
+   The transparent outline is what Windows High Contrast paints instead. */
+.button:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--button-shadow), 0 0 0 2px var(--santy-surface), 0 0 0 4px var(--santy-primary); }
 .button:disabled, .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; pointer-events: none; }
 .button > svg, .button > .icon { width: 1.15em; height: 1.15em; flex: none; }
 
@@ -71,8 +73,15 @@
   --button-bg: var(--santy-success); --button-fg: #fff;
   --button-border: var(--santy-success); --button-hover-bg: color-mix(in srgb, var(--santy-success) 85%, #000);
 }
+/* The dark status colours are light, so they take dark text. Same three
+   switches as the theme tokens: explicit dark, auto, and the OS default. */
 [data-theme="dark"] .button-danger, [data-theme="dark"] .button-success,
 .dark .button-danger, .dark .button-success { --button-fg: var(--santy-surface); }
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] .button-danger, [data-theme="auto"] .button-success,
+  :root:where(:not(.light):not([data-theme])) .button-danger,
+  :root:where(:not(.light):not([data-theme])) .button-success { --button-fg: var(--santy-surface); }
+}
 
 .button-sm { height: var(--santy-control-sm); padding: 0 12px; font-size: var(--santy-text-xs); gap: 6px; border-radius: calc(var(--santy-radius) - 2px); }
 .button-md { height: var(--santy-control-md); padding: 0 18px; font-size: var(--santy-text-sm); }
@@ -153,7 +162,7 @@ a.card:hover { box-shadow: var(--santy-shadow-md); transform: translateY(-2px); 
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
 }
-.navbar-primary { --navbar-bg: var(--santy-primary); --navbar-fg: var(--santy-primary-contrast); --navbar-muted: color-mix(in srgb, var(--santy-primary-contrast) 80%, transparent); --navbar-border: transparent; --navbar-active: var(--santy-primary-contrast); }
+.navbar-primary { --navbar-bg: var(--santy-primary); --navbar-fg: var(--santy-primary-contrast); --navbar-muted: var(--santy-primary-contrast); --navbar-border: transparent; --navbar-active: var(--santy-primary-contrast); }
 .navbar-secondary { --navbar-bg: var(--santy-secondary); --navbar-fg: var(--santy-secondary-contrast); --navbar-muted: color-mix(in srgb, var(--santy-secondary-contrast) 66%, transparent); --navbar-border: transparent; --navbar-active: var(--santy-secondary-contrast); }
 .navbar-outline { --navbar-bg: var(--santy-surface-raised); border: 1px solid var(--navbar-border); border-radius: var(--santy-radius-md); box-shadow: var(--santy-shadow); }
 .navbar-ghost { --navbar-bg: transparent; --navbar-border: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -177,7 +186,7 @@ a.card:hover { box-shadow: var(--santy-shadow-md); transform: translateY(-2px); 
   color: var(--navbar-muted); font-size: var(--santy-text-sm); font-weight: 550; text-decoration: none;
   transition: color var(--santy-duration) var(--santy-ease), background-color var(--santy-duration) var(--santy-ease);
 }
-.navbar-link:hover { color: var(--navbar-fg); background: color-mix(in srgb, currentColor 8%, transparent); text-decoration: none; }
+.navbar-link:hover { color: var(--navbar-fg); background: rgba(127, 127, 127, .12); background: color-mix(in srgb, currentColor 8%, transparent); text-decoration: none; }
 .navbar-link[aria-current], .navbar-link.active { color: var(--navbar-active); box-shadow: inset 0 -2px 0 currentColor; border-radius: 0; }
 .navbar-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -222,9 +231,10 @@ a.card:hover { box-shadow: var(--santy-shadow-md); transform: translateY(-2px); 
   font: inherit; font-size: var(--santy-text-sm); line-height: 1.4;
   transition: border-color var(--santy-duration) var(--santy-ease), box-shadow var(--santy-duration) var(--santy-ease), background-color var(--santy-duration) var(--santy-ease);
 }
-.input::placeholder { color: var(--santy-text-muted); opacity: .8; }
-.input:hover { border-color: color-mix(in srgb, var(--input-border) 60%, var(--santy-text)); }
-.input:focus, .input:focus-visible { outline: none; border-color: var(--input-focus); box-shadow: 0 0 0 4px var(--santy-focus); }
+.input::placeholder { color: var(--santy-text-muted); opacity: 1; } /* full muted: 4.5:1+ (Firefox dims placeholders by default) */
+.input:hover { border-color: var(--santy-text-muted); border-color: color-mix(in srgb, var(--input-border) 60%, var(--santy-text)); }
+/* 1px border + 1px inset ring = a 2px opaque indicator, then the soft halo. */
+.input:focus, .input:focus-visible { outline: 2px solid transparent; outline-offset: 2px; border-color: var(--input-focus); box-shadow: 0 0 0 1px var(--input-focus), 0 0 0 4px var(--santy-focus); }
 .input:disabled { opacity: .55; cursor: not-allowed; background: var(--santy-surface-alt); }
 .input[aria-invalid="true"], .input-error { --input-border: var(--santy-danger); --input-focus: var(--santy-danger); }
 textarea.input { height: auto; min-height: 96px; padding: 10px 14px; resize: vertical; line-height: 1.55; }
@@ -334,7 +344,9 @@ select.input {
   color: var(--modal-fg);
   overflow-y: auto;
 }
-.modal[open], .modal:target, .modal:popover-open { display: flex; }
+/* One forgiving :is() list: a browser without :popover-open (Safari < 17,
+   Firefox < 125) would drop a plain selector list, and the modal with it. */
+.modal:is([open], :target, :popover-open) { display: flex; }
 dialog.modal::backdrop { background: transparent; }
 .modal-panel {
   position: relative;
@@ -363,10 +375,10 @@ dialog.modal::backdrop { background: transparent; }
 .modal .modal-close:hover { background: var(--santy-surface-alt); color: var(--santy-text); }
 .modal-primary .modal-panel { border-top: 4px solid var(--santy-primary); }
 .modal-secondary { --modal-bg: var(--santy-secondary); --modal-fg: var(--santy-secondary-contrast); --modal-border: color-mix(in srgb, var(--santy-secondary-contrast) 14%, transparent); }
-.modal-secondary .modal-body { color: color-mix(in srgb, var(--santy-secondary-contrast) 72%, transparent); }
+.modal-secondary .modal-body { color: var(--santy-secondary-contrast); color: color-mix(in srgb, var(--santy-secondary-contrast) 72%, transparent); }
 .modal-secondary .modal-footer { background: transparent; }
 .modal-outline .modal-panel { box-shadow: none; border: 1.5px solid var(--santy-text); }
-.modal-ghost { background: color-mix(in srgb, var(--santy-surface) 92%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal-ghost { background: var(--santy-surface); background: color-mix(in srgb, var(--santy-surface) 92%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .modal-ghost .modal-panel { box-shadow: none; border-color: transparent; background: transparent; }
 .modal-ghost .modal-footer { background: transparent; border-top-color: transparent; }
 .modal-sm { --modal-w: 400px; }
@@ -491,8 +503,10 @@ dialog.modal::backdrop { background: transparent; }
 .pricing-plan > .button { margin-top: auto; }
 .pricing-plan > .badge { position: absolute; top: -11px; left: var(--pricing-pad); }
 
+/* Muted text on the persimmon card stays at full contrast (4.5:1+). */
 .pricing-primary { --pricing-featured-bg: var(--santy-primary); --pricing-featured-fg: var(--santy-primary-contrast); --pricing-featured-accent: var(--santy-primary-contrast); }
-.pricing-primary .pricing-featured .pricing-name { color: var(--pricing-featured-fg); opacity: .85; }
+.pricing-primary .pricing-featured { --plan-muted: var(--pricing-featured-fg); }
+.pricing-primary .pricing-featured .pricing-name { color: var(--pricing-featured-fg); }
 .pricing-secondary { --pricing-featured-bg: var(--santy-secondary); --pricing-featured-fg: var(--santy-secondary-contrast); --pricing-featured-accent: var(--santy-primary); }
 .pricing-outline .pricing-plan { background: transparent; box-shadow: none; }
 .pricing-outline .pricing-featured { background: transparent; color: var(--santy-text); border: 2px solid var(--santy-primary); --plan-muted: var(--santy-text-muted); --plan-rule: var(--santy-border-color); }
@@ -520,3 +534,35 @@ dialog.modal::backdrop { background: transparent; }
 .shell-lg { max-width: 1200px; }
 .shell-full { max-width: none; }
 @media (max-width: 639.98px) { .shell { padding-left: 16px; padding-right: 16px; } }
+
+/* ─── FALLBACKS: browsers without color-mix() (Safari 15.4–16.1) ─────────────
+   A custom property accepts any value, so a plain fallback declared before it
+   would never be used: the browser would keep the color-mix() and then drop
+   every property that reads it. These solid values apply only where
+   color-mix() is unsupported. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .navbar { --navbar-bg: var(--santy-surface); }
+  /* repeated so the variants still beat the base fallback above */
+  .navbar-primary { --navbar-bg: var(--santy-primary); }
+  .navbar-secondary { --navbar-bg: var(--santy-secondary); --navbar-muted: var(--santy-secondary-contrast); }
+  .navbar-outline { --navbar-bg: var(--santy-surface-raised); }
+  .navbar-ghost { --navbar-bg: transparent; }
+  .button-danger { --button-hover-bg: var(--santy-danger); }
+  .button-success { --button-hover-bg: var(--santy-success); }
+  .card-secondary { --card-muted: var(--santy-secondary-contrast); --card-rule: var(--santy-text-muted); }
+  .modal-secondary { --modal-border: var(--santy-text-muted); }
+  .pricing-featured { --plan-muted: var(--pricing-featured-fg); --plan-rule: var(--santy-text-muted); }
+  .pricing-ghost .pricing-featured { --plan-rule: var(--santy-border-strong); }
+}
+
+/* ─── FORCED COLORS (Windows High Contrast) ──────────────────────────────────
+   Box-shadows are not painted in forced-colors mode, so focus rings and the
+   edges that are drawn with shadows need a real outline or border. */
+@media (forced-colors: active) {
+  .button, .input, .badge, .alert, .card, .modal-panel, .tabs-item, .pricing-plan { border: 1px solid CanvasText; }
+  .button:focus-visible, .input:focus, .input:focus-visible, .navbar-link:focus-visible,
+  .navbar-toggle:focus-visible, .tabs-item:focus-visible, .tabs-input:focus-visible + .tabs-item {
+    outline: 2px solid Highlight; outline-offset: 2px;
+  }
+  .button:disabled, .button[aria-disabled="true"], .input:disabled { border-color: GrayText; color: GrayText; }
+}

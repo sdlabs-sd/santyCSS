@@ -44,9 +44,20 @@
     return v !== null && v !== 'false';
   }
 
+  /**
+   * Listen for a santy:* event fired on `el` itself. santy.js events bubble,
+   * so an accordion or dropdown inside a modal would otherwise look like the
+   * modal opening or closing.
+   */
+  function own(el, type, fn) {
+    el.addEventListener(type, function (e) {
+      if (e.target === el) fn(e);
+    });
+  }
+
   /** Re-emit a santy:* lifecycle event under a framework-friendly name. */
   function relay(el, from, to) {
-    el.addEventListener(from, function (e) {
+    own(el, from, function (e) {
       el.dispatchEvent(new CustomEvent(to, { bubbles: true, detail: e.detail }));
     });
   }
@@ -62,7 +73,12 @@
     Object.defineProperty(El, 'observedAttributes', { get: function () { return ['open']; } });
 
     El.prototype.connectedCallback = function () {
-      if (this.__wired) return;
+      if (this.__wired) {
+        // Moved in the DOM: disconnectedCallback released it; reopen if wanted.
+        var S0 = santy();
+        if (S0 && boolAttr(this, 'open') && !S0[apiName].isOpen(this)) S0[apiName].open(this);
+        return;
+      }
       this.__wired = true;
       // The element itself becomes the overlay node santy.js drives.
       this.classList.add(cssClass);
@@ -71,11 +87,21 @@
       relay(this, 'santy:hidden', 'closed');
       // Keep the attribute in sync when closed from inside (Esc, backdrop, ×).
       var self = this;
-      this.addEventListener('santy:hidden', function () {
+      own(this, 'santy:hidden', function () {
         if (self.hasAttribute('open')) self.removeAttribute('open');
       });
-      if (santy()) santy().init(this);
-      if (boolAttr(this, 'open')) this.open = true;
+      var S = santy();
+      if (S) S.init(this);
+      // <santy-modal open> in markup: the attribute is already set, so the
+      // setter would not trigger attributeChangedCallback. Open directly.
+      if (boolAttr(this, 'open') && !warnMissing(tag)) S[apiName].open(this);
+    };
+
+    // Removed while open (route change, v-if, conditional render): give back
+    // the scroll lock, inert background and focus trap.
+    El.prototype.disconnectedCallback = function () {
+      var S = santy();
+      if (S && S[apiName].destroy) S[apiName].destroy(this);
     };
 
     El.prototype.attributeChangedCallback = function (name, oldV, newV) {
@@ -123,6 +149,8 @@
     this.addEventListener('santy:shown', function (e) {
       var tab = e.target;
       if (!tab.classList || !tab.classList.contains('tabs-item')) return;
+      // A nested <santy-tabs> owns its own tabs.
+      if (tab.closest && tab.closest(self.localName) !== self) return;
       var v = tab.getAttribute('data-value') || tab.getAttribute('data-santy-target') || '';
       if (self.getAttribute('value') !== v) self.setAttribute('value', v);
       self.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { value: v } }));
@@ -141,8 +169,12 @@
     set: function (v) {
       var S = santy();
       if (!S || !v) return;
-      var tab = this.querySelector('.tabs-item[data-value="' + v + '"]') ||
-                this.querySelector('.tabs-item[data-santy-target="' + v + '"]');
+      // Compare attributes directly: a value with quotes or brackets would
+      // make a [data-value="…"] selector throw.
+      var items = this.querySelectorAll('.tabs-item');
+      var tab = null, i;
+      for (i = 0; i < items.length && !tab; i++) if (items[i].getAttribute('data-value') === v) tab = items[i];
+      for (i = 0; i < items.length && !tab; i++) if (items[i].getAttribute('data-santy-target') === v) tab = items[i];
       if (tab) S.tabs.show(tab);
     }
   });
@@ -163,10 +195,10 @@
     if (santy()) santy().init(this);
     relay(this, 'santy:shown', 'opened');
     relay(this, 'santy:hidden', 'closed');
-    this.addEventListener('santy:hidden', function () {
+    own(this, 'santy:hidden', function () {
       if (self.hasAttribute('open')) self.removeAttribute('open');
     });
-    this.addEventListener('santy:shown', function () {
+    own(this, 'santy:shown', function () {
       if (!self.hasAttribute('open')) self.setAttribute('open', '');
     });
   };
@@ -250,13 +282,33 @@
     'santy-tooltip': SantyTooltip,
   };
 
-  /** Register every element. Safe to call twice — existing tags are skipped. */
+  /**
+   * A registry accepts each constructor once, so every extra tag name needs
+   * its own subclass of the element.
+   */
+  function subclass(Base) {
+    function Sub() { return Reflect.construct(HTMLElement, [], Sub); }
+    Sub.prototype = Object.create(Base.prototype);
+    Sub.prototype.constructor = Sub;
+    Object.setPrototypeOf(Sub, Base);
+    return Sub;
+  }
+
+  var used = [];
+
+  /**
+   * Register every element. Safe to call twice — existing tags are skipped.
+   * define('x-') also registers <x-modal>, <x-tabs>, … next to the defaults.
+   */
   function define(prefixOrMap) {
     var defined = [];
     Object.keys(ELEMENTS).forEach(function (tag) {
       var name = typeof prefixOrMap === 'string' ? prefixOrMap + tag.replace(/^santy-/, '') : tag;
       if (customElements.get(name)) return;
-      customElements.define(name, ELEMENTS[tag]);
+      var Ctor = ELEMENTS[tag];
+      if (used.indexOf(Ctor) > -1) Ctor = subclass(Ctor);
+      customElements.define(name, Ctor);
+      used.push(Ctor);
       defined.push(name);
     });
     return defined;

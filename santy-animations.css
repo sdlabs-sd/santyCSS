@@ -235,8 +235,8 @@
 .animation-ping, .animate-ping        { animation: santy-ping  1s cubic-bezier(0,0,.2,1) infinite; }
 .animation-pulse, .animate-pulse       { animation: santy-pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
 .animation-bounce, .animate-bounce      { animation: santy-bounce 1s infinite; }
-.animation-slide-up, .animate-slide-up    { animation: santy-slide-in-from-bottom 0.4s ease both; }
-.animation-slide-down, .animate-slide-down  { animation: santy-slide-in-from-top    0.4s ease both; }
+.animation-slide-up, .animate-slide-up    { animation: santy-slide-up   0.4s ease both; }
+.animation-slide-down, .animate-slide-down  { animation: santy-slide-down 0.4s ease both; }
 .animation-zoom-in, .animate-zoom-in     { animation: santy-zoom-in  0.3s ease both; }
 .animation-zoom-out, .animate-zoom-out    { animation: santy-zoom-out 0.3s ease both; }
 
@@ -581,19 +581,23 @@
    HOVER-TRIGGERED ANIMATIONS
    These override animation only on :hover so they fire on mouse-over.
    ═══════════════════════════════════════════════════════════════════════ */
-.on-hover:animate-bounce:hover        { animation: santy-bounce      0.8s ease both; }
-.on-hover:animate-pulse:hover         { animation: santy-pulse        1s   ease both; }
-.on-hover:animate-shake-x:hover       { animation: santy-shake-x      0.6s ease both; }
-.on-hover:animate-rubber-band:hover   { animation: santy-rubber-band  0.8s ease both; }
-.on-hover:animate-tada:hover          { animation: santy-tada         0.8s ease both; }
-.on-hover:animate-wobble:hover        { animation: santy-wobble       0.8s ease both; }
-.on-hover:animate-swing:hover         { animation: santy-swing        0.8s ease both; transform-origin: top center; }
-.on-hover:animate-heartbeat:hover     { animation: santy-heartbeat    1s   ease-in-out both; }
-.on-hover:animate-spin-once:hover     { animation: santy-spin         0.5s linear both; }
-.on-hover:animate-flip-once:hover     { animation: santy-flip-in-y    0.6s ease both; }
-.on-hover:animate-jello:hover         { animation: santy-jelly        0.9s ease both; }
-.on-hover:animate-zoom-in:hover       { animation: santy-zoom-in      0.3s ease both; }
-.on-hover:animate-fade-in:hover       { animation: santy-fade-in      0.4s ease both; }
+/* Until v2.13 these selectors lost their backslash, so browsers dropped them
+   and ".on-hover" was the only class name they ever exposed. That name is
+   kept as an empty rule for the stability baseline (STABILITY.md). */
+.on-hover { }
+.on-hover\:animation-bounce:hover, .on-hover\:animate-bounce:hover        { animation: santy-bounce      0.8s ease both; }
+.on-hover\:animation-pulse:hover, .on-hover\:animate-pulse:hover         { animation: santy-pulse        1s   ease both; }
+.on-hover\:animation-shake-x:hover, .on-hover\:animate-shake-x:hover       { animation: santy-shake-x      0.6s ease both; }
+.on-hover\:animation-rubber-band:hover, .on-hover\:animate-rubber-band:hover   { animation: santy-rubber-band  0.8s ease both; }
+.on-hover\:animation-tada:hover, .on-hover\:animate-tada:hover          { animation: santy-tada         0.8s ease both; }
+.on-hover\:animation-wobble:hover, .on-hover\:animate-wobble:hover        { animation: santy-wobble       0.8s ease both; }
+.on-hover\:animation-swing:hover, .on-hover\:animate-swing:hover         { animation: santy-swing        0.8s ease both; transform-origin: top center; }
+.on-hover\:animation-heartbeat:hover, .on-hover\:animate-heartbeat:hover     { animation: santy-heartbeat    1s   ease-in-out both; }
+.on-hover\:animate-spin-once:hover     { animation: santy-spin         0.5s linear both; }
+.on-hover\:animate-flip-once:hover     { animation: santy-flip-in-y    0.6s ease both; }
+.on-hover\:animate-jello:hover         { animation: santy-jelly        0.9s ease both; }
+.on-hover\:animation-zoom-in:hover, .on-hover\:animate-zoom-in:hover       { animation: santy-zoom-in      0.3s ease both; }
+.on-hover\:animation-fade-in:hover, .on-hover\:animate-fade-in:hover       { animation: santy-fade-in      0.4s ease both; }
 
 /* ═══════════════════════════════════════════════════════════════════════
    TEXT ANIMATIONS
@@ -759,6 +763,14 @@
 .animation-page-out-to-left, .animate-page-out-to-left   { animation: santy-page-out-left  0.4s cubic-bezier(0.25,0.46,0.45,0.94) both; }
 .animation-page-out-to-right, .animate-page-out-to-right  { animation: santy-page-out-right 0.4s cubic-bezier(0.25,0.46,0.45,0.94) both; }
 
+/* santy-flip-out: was referenced by .animate-exit-flip-out but never defined. */
+@keyframes santy-flip-out {
+  from { transform: perspective(400px); opacity: 1; }
+  to   { transform: perspective(400px) rotate3d(0,1,0,90deg); opacity: 0; }
+}
+/* Also defined by the core; repeated so santy-animations.css stands alone. */
+@keyframes santy-slide-up   { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes santy-slide-down { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes santy-exit-slide-left  { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-60px); } }
 @keyframes santy-exit-slide-right { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(60px); } }
 @keyframes santy-exit-scale-down  { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.85); } }
@@ -770,8 +782,8 @@
 /* View Transitions API */
 .view-transition-fade  { view-transition-name: fade-transition; }
 .view-transition-slide { view-transition-name: slide-transition; }
-@keyframes santy-vt-fade-in  { from { opacity: 0; } }
-@keyframes santy-vt-fade-out { to   { opacity: 0; } }
+@keyframes santy-vt-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes santy-vt-fade-out { from { opacity: 1; } to { opacity: 0; } }
 ::view-transition-old(fade-transition)  { animation: santy-vt-fade-out 0.3s ease; }
 ::view-transition-new(fade-transition)  { animation: santy-vt-fade-in  0.3s ease; }
 ::view-transition-old(slide-transition) { animation: santy-page-out-left  0.35s ease; }

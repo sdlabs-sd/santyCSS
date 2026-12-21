@@ -109,12 +109,12 @@ test('classmap is valid JSON with >15k classes', () => {
 });
 
 // ── 8. Minified output is structurally sound ─────────────────────────────────
-test('santy.min.css braces balanced, no comments', () => {
+test('santy.min.css braces balanced, only the license banner kept', () => {
   const min = read('santy.min.css');
   const open = (min.match(/\{/g) || []).length;
   const close = (min.match(/\}/g) || []).length;
   assert(open === close, `braces unbalanced: ${open} open vs ${close} close`);
-  assert(!min.includes('/*'), 'comments not stripped');
+  assert(!min.replace(/\/\*![\s\S]*?\*\//g, '').includes('/*'), 'comments not stripped');
 });
 test('santy.css braces balanced', () => {
   const open = (css.match(/\{/g) || []).length;
@@ -178,7 +178,7 @@ test('rtl: rules keyed off [dir="rtl"]', () => {
 });
 test('max-md: wrapped in max-width media query', () => {
   const i = css.indexOf('.max-md\\:');
-  assert(i > -1 && css.lastIndexOf('@media (max-width: 767px)', i) > -1, 'max-md media query malformed');
+  assert(i > -1 && css.lastIndexOf('@media (max-width: 767.98px)', i) > -1, 'max-md media query malformed');
 });
 
 // ── 12. santy.config.json customization (colors, breakpoints, prefix) ───────
@@ -760,7 +760,7 @@ test('migrate --from=bootstrap converts a real file', () => {
   const file = path.join(tmp, 'page.html');
   fs.writeFileSync(file,
     '<div class="container"><div class="row g-3"><div class="col-md-6 d-flex p-4 fw-bold">x</div></div></div>');
-  execFileSync('node', [path.join(ROOT, 'migrate.js'), `--file=${file}`, '--from=bootstrap'], { stdio: 'ignore' });
+  execFileSync('node', [path.join(ROOT, 'migrate.js'), `--file=${file}`, '--from=bootstrap', '--write'], { stdio: 'ignore' });
   const out = fs.readFileSync(file, 'utf8');
   // Migrators emit v2.10 grammar names.
   assert(out.includes('display-flex'), 'd-flex not converted');
@@ -790,7 +790,7 @@ test('`npx santycss migrate` runs the migrator and radius classes exist', () => 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-tw-'));
   const file = path.join(tmp, 'page.html');
   fs.writeFileSync(file, '<div class="rounded rounded-lg rounded-t-xl rounded-full hidden"></div>');
-  execFileSync('node', [path.join(ROOT, 'cli.js'), 'migrate', '--from=tailwind', `--file=${file}`], { stdio: 'ignore' });
+  execFileSync('node', [path.join(ROOT, 'cli.js'), 'migrate', '--from=tailwind', `--file=${file}`, '--write'], { stdio: 'ignore' });
   const out = fs.readFileSync(file, 'utf8').match(/class="([^"]+)"/)[1].split(' ');
   fs.rmSync(tmp, { recursive: true, force: true });
   assert(out.join(' ') === 'radius-4 radius-8 radius-top-12 radius-pill display-none',
@@ -843,7 +843,7 @@ test('Tailwind dynamic patterns convert to real classes or stay unmapped', () =>
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-tw-dyn-'));
   const file = path.join(tmp, 'page.html');
   fs.writeFileSync(file, Object.keys(input).map(c => `<i class="${c}"></i>`).join('\n'));
-  execFileSync('node', [path.join(ROOT, 'migrate.js'), '--from=tailwind', `--file=${file}`], { stdio: 'ignore' });
+  execFileSync('node', [path.join(ROOT, 'migrate.js'), '--from=tailwind', `--file=${file}`, '--write'], { stdio: 'ignore' });
   const out = [...fs.readFileSync(file, 'utf8').matchAll(/class="([^"]+)"/g)].map(m => m[1]);
   fs.rmSync(tmp, { recursive: true, force: true });
   // The table lists pre-2.10 names; the migrator emits their grammar names.
@@ -1086,7 +1086,7 @@ test('plain `santycss migrate` updates SantyCSS names (and --check gates CI)', (
   // No --from: the default mode is SantyCSS's own rename, not Tailwind.
   const run = (...a) => spawnSync(process.execPath, [path.join(ROOT, 'cli.js'), 'migrate', tmp, ...a], { encoding: 'utf8' });
   assert(run('--check').status === 1, '--check should exit 1 with legacy names');
-  assert(run().status === 0, 'rewrite failed');
+  assert(run('--write').status === 0, 'rewrite failed');
   assert(fs.readFileSync(file, 'utf8').includes('display-flex padding-16'), 'file not rewritten');
   assert(run('--check').status === 0, '--check should pass after rewrite');
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -1123,7 +1123,7 @@ test('the published package can run `santycss build` and `santycss migrate`', ()
     const built = fs.readFileSync(path.join(app, 'santy-dist', 'santy.css'), 'utf8');
     assert(built.includes('.padding-24') && !built.includes('.add-padding-24'), 'packaged build output wrong');
     assert(fs.existsSync(path.join(app, 'santy-dist', 'santy-next.css')), 'packaged build lacks santy-next.css');
-    execFileSync(process.execPath, [cli, 'migrate', app], { cwd: app, stdio: 'pipe' });
+    execFileSync(process.execPath, [cli, 'migrate', app, '--write'], { cwd: app, stdio: 'pipe' });
     assert(fs.readFileSync(path.join(app, 'a.html'), 'utf8').includes('display-flex padding-8'), 'packaged migrate failed');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -1339,7 +1339,7 @@ test('migrate tailwind: skips files that already use SantyCSS names', () => {
   const src = '<div class="display-flex padding-24 gap-4 background-white">';
   fs.writeFileSync(f, src);
   const log = console.log; console.log = () => {};
-  try { migrateTw.main(['--from=tailwind', f]); } finally { console.log = log; }
+  try { migrateTw.main(['--from=tailwind', f, '--write']); } finally { console.log = log; }
   assert(fs.readFileSync(f, 'utf8') === src, 'already-SantyCSS file was rewritten');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
@@ -1408,7 +1408,7 @@ test('migrate tailwind: a whole project converts ≥95% and leaves non-classes a
   }
   assert(total > 300 && ok / total >= 0.95, `converted ${ok}/${total} (${(100 * ok / total).toFixed(1)}%)`);
 
-  const log = execFileSync('node', [path.join(ROOT, 'migrate.js'), '--from=tailwind', tmp], { encoding: 'utf8' });
+  const log = execFileSync('node', [path.join(ROOT, 'migrate.js'), '--from=tailwind', tmp, '--write'], { encoding: 'utf8' });
   const readOut = f => fs.readFileSync(path.join(tmp, f), 'utf8');
   const html = readOut('index.html'), btn = readOut('src/components/Button.tsx'), theme = readOut('src/components/theme.ts');
   // Variants chain, ! and arbitrary values survive, Tailwind v4 scale detected from package.json.

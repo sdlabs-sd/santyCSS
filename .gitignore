@@ -1,2 +1,6 @@
 _site/
 site-build/
+.claude/settings.local.json
+.claude/*.bak
+node_modules/
+.claude/worktrees/

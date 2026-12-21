@@ -162,9 +162,9 @@
 .bottom-auto, .pin-bottom-auto { bottom: auto; }
 .left-auto, .pin-left-auto   { left: auto; }
 .right-auto, .pin-right-auto  { right: auto; }
-.inset-center, .pin-center      { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.inset-center-x, .pin-center-x    { left: 50%; transform: translateX(-50%); }
-.inset-center-y, .pin-center-y    { top: 50%; transform: translateY(-50%); }
+.inset-center, .pin-center      { top: 50%; left: 50%; --santy-translate-x: -50%; --santy-translate-y: -50%; transform: var(--santy-transform); }
+.inset-center-x, .pin-center-x    { left: 50%; --santy-translate-x: -50%; transform: var(--santy-transform); }
+.inset-center-y, .pin-center-y    { top: 50%; --santy-translate-y: -50%; transform: var(--santy-transform); }
 .top-full, .pin-top-full    { top: 100%; }
 .bottom-full, .pin-bottom-full { bottom: 100%; }
 .left-full, .pin-left-full   { left: 100%; }
@@ -257,6 +257,7 @@
 .aspect-square     { aspect-ratio: 1 / 1; }
 .aspect-video      { aspect-ratio: 16 / 9; }
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — ACCESSIBILITY UTILITIES
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -374,10 +375,12 @@
 .text-direction-ltr { direction: ltr; }
 .text-direction-rtl { direction: rtl; }
 
+/* ═══ LATE_UTILS_END ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — MOBILE-FIRST COMPONENTS
 ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ── Safe area insets (notch / home bar) ── */
 .padding-safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
 .padding-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -387,6 +390,7 @@
 .margin-safe-bottom  { margin-bottom:  env(safe-area-inset-bottom, 0px); }
 .bottom-safe, .pin-bottom-safe     { bottom:         env(safe-area-inset-bottom, 0px); }
 
+/* ═══ LATE_UTILS_END ═══ */
 /* ── Bottom sheet ── */
 .bottom-sheet {
   position: fixed;
@@ -588,6 +592,7 @@
   border-top: 1px solid #f3f4f6;
 }
 
+/* ═══ LATE_UTILS_START ═══ */
 /* ═══════════════════════════════════════════════════════════════════════════
    v1.7 — CUSTOM PROPERTY SHORTHAND TOKENS
 ═══════════════════════════════════════════════════════════════════════════ */
@@ -638,6 +643,7 @@
 @keyframes santy-pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.75)} }
 .animation-pulse-dot, .animate-pulse-dot { animation:santy-pulse-dot 2s ease-in-out infinite; }
 .skill-bar-animated { transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+/* ═══ LATE_UTILS_END ═══ */
 
 /* ─────────────────────────────────────────────────────────────────────────────
    🦇 CREATURE ANIMATIONS v2.0 — Premium Free

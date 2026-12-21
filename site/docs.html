@@ -36,7 +36,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.12.0/dist/santy.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.0/dist/santy.css" />
   <style>
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-x: hidden; }
@@ -351,10 +351,10 @@
       </div>
       <p class="text-size-15 color-gray-500 margin-bottom-12 line-height-relaxed"><b>Migrate a project</b> (HTML, JSX, TSX, Vue):</p>
       <div class="install-box margin-bottom-12">
-        <code>npx santycss migrate src/ --dry-run --diff</code>
-        <button class="copy-btn" onclick="copyText('npx santycss migrate src/ --dry-run --diff', this)">Copy</button>
+        <code>npx santycss migrate src/ --diff</code>
+        <button class="copy-btn" onclick="copyText('npx santycss migrate src/ --diff', this)">Copy</button>
       </div>
-      <p class="text-size-13 color-gray-500 line-height-relaxed">Drop <code class="chip">--dry-run</code> to rewrite files, or add <code class="chip">--check</code> in CI. The full map of 1,600+ renames is in <code class="chip">santycss/renames</code> (<code class="chip">dist/santy-renames.json</code>). For slimmer CSS without aliases, set <code class="chip">"legacyNames": false</code> in <code class="chip">santy.config.json</code>.</p>
+      <p class="text-size-13 color-gray-500 line-height-relaxed">It only previews by default (since v2.13). Add <code class="chip">--write</code> to rewrite files, or <code class="chip">--check</code> in CI. A path is required, and symbolic links are skipped. The full map of 1,600+ renames is in <code class="chip">santycss/renames</code> (<code class="chip">dist/santy-renames.json</code>). For slimmer CSS without aliases, set <code class="chip">"legacyNames": false</code> in <code class="chip">santy.config.json</code>.</p>
     </section>
 
     <!-- ── THEME + COMPONENTS (v2.10) ───────────────────────────────────── -->
@@ -362,8 +362,8 @@
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Theme &amp; components</h2>
       <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">SantyCSS now has a look of its own. <b>Persimmon</b> pairs warm paper with ink type, serif headlines and one persimmon accent. It ships nine components, each with <code class="chip">primary</code> / <code class="chip">secondary</code> / <code class="chip">outline</code> / <code class="chip">ghost</code> variants and <code class="chip">sm</code> / <code class="chip">md</code> / <code class="chip">lg</code> sizes: button, card, navbar, input, badge, alert, modal, tabs and pricing table. They need no JavaScript and no build step.</p>
       <div class="install-box margin-bottom-16">
-        <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.10/dist/santy-next.css"&gt;</code>
-        <button class="copy-btn" onclick="copyText('&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/santycss@2.10/dist/santy-next.css&quot;&gt;', this)">Copy</button>
+        <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"&gt;</code>
+        <button class="copy-btn" onclick="copyText('&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css&quot;&gt;', this)">Copy</button>
       </div>
       <p class="text-size-13 color-gray-500 line-height-relaxed"><code class="chip">santy-next.css</code> is one file for new projects: theme + components + grammar-only utilities. <code class="chip">santy-ui.css</code> is the theme and components alone, to pair with <code class="chip">santy-core.css</code>. Existing <code class="chip">santy-start.css</code> / <code class="chip">santy.css</code> sites look exactly as before. Every value is a <code class="chip">--santy-*</code> variable; see <a href="https://github.com/Santy-Labs/santyCSS/blob/main/THEME.md">THEME.md</a>. Live examples: <a href="examples/saas-landing.html">SaaS landing</a> · <a href="examples/dashboard.html">dashboard</a> · <a href="examples/components.html">all components</a>.</p>
     </section>
@@ -382,7 +382,7 @@
         <div class="background-gray-50 radius-12 padding-20">
           <div class="text-size-24 margin-bottom-8">📦</div>
           <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">Package size</div>
-          <div class="text-size-20 text-bold color-blue-600">284 KB</div>
+          <div class="text-size-20 text-bold color-blue-600">1.7 MB</div>
           <div class="text-size-12 color-gray-400">compressed tarball</div>
         </div>
         <div class="background-gray-50 radius-12 padding-20">
@@ -444,11 +444,13 @@
       <div class="code-block margin-bottom-24">
 <pre><span class="c-com">santycss/</span>
 ├── <span class="c-key">dist/</span>
-│   ├── <span class="c-str">santy.css</span>            <span class="c-com">← Full bundle (718KB) — all utilities + components + animations</span>
-│   ├── <span class="c-str">santy.min.css</span>        <span class="c-com">← Minified full bundle (629KB)</span>
-│   ├── <span class="c-str">santy-core.css</span>       <span class="c-com">← Utilities only (598KB)</span>
-│   ├── <span class="c-str">santy-components.css</span> <span class="c-com">← Components only (68KB)</span>
-│   ├── <span class="c-str">santy-animations.css</span> <span class="c-com">← 120+ animations (53KB)</span>
+│   ├── <span class="c-str">santy-next.css</span>       <span class="c-com">← The starting file: Persimmon theme, components, every utility (870KB, 107KB gz)</span>
+│   ├── <span class="c-str">santy-next.min.css</span>   <span class="c-com">← The same, minified (739KB, 94KB gz)</span>
+│   ├── <span class="c-str">santy.css</span>            <span class="c-com">← Classic bundle, old and new names (2.1MB)</span>
+│   ├── <span class="c-str">santy.min.css</span>        <span class="c-com">← Classic bundle, minified (1.8MB)</span>
+│   ├── <span class="c-str">santy-core.css</span>       <span class="c-com">← Classic utilities only (752KB)</span>
+│   ├── <span class="c-str">santy-components.css</span> <span class="c-com">← Classic components only (382KB)</span>
+│   ├── <span class="c-str">santy-animations.css</span> <span class="c-com">← 120+ animations (78KB)</span>
 │   └── <span class="c-str">santy-email.css</span>      <span class="c-com">← Email template CSS (13KB)</span>
 ├── <span class="c-key">postcss/</span>
 │   └── <span class="c-str">index.js</span>             <span class="c-com">← PostCSS plugin (tree-shaking)</span>
@@ -569,7 +571,7 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Version-pinned --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2.12.0/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2.13.0/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Other files, for sites already on the classic build --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css"</span><span class="c-tag">&gt;</span>
@@ -597,8 +599,8 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Moving from Tailwind</h2>
       <p class="text-size-15 color-gray-500 margin-bottom-16 line-height-relaxed"><strong>1. Convert the class names.</strong> The migrator rewrites class attributes, <code class="chip">className</code> expressions, <code class="chip">cn()</code> / <code class="chip">clsx()</code> / <code class="chip">cva()</code> calls, <code class="chip">classList</code> calls, <code class="chip">@apply</code> lines, and class lists in plain JS strings (theme objects, variant maps). Variants chain, and <code class="chip">!important</code>, <code class="chip">/opacity</code>, <code class="chip">[arbitrary]</code> values and arbitrary variants are kept. On eight public Tailwind projects it converted 97.7% of classes. Classes it can't convert are listed for you.</p>
       <div class="code-block margin-bottom-16">
-<pre>npx santycss migrate --from=tailwind src/ --dry-run --diff   <span class="c-com"># preview</span>
-npx santycss migrate --from=tailwind src/                    <span class="c-com"># write (--tw=3 for Tailwind v3, --strict for attributes only)</span>
+<pre>npx santycss migrate --from=tailwind src/ --diff      <span class="c-com"># preview (the default)</span>
+npx santycss migrate --from=tailwind src/ --write     <span class="c-com"># write (--tw=3 for Tailwind v3, --strict for attributes only)</span>
 npx santycss generate src --out=public/santy.css             <span class="c-com"># build the classes the CDN file doesn't ship</span></pre>
       </div>
       <p class="text-size-15 color-gray-500 margin-bottom-16 line-height-relaxed"><strong>2. Run both while you switch (Tailwind v4).</strong> Put SantyCSS in a cascade layer between Tailwind's base and utilities. Tailwind's preflight then can't undo SantyCSS components, SantyCSS's reset can't undo Tailwind utilities, and Tailwind wins where an element still has both. Load SantyCSS first, or start your CSS with the <code class="chip">@layer</code> line: the first mention sets the order.</p>
@@ -1796,7 +1798,7 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">PostCSS Plugin</h2>
             <span class="chip chip-red">Tree-shaking</span>
           </div>
-          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Scan your source files and strip every class you don't use. Takes 718KB → as low as 5–20KB for typical projects.</p>
+          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Scans your source files and writes only the CSS they use, generating any value or variant the bundle doesn't ship. The framework goes where <code class="chip">@santycss;</code> is, once; every other CSS file (CSS modules included) only gets its <code class="chip">@apply</code> lines expanded.</p>
         </div>
       </div>
       <div class="code-block margin-bottom-16">
@@ -1811,10 +1813,17 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
         <span class="c-str">'./pages/**/*.{js,jsx,ts,tsx}'</span>,
       ],
       safelist: [<span class="c-str">'animation-spin'</span>, <span class="c-str">'display-none'</span>], <span class="c-com">// never purge these</span>
+      <span class="c-com">// base: 'next' (default) | 'start' | 'core' | 'full', entry: ['src/main.css'], layer: true</span>
     }),
   ],
 };</pre>
       </div>
+      <div class="code-block margin-bottom-16">
+<pre><span class="c-com">/* src/main.css */</span>
+@santycss;
+.my-card { @apply padding-24 radius-12 shadow-md; }</pre>
+      </div>
+      <p class="text-size-13 color-gray-500 line-height-relaxed">Without a marker, the framework goes into the files listed in <code class="chip">entry</code>, or into the first file processed, with a warning. A content pattern that matches nothing is reported.</p>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════
