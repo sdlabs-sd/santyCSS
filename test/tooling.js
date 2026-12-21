@@ -91,6 +91,15 @@ test('purge: each selector in a list is judged on its own; theme roots are kept'
   assert(!out.includes('color: green'), '.dark .card-z should depend on card-z');
 });
 
+test('purge/generate: only @keyframes that kept or generated rules name survive', () => {
+  const out = purge({ css: '.a{animation:x 1s}@keyframes x{to{opacity:0}}@keyframes y{to{opacity:1}}.b{--anim:z}@keyframes z{to{opacity:1}}', content: ['<i class="a b">'] }).css;
+  assert(out.includes('@keyframes x') && out.includes('@keyframes z') && !out.includes('@keyframes y'), out);
+  const plain = generate({ content: ['<div class="padding-24">'] }).css;
+  assert(!/@keyframes/.test(plain), 'unused keyframes shipped');
+  const anim = generate({ content: ['<div class="animate-spin dark:animate-ping">'] }).css;
+  assert(/@keyframes santy-spin/.test(anim) && /@keyframes santy-ping/.test(anim), 'keyframes of used or generated classes dropped');
+});
+
 // ── P0 #3: generated variant order ──────────────────────────────────────────
 test('generate: generated rules are ordered base < state < max-* < sm < md < lg < xl', () => {
   const { css } = generate({ content: ['<div class="xl:padding-11 lg:padding-99 md:padding-137 sm:padding-3 padding-137 on-hover:padding-7 max-md:padding-5 max-lg:padding-6">'] });
