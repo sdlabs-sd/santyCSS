@@ -64,6 +64,12 @@ function useSanty() {
 
 /* ─── useOverlay (modal / drawer / bottom sheet) ───────────────────────── */
 
+/** Release an overlay's page-level state when its element unmounts. */
+function destroyOverlay(apiName, el) {
+  var S = santy();
+  if (S && S[apiName] && S[apiName].destroy) S[apiName].destroy(el);
+}
+
 function makeOverlayHook(apiName) {
   return function useOverlay(options) {
     var R = react();
@@ -81,13 +87,22 @@ function makeOverlayHook(apiName) {
     R.useEffect(function () {
       var el = ref.current;
       if (!el) return;
-      function onShown() { setIsOpen(true); if (handlers.current.onOpen) handlers.current.onOpen(); }
-      function onHidden() { setIsOpen(false); if (handlers.current.onClose) handlers.current.onClose(); }
+      // santy:* events bubble; ignore ones from an accordion or dropdown inside.
+      function onShown(e) {
+        if (e.target !== el) return;
+        setIsOpen(true); if (handlers.current.onOpen) handlers.current.onOpen();
+      }
+      function onHidden(e) {
+        if (e.target !== el) return;
+        setIsOpen(false); if (handlers.current.onClose) handlers.current.onClose();
+      }
       el.addEventListener('santy:shown', onShown);
       el.addEventListener('santy:hidden', onHidden);
       return function () {
         el.removeEventListener('santy:shown', onShown);
         el.removeEventListener('santy:hidden', onHidden);
+        // Unmounted while open: release scroll lock, inert and focus trap.
+        destroyOverlay(apiName, el);
       };
     }, []);
 
@@ -238,8 +253,9 @@ Button.displayName = 'Button';
 
 /**
  * <Modal isOpen onClose={…}> — a controlled wrapper over the overlay hook.
- * Renders in place rather than through a portal: santy.js already applies
- * `inert` to the rest of the page, so a portal buys nothing here.
+ * Renders in place rather than through a portal: santy.js walks up from the
+ * modal to <body> and makes every sibling along the way `inert`, so the rest
+ * of the app inside #root is hidden from screen readers and the Tab order.
  */
 function Modal(props) {
   var R = react();
@@ -252,10 +268,16 @@ function Modal(props) {
   R.useEffect(function () {
     var el = ref.current;
     if (!el || !onClose) return;
-    function onHidden() { onClose(); }
+    function onHidden(e) { if (e.target === el) onClose(); }
     el.addEventListener('santy:hidden', onHidden);
     return function () { el.removeEventListener('santy:hidden', onHidden); };
   }, [onClose]);
+
+  // Unmounted while open ({show && <Modal isOpen />}, route change).
+  R.useEffect(function () {
+    var el = ref.current;
+    return function () { destroyOverlay('modal', el); };
+  }, []);
 
   R.useEffect(function () {
     if (!S || !ref.current) return;
