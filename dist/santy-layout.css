@@ -1,6 +1,6 @@
 /* SantyCSS — layout module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Display ── */
 .display-block, .make-block        { display: block; }

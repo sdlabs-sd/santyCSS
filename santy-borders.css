@@ -1,6 +1,6 @@
 /* SantyCSS — borders module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Border Width ── */
 .border-0, .add-border-0        { border: 0px solid; }

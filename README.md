@@ -13,7 +13,7 @@
 
 Class names follow one grammar, `property-[modifier]-value`: `padding-24`, `radius-12`, `display-flex`. You can read the markup without a cheat sheet, and so can AI tools.
 
-📖 [Docs](https://santycss.santy.in/docs.html) · 🔎 [Class reference](https://santycss.santy.in/classes.html) · 🎮 [Playground](https://santycss.santy.in/playground.html) · 🧩 [Templates](https://santycss.santy.in/templates.html) · 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md)
+📖 [Docs](https://santycss.com/docs.html) · 🔎 [Class reference](https://santycss.com/classes.html) · 🎮 [Playground](https://santycss.com/playground.html) · 🧩 [Templates](https://santycss.com/templates.html) · 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md)
 
 > **New in v2.13: the reliability release**
 > - **Fixes from a full audit ([AUDIT-2.12.md](AUDIT-2.12.md))**: about 60 bugs in the build step, `santy.js`, the JIT, the Prettier plugin, the CSS and the WordPress builder, each with a test.
@@ -62,11 +62,11 @@ import 'santycss/css/next';
 
 That's it. `npx santycss init` scaffolds a starter page. When the site is ready to ship, add a build step ([below](#ship-only-what-you-use)) and the same file shrinks to what your pages use, a few KB gzipped. Every other file in the package is either optional (icons, `santy.js`) or for sites that already use an older bundle ([Other files](#other-files)).
 
-For full pages, see the [SaaS landing](https://santycss.santy.in/examples/saas-landing.html) and [dashboard](https://santycss.santy.in/examples/dashboard.html) examples, which are built with nothing but `santy-next.css`.
+For full pages, see the [SaaS landing](https://santycss.com/examples/saas-landing.html) and [dashboard](https://santycss.com/examples/dashboard.html) examples, which are built with nothing but `santy-next.css`.
 
 ![SaaS landing page built with SantyCSS in the Persimmon theme](https://raw.githubusercontent.com/Santy-Labs/santyCSS/main/site/assest/example-saas-landing.jpg)
 
-*A [SaaS landing page](https://santycss.santy.in/examples/saas-landing.html) built with nothing but `santy-next.css`. See also the [dashboard](https://santycss.santy.in/examples/dashboard.html), [every component](https://santycss.santy.in/examples/components.html) and the [template gallery](https://santycss.santy.in/templates.html).*
+*A [SaaS landing page](https://santycss.com/examples/saas-landing.html) built with nothing but `santy-next.css`. See also the [dashboard](https://santycss.com/examples/dashboard.html), [every component](https://santycss.com/examples/components.html) and the [template gallery](https://santycss.com/templates.html).*
 
 ---
 
@@ -97,8 +97,8 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 - **Components.** Button, card, navbar, input, badge, alert, modal, tabs and pricing, each with `primary` / `secondary` / `outline` / `ghost` and `sm` / `md` / `lg`: `button button-primary button-lg`. They work in plain HTML with no JS. (Sites on the classic build keep its drawers, toasts and data tables in `santy-start.css`.)
 - **santy.js.** A dependency-free behaviour layer. `data-santy-toggle="modal"` gives you focus trapping, Esc to close, scroll lock, an inert background and ARIA wiring. Focus returns to the opener on close, overlays nest, and `Santy.modal.destroy(el)` releases everything if you remove an open modal (the React, Vue and custom-element wrappers call it on unmount).
 - **Framework adapters.** Custom elements (`<santy-modal>`), React hooks (`santycss/react`), Vue composables (`santycss/vue`).
-- **Icons.** 2,100+ SVG icons as CSS classes: `<span class="icon icon-house"></span>`. [Browse them →](https://santycss.santy.in/icons.html)
-- **Animations.** 120+, including scroll-triggered effects and creature animations (`animation-butterfly`). [See them →](https://santycss.santy.in/animations.html)
+- **Icons.** 2,100+ SVG icons as CSS classes: `<span class="icon icon-house"></span>`. [Browse them →](https://santycss.com/icons.html)
+- **Animations.** 120+, including scroll-triggered effects and creature animations (`animation-butterfly`). [See them →](https://santycss.com/animations.html)
 - **Themes.** Persimmon by default (warm paper, ink, serif headlines), with light and dark modes. Every value is a `--santy-*` variable, and there are 5 prebuilt presets.
 - **Dark mode.** `<html class="dark">` or `data-theme="dark"` switches the theme and every `dark:` utility together. With no theme set, the theme and `dark:` both follow the OS; `class="light"` or `data-theme="light"` pins light mode. Set `"darkMode": "class"` in `santy.config.json` to make `dark:` follow only the theme. `santy.js` keeps a `data-theme` your server rendered.
 - **Config and plugins.** `santy.config.json` for colours, spacing, breakpoints, `darkMode` and a prefix; a plugin API; `@apply` via `santycss/postcss`.
@@ -142,11 +142,11 @@ Optional extras, on top of it:
 <script src="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.js" defer></script>
 ```
 
-PostCSS, Vite and every module import are in the [docs](https://santycss.santy.in/docs.html).
+PostCSS, Vite and every module import are in the [docs](https://santycss.com/docs.html).
 
 ### Ship only what you use
 
-With a build step, SantyCSS writes only the CSS your files use: the [SaaS landing example](https://santycss.santy.in/examples/saas-landing.html) comes to 7KB gzipped. Classes come from `santy-next.css` exactly as the CDN serves them. Anything the file doesn't ship is generated on the spot: other numbers (`padding-137`, `text-size-19`, `width-1-of-7`), any variant on any class (`dark:on-hover:shadow-md`, `md:before:inset-0`), and `[…]` values (`width-[calc(100%-32px)]`, `color-[#2e026d]`). No runtime JavaScript is involved.
+With a build step, SantyCSS writes only the CSS your files use: the [SaaS landing example](https://santycss.com/examples/saas-landing.html) comes to 7KB gzipped. Classes come from `santy-next.css` exactly as the CDN serves them. Anything the file doesn't ship is generated on the spot: other numbers (`padding-137`, `text-size-19`, `width-1-of-7`), any variant on any class (`dark:on-hover:shadow-md`, `md:before:inset-0`), and `[…]` values (`width-[calc(100%-32px)]`, `color-[#2e026d]`). No runtime JavaScript is involved.
 
 **Vite:**
 
@@ -249,7 +249,7 @@ The classic bundles carry both old and new class names until v3. Set `"legacyNam
 | `santy.min.css` (classic, every name) | 1.8MB | 214KB |
 | `santy-icons.css` | 1.3MB | 246KB |
 | `santy.js` | 86KB | 22KB |
-| Generated, real page ([SaaS landing](https://santycss.santy.in/examples/saas-landing.html)) | 30KB | **7KB** |
+| Generated, real page ([SaaS landing](https://santycss.com/examples/saas-landing.html)) | 30KB | **7KB** |
 
 
 ---
@@ -309,8 +309,8 @@ Older docs also used these spellings:
 
 ## Links
 
-- 📖 [Website](https://santycss.santy.in) · [docs](https://santycss.santy.in/docs.html) · [classes](https://santycss.santy.in/classes.html) · [components](https://santycss.santy.in/components.html) · [icons](https://santycss.santy.in/icons.html) · [browser support](https://santycss.santy.in/docs.html#browser-support)
-- 🎮 [Playground](https://santycss.santy.in/playground.html) · [templates](https://santycss.santy.in/templates.html) · [Webflow guide](https://santycss.santy.in/webflow.html)
+- 📖 [Website](https://santycss.com) · [docs](https://santycss.com/docs.html) · [classes](https://santycss.com/classes.html) · [components](https://santycss.com/components.html) · [icons](https://santycss.com/icons.html) · [browser support](https://santycss.com/docs.html#browser-support)
+- 🎮 [Playground](https://santycss.com/playground.html) · [templates](https://santycss.com/templates.html) · [Webflow guide](https://santycss.com/webflow.html)
 - 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md) · 🐛 [Issues](https://github.com/Santy-Labs/santyCSS/issues) · 💬 [Discussions](https://github.com/Santy-Labs/santyCSS/discussions)
 
 ---

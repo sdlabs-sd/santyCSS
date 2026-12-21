@@ -4871,7 +4871,7 @@ function extractModuleCSS(css, name) {
 const MODULE_NAMES = ['reset', 'layout', 'flex', 'grid', 'spacing', 'sizing', 'typography', 'colors', 'borders', 'effects'];
 const moduleCSS = {};
 for (const name of MODULE_NAMES) {
-  moduleCSS[name] = `/* SantyCSS — ${name} module\n   Import individually to reduce bundle size.\n   https://santycss.santy.in */\n\n` + extractModuleCSS(fullCSS, name);
+  moduleCSS[name] = `/* SantyCSS — ${name} module\n   Import individually to reduce bundle size.\n   https://santycss.com */\n\n` + extractModuleCSS(fullCSS, name);
 }
 
 // Split at component marker for santy-core.css (utilities only, no components)
@@ -5659,7 +5659,7 @@ const slimmedCoreCSS = stripVariantBlocks(utilCSS);
 // santy-variants.css — all the stripped variant blocks
 const variantsCSS = `/* SantyCSS Extended Variants — xl, xxl, on-wide, peer, group, print, motion, RTL
    Import this in addition to santy-core.css for advanced responsive/variant coverage.
-   https://santycss.santy.in */\n\n` + extractVariantBlocks(utilCSS);
+   https://santycss.com */\n\n` + extractVariantBlocks(utilCSS);
 
 // santy-start.css — slimmed utilities + components (no animations, no extended variants)
 // This is the recommended CDN drop-in for beginners (~60-100KB)
@@ -5668,7 +5668,7 @@ const startCSS = `/* SantyCSS Start — Drop-in CDN build
    classic components. It ships NO breakpoint variants (on-mobile:, md:, …) and
    no animation utilities (only the keyframes its components use).
    For responsive classes add santy-variants.css, or use santy-next.css.
-   https://santycss.santy.in */\n\n` + slimmedCoreCSS + '\n\n' + compCSS;
+   https://santycss.com */\n\n` + slimmedCoreCSS + '\n\n' + compCSS;
 
 // ─── santy-scroll.js ──────────────────────────────────────────────────────────
 // Behaviour layer is authored as a real source file (santy.js) rather than a
@@ -5776,7 +5776,7 @@ const THEMES_CSS = `/* SantyCSS Themes — prebuilt design-token presets (v2.7.0
    Usage: <html data-theme="ocean">  +  <link …/santy-themes.css>
    Semantic utilities (.background-surface, .color-text, .border-color-default,
    .background-primary, …) automatically follow the active theme.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 [data-theme] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -5863,7 +5863,7 @@ const withNames = css => aliasCSS(css, RENAME_MAP, aliasMode);
 const UI_THEME_CSS = fs.readFileSync(path.join(__dirname, 'lib', 'ui', 'theme.css'), 'utf8');
 const UI_COMPONENTS_CSS = fs.readFileSync(path.join(__dirname, 'lib', 'ui', 'components.css'), 'utf8');
 const pkgVer = require('./package.json').version;
-const UI_HEADER = `/*! SantyCSS UI v${pkgVer} — theme "Persimmon" + components | MIT | https://santycss.santy.in */\n`;
+const UI_HEADER = `/*! SantyCSS UI v${pkgVer} — theme "Persimmon" + components | MIT | https://santycss.com */\n`;
 const UI_CSS = UI_HEADER + UI_THEME_CSS + '\n' + UI_COMPONENTS_CSS;
 // theme.css is two halves: design tokens, then base element styles + theme
 // utilities (.eyebrow, .color-primary-contrast). santy-next needs them apart.

@@ -2,7 +2,7 @@
    Usage: <html data-theme="ocean">  +  <link …/santy-themes.css>
    Semantic utilities (.background-surface, .color-text, .border-color-default,
    .background-primary, …) automatically follow the active theme.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 [data-theme] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }

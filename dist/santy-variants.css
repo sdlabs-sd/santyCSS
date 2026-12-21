@@ -1,6 +1,6 @@
 /* SantyCSS Extended Variants — xl, xxl, on-wide, peer, group, print, motion, RTL
    Import this in addition to santy-core.css for advanced responsive/variant coverage.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 @media (max-width: 639.98px) {
   .on-mobile\:display-block, .on-mobile\:make-block { display:block; }

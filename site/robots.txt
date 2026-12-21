@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://santycss.santy.in/sitemap.xml
+Sitemap: https://santycss.com/sitemap.xml

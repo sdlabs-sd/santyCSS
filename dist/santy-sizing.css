@@ -1,6 +1,6 @@
 /* SantyCSS — sizing module
    Import individually to reduce bundle size.
-   https://santycss.santy.in */
+   https://santycss.com */
 
 /* ── Width ── */
 .width-0, .set-width-0 { width: 0px; }
