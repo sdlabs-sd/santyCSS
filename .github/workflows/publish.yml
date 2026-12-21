@@ -27,7 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write   # npm provenance
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
@@ -58,7 +57,9 @@ jobs:
 
       - name: Publish to NPM
         if: steps.check.outputs.publish == 'true'
-        run: npm publish --access public --provenance
+        # Not --provenance: npm requires package.json "repository.url" to match
+        # the repository that builds the package, and they currently differ.
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
