@@ -4,7 +4,8 @@
  *
  *   --input=<dir>        Directories to scan (default: .)
  *   --out=<file>         Output file (default: santy.min.css)
- *   --css=<file>         Source CSS (default: santy.css)
+ *   --css=<file>         Source CSS (default: the installed santy-next.css)
+ *   --force              Allow writing into the santycss package folder itself
  *   --keep=<a,b,c>       Always-include class names
  *   --safelist=<file>    JSON file ["class1","class2",...]
  *   --verbose            List every class found
@@ -25,7 +26,12 @@ const hasFlag = (k) => args.includes(`--${k}`);
 
 const inputDirs  = getArg('input', '.').split(',').map(d => d.trim());
 const outFile    = getArg('out', 'santy.min.css');
-const cssFile    = getArg('css', 'santy.css');
+// Before v2.13 the default was ./santy.css, which only exists in a checkout of
+// this repo, so `npx santycss purge` always failed from an installed package.
+const PKG_DIR    = __dirname;
+const defaultCSS = () => [path.join(PKG_DIR, 'dist', 'santy-next.css'), path.join(PKG_DIR, 'santy-next.css')]
+  .find(f => fs.existsSync(f)) || path.join(PKG_DIR, 'dist', 'santy-next.css');
+const cssFile    = getArg('css', null) || defaultCSS();
 const keepArg    = getArg('keep', '');
 const safeFile   = getArg('safelist', '');
 const verbose    = hasFlag('verbose');
@@ -34,7 +40,19 @@ const noMinify   = hasFlag('no-minify');
 
 // ─── Load source CSS ──────────────────────────────────────────────────────────
 if (!fs.existsSync(cssFile)) {
-  console.error(`❌  Cannot find ${cssFile}. Run: node build.js first.`);
+  console.error(`❌  Cannot find ${cssFile}. Pass --css=<file>, or reinstall santycss.`);
+  process.exit(1);
+}
+// Never overwrite the source, or a file the santycss package ships.
+const outAbs = path.resolve(outFile);
+const relToPkg = path.relative(PKG_DIR, outAbs);
+const insidePkg = relToPkg && !relToPkg.startsWith('..') && !path.isAbsolute(relToPkg) && !relToPkg.split(path.sep).includes('node_modules');
+if (!statsOnly && outAbs === path.resolve(cssFile)) {
+  console.error(`❌  --out is the source CSS (${outFile}). Write somewhere else.`);
+  process.exit(1);
+}
+if (!statsOnly && insidePkg && !hasFlag('force')) {
+  console.error(`❌  Refusing to write ${outFile}: it is inside the santycss package. Pass --out=<file> elsewhere (or --force).`);
   process.exit(1);
 }
 const css = fs.readFileSync(cssFile, 'utf8');
@@ -52,9 +70,9 @@ inputDirs.forEach(d => walkDir(d, allFiles));
 const sourceFiles = allFiles.filter(f => EXTS.includes(path.extname(f).toLowerCase()));
 
 if (sourceFiles.length === 0) {
-  console.warn('⚠️  No source files found. Writing full CSS instead.');
-  fs.writeFileSync(outFile, css, 'utf8');
-  process.exit(0);
+  // Writing the whole bundle here (as before v2.13) hid a wrong --input.
+  console.error(`❌  No source files found in ${inputDirs.join(', ')} (looked for ${EXTS.join(' ')}). Nothing written.`);
+  process.exit(1);
 }
 
 // ─── Run purge ────────────────────────────────────────────────────────────────

@@ -11,11 +11,15 @@
  *   md:set-width-1-of-2                         →  md:width-1-of-2
  *
  * Usage:
- *   node scripts/migrate.js [paths…]          files or folders (default: .)
- *   npx santycss migrate [paths…]          (the default migrate mode)
+ *   node scripts/migrate.js <paths…>          files or folders (required)
+ *   npx santycss migrate <paths…>          (the default migrate mode)
+ *
+ * Every run is a preview unless you pass --write (v2.13). Symbolic links
+ * inside a folder are skipped, so a run never writes outside it.
  *
  * Flags:
- *   --dry-run        show what would change, write nothing
+ *   --write          apply the changes (without it, nothing is written)
+ *   --dry-run        preview (the default; kept for older scripts)
  *   --diff           print each rename (file:line  old → new)
  *   --check          exit 1 if any legacy names remain (for CI)
  *   --components     also move classic components to the v2.10 component
@@ -38,6 +42,7 @@
 const fs = require('fs');
 const path = require('path');
 const naming = require('../lib/naming');
+const { splitTemplateParts } = require('../lib/template-parts');
 
 // ─── Classic component → v2.10 component layer (opt-in) ─────────────────────
 // make-button style-primary size-large shape-pill
@@ -169,10 +174,30 @@ function migrateSource(src, options = {}) {
   const dynamic = new Set();
   const edits = []; // [start, end, replacement]
 
-  const lineAt = idx => src.slice(0, idx).split('\n').length;
-  const rec = base => (from, to) => changes.push({ line: lineAt(base), from, to });
-  const taken = []; // ranges already handled, so helpers inside attributes are not processed twice
-  const overlaps = (a, b) => taken.some(([s, e]) => a < e && b > s);
+  // Line numbers by binary search over line starts (slicing the source for
+  // every change was quadratic on big files).
+  const lineStarts = [0];
+  for (let k = src.indexOf('\n'); k !== -1; k = src.indexOf('\n', k + 1)) lineStarts.push(k + 1);
+  const lineAt = idx => {
+    let lo = 0, hi = lineStarts.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineStarts[mid] <= idx) lo = mid; else hi = mid - 1; }
+    return lo + 1;
+  };
+  const rec = base => { const line = lineAt(base); return (from, to) => changes.push({ line, from, to }); };
+  // Characters already handled, so helpers inside attributes are not
+  // processed twice. Handled ranges never overlap, so marking costs O(n).
+  const takenMask = new Uint8Array(src.length + 1);
+  const taken = { push([a, b]) { takenMask.fill(1, a, b); } };
+  const overlaps = (a, b) => { for (let k = a; k < b; k++) if (takenMask[k]) return true; return false; };
+  // An unclosed bracket scans to the end of the file; after a few, stop
+  // trying bracketed sites so garbage input stays linear.
+  let unclosed = 0;
+  const closeOf = (start, open, close) => {
+    if (unclosed > 20) return -1;
+    const at = matchClose(src, start, open, close);
+    if (at === -1) unclosed++;
+    return at;
+  };
 
   // 1. Vue bindings  :class="expr"  v-bind:class="expr"  (expression in "…")
   for (const m of src.matchAll(/(?:\bv-bind:|:)class\s*=\s*(["'])/g)) {
@@ -189,7 +214,7 @@ function migrateSource(src, options = {}) {
   for (const m of src.matchAll(/\bclass(?:Name)?\s*=\s*\{/g)) {
     const open = m.index + m[0].length - 1;
     if (overlaps(m.index, open + 1)) continue;
-    const close = matchClose(src, open, '{', '}');
+    const close = closeOf(open, '{', '}');
     if (close === -1) continue;
     const rep = mapExpression(src.slice(open + 1, close), opts, rec(open), dynamic, ['"', "'", '`']);
     edits.push([open + 1, close, rep]); taken.push([m.index, close + 1]);
@@ -205,7 +230,7 @@ function migrateSource(src, options = {}) {
     const body = src.slice(start, end);
     // Server templates inside the attribute ({{ }}, <?php ?>, <%= %>) — only
     // touch the plain stretches between them.
-    const parts = body.split(/(\{\{[\s\S]*?\}\}|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\$\{[^}]*\})/);
+    const parts = splitTemplateParts(body);
     const rep = parts.map((p, k) => (k % 2 ? p : mapList(p, opts, rec(start)))).join('');
     edits.push([start, end, rep]); taken.push([m.index, end + 1]);
   }
@@ -214,7 +239,7 @@ function migrateSource(src, options = {}) {
   for (const m of src.matchAll(HELPERS)) {
     const open = m.index + m[0].length - 1;
     if (overlaps(m.index, open + 1)) continue;
-    const close = matchClose(src, open, '(', ')');
+    const close = closeOf(open, '(', ')');
     if (close === -1) continue;
     const rep = mapExpression(src.slice(open + 1, close), opts, rec(open), dynamic, ['"', "'", '`']);
     edits.push([open + 1, close, rep]); taken.push([m.index, close + 1]);
@@ -244,9 +269,11 @@ function walk(target, exts, out) {
   if (st.isFile()) { out.push(target); return out; }
   for (const e of fs.readdirSync(target, { withFileTypes: true })) {
     if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'dist' || e.name === 'build') continue;
+    // A symlink can point outside the folder being migrated; never follow it.
+    if (e.isSymbolicLink()) continue;
     const full = path.join(target, e.name);
     if (e.isDirectory()) walk(full, exts, out);
-    else if (exts.includes(path.extname(e.name).toLowerCase())) out.push(full);
+    else if (e.isFile() && exts.includes(path.extname(e.name).toLowerCase())) out.push(full);
   }
   return out;
 }
@@ -258,10 +285,14 @@ function main(argv) {
   const paths = argv.filter(a => !a.startsWith('--'));
   if (val('input')) paths.push(val('input'));
   if (val('file')) paths.push(val('file'));
-  if (!paths.length) paths.push('.');
+  // No default: before v2.13 a bare `npx santycss migrate` rewrote `.` in place.
+  if (!paths.length) {
+    console.error('Name the files or folders to migrate, e.g.\n  npx santycss migrate src/          (preview)\n  npx santycss migrate src/ --write  (apply)');
+    return 2;
+  }
   const exts = DEFAULT_EXTS.concat((val('ext') || '').split(',').filter(Boolean).map(e => (e.startsWith('.') ? e : '.' + e)));
   const exclude = (val('exclude') || '').split(',').filter(Boolean);
-  const dry = flags.has('--dry-run') || flags.has('--check');
+  const dry = !flags.has('--write') || flags.has('--dry-run') || flags.has('--check');
   const opts = { components: flags.has('--components'), exclude };
 
   const files = [];
@@ -284,7 +315,7 @@ function main(argv) {
     if (!dry) fs.writeFileSync(file, text);
   }
 
-  console.log(`\n  SantyCSS legacy-name migration${dry ? ' (dry run)' : ''}`);
+  console.log(`\n  SantyCSS legacy-name migration${dry ? ' (preview, nothing written)' : ''}`);
   console.log(`  Files scanned : ${files.length}`);
   console.log(`  Files changed : ${changed}`);
   console.log(`  Classes renamed: ${total}`);
@@ -293,9 +324,10 @@ function main(argv) {
     dyn.forEach(d => console.log(`    - ${d}`));
   }
   if (flags.has('--check') && total) {
-    console.log('\n  Legacy class names found. Run without --check to rewrite them.');
+    console.log('\n  Legacy class names found. Run with --write instead of --check to rewrite them.');
     return 1;
   }
+  if (dry && total) console.log('\n  Preview only. Run again with --write to apply these changes.');
   return 0;
 }
 

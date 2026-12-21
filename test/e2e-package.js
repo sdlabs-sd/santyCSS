@@ -78,7 +78,31 @@ try {
   if (!pl.mine) fail('postcss layer: the author\'s rules should stay last, outside the layer');
   console.log('✓ postcss: layer: true wraps SantyCSS only, author layer order kept on top');
 
+  // @santycss marker: the framework goes into the stylesheet that asks for
+  // it, once; a CSS module processed by the same plugin only gets @apply.
+  fs.writeFileSync(path.join(app, 'postcss-marker.cjs'),
+    "const postcss = require('postcss');\n" +
+    "const santy = require('santycss/postcss');\n" +
+    "const plugin = santy({ content: ['./src/**/*', './index.html'] });\n" +
+    "(async () => {\n" +
+    "  const main = await postcss([plugin]).process('.a{}\\n@santycss;\\n.b{}', { from: 'src/main.css' });\n" +
+    "  const mod = await postcss([plugin]).process('.m{@apply padding-24;}', { from: 'src/m.module.css' });\n" +
+    "  process.stdout.write(JSON.stringify({ once: main.css.split('.padding-137{').length === 2, placed: main.css.indexOf('.a{') < main.css.indexOf('.padding-137{') && main.css.indexOf('.padding-137{') < main.css.indexOf('.b{'), modClean: !mod.css.includes('.display-flex') && mod.css.includes('padding: 24px') }));\n" +
+    "})().catch(e => { console.error(e.stack); process.exit(1); });\n");
+  const pm = JSON.parse(run('node', ['postcss-marker.cjs'], app));
+  if (!pm.once || !pm.placed) fail(`postcss marker: framework not injected once at @santycss (${JSON.stringify(pm)})`);
+  if (!pm.modClean) fail('postcss marker: a CSS module got the framework or lost its @apply');
+  console.log('✓ postcss: @santycss marker injects once; CSS modules only get @apply');
+
   // ── CLI from the installed package ──
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  if (run('npx', ['santycss', '--version'], app).trim() !== version) fail('santycss --version');
+  run('npx', ['santycss', 'purge', '--input=index.html', '--out=purged.css'], app);
+  if (!fs.readFileSync(path.join(app, 'purged.css'), 'utf8').includes('.button-primary')) fail('santycss purge should default to the installed santy-next.css');
+  let typo = false;
+  try { run('npx', ['santycss', 'generate', 'indx.html', '--out=gen/typo.css'], app); } catch (e) { typo = e.status === 1; }
+  if (!typo || fs.existsSync(path.join(app, 'gen', 'typo.css'))) fail('santycss generate with a missing path should exit 1 and write nothing');
+  console.log('✓ cli: --version, purge from the package, generate fails on a missing path');
   run('npx', ['santycss', 'init', path.join(app, 'starter')], app);
   if (!fs.readFileSync(path.join(app, 'starter', 'index.html'), 'utf8').includes('santy-next.css')) fail('init starter should load santy-next.css');
   console.log('✓ cli: init works from the installed package');

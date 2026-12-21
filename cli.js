@@ -8,9 +8,12 @@
  *   purge [...]     Strip unused classes (same flags as before — see purge.js)
  *   migrate [...]   Convert Tailwind or Bootstrap classes (see migrate.js)
  *   classes         Print class count + classmap location
+ *   --version, -v   Print the installed version
  *   --help          Show this help
  *
- * Backward compatible: `npx santycss --input=src` still runs the purger.
+ * Backward compatible: `npx santycss --input=src` still runs the purger, but
+ * only for the purger's own flags. Any other unknown flag is an error: before
+ * v2.13 `santycss --version` ran the purger and overwrote santy.min.css.
  */
 
 'use strict';
@@ -23,6 +26,16 @@ const args = process.argv.slice(2);
 const cmd = args[0];
 
 const CDN = 'https://cdn.jsdelivr.net/npm/santycss@2/dist';
+
+// The purger's flags, which still work without the `purge` command.
+const PURGE_FLAGS = new Set(['input', 'out', 'css', 'keep', 'safelist', 'verbose', 'stats', 'no-minify', 'force']);
+/** True when every argument is one of the purger's own flags (`--input=src --out=x.css`). */
+function isLegacyPurge(argv) {
+  return argv.length > 0 && argv.every(a => {
+    const m = /^--([\w-]+)(?:=.*)?$/.exec(a);
+    return m && PURGE_FLAGS.has(m[1]);
+  });
+}
 
 const STARTER_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -78,14 +91,18 @@ SantyCSS CLI
   npx santycss generate <content…> --out=<file> [--base=next|start|core|full] [--watch]
                               Write only the CSS your files use, arbitrary values
                               included (padding-137, md:width-1-of-7)
-  npx santycss purge [flags]  Remove unused classes  (--input=, --out=, --css=, --keep=, …)
-  npx santycss migrate [paths] [--dry-run --diff --check --components]
+  npx santycss purge --input=src [--out=santy.min.css] [--css=<file>] [--keep=a,b]
+                              Remove unused classes (default source: the installed
+                              santy-next.css)
+  npx santycss migrate <paths…> [--write] [--diff --check --components]
                               Update pre-2.10 SantyCSS names to the current grammar
-                              (add-padding-24 → padding-24, make-flex → display-flex)
-  npx santycss migrate --from=tailwind|bootstrap [flags]
-                              Convert another framework's classes to SantyCSS
-                              (--input=, --file=, --dry-run, --report)
+                              (add-padding-24 → padding-24, make-flex → display-flex).
+                              Previews by default; --write applies the changes.
+  npx santycss migrate --from=tailwind|bootstrap <paths…> [--write] [--report]
+                              Convert another framework's classes to SantyCSS.
+                              Previews by default; --write applies the changes.
   npx santycss classes        Show class count from the bundled classmap
+  npx santycss --version      Print the installed version
   npx santycss --help         This help
 
 Docs: https://santycss.santy.in
@@ -111,8 +128,11 @@ if (cmd === 'init') {
   if (fs.existsSync(cfgPath)) cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   if (!cfg.output) {
     cfg.output = './santy-dist';
-    const tmpCfg = path.join(os.tmpdir(), `santy-config-${process.pid}.json`);
+    // A private temp folder (not a predictable /tmp name), removed on exit.
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'santy-config-'));
+    const tmpCfg = path.join(tmpDir, 'santy.config.json');
     fs.writeFileSync(tmpCfg, JSON.stringify(cfg));
+    process.on('exit', () => { try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (_) { /* already gone */ } });
     process.env.SANTY_CONFIG = tmpCfg;
   } else {
     process.env.SANTY_CONFIG = cfgPath;
@@ -136,12 +156,17 @@ if (cmd === 'init') {
   // migrate.js defaults to the SantyCSS legacy-name rename and handles
   // --from=tailwind / --from=bootstrap itself.
   process.exitCode = require('./migrate.js').main(process.argv.slice(2));
-} else if (cmd === 'purge' || (cmd && cmd.startsWith('--') && cmd !== '--help') || (!cmd && false)) {
+} else if (cmd === '--version' || cmd === '-v' || cmd === 'version') {
+  console.log(require('./package.json').version);
+} else if (cmd === 'purge' || isLegacyPurge(args)) {
   // `santycss purge --input=src` or legacy `santycss --input=src`
   if (cmd === 'purge') process.argv.splice(2, 1);
   require('./purge.js');
 } else if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help') {
   help();
+} else if (cmd.startsWith('-')) {
+  console.error(`Unknown option: ${cmd}. Run \`npx santycss --help\` for the commands.`);
+  process.exit(1);
 } else {
   console.error(`Unknown command: ${cmd}`);
   help();
