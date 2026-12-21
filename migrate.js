@@ -6,13 +6,18 @@
  * (add-padding-24 → padding-24); that work lives in scripts/migrate.js.
  * --from=tailwind or --from=bootstrap converts another framework instead.
  *
+ * Every run is a preview unless you pass --write (v2.13). A path is required.
+ *
  * Usage:
- *   npx santycss migrate src/                         # update old SantyCSS names
- *   npx santycss migrate src/ --dry-run --diff        # preview every rename
+ *   npx santycss migrate src/ --diff                  # preview every rename
+ *   npx santycss migrate src/ --write                 # update old SantyCSS names
  *   npx santycss migrate src/ --check                 # CI: fail if old names remain
- *   npx santycss migrate --from=tailwind --input=src/ # convert Tailwind classes
- *   npx santycss migrate --from=bootstrap --file=a.html
- *   npx santycss migrate --from=tailwind --report     # print unmapped classes
+ *   npx santycss migrate --from=tailwind src/         # preview a Tailwind conversion
+ *   npx santycss migrate --from=tailwind src/ --write # convert Tailwind classes
+ *   npx santycss migrate --from=bootstrap --file=a.html --write
+ *   npx santycss migrate --from=tailwind src/ --report  # list every unmapped class
+ *
+ * Symbolic links inside a folder are skipped, so a run never writes outside it.
  */
 
 'use strict';
@@ -113,17 +118,8 @@ const STATIC_MAP = {
   'tracking-wider':     'letter-space-wider',
   'tracking-widest':    'letter-space-widest',
 
-  // Borders / Radius
-  // Border radius — SantyCSS spells radii in px: round-corners-{n}.
-  'rounded-none':   'round-corners-0',
-  'rounded-sm':     'round-corners-2',
-  'rounded':        'round-corners-4',
-  'rounded-md':     'round-corners-6',
-  'rounded-lg':     'round-corners-8',
-  'rounded-xl':     'round-corners-12',
-  'rounded-2xl':    'round-corners-16',
-  'rounded-3xl':    'round-corners-24',
-  'rounded-full':   'make-pill',
+  // Borders. Radii (rounded-*) are not here: Tailwind v3 and v4 disagree on
+  // them, so lib/tailwind-map.js maps them for the detected version.
   'border':         'add-border-1',
   'border-0':       'add-border-0',
   'border-2':       'add-border-2',
@@ -138,14 +134,7 @@ const STATIC_MAP = {
   'border-dotted':  'border-dotted',
   'border-none':    'border-none',
 
-  // Shadows
-  'shadow-none': 'add-shadow-none',
-  'shadow-sm':   'add-shadow-sm',
-  'shadow':      'add-shadow',
-  'shadow-md':   'add-shadow-md',
-  'shadow-lg':   'add-shadow-lg',
-  'shadow-xl':   'add-shadow-xl',
-  'shadow-inner':'add-shadow-inner',
+  // Shadows (shadow-*) are version-aware too: see lib/tailwind-map.js.
 
   // Sizing
   'w-full':    'set-width-full',
@@ -250,9 +239,6 @@ const STATIC_MAP = {
   'aspect-video':    'aspect-video',
 };
 
-// Tailwind radius scale in px, and side letters → SantyCSS side names.
-const ROUND_PX   = { sm: 2, DEFAULT: 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24 };
-const ROUND_SIDE = { t: 'top', b: 'bottom', l: 'left', r: 'right' };
 // Tailwind's named max-widths in px (only the ones SantyCSS has survive the
 // classmap check below; the rest are reported as unmapped).
 const MAX_W_PX   = { xs: 320, sm: 384, md: 448, lg: 512, xl: 576, '2xl': 672,
@@ -333,9 +319,6 @@ const DYNAMIC_PATTERNS = [
   { re: /^bg-(white|black|transparent|current)$/,     fn: m => `background-${m[1]}` },
   { re: /^border-(white|black|transparent|current)$/, fn: m => `border-color-${m[1]}` },
 
-  // rounded-t / rounded-b etc (partial border radius) → round-{side}-{px}
-  { re: /^rounded-([tblr])(?:-(sm|md|lg|xl|2xl|3xl))?$/,
-    fn: m => `round-${ROUND_SIDE[m[1]]}-${ROUND_PX[m[2] || 'DEFAULT']}` },
 ];
 
 // ─── Source framework selection (v2.9.0) ─────────────────────────────────────
@@ -535,16 +518,46 @@ function convertToken(cls) {
 const CLASS_LIKE = /^!?-?[a-z0-9@*[][a-zA-Z0-9:\-[\]/._%#()&>*=,+!'~]*$/;
 
 // Server/template syntax inside a class attribute: {{ x }}, <?php … ?>, <% … %>, {% … %}, ${…}
-const TEMPLATE_PART = /(\{\{[\s\S]*?\}\}|<\?[\s\S]*?\?>|<%[\s\S]*?%>|\{%[\s\S]*?%\}|\$\{[^}]*\})/;
+const { splitTemplateParts } = require('./lib/template-parts');
 
 function convertList(text, ctx, opts = {}) {
-  if (opts.report !== false && TEMPLATE_PART.test(text)) {
-    return text.split(TEMPLATE_PART).map((part, i) => (i % 2 ? part : convertClassTokens(part, ctx, opts))).join('');
+  if (opts.report !== false) {
+    const parts = splitTemplateParts(text);
+    if (parts.length > 1) return parts.map((part, i) => (i % 2 ? part : convertClassTokens(part, ctx, opts))).join('');
   }
   return convertClassTokens(text, ctx, opts);
 }
 
-function convertClassTokens(text, ctx, { report = true, quiet = false } = {}) {
+// ─── @apply ───────────────────────────────────────────────────────────────────
+// `@apply` can only inline a plain class: one santy-next.css has as a plain
+// rule, or one the JIT builds as one (padding-13, width-[calc(…)]). A variant
+// (md:, on-hover:) or a child/pseudo utility (space-y-16) can't be inlined,
+// so in an @apply list such tokens keep their Tailwind name and are reported.
+let APPLY_INDEX = null;
+function applyIndex() {
+  if (!APPLY_INDEX) {
+    try {
+      const { buildIndex } = require('./lib/apply');
+      APPLY_INDEX = buildIndex(fs.readFileSync(require('./lib/generate').resolveBase('next'), 'utf8'));
+    } catch (e) { APPLY_INDEX = Object.create(null); }
+  }
+  return APPLY_INDEX;
+}
+/** The @apply form of a converted class list, or null when @apply can't expand it. */
+function applyForm(out) {
+  const { resolveApply, hasVariant } = require('./lib/apply');
+  const res = [];
+  for (let c of out.split(' ')) {
+    let bang = '';
+    // important:x → x! (the form @apply understands)
+    if (c.startsWith('important:')) { c = c.slice('important:'.length); bang = '!'; }
+    if (hasVariant(c) || !resolveApply(c, applyIndex())) return null;
+    res.push(c + bang);
+  }
+  return res.join(' ');
+}
+
+function convertClassTokens(text, ctx, { report = true, quiet = false, apply = false } = {}) {
   // In an attribute every class-like token is converted (templating such as
   // {{ x }} or <?php ?> is left alone). Inside JS expressions a string is
   // only treated as a class list when every token looks like a class.
@@ -553,9 +566,25 @@ function convertClassTokens(text, ctx, { report = true, quiet = false } = {}) {
   LIST_HAS_LEADING = tokens.some(t => /(^|:)!?leading-/.test(t));
   const result = text.replace(/\S+/g, cls => {
     if (!CLASS_LIKE.test(cls)) return cls;
-    const mapped = convertToken(cls);
+    let mapped = convertToken(cls);
+    if (mapped && apply) {
+      const form = applyForm(mapped);
+      if (!form) {
+        ctx.applyLeft.add(`${cls} → ${mapped}`);
+        ctx.tokens.push({ cls, ok: false });
+        return cls;
+      }
+      mapped = form;
+    }
     ctx.tokens.push({ cls, ok: !!mapped });
-    if (mapped && SOURCE === 'tailwind') needsBuild(mapped).forEach(c => ctx.generated.add(c));
+    if (mapped && SOURCE === 'tailwind') {
+      needsBuild(mapped).forEach(c => ctx.generated.add(c));
+      for (const c of mapped.split(' ')) {
+        const base = splitVariants(c).base;
+        const hit = tw.APPROXIMATE.find(([re]) => re.test(base));
+        if (hit) ctx.approx.add(`${cls} → ${mapped}: ${hit[1]}`);
+      }
+    }
     if (mapped && mapped !== cls) {
       ctx.count++;
       ctx.changes.push({ from: cls, to: mapped });
@@ -742,12 +771,33 @@ function convertLoose(code, ctx) {
 const SITE = /(?<![\w:-])(class(?:Name)?=)(["'{])|(?:\bv-bind|(?<![\w-])):class=(["'])|\b(cn|clsx|classnames|classNames|cx|twMerge|twJoin|cva|tv|classList\.(?:add|remove|toggle|replace|contains))\(|(@apply\s+)/g;
 
 function convertContent(source, { loose = false } = {}) {
-  const ctx = { count: 0, unmapped: new Set(), changes: [], tokens: [], generated: new Set() };
+  const ctx = { count: 0, unmapped: new Set(), changes: [], tokens: [], generated: new Set(), applyLeft: new Set(), approx: new Set() };
   const gap = text => (loose ? convertLoose(text, ctx) : text);
   // In loose mode a string or template literal is converted as a whole by
   // convertLoose, so class="…" inside one ('<svg class="…">') is left to it.
   const templates = loose ? templateRanges(source) : [];
-  const inTemplate = at => templates.some(([a, b]) => at > a && at < b);
+  // Ranges are sorted and disjoint: binary search (a linear scan per site was
+  // quadratic on big files).
+  const inTemplate = at => {
+    let lo = 0, hi = templates.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const [a, b] = templates[mid];
+      if (at <= a) hi = mid - 1;
+      else if (at >= b) lo = mid + 1;
+      else return true;
+    }
+    return false;
+  };
+  // An unclosed bracket makes matchBracket scan to the end of the file. After
+  // a few, stop trying bracketed sites, so garbage input stays linear.
+  let unclosed = 0;
+  const bracket = open => {
+    if (unclosed > 20) return -1;
+    const end = matchBracket(source, open);
+    if (end < 0) unclosed++;
+    return end;
+  };
   let out = '';
   let last = 0;
   SITE.lastIndex = 0;
@@ -758,7 +808,7 @@ function convertContent(source, { loose = false } = {}) {
     let head, body, tail, end;
     if (m[1] && m[2] === '{') {                       // className={expr}
       const open = start + m[0].length - 1;
-      end = matchBracket(source, open);
+      end = bracket(open);
       if (end < 0) continue;
       head = source.slice(start, open + 1); body = convertExpr(source.slice(open + 1, end - 1), ctx); tail = '}';
     } else if (m[1]) {                                // class="list"
@@ -777,10 +827,10 @@ function convertContent(source, { loose = false } = {}) {
       const rest = source.slice(start + m[0].length);
       const len = rest.search(/[;}\n]/);
       end = start + m[0].length + (len < 0 ? rest.length : len);
-      head = m[0]; body = convertList(source.slice(start + m[0].length, end), ctx); tail = '';
+      head = m[0]; body = convertList(source.slice(start + m[0].length, end), ctx, { apply: true }); tail = '';
     } else {                                          // cn(...), clsx(...), cva(...)
       const open = start + m[0].length - 1;
-      end = matchBracket(source, open);
+      end = bracket(open);
       if (end < 0) continue;
       head = m[0]; body = convertExpr(source.slice(open + 1, end - 1), ctx); tail = ')';
     }
@@ -790,15 +840,25 @@ function convertContent(source, { loose = false } = {}) {
   }
   out += gap(source.slice(last));
   return { result: out, unmapped: [...ctx.unmapped], convCount: ctx.count, changes: ctx.changes,
-    tokens: ctx.tokens, generated: [...ctx.generated] };
+    tokens: ctx.tokens, generated: [...ctx.generated], applyLeft: [...ctx.applyLeft], approx: [...ctx.approx] };
 }
 
 // Tailwind and SantyCSS share some names with different meanings (`gap-4` is
 // 16px in Tailwind, 4px in SantyCSS). Converting a file that is already
 // SantyCSS would change its values, so such files are skipped unless --force.
-const SANTY_ONLY = /(?:^|[\s"'`])(?:[a-z-]+:)?(?:display|padding|margin|background|radius|text-size|text-weight|border-color|line-height|max-width|min-height)-[\w-]+/g;
+// Only class names count (class="…", className, :class, cn()/clsx(), @apply):
+// before v2.13 CSS declarations in a <style> block (margin-top: 8px) did too,
+// so real Tailwind pages were skipped as "already SantyCSS".
+const SANTY_ONLY = /^(?:[a-z-]+:)*(?:display|padding|margin|background|radius|text-size|text-weight|border-color|line-height|max-width|min-height)-[\w-]+$/;
 function looksLikeSantyCSS(source) {
-  return (source.match(SANTY_ONLY) || []).length >= 3;
+  const { extractClasses } = require('./lib/purge-core');
+  const tokens = [...extractClasses(source, null, { contextsOnly: true })];
+  const apply = /@apply\s+([^;}\n]+)/g;
+  let m;
+  while ((m = apply.exec(source)) !== null) tokens.push(...m[1].trim().split(/\s+/));
+  let n = 0;
+  for (const t of tokens) if (SANTY_ONLY.test(t) && ++n >= 3) return true;
+  return false;
 }
 
 // ─── File walker ─────────────────────────────────────────────────────────────
@@ -810,9 +870,11 @@ function walkDir(dir) {
   const files = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || entry.name === 'node_modules' || entry.name === 'dist') continue;
+    // A symlink can point outside the folder being converted; never follow it.
+    if (entry.isSymbolicLink()) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...walkDir(full));
-    else if (EXTS.has(path.extname(entry.name))) files.push(full);
+    else if (entry.isFile() && EXTS.has(path.extname(entry.name))) files.push(full);
   }
   return files;
 }
@@ -855,7 +917,8 @@ function main(args) {
   if (SOURCE === 'tailwind') tw.setVersion(getArg('tw', null) || detectTailwindVersion(args.filter(a => !a.startsWith('--'))[0] || '.'));
 
   const isCheck  = hasFlag('check');
-  const isDryRun = hasFlag('dry-run') || isCheck;
+  // A preview unless --write (v2.13). --dry-run is still accepted.
+  const isDryRun = !hasFlag('write') || hasFlag('dry-run') || isCheck;
   const isReport = hasFlag('report');
   const isDiff   = hasFlag('diff');
   const isForce  = hasFlag('force');
@@ -868,7 +931,7 @@ function main(args) {
   if (getArg('input')) targets.push(getArg('input'));
   if (getArg('file'))  targets.push(getArg('file'));
   if (!targets.length) {
-    console.error(`Name the files or folders to convert, e.g.\n  npx santycss migrate --from=${SOURCE} src/ --dry-run`);
+    console.error(`Name the files or folders to convert, e.g.\n  npx santycss migrate --from=${SOURCE} src/          (preview)\n  npx santycss migrate --from=${SOURCE} src/ --write  (apply)`);
     return 2;
   }
 
@@ -888,14 +951,18 @@ function main(args) {
   const skipped = [];
   const allUnmapped = new Set();
   const allGenerated = new Set();
+  const allApplyLeft = new Set();
+  const allApprox = new Set();
 
   for (const file of [...new Set(files)]) {
     const source = fs.readFileSync(file, 'utf8');
     const rel = path.relative(process.cwd(), file) || file;
     if (SOURCE === 'tailwind' && !isForce && looksLikeSantyCSS(source)) { skipped.push(rel); continue; }
     const loose = SOURCE === 'tailwind' && !hasFlag('strict') && LOOSE_EXTS.has(path.extname(file));
-    const { result, unmapped, convCount, changes, generated } = convertContent(source, { loose });
+    const { result, unmapped, convCount, changes, generated, applyLeft, approx } = convertContent(source, { loose });
     generated.forEach(c => allGenerated.add(c));
+    approx.forEach(c => allApprox.add(c));
+    applyLeft.forEach(c => allApplyLeft.add(`${rel}: ${c}`));
 
     unmapped.forEach(c => allUnmapped.add(c));
     if (convCount === 0) continue;
@@ -907,7 +974,7 @@ function main(args) {
     if (!isDryRun) fs.writeFileSync(file, result, 'utf8');
   }
 
-  console.log(`\n  SantyCSS migrate (${SOURCE})${isDryRun ? ' — dry run, nothing written' : ' — done'}`);
+  console.log(`\n  SantyCSS migrate (${SOURCE})${isDryRun ? ' — preview, nothing written' : ' — done'}`);
   console.log(`  Files changed : ${totalFiles}`);
   console.log(`  Classes mapped: ${totalConverted}`);
 
@@ -930,6 +997,23 @@ function main(args) {
     console.log(`\n  ${list.length} converted class(es) are not in the prebuilt CSS, e.g. ${list.slice(0, 3).join(', ')}.`);
     console.log('  Build your CSS from your files so they exist (the Vite and PostCSS plugins do this too):');
     console.log('    npx santycss generate "src/**/*.{html,jsx,tsx,vue}" --out=public/santy.css');
+  }
+
+  if (allApprox.size) {
+    const list = [...allApprox].sort();
+    console.log(`\n  Converted approximately (${list.length}) — check how these look:`);
+    list.forEach(c => console.log(`    - ${c}`));
+  }
+
+  if (allApplyLeft.size) {
+    const list = [...allApplyLeft].sort();
+    console.log(`\n  Left in @apply (${list.length}): @apply can't inline variants or utilities that style children, so these keep their Tailwind name:`);
+    list.slice(0, isReport ? list.length : 20).forEach(c => console.log(`    - ${c}`));
+    console.log('  Put the converted class on the element instead.');
+  }
+
+  if (isDryRun && !isCheck && totalConverted) {
+    console.log(`\n  Preview only. Run again with --write to apply these changes.`);
   }
 
   if (isCheck && totalConverted) return 1;

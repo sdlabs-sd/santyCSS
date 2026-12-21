@@ -68,6 +68,7 @@ module.exports = function santycssVitePlugin(opts = {}) {
   let logger  = console;
   // virtual id → signature of what was generated, to skip no-op HMR updates
   const loaded = new Map();
+  let warnedUnmatched = false;
 
   function build(id) {
     const source = cssFile || id.slice(PREFIX.length);
@@ -83,6 +84,10 @@ module.exports = function santycssVitePlugin(opts = {}) {
     if (isBuild) {
       const gen = stats.generated.length ? `, ${stats.generated.length} generated` : '';
       logger.info(`[santycss] ${path.basename(source)}: ${(stats.baseSize / 1024).toFixed(1)} KB → ${(stats.outputSize / 1024).toFixed(1)} KB (${stats.fromBundle} classes from the bundle${gen})`);
+    }
+    if (stats.unmatched && stats.unmatched.length && !warnedUnmatched) {
+      warnedUnmatched = true;
+      logger.warn(`[santycss] No files match ${stats.unmatched.map(p => `'${p}'`).join(', ')} in \`content\`. Check the path.`);
     }
     if (stats.unknown.length) {
       logger.warn(`[santycss] Not SantyCSS classes, maybe typos: ${stats.unknown.slice(0, 10).join(', ')}${stats.unknown.length > 10 ? ', …' : ''}`);
