@@ -25,7 +25,7 @@ class Faq extends Widget_Base {
         echo '</div>';
         if(!empty($s['json_ld'])&&$items){
             $faq_json=array_map(fn($i)=>['@type'=>'Question','name'=>$i['q']??'','acceptedAnswer'=>['@type'=>'Answer','text'=>wp_strip_all_tags($i['a']??'')]],$items);
-            echo '<script type="application/ld+json">'.json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>$faq_json]).'</script>';
+            echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>$faq_json], JSON_HEX_TAG|JSON_HEX_AMP).'</script>';
         }
     }
 }

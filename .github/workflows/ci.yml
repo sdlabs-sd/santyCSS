@@ -4,22 +4,43 @@ on:
   push:
     branches: [main]
   pull_request:
+  # publish.yml calls this workflow, so nothing reaches npm without passing it.
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
+
+      - name: Install test tools (not runtime dependencies)
+        # lightningcss parses every dist file, prettier exercises the plugin,
+        # playwright runs the behaviour tests in a real browser.
+        run: |
+          npm install --no-save --no-package-lock lightningcss@1 prettier@3 playwright@1
+          npx playwright install --with-deps chromium
 
       - name: Build CSS
         run: node build.js
 
       - name: Run test suite
         run: node test/run-tests.js
+
+      - name: CSS, tooling, JIT and runtime tests
+        env:
+          SANTY_REQUIRE_TOOLS: '1'
+        run: |
+          node test/css.js
+          node test/tooling.js
+          node test/jit-merge-prettier.js
+          node test/browser-runtime.js
 
       - name: TypeScript declaration check
         # `dom` is required since v2.9.0: the behavior-layer types reference

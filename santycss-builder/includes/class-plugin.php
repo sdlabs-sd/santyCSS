@@ -41,6 +41,8 @@ final class Plugin {
         add_action( 'wp_enqueue_scripts', [ $this, 'frontend_assets' ] );
         add_filter( 'the_content',     [ Renderer::class, 'maybe_render' ] );
         Builder::init();
+        add_action( 'wp_ajax_scb_form_submit',        [ \SCB\Widgets\Pro\Contact_Form::class, 'handle_submit' ] );
+        add_action( 'wp_ajax_nopriv_scb_form_submit', [ \SCB\Widgets\Pro\Contact_Form::class, 'handle_submit' ] );
     }
 
     public function register_post_meta() {

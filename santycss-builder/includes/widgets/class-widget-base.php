@@ -255,6 +255,78 @@ abstract class Widget_Base {
         return array_map( fn($c) => $this->set_tab( 'advanced', $c ), $controls );
     }
 
+    // ── Settings sanitising ───────────────────────────────────────────────────
+
+    /**
+     * Validate saved settings against this widget's control definitions before
+     * render. Builder data is stored as raw JSON by anyone who can edit the
+     * post (Contributors included), so a select must hold one of its options,
+     * a colour must look like a colour, numbers are numbers and URLs are safe.
+     * Free-text values are left to each widget to escape on output.
+     */
+    public function sanitize_settings( array $settings ): array {
+        return self::sanitize_against( $settings, $this->get_all_controls() );
+    }
+
+    public static function sanitize_against( array $settings, array $controls ): array {
+        foreach ( $controls as $ctrl ) {
+            if ( empty( $ctrl['key'] ) || empty( $ctrl['type'] ) ) continue;
+            $key = $ctrl['key'];
+            if ( ! array_key_exists( $key, $settings ) ) continue;
+            $settings[ $key ] = self::sanitize_value( $settings[ $key ], $ctrl );
+        }
+        return $settings;
+    }
+
+    public static function sanitize_value( $value, array $ctrl ) {
+        $default = $ctrl['default'] ?? '';
+        switch ( $ctrl['type'] ) {
+            case 'select':
+                $options = array_map( 'strval', array_keys( $ctrl['options'] ?? [] ) );
+                return ( is_scalar( $value ) && in_array( (string) $value, $options, true ) ) ? (string) $value : $default;
+            case 'color':
+                return ( is_string( $value ) && self::is_color( $value ) ) ? trim( $value ) : $default;
+            case 'number':
+            case 'slider':
+                if ( ! is_numeric( $value ) ) return $default;
+                $n = $value + 0;
+                if ( isset( $ctrl['min'] ) && $n < $ctrl['min'] ) $n = $ctrl['min'];
+                if ( isset( $ctrl['max'] ) && $n > $ctrl['max'] ) $n = $ctrl['max'];
+                return $n;
+            case 'toggle':
+                return ! empty( $value ) && $value !== 'false';
+            case 'url':
+                return is_string( $value ) ? esc_url_raw( $value ) : $default;
+            case 'image':
+                if ( ! is_array( $value ) ) return [ 'url' => '', 'id' => 0 ];
+                $value['url'] = esc_url_raw( (string) ( $value['url'] ?? '' ) );
+                $value['id']  = absint( $value['id'] ?? 0 );
+                return $value;
+            case 'repeater':
+                if ( ! is_array( $value ) ) return is_array( $default ) ? $default : [];
+                $out = [];
+                foreach ( $value as $item ) {
+                    if ( is_array( $item ) ) $out[] = self::sanitize_against( $item, $ctrl['item_controls'] ?? [] );
+                }
+                return $out;
+            case 'text':
+            case 'textarea':
+            case 'wysiwyg':
+                return is_scalar( $value ) ? (string) $value : $default;
+        }
+        return $value;
+    }
+
+    /** Hex, rgb()/rgba(), hsl()/hsla(), or a bare colour keyword. */
+    public static function is_color( string $v ): bool {
+        $v = trim( $v );
+        if ( $v === '' ) return true;
+        return (bool) preg_match(
+            '/^(#[0-9a-f]{3,8}|rgba?\(\s*[\d.\s,%\/]+\)|hsla?\(\s*[\d.\s,%\/deg]+\)|[a-z]{3,20})$/i',
+            $v
+        );
+    }
+
     // ── Render helpers ────────────────────────────────────────────────────────
 
     protected function sc( array $classes ): string {

@@ -30,7 +30,7 @@ class Call_To_Action extends Widget_Base {
         if(!empty($s['eyebrow'])) echo '<div class="badge background-white-20 color-white add-margin-bottom-16">'.esc_html($s['eyebrow']).'</div>';
         echo '<h2 class="set-text-48 text-bold color-white add-margin-bottom-16" style="line-height:1.1;">'.esc_html($s['heading']??'').'</h2>';
         if(!empty($s['description'])) echo '<p class="set-text-18 color-white add-margin-bottom-32" style="opacity:.8;">'.esc_html($s['description']).'</p>';
-        echo "<div class=\"make-flex gap-16 flex-wrap justify-{$align}\">";
+        echo '<div class="make-flex gap-16 flex-wrap justify-'.esc_attr($align).'">';
         if(!empty($s['btn1_text'])) echo '<a href="'.esc_url($s['btn1_url']??'#').'" class="make-button style-primary size-large shape-pill">'.esc_html($s['btn1_text']).'</a>';
         if(!empty($s['btn2_text'])) echo '<a href="'.esc_url($s['btn2_url']??'#').'" class="make-button style-ghost size-large shape-pill" style="border-color:white;color:white;">'.esc_html($s['btn2_text']).'</a>';
         echo '</div></div></div>';

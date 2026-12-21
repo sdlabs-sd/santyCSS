@@ -27,12 +27,12 @@ class Animated_Headline extends Widget_Base {
         $anim  = $s['animation']??'typing';
         $speed = intval($s['speed']??100);
         $pause = intval($s['pause']??2000);
-        echo "<div class=\"scb-animated-headline {$size} text-bold text-{$align}\">";
+        echo '<div class="scb-animated-headline '.esc_attr($size).' text-bold text-'.esc_attr($align).'">';
         echo '<span>'.esc_html($s['before']??'').' </span>';
         echo "<span id=\"{$uid}\" style=\"color:{$color};\"></span>";
         echo ' <span>'.esc_html($s['after']??'').'</span>';
         echo '</div>';
-        $words_js=json_encode(array_values($words));
+        $words_js=wp_json_encode(array_values($words), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
         if($anim==='typing'){
             echo "<script>(function(){var words={$words_js},el=document.getElementById('{$uid}'),wi=0,ci=0,del=false;function tick(){var w=words[wi];if(!del){el.textContent=w.slice(0,++ci);if(ci>=w.length){del=true;setTimeout(tick,{$pause});return;}}else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}setTimeout(tick,{$speed});}tick();})();</script>";
         } else {

@@ -3,7 +3,7 @@
  * Plugin Name:       SantyCSS Builder
  * Plugin URI:        https://santycss.santy.in
  * Description:       Drag-and-drop WordPress page builder powered by SantyCSS — plain-English utility classes. Free + Pro widgets inspired by Elementor, Elementor Pro, and Elementor Essentials.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            SantyChintu
  * Author URI:        https://santy.in
  * License:           GPL-2.0+
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SCB_VERSION',   '1.0.0' );
+define( 'SCB_VERSION', '1.0.1' );
 define( 'SCB_FILE',      __FILE__ );
 define( 'SCB_DIR',       plugin_dir_path( __FILE__ ) );
 define( 'SCB_URL',       plugin_dir_url( __FILE__ ) );
