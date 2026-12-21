@@ -1,4 +1,4 @@
-/*! santy.js — SantyCSS behavior layer v2.13.0 | MIT | https://santycss.com
+/*! santy.js — SantyCSS behavior layer v2.13.1 | MIT | https://santycss.com
  *
  * Zero-dependency interactive behaviour for SantyCSS components.
  * Drives the state classes the CSS already ships (.open / .active / .show),
@@ -28,7 +28,7 @@
   /* ─── environment ────────────────────────────────────────────────────── */
 
   var hasDOM = typeof document !== 'undefined';
-  var VERSION = '2.13.0';
+  var VERSION = '2.13.1';
 
   /* ─── tiny DOM helpers ───────────────────────────────────────────────── */
 

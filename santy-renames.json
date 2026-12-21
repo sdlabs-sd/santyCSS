@@ -1,6 +1,6 @@
 {
  "name": "santycss",
- "version": "2.13.0",
+ "version": "2.13.1",
  "grammar": "property-[modifier]-value",
  "count": 1644,
  "renames": {
