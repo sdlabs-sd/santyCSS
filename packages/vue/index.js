@@ -52,6 +52,12 @@ function useSanty() {
 
 /* ─── overlay composables ──────────────────────────────────────────────── */
 
+/** Release an overlay's page-level state when its element unmounts. */
+function destroyOverlay(apiName, node) {
+  var S = santy();
+  if (node && S && S[apiName] && S[apiName].destroy) S[apiName].destroy(node);
+}
+
 function makeOverlayComposable(apiName) {
   return function useOverlay(options) {
     var V = vue();
@@ -60,19 +66,27 @@ function makeOverlayComposable(apiName) {
     var el = V.ref(null);
     var isOpen = V.ref(!!opts.defaultOpen);
 
-    function onShown() { isOpen.value = true; if (opts.onOpen) opts.onOpen(); }
-    function onHidden() { isOpen.value = false; if (opts.onClose) opts.onClose(); }
+    // The template ref is cleared during unmount, so keep the node ourselves.
+    var node = null;
+    // santy:* events bubble; ignore ones from an accordion or dropdown inside.
+    function onShown(e) { if (e.target !== node) return; isOpen.value = true; if (opts.onOpen) opts.onOpen(); }
+    function onHidden(e) { if (e.target !== node) return; isOpen.value = false; if (opts.onClose) opts.onClose(); }
 
     V.onMounted(function () {
-      if (!el.value) return;
-      el.value.addEventListener('santy:shown', onShown);
-      el.value.addEventListener('santy:hidden', onHidden);
-      if (opts.defaultOpen && S.value) S.value[apiName].open(el.value);
+      node = el.value;
+      if (!node) return;
+      node.addEventListener('santy:shown', onShown);
+      node.addEventListener('santy:hidden', onHidden);
+      if (opts.defaultOpen && S.value) S.value[apiName].open(node);
     });
     V.onUnmounted(function () {
-      if (!el.value) return;
-      el.value.removeEventListener('santy:shown', onShown);
-      el.value.removeEventListener('santy:hidden', onHidden);
+      if (!node) return;
+      node.removeEventListener('santy:shown', onShown);
+      node.removeEventListener('santy:hidden', onHidden);
+      // Unmounted while open (v-if, route change): release scroll lock,
+      // inert background and focus trap.
+      destroyOverlay(apiName, node);
+      node = null;
     });
 
     function call(fn) {
@@ -196,12 +210,20 @@ var SantyButton = {
   },
   setup: function (props, ctx) {
     var V = vue();
+    var el = V.ref(null);
+    var S = useSanty();
+    // data-santy-ripple only works once santy.js has wired the element.
+    function wire() { if (props.ripple && S.value && el.value) S.value.init(el.value); }
+    V.onMounted(wire);
+    V.onUpdated(wire);
+    V.watch(S, wire);
     return function () {
       var attrs = Object.assign({}, ctx.attrs);
       var cls = attrs.class;
       delete attrs.class;
       var extra = props.ripple ? { 'data-santy-ripple': '' } : {};
       return V.h('button', Object.assign({
+        ref: el,
         type: attrs.type || 'button',
         class: cn('btn',
           props.variant && 'btn-' + props.variant,
@@ -226,19 +248,23 @@ var SantyModal = {
     var el = V.ref(null);
     var S = useSanty();
 
-    function onShown() { ctx.emit('update:modelValue', true); ctx.emit('opened'); }
-    function onHidden() { ctx.emit('update:modelValue', false); ctx.emit('closed'); }
+    var node = null;
+    function onShown(e) { if (e.target !== node) return; ctx.emit('update:modelValue', true); ctx.emit('opened'); }
+    function onHidden(e) { if (e.target !== node) return; ctx.emit('update:modelValue', false); ctx.emit('closed'); }
 
     V.onMounted(function () {
-      if (!el.value) return;
-      el.value.addEventListener('santy:shown', onShown);
-      el.value.addEventListener('santy:hidden', onHidden);
-      if (props.modelValue && S.value) S.value.modal.open(el.value);
+      node = el.value;
+      if (!node) return;
+      node.addEventListener('santy:shown', onShown);
+      node.addEventListener('santy:hidden', onHidden);
+      if (props.modelValue && S.value) S.value.modal.open(node);
     });
     V.onUnmounted(function () {
-      if (!el.value) return;
-      el.value.removeEventListener('santy:shown', onShown);
-      el.value.removeEventListener('santy:hidden', onHidden);
+      if (!node) return;
+      node.removeEventListener('santy:shown', onShown);
+      node.removeEventListener('santy:hidden', onHidden);
+      destroyOverlay('modal', node);
+      node = null;
     });
 
     V.watch(function () { return [props.modelValue, S.value]; }, function (next) {
@@ -278,6 +304,9 @@ var plugin = {
 };
 
 module.exports = {
+  // `import SantyCSS from 'santycss/vue'` hands back module.exports itself in
+  // Node and most bundlers, so it has to be installable directly.
+  install: plugin.install,
   cn: cn,
   useSanty: useSanty,
   useModal: useModal,

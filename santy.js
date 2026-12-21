@@ -84,6 +84,13 @@
     return sel && sel !== '#' ? $(sel) : null;
   }
 
+  /** True while `el` is in the document. Falls back for engines without isConnected. */
+  function connected(el) {
+    if (!el) return false;
+    if (typeof el.isConnected === 'boolean') return el.isConnected;
+    return document.documentElement.contains(el);
+  }
+
   function prefersReducedMotion() {
     return hasDOM && window.matchMedia &&
            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -140,8 +147,18 @@
   var trapStack = [];
   var trapListening = false;
 
+  /** Forget traps whose element was removed from the page (route change, unmount). */
+  function pruneTraps() {
+    trapStack = trapStack.filter(function (t) { return connected(t.el); });
+    if (!trapStack.length && trapListening) {
+      off(document, 'keydown', onTrapKeydown, true);
+      trapListening = false;
+    }
+  }
+
   function onTrapKeydown(e) {
     if (e.key !== 'Tab' && e.keyCode !== 9) return;
+    pruneTraps();
     var trap = trapStack[trapStack.length - 1];
     if (!trap) return;
     var items = tabbables(trap.el);
@@ -173,8 +190,11 @@
       for (var i = trapStack.length - 1; i >= 0; i--) {
         if (trapStack[i].el === el) {
           var restore = trapStack[i].restore;
+          // Only the topmost trap owns focus; closing one underneath must not
+          // pull focus out of the dialog the user is still in.
+          var wasTop = i === trapStack.length - 1;
           trapStack.splice(i, 1);
-          if (restore && restore.focus && document.contains(restore)) restore.focus();
+          if (wasTop && restore && restore.focus && connected(restore)) restore.focus();
           break;
         }
       }
@@ -188,29 +208,73 @@
   /* ─── background inert ───────────────────────────────────────────────── */
 
   var supportsInert = hasDOM && typeof HTMLElement !== 'undefined' && 'inert' in HTMLElement.prototype;
-  var inertApplied = [];
+
+  /**
+   * One entry per open overlay that wants the rest of the page inert. Only the
+   * topmost entry is applied at any moment: opening a modal from a drawer lifts
+   * the drawer's set (which would otherwise cover the new modal) and applies
+   * the modal's; closing the modal puts the drawer's set back.
+   */
+  var inertStack = [];
+
+  function inertSkip(child) {
+    var tag = child.tagName;
+    // Toasts stay live: inert content is also hidden from screen readers.
+    return tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'TEMPLATE' ||
+           hasClass(child, 'toast-container');
+  }
+
+  /**
+   * Make everything except `entry.el` inert. The overlay does not have to be a
+   * direct child of <body> (React/Vue render inside #root): walk up to <body>
+   * and inert the siblings at every level, leaving only the path to the overlay.
+   */
+  function applyInert(entry) {
+    var keep = entry.el, body = document.body;
+    entry.recs = [];
+    if (!body || keep === body || !body.contains(keep)) return;
+    var node = keep;
+    while (node && node.parentElement) {
+      var parent = node.parentElement;
+      for (var i = 0; i < parent.children.length; i++) {
+        var child = parent.children[i];
+        if (child === node || inertSkip(child)) continue;
+        entry.recs.push({ el: child, inert: child.inert, hidden: attr(child, 'aria-hidden') });
+        if (supportsInert) child.inert = true;
+        else attr(child, 'aria-hidden', 'true');
+      }
+      if (parent === body) break;
+      node = parent;
+    }
+  }
+
+  function restoreInert(entry) {
+    entry.recs.forEach(function (rec) {
+      if (supportsInert) rec.el.inert = rec.inert;
+      else attr(rec.el, 'aria-hidden', rec.hidden);
+    });
+    entry.recs = [];
+  }
 
   /** Hide everything except `keep` from AT and tab order while an overlay is up. */
   function setBackgroundInert(keep) {
-    if (inertApplied.length) return; // an outer overlay already applied it
-    var body = document.body;
-    if (!body) return;
-    Array.prototype.forEach.call(body.children, function (child) {
-      if (child === keep || child.contains(keep) || child.tagName === 'SCRIPT') return;
-      var rec = { el: child, inert: child.inert, hidden: attr(child, 'aria-hidden') };
-      if (supportsInert) child.inert = true;
-      else attr(child, 'aria-hidden', 'true');
-      inertApplied.push(rec);
-    });
+    var top = inertStack[inertStack.length - 1];
+    if (top) restoreInert(top);
+    var entry = { el: keep, recs: [] };
+    inertStack.push(entry);
+    applyInert(entry);
   }
 
-  function releaseBackgroundInert() {
-    inertApplied.forEach(function (rec) {
-      if (supportsInert) rec.el.inert = rec.inert;
-      if (rec.hidden === null) attr(rec.el, 'aria-hidden', null);
-      else attr(rec.el, 'aria-hidden', rec.hidden);
-    });
-    inertApplied = [];
+  /** Undo `keep`'s inert set; if it was on top, re-apply the next overlay's. */
+  function releaseBackgroundInert(keep) {
+    for (var i = inertStack.length - 1; i >= 0; i--) {
+      if (inertStack[i].el !== keep) continue;
+      var wasTop = i === inertStack.length - 1;
+      restoreInert(inertStack[i]);
+      inertStack.splice(i, 1);
+      if (wasTop && inertStack.length) applyInert(inertStack[inertStack.length - 1]);
+      return;
+    }
   }
 
   /* ─── scroll lock ────────────────────────────────────────────────────── */
@@ -262,7 +326,10 @@
     floating.style.margin = '0';
 
     var a = anchor.getBoundingClientRect();
-    var f = floating.getBoundingClientRect();
+    var fr = floating.getBoundingClientRect();
+    // Layout size, not the painted box: an opening scale() animation would
+    // otherwise make the first measurement too small or too large.
+    var f = { width: floating.offsetWidth || fr.width, height: floating.offsetHeight || fr.height };
     var vw = document.documentElement.clientWidth;
     var vh = document.documentElement.clientHeight;
 
@@ -316,14 +383,45 @@
   function Overlay(el, config) {
     this.el = el;
     this.cfg = config;
+    this.held = null; // page-level resources this overlay currently holds
   }
 
   Overlay.prototype.isOpen = function () {
     return hasClass(this.el, this.cfg.openClass);
   };
 
+  /** Take the scroll lock, inert background and focus trap. */
+  Overlay.prototype.acquire = function () {
+    var cfg = this.cfg, el = this.el;
+    if (this.held) this.release();
+    var held = this.held = {
+      scroll: cfg.lockScroll !== false,
+      inert: cfg.inertBackground !== false,
+      trap: cfg.trapFocus !== false
+    };
+    if (held.scroll) lockScroll();
+    if (held.inert) setBackgroundInert(el);
+    if (held.trap) focusTrap.activate(el);
+    openOverlays.push(this);
+    watchDOM();
+  };
+
+  /** Give back everything acquire() took. Safe to call more than once. */
+  Overlay.prototype.release = function () {
+    var held = this.held;
+    var i = openOverlays.indexOf(this);
+    if (i > -1) openOverlays.splice(i, 1);
+    if (!held) return;
+    this.held = null;
+    // Lift inert and the scroll lock before restoring focus: focus() on an
+    // element that is still inert silently lands on <body>.
+    if (held.inert) releaseBackgroundInert(this.el);
+    if (held.scroll) unlockScroll();
+    if (held.trap) focusTrap.deactivate(this.el);
+  };
+
   Overlay.prototype.open = function () {
-    var self = this, el = this.el, cfg = this.cfg;
+    var el = this.el, cfg = this.cfg;
     if (this.isOpen() || !emit(el, 'santy:show')) return this;
 
     attr(el, 'aria-hidden', 'false');
@@ -336,28 +434,18 @@
     void el.offsetHeight;
     addClass(el, cfg.openClass);
 
-    if (cfg.lockScroll !== false) lockScroll();
-    if (cfg.inertBackground !== false) setBackgroundInert(el);
-    if (cfg.trapFocus !== false) focusTrap.activate(el);
-
-    openOverlays.push(this);
+    this.acquire();
     afterTransition(cfg.animated || el, function () { emit(el, 'santy:shown'); });
     return this;
   };
 
   Overlay.prototype.close = function () {
-    var self = this, el = this.el, cfg = this.cfg;
+    var el = this.el, cfg = this.cfg;
     if (!this.isOpen() || !emit(el, 'santy:hide')) return this;
 
     removeClass(el, cfg.openClass);
     attr(el, 'aria-hidden', 'true');
-
-    if (cfg.trapFocus !== false) focusTrap.deactivate(el);
-    if (cfg.inertBackground !== false) releaseBackgroundInert();
-    if (cfg.lockScroll !== false) unlockScroll();
-
-    var i = openOverlays.indexOf(this);
-    if (i > -1) openOverlays.splice(i, 1);
+    this.release();
 
     afterTransition(cfg.animated || el, function () {
       // Only hide if it was not reopened during the transition.
@@ -369,6 +457,23 @@
 
   Overlay.prototype.toggle = function () {
     return this.isOpen() ? this.close() : this.open();
+  };
+
+  /**
+   * Close immediately without cancelable events or transitions and release
+   * the scroll lock, inert background and focus trap. Call it before removing
+   * an open overlay from the page (framework unmount, route change). Overlays
+   * removed while open are also cleaned up automatically.
+   */
+  Overlay.prototype.destroy = function () {
+    var el = this.el;
+    if (this.held || this.isOpen()) {
+      removeClass(el, this.cfg.openClass);
+      attr(el, 'aria-hidden', 'true');
+      el.style.display = 'none';
+    }
+    this.release();
+    if (el.__santyOverlay === this) el.__santyOverlay = null;
   };
 
   /** Cache one Overlay instance per element so state is never duplicated. */
@@ -384,8 +489,36 @@
       open:   function (t) { var o = overlayFor($(t), cfg); return o && o.open(); },
       close:  function (t) { var o = overlayFor($(t), cfg); return o && o.close(); },
       toggle: function (t) { var o = overlayFor($(t), cfg); return o && o.toggle(); },
-      isOpen: function (t) { var o = overlayFor($(t), cfg); return !!o && o.isOpen(); }
+      isOpen: function (t) { var o = overlayFor($(t), cfg); return !!o && o.isOpen(); },
+      destroy: function (t) { var el = $(t); if (el && el.__santyOverlay) el.__santyOverlay.destroy(); }
     };
+  }
+
+  /* ─── detached-element cleanup ───────────────────────────────────────── */
+
+  /**
+   * While anything floating is open, watch for its element being removed from
+   * the page. An overlay removed while open would otherwise keep the scroll
+   * lock, the inert background and the Tab trap forever.
+   */
+  var domObserver = null;
+
+  function sweepDetached() {
+    openOverlays.slice().forEach(function (o) { if (!connected(o.el)) o.destroy(); });
+    pruneTraps();
+    if (activeTip && (!connected(activeTip.anchor) || !connected(activeTip.el))) hideTooltip();
+    openDropdowns = openDropdowns.filter(connected);
+    openPopovers = openPopovers.filter(connected);
+    if (domObserver && !openOverlays.length && !activeTip && !openDropdowns.length && !openPopovers.length) {
+      domObserver.disconnect();
+      domObserver = null;
+    }
+  }
+
+  function watchDOM() {
+    if (domObserver || !hasDOM || typeof MutationObserver === 'undefined') return;
+    domObserver = new MutationObserver(sweepDetached);
+    domObserver.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   var MODAL_CFG  = { openClass: 'open', display: 'flex',  role: 'dialog' };
@@ -438,9 +571,12 @@
       var placement = attr(root, 'data-santy-placement') ||
                       (hasClass(menu, 'dropdown-menu-top') ? 'top-start' :
                        hasClass(menu, 'dropdown-menu-right') ? 'bottom-end' : 'bottom-start');
+      // Remembered so scroll/resize re-positioning keeps the same side.
+      root.__santyPlacement = placement;
       position(toggle, menu, { placement: placement, offset: 4 });
     }
     openDropdowns.push(root);
+    watchDOM();
     emit(root, 'santy:shown');
   }
 
@@ -463,10 +599,16 @@
     else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
   }
 
+  /** Accept the .dropdown root or anything inside it (toggle, menu). */
+  function dropdownTarget(t) {
+    var el = $(t);
+    return el ? (dropdownRoot(el) || el) : null;
+  }
+
   var dropdown = {
-    open:   function (t) { openDropdown($(t)); },
-    close:  function (t) { closeDropdown($(t)); },
-    toggle: function (t) { toggleDropdown($(t)); },
+    open:   function (t) { openDropdown(dropdownTarget(t)); },
+    close:  function (t) { closeDropdown(dropdownTarget(t)); },
+    toggle: function (t) { var r = dropdownTarget(t); if (r) toggleDropdown(r); },
     closeAll: function () { closeAllDropdowns(); }
   };
 
@@ -476,10 +618,27 @@
    * Animate max-height from the measured content height instead of the CSS
    * fallback of 2000px, so long panels do not snap and short ones do not lag.
    */
+  /** Every control that toggles `body`, so aria-expanded stays true to state. */
+  function collapseTriggers(body, header) {
+    var list = header ? [header] : [];
+    $$('[data-santy-toggle="collapse"], [data-santy-toggle="accordion"], [aria-controls]').forEach(function (t) {
+      if (list.indexOf(t) > -1) return;
+      var ids = (attr(t, 'aria-controls') || '').split(/\s+/);
+      var hit = (body.id && ids.indexOf(body.id) > -1) ||
+                (attr(t, 'data-santy-toggle') === 'collapse' && targetOf(t) === body);
+      if (hit) list.push(t);
+    });
+    return list;
+  }
+
+  function setExpanded(body, header, open) {
+    collapseTriggers(body, header).forEach(function (t) { attr(t, 'aria-expanded', open ? 'true' : 'false'); });
+  }
+
   function collapseShow(body, header) {
     if (!emit(body, 'santy:show')) return;
     addClass(body, 'open');
-    if (header) attr(header, 'aria-expanded', 'true');
+    setExpanded(body, header, true);
     attr(body, 'aria-hidden', 'false');
     body.style.maxHeight = body.scrollHeight + 'px';
     afterTransition(body, function () {
@@ -495,7 +654,7 @@
     body.style.maxHeight = body.scrollHeight + 'px';
     void body.offsetHeight;
     removeClass(body, 'open');
-    if (header) attr(header, 'aria-expanded', 'false');
+    setExpanded(body, header, false);
     attr(body, 'aria-hidden', 'true');
     body.style.maxHeight = '';
     afterTransition(body, function () { emit(body, 'santy:hidden'); });
@@ -582,6 +741,14 @@
   /* ─── tooltip ────────────────────────────────────────────────────────── */
 
   var activeTip = null;
+  var tipCount = 0;
+
+  /** Add or remove one id in a space-separated ARIA reference list. */
+  function idRef(el, name, id, add) {
+    var ids = (attr(el, name) || '').split(/\s+/).filter(function (x) { return x && x !== id; });
+    if (add) ids.push(id);
+    attr(el, name, ids.length ? ids.join(' ') : null);
+  }
 
   function showTooltip(anchor) {
     var text = attr(anchor, 'data-santy-tooltip');
@@ -590,21 +757,23 @@
     var tip = document.createElement('div');
     tip.className = 'santy-tip ' + (attr(anchor, 'data-santy-tooltip-class') || '');
     tip.setAttribute('role', 'tooltip');
-    tip.id = 'santy-tip-' + Date.now();
+    tip.id = 'santy-tip-' + (++tipCount);
     tip.textContent = text;
     document.body.appendChild(tip);
     position(anchor, tip, { placement: attr(anchor, 'data-santy-placement') || 'top', offset: 8 });
     // Paint at the final position before fading in.
     requestAnimationFrame(function () { addClass(tip, 'show'); });
-    attr(anchor, 'aria-describedby', tip.id);
+    // Append our id: the anchor may already point at a hint or error message.
+    idRef(anchor, 'aria-describedby', tip.id, true);
     activeTip = { el: tip, anchor: anchor };
+    watchDOM();
   }
 
   function hideTooltip() {
     if (!activeTip) return;
     var tip = activeTip.el, anchor = activeTip.anchor;
     activeTip = null;
-    attr(anchor, 'aria-describedby', null);
+    idRef(anchor, 'aria-describedby', tip.id, false);
     removeClass(tip, 'show');
     afterTransition(tip, function () { if (tip.parentNode) tip.parentNode.removeChild(tip); });
   }
@@ -626,6 +795,7 @@
     attr(trigger, 'aria-expanded', 'true');
     pop.__santyTrigger = trigger;
     openPopovers.push(pop);
+    watchDOM();
     emit(pop, 'santy:shown');
   }
 
@@ -662,8 +832,17 @@
     this.timer = null;
     this.interval = parseInt(attr(el, 'data-santy-interval'), 10) || 0;
     this.loop = attr(el, 'data-santy-loop') !== 'false';
+    this.hovered = false;
+    this.focused = false;
+    this.userPaused = false; // set by a pause button; hover-out must not undo it
+    this.listeners = [];
     this.init();
   }
+
+  Carousel.prototype.listen = function (el, type, fn, opts) {
+    on(el, type, fn, opts);
+    this.listeners.push([el, type, fn, opts]);
+  };
 
   Carousel.prototype.init = function () {
     var self = this;
@@ -674,29 +853,33 @@
       if (!attr(dot, 'role')) attr(dot, 'role', 'button');
       if (dot.tabIndex < 0) attr(dot, 'tabindex', '0');
       attr(dot, 'aria-label', 'Go to slide ' + (i + 1));
-      on(dot, 'click', function () { self.go(i); });
-      on(dot, 'keydown', function (e) {
+      self.listen(dot, 'click', function () { self.go(i); });
+      self.listen(dot, 'keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); self.go(i); }
       });
     });
 
     // Keep dots in sync when the user scrolls/swipes the track directly.
     var scrollTimer;
-    on(this.el, 'scroll', function () {
+    this.listen(this.el, 'scroll', function () {
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(function () { self.syncFromScroll(); }, 90);
     }, { passive: true });
 
-    on(this.el, 'keydown', function (e) {
+    this.listen(this.el, 'keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); self.next(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); self.prev(); }
     });
 
-    // Pause autoplay whenever the user is likely reading.
-    on(this.el, 'mouseenter', function () { self.pause(); });
-    on(this.el, 'mouseleave', function () { self.play(); });
-    on(this.el, 'focusin', function () { self.pause(); });
-    on(this.el, 'focusout', function () { self.play(); });
+    // Pause autoplay whenever the user is likely reading (WCAG 2.2.2).
+    this.listen(this.el, 'mouseenter', function () { self.hovered = true; self.pause(true); });
+    this.listen(this.el, 'mouseleave', function () { self.hovered = false; self.resume(); });
+    this.listen(this.el, 'focusin', function () { self.focused = true; self.pause(true); });
+    this.listen(this.el, 'focusout', function (e) {
+      if (e.relatedTarget && self.el.contains(e.relatedTarget)) return;
+      self.focused = false;
+      self.resume();
+    });
 
     this.update();
     this.play();
@@ -711,6 +894,7 @@
       if (d < bestDist) { bestDist = d; best = i; }
     }
     if (best !== this.index) { this.index = best; this.update(); }
+    else this.update();
   };
 
   Carousel.prototype.go = function (i, smooth) {
@@ -719,24 +903,42 @@
     if (i >= this.items.length) i = this.loop ? 0 : this.items.length - 1;
     this.index = i;
     var item = this.items[i];
+    var left = item ? item.offsetLeft - this.el.offsetLeft : 0;
     if (item) {
       this.el.scrollTo({
-        left: item.offsetLeft - this.el.offsetLeft,
+        left: left,
         behavior: (smooth === false || prefersReducedMotion()) ? 'auto' : 'smooth'
       });
     }
-    this.update();
+    this.update(left);
     emit(this.el, 'santy:slide', { index: i });
   };
 
-  Carousel.prototype.update = function () {
+  /**
+   * Is slide `i` inside the track's visible width when scrolled to `scroll`?
+   * Multi-up swipe carousels show several slides at once; every visible one
+   * must stay usable. Without layout (hidden track) fall back to the index.
+   */
+  Carousel.prototype.slideVisible = function (i, scroll) {
+    var track = this.el, item = this.items[i];
+    var width = track.clientWidth;
+    if (!width || !item.offsetWidth) return i === this.index;
+    var start = item.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - scroll;
+    return start < width - 1 && start + item.offsetWidth > 1;
+  };
+
+  Carousel.prototype.update = function (scroll) {
     var self = this;
+    if (scroll == null) scroll = this.el.scrollLeft;
     this.dots.forEach(function (dot, i) {
       dot.classList.toggle('active', i === self.index);
       attr(dot, 'aria-current', i === self.index ? 'true' : 'false');
     });
     this.items.forEach(function (item, i) {
-      attr(item, 'aria-hidden', i === self.index ? 'false' : 'true');
+      var shown = self.slideVisible(i, scroll);
+      attr(item, 'aria-hidden', shown ? 'false' : 'true');
+      // aria-hidden alone leaves links in off-screen slides in the Tab order.
+      if (supportsInert) item.inert = !shown;
     });
   };
 
@@ -745,12 +947,51 @@
 
   Carousel.prototype.play = function () {
     var self = this;
-    if (!this.interval || this.timer || prefersReducedMotion()) return;
-    this.timer = setInterval(function () { self.next(); }, this.interval);
+    this.userPaused = false;
+    this.syncControls();
+    if (!this.interval || this.timer || this.hovered || this.focused || prefersReducedMotion()) return;
+    this.timer = setInterval(function () {
+      // Removed from the page without destroy(): stop instead of ticking forever.
+      if (!connected(self.el)) { self.destroy(); return; }
+      self.next();
+    }, this.interval);
+    attr(this.el, 'aria-live', 'off');
   };
 
-  Carousel.prototype.pause = function () {
+  /** `transient` pauses for hover/focus only; an explicit pause sticks. */
+  Carousel.prototype.pause = function (transient) {
+    if (!transient) this.userPaused = true;
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    if (this.interval) attr(this.el, 'aria-live', 'polite');
+    this.syncControls();
+  };
+
+  Carousel.prototype.resume = function () {
+    if (!this.userPaused) this.play();
+  };
+
+  Carousel.prototype.isPlaying = function () { return !!this.timer; };
+
+  /** Keep any [data-santy-carousel-toggle] pause/play button truthful. */
+  Carousel.prototype.syncControls = function () {
+    var self = this;
+    var id = this.el.id;
+    var scope = this.el.closest ? (this.el.closest('[data-santy-carousel-root]') || this.el.parentElement) : null;
+    $$('[data-santy-carousel-toggle]', scope || document).forEach(function (btn) {
+      var sel = attr(btn, 'data-santy-carousel-toggle');
+      if (sel && sel !== 'true' && !(id && sel === '#' + id)) return;
+      var paused = self.userPaused || !self.interval;
+      attr(btn, 'aria-pressed', paused ? 'true' : 'false');
+      if (!attr(btn, 'data-santy-keep-label')) attr(btn, 'aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    });
+  };
+
+  /** Stop autoplay and remove every listener. */
+  Carousel.prototype.destroy = function () {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.listeners.forEach(function (l) { off(l[0], l[1], l[2], l[3]); });
+    this.listeners = [];
+    if (this.el.__santyCarousel === this) this.el.__santyCarousel = null;
   };
 
   function carouselFor(el) {
@@ -764,7 +1005,8 @@
     prev: function (t) { var c = carouselFor($(t)); if (c) c.prev(); },
     go:   function (t, i) { var c = carouselFor($(t)); if (c) c.go(i); },
     play: function (t) { var c = carouselFor($(t)); if (c) c.play(); },
-    pause: function (t) { var c = carouselFor($(t)); if (c) c.pause(); }
+    pause: function (t) { var c = carouselFor($(t)); if (c) c.pause(); },
+    destroy: function (t) { var el = $(t); if (el && el.__santyCarousel) el.__santyCarousel.destroy(); }
   };
 
   /* ─── toast ──────────────────────────────────────────────────────────── */
@@ -840,10 +1082,20 @@
 
     var duration = opts.duration == null ? 4000 : opts.duration;
     var timer = duration > 0 ? setTimeout(dismiss, duration) : null;
-    // Do not yank a toast away while the user is reading or using its action.
-    on(el, 'mouseenter', function () { if (timer) { clearTimeout(timer); timer = null; } });
-    on(el, 'mouseleave', function () {
-      if (duration > 0 && !timer) timer = setTimeout(dismiss, duration);
+    // Do not yank a toast away while the user is reading or using its action,
+    // whether they got there with the mouse or the keyboard.
+    var hovered = false, focused = false;
+    function hold() { if (timer) { clearTimeout(timer); timer = null; } }
+    function resume() {
+      if (duration > 0 && !timer && !hovered && !focused && !dismissed) timer = setTimeout(dismiss, duration);
+    }
+    on(el, 'mouseenter', function () { hovered = true; hold(); });
+    on(el, 'mouseleave', function () { hovered = false; resume(); });
+    on(el, 'focusin', function () { focused = true; hold(); });
+    on(el, 'focusout', function (e) {
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      focused = false;
+      resume();
     });
 
     var dismissed = false;
@@ -882,6 +1134,17 @@
       ? 'dark' : 'light';
   }
 
+  // True when the page follows the OS setting: nothing saved and no theme
+  // written into the markup. Only then may an OS change re-theme the page.
+  var followSystem = false;
+  var themeMq = null;
+
+  function syncThemeToggles(name) {
+    $$('[data-santy-theme-toggle]').forEach(function (btn) {
+      attr(btn, 'aria-pressed', name === 'dark' ? 'true' : 'false');
+    });
+  }
+
   var theme = {
     /** 'light' | 'dark' | any named data-theme preset. */
     get: function () {
@@ -894,11 +1157,10 @@
       // .dark is the variant hook the utility classes key off.
       html.classList.toggle('dark', name === 'dark' || name === 'midnight');
       if (persist !== false) {
+        followSystem = false;
         try { localStorage.setItem(THEME_KEY, name); } catch (e) { /* private mode */ }
       }
-      $$('[data-santy-theme-toggle]').forEach(function (btn) {
-        attr(btn, 'aria-pressed', name === 'dark' ? 'true' : 'false');
-      });
+      syncThemeToggles(name);
       emit(document.documentElement, 'santy:theme', { theme: name });
       return name;
     },
@@ -908,13 +1170,25 @@
     /** Clear the saved choice and follow the OS again. */
     system: function () {
       try { localStorage.removeItem(THEME_KEY); } catch (e) { /* ignore */ }
+      followSystem = true;
       return theme.set(systemTheme(), false);
     },
+    /**
+     * Apply the saved theme. With nothing saved, keep a theme the server
+     * rendered (data-theme or .dark on <html>); only follow the OS when the
+     * markup sets nothing either.
+     */
     init: function () {
-      theme.set(storedTheme() || systemTheme(), false);
+      var html = document.documentElement;
+      var stored = storedTheme();
+      var authored = attr(html, 'data-theme') || (hasClass(html, 'dark') ? 'dark' : null);
+      if (stored) { followSystem = false; theme.set(stored, false); }
+      else if (authored) { followSystem = false; syncThemeToggles(authored); }
+      else { followSystem = true; theme.set(systemTheme(), false); }
+      if (themeMq) return; // listen once, however often init() runs
       if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        var handler = function () { if (!storedTheme()) theme.set(systemTheme(), false); };
+        var mq = themeMq = window.matchMedia('(prefers-color-scheme: dark)');
+        var handler = function () { if (followSystem && !storedTheme()) theme.set(systemTheme(), false); };
         if (mq.addEventListener) mq.addEventListener('change', handler);
         else if (mq.addListener) mq.addListener(handler);
       }
@@ -1100,29 +1374,44 @@
     });
   }
 
-  function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /**
+   * Replace `node`'s content with `text`, wrapping the first case-insensitive
+   * occurrence of `q` in <mark>. Built from text nodes, so `&` and `<` in a
+   * label stay literal characters.
+   */
+  function highlightText(node, text, q) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    var lower = text.toLowerCase();
+    // toLowerCase can change length for a few scripts; skip the mark then.
+    var at = q && lower.length === text.length ? lower.indexOf(q.toLowerCase()) : -1;
+    if (at < 0) { node.appendChild(document.createTextNode(text)); return; }
+    node.appendChild(document.createTextNode(text.slice(0, at)));
+    var mark = document.createElement('mark');
+    mark.textContent = text.slice(at, at + q.length);
+    node.appendChild(mark);
+    node.appendChild(document.createTextNode(text.slice(at + q.length)));
+  }
 
-  /** Filter the list to options containing `query`, highlighting the match. */
+  /** Filter the list to options whose label contains `query`, highlighting the match. */
   function comboFilter(combo, query) {
     var q = (query || '').trim();
-    var re = q ? new RegExp('(' + escapeRegExp(q) + ')', 'i') : null;
+    var ql = q.toLowerCase();
     var shown = 0;
 
     $$('.combobox-option', combo).forEach(function (opt) {
       var label = $('.combobox-option-label', opt);
       // Without a dedicated label node, only a text-only option is safe to
-      // rewrite — otherwise highlighting would blow away child markup.
-      var target = label || (opt.children.length === 0 ? opt : null);
-      var text = attr(opt, 'data-value') ||
-                 (target ? target.textContent : opt.textContent);
-      var match = !q || text.toLowerCase().indexOf(q.toLowerCase()) > -1;
+      // rewrite — otherwise highlighting would blow away child markup. Our own
+      // <mark> does not count, so remember text-only options the first time.
+      if (!label && opt.children.length === 0) opt.__santyPlain = true;
+      var target = label || (opt.__santyPlain ? opt : null);
+      // Match what the user reads (the label), never the data-value key.
+      var text = (target || opt).textContent;
+      var match = !q || text.toLowerCase().indexOf(ql) > -1;
       opt.hidden = !match;
       if (match) {
         shown++;
-        if (target) {
-          if (re) target.innerHTML = escapeHTML(text).replace(re, '<mark>$1</mark>');
-          else target.textContent = text;
-        }
+        if (target) highlightText(target, text, q);
       }
       removeClass(opt, 'active');
     });
@@ -1140,12 +1429,6 @@
     var empty = $('.combobox-empty', combo);
     if (empty) empty.hidden = shown > 0;
     return shown;
-  }
-
-  function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
   }
 
   function comboOpen(combo) {
@@ -1268,8 +1551,6 @@
         var active = $('.combobox-option.active', combo);
         if (active) { e.preventDefault(); comboSelect(combo, active); }
       }
-    } else if (e.key === 'Escape') {
-      if (open) { e.stopPropagation(); comboClose(combo); }
     } else if (e.key === 'Backspace') {
       // Empty input + Backspace removes the last chip, as in every chip UI.
       var input = $('.combobox-input', combo);
@@ -1306,9 +1587,25 @@
     palette:        PALETTE_CFG
   };
 
+  // Where the current press started. A backdrop click only counts when the
+  // press began on the backdrop too, so dragging a text selection out of the
+  // dialog and releasing over the backdrop does not close it.
+  var pressTarget = null;
+  function onDocumentPress(e) { pressTarget = e.target; }
+
   function onDocumentClick(e) {
     var t = e.target;
+    var pressedOn = pressTarget;
+    pressTarget = null;
     if (!t.closest) return;
+
+    /* click-outside dismissal — before any branch below can return early, so
+       a click on some other toggle still closes an open menu or popover */
+    openDropdowns.slice().forEach(function (d) { if (!d.contains(t)) closeDropdown(d); });
+    openPopovers.slice().forEach(function (p) {
+      var trig = p.__santyTrigger;
+      if (!p.contains(t) && !(trig && trig.contains(t))) closePopover(p);
+    });
 
     /* dismiss buttons — walk up to the overlay they belong to */
     var dismiss = t.closest('[data-santy-dismiss]');
@@ -1340,6 +1637,10 @@
           e.preventDefault();
           var cfg = OVERLAY_KINDS[kind2];
           if (!attr(toggle, 'aria-haspopup')) attr(toggle, 'aria-haspopup', 'dialog');
+          // A menu item that opens a dialog closes its menu first, and focus
+          // returns to the menu button (the item itself is about to vanish).
+          var menuRoot = dropdownRoot(toggle);
+          if (menuRoot && hasClass(menuRoot, 'open')) closeDropdown(menuRoot, { focus: true });
           overlayFor(target, cfg).toggle();
           return;
         }
@@ -1390,6 +1691,20 @@
       var track = sel ? $(sel) : $('.carousel, .swipe-carousel', btn.closest('[data-santy-carousel-root]') || document);
       var inst = carouselFor(track);
       if (inst) { e.preventDefault(); prevBtn ? inst.prev() : inst.next(); }
+      return;
+    }
+
+    /* carousel pause / play button (WCAG 2.2.2) */
+    var playBtn = t.closest('[data-santy-carousel-toggle]');
+    if (playBtn) {
+      var psel = attr(playBtn, 'data-santy-carousel-toggle');
+      var ptrack = psel && psel !== 'true' ? $(psel)
+        : $('.carousel, .swipe-carousel', playBtn.closest('[data-santy-carousel-root]') || playBtn.parentElement || document);
+      var pinst = carouselFor(ptrack);
+      if (pinst) {
+        e.preventDefault();
+        if (pinst.userPaused || !pinst.interval) pinst.play(); else pinst.pause();
+      }
       return;
     }
 
@@ -1471,19 +1786,19 @@
       return;
     }
 
-    /* click-outside dismissal */
-    if (!t.closest('.dropdown, .make-dropdown')) closeAllDropdowns();
-    if (!t.closest('.popover') && !t.closest('[data-santy-toggle="popover"]')) closeAllPopovers();
-
     /* backdrop click on the topmost overlay */
     var top = openOverlays[openOverlays.length - 1];
-    if (top && t === top.el && attr(top.el, 'data-santy-backdrop') !== 'static') top.close();
+    if (top && t === top.el && pressedOn === top.el &&
+        attr(top.el, 'data-santy-backdrop') !== 'static') top.close();
   }
 
   function onDocumentKeydown(e) {
     if (e.key === 'Escape' || e.key === 'Esc') {
+      sweepDetached();
       // Unwind one layer at a time, innermost first.
       if (activeTip) { hideTooltip(); return; }
+      var openCombo = e.target && e.target.closest && e.target.closest('.combobox.open');
+      if (openCombo) { comboClose(openCombo); return; }
       if (openPopovers.length) { closePopover(openPopovers[openPopovers.length - 1], true); return; }
       if (openDropdowns.length) { closeDropdown(openDropdowns[openDropdowns.length - 1], { focus: true }); return; }
       var top = openOverlays[openOverlays.length - 1];
@@ -1553,6 +1868,25 @@
 
   /* ─── number input ───────────────────────────────────────────────────── */
 
+  /**
+   * Write through the prototype's value setter. React overrides `value` on
+   * the instance to track it; writing through that override makes React think
+   * nothing changed, so its onChange would never fire.
+   */
+  function setNativeValue(field, value) {
+    var proto = Object.getPrototypeOf(field);
+    var desc = proto && Object.getOwnPropertyDescriptor(proto, 'value');
+    if (desc && desc.set) desc.set.call(field, value);
+    else field.value = value;
+  }
+
+  function fireNative(el, type) {
+    var ev;
+    try { ev = new Event(type, { bubbles: true }); }
+    catch (e) { ev = document.createEvent('Event'); ev.initEvent(type, true, false); }
+    el.dispatchEvent(ev);
+  }
+
   function numberStep(btn, dir) {
     var wrap = btn.closest('.number-input');
     var field = wrap && $('.number-input-field', wrap);
@@ -1565,8 +1899,11 @@
     var next = Math.min(max, Math.max(min, current + dir * step));
     // Re-round to the step's precision so 0.1 + 0.2 does not leak through.
     var decimals = (String(step).split('.')[1] || '').length;
-    field.value = decimals ? next.toFixed(decimals) : String(next);
-    emit(field, 'input', { value: field.value });
+    setNativeValue(field, decimals ? next.toFixed(decimals) : String(next));
+    // Real input/change events, like the browser's own spinner: React's
+    // onChange and Vue's v-model listen for these, not for a CustomEvent.
+    fireNative(field, 'input');
+    fireNative(field, 'change');
     emit(wrap, 'santy:change', { value: field.value });
   }
 
@@ -1578,11 +1915,19 @@
    * Prepare ARIA and per-element instances inside `root`. Safe to call again
    * after injecting markup — every step is guarded against double-application.
    */
+  /** $$ that also includes `root` itself: init(button) must wire the button. */
+  function within(sel, root) {
+    var list = $$(sel, root);
+    if (root.nodeType === 1 && root.matches && root.matches(sel)) list.unshift(root);
+    return list;
+  }
+
   function init(root) {
     if (!hasDOM) return;
     root = root || document;
 
     if (!wired) {
+      on(document, typeof PointerEvent !== 'undefined' ? 'pointerdown' : 'mousedown', onDocumentPress, true);
       on(document, 'click', onDocumentClick);
       on(document, 'keydown', onDocumentKeydown);
       // Keep floating elements glued to their anchors.
@@ -1591,7 +1936,9 @@
           var toggle = $('[data-santy-toggle="dropdown"], .dropdown-toggle', d);
           var menu = $('.dropdown-menu, .menu', d);
           if (toggle && menu && menu.style.position === 'fixed') {
-            position(toggle, menu, { placement: attr(d, 'data-santy-placement') || 'bottom-start', offset: 4 });
+            position(toggle, menu, {
+              placement: d.__santyPlacement || attr(d, 'data-santy-placement') || 'bottom-start', offset: 4
+            });
           }
         });
         openPopovers.forEach(function (p) {
@@ -1610,7 +1957,7 @@
     }
 
     /* tabs — ARIA roles + roving tabindex */
-    $$('.tabs', root).forEach(function (list) {
+    within('.tabs', root).forEach(function (list) {
       if (!attr(list, 'role')) attr(list, 'role', 'tablist');
       var items = tabItems(list);
       var active = items.filter(function (t) { return hasClass(t, 'active'); })[0] || items[0];
@@ -1632,7 +1979,7 @@
     });
 
     /* accordion headers */
-    $$('.accordion-header', root).forEach(function (h) {
+    within('.accordion-header', root).forEach(function (h) {
       var item = h.closest('.accordion-item') || h.parentElement;
       var body = $('.accordion-body', item);
       if (!attr(h, 'aria-expanded')) attr(h, 'aria-expanded', body && hasClass(body, 'open') ? 'true' : 'false');
@@ -1656,14 +2003,14 @@
     });
 
     /* dropdown toggles */
-    $$('.dropdown-toggle', root).forEach(function (t) {
+    within('.dropdown-toggle', root).forEach(function (t) {
       if (!attr(t, 'data-santy-toggle')) attr(t, 'data-santy-toggle', 'dropdown');
       if (!attr(t, 'aria-haspopup')) attr(t, 'aria-haspopup', 'menu');
       if (!attr(t, 'aria-expanded')) attr(t, 'aria-expanded', 'false');
     });
 
     /* overlays start hidden and labelled */
-    $$('.modal-overlay, .drawer-overlay, .bottom-sheet, .command-palette-wrap', root).forEach(function (el) {
+    within('.modal-overlay, .drawer-overlay, .bottom-sheet, .command-palette-wrap', root).forEach(function (el) {
       if (!hasClass(el, 'open')) attr(el, 'aria-hidden', 'true');
       var title = $('.modal-title, .drawer-header, .bottom-sheet-title', el);
       if (title && !attr(el, 'aria-labelledby')) {
@@ -1673,7 +2020,7 @@
     });
 
     /* tooltips */
-    $$('[data-santy-tooltip]', root).forEach(function (el) {
+    within('[data-santy-tooltip]', root).forEach(function (el) {
       if (el.__santyTip) return;
       el.__santyTip = true;
       on(el, 'mouseenter', function () { showTooltip(el); });
@@ -1683,25 +2030,25 @@
     });
 
     /* carousels */
-    $$('[data-santy-carousel], .carousel[data-santy-interval], .swipe-carousel[data-santy-interval]', root)
+    within('[data-santy-carousel], .carousel[data-santy-interval], .swipe-carousel[data-santy-interval]', root)
       .forEach(function (el) { carouselFor(el); });
 
     /* ripple */
-    $$('[data-santy-ripple]', root).forEach(function (el) {
+    within('[data-santy-ripple]', root).forEach(function (el) {
       if (el.__santyRipple) return;
       el.__santyRipple = true;
       on(el, 'click', ripple);
     });
 
     /* scrollspy */
-    $$('[data-santy-scrollspy]', root).forEach(function (el) {
+    within('[data-santy-scrollspy]', root).forEach(function (el) {
       if (el.__santySpy) return;
       el.__santySpy = true;
       scrollspy(el);
     });
 
     /* data tables — sortable headers need to be keyboard operable */
-    $$('.data-table', root).forEach(function (tbl) {
+    within('.data-table', root).forEach(function (tbl) {
       $$('thead th[data-sort-type], thead th[data-santy-sortable]', tbl).forEach(function (th) {
         if (!attr(th, 'aria-sort')) attr(th, 'aria-sort', 'none');
         if (th.tabIndex < 0) attr(th, 'tabindex', '0');
@@ -1731,7 +2078,7 @@
     });
 
     /* comboboxes */
-    $$('.combobox', root).forEach(function (combo) {
+    within('.combobox', root).forEach(function (combo) {
       var input = $('.combobox-input', combo);
       var list = $('.combobox-list', combo);
       if (list && !list.id) list.id = 'santy-combo-' + Math.random().toString(36).slice(2, 8);
@@ -1756,7 +2103,7 @@
     });
 
     /* pin / OTP inputs */
-    $$('.pin-input', root).forEach(function (wrap) {
+    within('.pin-input', root).forEach(function (wrap) {
       if (wrap.__santyPin) return;
       wrap.__santyPin = true;
       $$('.pin-digit', wrap).forEach(function (d) {
@@ -1768,7 +2115,7 @@
     });
 
     /* file uploaders — drag-over affordance */
-    $$('.uploader', root).forEach(function (up) {
+    within('.uploader', root).forEach(function (up) {
       if (up.__santyUpload) return;
       up.__santyUpload = true;
       ['dragenter', 'dragover'].forEach(function (evt) {
@@ -1789,7 +2136,7 @@
     });
 
     /* speed dial */
-    $$('.speed-dial', root).forEach(function (dial) {
+    within('.speed-dial', root).forEach(function (dial) {
       if (dial.__santyDial) return;
       dial.__santyDial = true;
       var toggle = $('.fab, .speed-dial-toggle', dial);
@@ -1801,14 +2148,17 @@
         attr(toggle, 'aria-expanded', open ? 'true' : 'false');
       });
       // Pointer users expect hover; keyboard users get the click toggle above.
+      // Leave it open while focus is inside, or keyboard users lose the menu
+      // just because the pointer drifted away.
       on(dial, 'mouseleave', function () {
+        if (dial.contains(document.activeElement)) return;
         removeClass(dial, 'open');
         attr(toggle, 'aria-expanded', 'false');
       });
     });
 
     /* infinite scroll sentinels */
-    $$('.infinite-sentinel', root).forEach(function (sentinel) {
+    within('.infinite-sentinel', root).forEach(function (sentinel) {
       if (sentinel.__santyInfinite || typeof IntersectionObserver === 'undefined') return;
       sentinel.__santyInfinite = true;
       var obs = new IntersectionObserver(function (entries) {
