@@ -139,10 +139,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Santy-Labs/santyCSS.git"
+    "url": "git+https://github.com/sdlabs-sd/santyCSS.git"
   },
   "homepage": "https://santycss.santy.in",
   "bugs": {
-    "url": "https://github.com/Santy-Labs/santyCSS/issues"
+    "url": "https://github.com/sdlabs-sd/santyCSS/issues"
   }
 }
