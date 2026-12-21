@@ -311,6 +311,7 @@ var SantyNaming = (function () {
     var c = null;
     if (/^\[.+\]$/.test(spec)) {
       c = spec.slice(1, -1).replace(/_/g, ' ');
+      if (!safeValue(c)) return null;
       if (!/^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\([^;{}]*\)|var\(--[\w-]+\)|[a-z]+)$/.test(c)) return null;
     } else if (own(NC, spec)) {
       c = NC[spec];
@@ -340,12 +341,60 @@ var SantyNaming = (function () {
   }
 
   /**
+   * Quotes, parentheses and brackets must pair up, ignoring anything inside a
+   * quoted string. Returns false for `'a`, `calc(1px`, `x)`, `[a`.
+   */
+  function balanced(s) {
+    var stack = [], quote = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (quote) { if (c === quote) quote = ''; continue; }
+      if (c === '"' || c === "'") quote = c;
+      else if (c === '(' || c === '[') stack.push(c);
+      else if (c === ')') { if (stack.pop() !== '(') return false; }
+      else if (c === ']') { if (stack.pop() !== '[') return false; }
+    }
+    return !quote && !stack.length;
+  }
+
+  /**
+   * Class names often come from user content (a CMS, Markdown, a sanitiser
+   * that keeps `class`), so an [arbitrary] value must stay inside its own
+   * declaration: no comments, escapes, statements, at-rules, markup or
+   * unbalanced brackets, and nothing that makes the browser fetch a URL.
+   */
+  var UNSAFE_VALUE = /[;{}\\<@\x00-\x1f\x7f]|\/\*|\*\/|\b(?:url|expression|image-set|-webkit-image-set|image|src|cross-fade)\s*\(/i;
+  function safeValue(v) {
+    return typeof v === 'string' && v.length > 0 && !UNSAFE_VALUE.test(v) && balanced(v);
+  }
+
+  /**
+   * An arbitrary selector variant ([&>li]:, group-[.open]:, has-[:checked]:).
+   * Same rules as values, plus no top-level comma unless the caller wraps it:
+   * `[&,_body]:` would otherwise style <body>.
+   */
+  function safeSelector(s, allowComma) {
+    if (!safeValue(s) || /[!]/.test(s)) return false;
+    if (allowComma) return true;
+    var depth = 0, quote = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (quote) { if (c === quote) quote = ''; continue; }
+      if (c === '"' || c === "'") quote = c;
+      else if (c === '(' || c === '[') depth++;
+      else if (c === ')' || c === ']') depth--;
+      else if (c === ',' && depth === 0) return false;
+    }
+    return true;
+  }
+
+  /**
    * An [arbitrary] value as CSS: _ is a space, and + / - inside calc() get
    * the spaces CSS requires (calc(100%-32px) → calc(100% - 32px)).
    */
   function arbValue(raw) {
     var v = raw.replace(/_/g, ' ');
-    if (/[;{}]/.test(v)) return null;
+    if (!safeValue(v)) return null;
     return v.replace(/\b(calc|min|max|clamp)\(/g, '$1(').replace(/(calc|min|max|clamp)\(([^]*)\)/, function (all, fn, body) {
       return fn + '(' + body.replace(/([\d%)]|[a-z](?=[+-]))([+-])(?=[\d(.]|var\()/g, '$1 $2 ') + ')';
     });
@@ -945,7 +994,7 @@ var SantyNaming = (function () {
       return p.map(function(k){ return 'border-'+(k ? k+'-' : '')+'width:'+n+'px;border-'+(k ? k+'-' : '')+'style:solid'; }).join(';');
     }],
     // Arbitrary properties: [scrollbar-width:none], [--anchor-gap:4px]
-    [/^\[([a-z-]+|--[\w-]+):([^;{}]+)\]$/, function(p,v){ return p+':'+arbValue(v); }],
+    [/^\[([a-z-]+|--[\w-]+):([^;{}]+)\]$/, function(p,v){ var a = arbValue(v); return a === null ? null : p+':'+a; }],
     // Arbitrary values: width-[calc(100%-32px)], color-[#2e026d], grid-cols-[1fr_2fr]
     [/^([a-z-]+?)-\[(.+)\]$/, function(f,raw){
       var v = arbValue(raw);
@@ -1081,16 +1130,26 @@ var SantyNaming = (function () {
       return ['pseudo', attr];
     }
     // group-[.is-open]:, peer-[:not(:placeholder-shown)]:, has-[:checked]:
-    m = v.match(/^(group|peer)-\[([^\]{};]+)\]$/);
+    // Every arbitrary selector goes through safeSelector(): a top-level comma
+    // would start a second, unscoped selector ([&,_body]: → "…, body").
+    m = v.match(/^(group|peer)-\[(.+)\]$/);
     if (m) {
       var sel = m[2].replace(/_/g, ' ');
+      if (!safeSelector(sel)) return null;
       var target = sel.indexOf('&') >= 0 ? sel.replace(/&/g, '.' + m[1]) : '.' + m[1] + sel;
       return m[1] === 'group' ? ['ancestor', target] : ['sibling', target];
     }
-    m = v.match(/^has-\[([^\]{};]+)\]$/);
-    if (m) return ['pseudo', ':has(' + m[1].replace(/_/g, ' ') + ')'];
+    m = v.match(/^has-\[(.+)\]$/);
+    if (m) {
+      // Commas are fine here: :has(a,b) is still scoped to the element.
+      var hs = m[1].replace(/_/g, ' ');
+      return safeSelector(hs, true) ? ['pseudo', ':has(' + hs + ')'] : null;
+    }
     m = v.match(/^\[(.*&.*)\]$/);
-    if (m && !/[{};]/.test(m[1])) return ['nest', m[1].replace(/_/g, ' ')];
+    if (m) {
+      var ns = m[1].replace(/_/g, ' ');
+      return safeSelector(ns) ? ['nest', ns] : null;
+    }
     if (v === 'children') return ['nest', '&>*'];
     return null;
   }
@@ -1116,6 +1175,35 @@ var SantyNaming = (function () {
   // generator passes them), so any bundle class can take any variant and looks
   // the same with one as without.
   function generateRule(cls, opts) {
+    var r = generateRules(cls, opts);
+    return r ? r.rules.join('') : null;
+  }
+
+  /**
+   * Media query → a sort key, so rules can be kept in cascade order whatever
+   * order the page uses them in: no media first, then min-width queries from
+   * the narrowest up (sm < md < lg …, as in santy.css), then max-width queries
+   * from the widest down (max-xl < max-sm), then anything else (print, motion).
+   */
+  function mediaRank(medias) {
+    var rank = 0;
+    for (var i = 0; i < medias.length; i++) {
+      var q = medias[i], m, r;
+      if ((m = q.match(/min-width:\s*(\d+)px/))) r = 100000 + parseInt(m[1], 10);
+      else if ((m = q.match(/max-width:\s*(\d+)px/))) r = 200000 + (99999 - Math.min(parseInt(m[1], 10), 99999));
+      else r = 300000;
+      if (r > rank) rank = r;
+    }
+    return rank;
+  }
+
+  /**
+   * The rules for one class, one complete CSS rule per entry (a dark: class
+   * needs two), plus its cascade bucket: media rank × 2, +1 for anything that
+   * adds a state or context, so md:on-hover: beats md: beats on-hover: beats
+   * the bare utility.
+   */
+  function generateRules(cls, opts) {
     var parts = splitVariants(cls);
     var base = parts.pop();
     // The bundle's own declarations win, so on-hover:shadow-md matches shadow-md.
@@ -1151,12 +1239,15 @@ var SantyNaming = (function () {
     var core = prefix + sel + element + '{' + props + '}';
     // Same dark rule as the built CSS: the .dark / [data-theme="dark"] switch,
     // or the OS setting unless <html> has .light or another explicit data-theme.
-    var out = dark
-      ? ':where(.dark,[data-theme="dark"]) ' + core +
-        '@media (prefers-color-scheme:dark){:where(:root:not(.light,[data-theme]:not([data-theme="dark"],[data-theme="auto"]))) ' + core + '}'
-      : core;
-    for (var m = medias.length - 1; m >= 0; m--) out = '@media ' + medias[m] + '{' + out + '}';
-    return out;
+    var rules = dark
+      ? [':where(.dark,[data-theme="dark"]) ' + core,
+         '@media (prefers-color-scheme:dark){:where(:root:not(.light,[data-theme]:not([data-theme="dark"],[data-theme="auto"]))) ' + core + '}']
+      : [core];
+    for (var m = medias.length - 1; m >= 0; m--) {
+      for (var q = 0; q < rules.length; q++) rules[q] = '@media ' + medias[m] + '{' + rules[q] + '}';
+    }
+    var state = !!(suffix || element || prefix || nests.length || dark);
+    return { rules: rules, bucket: mediaRank(medias) * 2 + (state ? 1 : 0) };
   }
 
   // ─── Keyframes (injected once) ────────────────────────────────────────────
@@ -1311,27 +1402,65 @@ var SantyNaming = (function () {
   // ─── Node: export the engine for the build-time generator ─────────────────
   // lib/generate.js requires this file to generate arbitrary values at build
   // time. Without a document there is nothing to observe, so stop here.
-  var engine = { generateRule: generateRule, baseProps: baseProps, esc: esc, splitVariants: splitVariants, VARIANTS: VARIANTS };
+  var engine = { generateRule: generateRule, generateRules: generateRules, baseProps: baseProps, esc: esc,
+                 splitVariants: splitVariants, VARIANTS: VARIANTS, safeValue: safeValue, safeSelector: safeSelector };
   if (typeof module !== 'undefined' && module.exports) module.exports = engine;
   if (typeof document === 'undefined') return;
 
-  // ─── Setup style element ──────────────────────────────────────────────────
+  // ─── Setup style elements ─────────────────────────────────────────────────
+  // Base styles and keyframes go in one <style>, generated utilities in a
+  // second one written through the CSSOM (insertRule): appending to
+  // textContent re-parsed the whole sheet on every class, which made a page
+  // with 4,000 classes take ~10 s.
   var cfg   = (root.SantyJIT) || {};
-  var sheet = document.createElement('style');
-  sheet.id  = 'santy-jit';
-  if (cfg.nonce) sheet.setAttribute('nonce', cfg.nonce);
-  document.head.appendChild(sheet);
+  function styleEl(id) {
+    var el = document.createElement('style');
+    el.id = id;
+    if (cfg.nonce) el.setAttribute('nonce', cfg.nonce);
+    document.head.appendChild(el);
+    return el;
+  }
+  var baseEl = styleEl('santy-jit-base');
+  baseEl.textContent = BASE_CSS + KEYFRAMES;
+  var sheet = styleEl('santy-jit');
+  var generated = Object.create(null);  // cls → true
+  var bucketKeys = [];    // sorted cascade buckets in use
+  var bucketCount = {};   // bucket → number of rules in it
+  var bytes = 0;
+  var textRules = [];     // fallback store when the CSSOM isn't available
 
-  // Write base styles + keyframes once
-  sheet.textContent = BASE_CSS + KEYFRAMES;
+  function insertAt(bucket) {
+    // Rules go at the end of their bucket: index = rules in buckets ≤ this one.
+    var idx = 0, i;
+    for (i = 0; i < bucketKeys.length && bucketKeys[i] <= bucket; i++) idx += bucketCount[bucketKeys[i]];
+    if (bucketKeys[i - 1] !== bucket) { bucketKeys.splice(i, 0, bucket); bucketCount[bucket] = 0; }
+    return idx;
+  }
 
-  var generated = {};  // cls → true
+  function addRules(res) {
+    for (var r = 0; r < res.rules.length; r++) {
+      var rule = res.rules[r];
+      var css = sheet.sheet;
+      if (css && css.insertRule) {
+        var idx = insertAt(res.bucket);
+        // One rule the browser rejects must not take the others with it.
+        try { css.insertRule(rule, idx); } catch (e) { continue; }
+        bucketCount[res.bucket]++;
+      } else {
+        // No CSSOM (old engines, test doubles): append as text.
+        sheet.textContent += rule;
+        textRules.push(rule);
+      }
+      bytes += rule.length;
+    }
+  }
 
   function inject(cls) {
-    if (generated[cls]) return;
+    if (typeof cls !== 'string' || generated[cls]) return;
     generated[cls] = true;
-    var rule = generateRule(cls);
-    if (rule) sheet.textContent += rule;
+    var res;
+    try { res = generateRules(cls); } catch (e) { res = null; }
+    if (res) addRules(res);
   }
 
   function processElement(el) {
@@ -1386,11 +1515,18 @@ var SantyNaming = (function () {
   root.SantyJIT = root.SantyJIT || {};
   root.SantyJIT.inject  = inject;
   root.SantyJIT.scan    = scan;
-  root.SantyJIT.getCSS  = function(){ return sheet.textContent; };
+  root.SantyJIT.getCSS  = function(){
+    var css = sheet.sheet, out = baseEl.textContent;
+    if (css && css.cssRules && !textRules.length) {
+      for (var i = 0; i < css.cssRules.length; i++) out += css.cssRules[i].cssText;
+      return out;
+    }
+    return baseEl === sheet ? sheet.textContent : out + textRules.join('');
+  };
   root.SantyJIT.stats   = function(){
     return {
       generated: Object.keys(generated).length,
-      bytes:     sheet.textContent.length,
+      bytes:     baseEl.textContent.length + bytes,
     };
   };
 
