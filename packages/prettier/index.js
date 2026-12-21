@@ -17,10 +17,16 @@
 
 const { sortClasses } = require('../sort/santy-sort.js');
 
-/** Attributes whose value is a class list. */
-const CLASS_ATTRIBUTES = new Set([
-  'class', 'className', 'classList', 'ngClass', ':class', 'v-bind:class',
-]);
+/**
+ * Markup attributes whose value is a plain class list. Bound attributes
+ * (`:class`, `v-bind:class`, `[ngClass]`, `[class]`, `classList`) hold
+ * JavaScript expressions, not class lists, and are left alone: sorting their
+ * text as words would scramble the expression.
+ */
+const HTML_CLASS_ATTRIBUTES = new Set(['class', 'className']);
+
+/** JSX attributes whose value is a class list (or an expression building one). */
+const JSX_CLASS_ATTRIBUTES = new Set(['class', 'className']);
 
 /** Callee names whose string arguments are class lists (cn('a', 'b')). */
 const CLASS_FUNCTIONS = new Set(['cn', 'clsx', 'classnames', 'classNames', 'santyMerge']);
@@ -46,20 +52,18 @@ function transform(node, seen) {
     return;
   }
 
-  /* ── HTML / Vue / Angular: { type: 'attribute', name, value } ── */
-  if (node.type === 'attribute' && CLASS_ATTRIBUTES.has(node.name)) {
+  /* ── HTML / Vue / Angular attribute: Prettier 3 marks it with `kind`,
+        Prettier 2 with `type`. ── */
+  if ((node.kind === 'attribute' || node.type === 'attribute') &&
+      typeof node.name === 'string' && HTML_CLASS_ATTRIBUTES.has(node.name)) {
     node.value = sortIfString(node.value);
   }
 
   /* ── JSX: JSXAttribute > name.name + value.value ── */
-  if (node.type === 'JSXAttribute' && node.name && CLASS_ATTRIBUTES.has(node.name.name)) {
+  if (node.type === 'JSXAttribute' && node.name && JSX_CLASS_ATTRIBUTES.has(node.name.name)) {
     const v = node.value;
-    if (v && v.type === 'Literal' && typeof v.value === 'string') {
-      v.value = sortClasses(v.value);
-      if (v.raw) v.raw = v.raw[0] + v.value + v.raw[v.raw.length - 1];
-    } else if (v && v.type === 'StringLiteral') {
-      v.value = sortClasses(v.value);
-      if (v.extra) { v.extra.raw = v.extra.raw[0] + v.value + v.extra.raw.slice(-1); v.extra.rawValue = v.value; }
+    if (v && (v.type === 'Literal' || v.type === 'StringLiteral') && typeof v.value === 'string') {
+      transformExpression(v, seen);
     } else if (v && v.type === 'JSXExpressionContainer') {
       transformExpression(v.expression, seen);
     }
@@ -79,12 +83,44 @@ function transform(node, seen) {
   }
 }
 
+/**
+ * Sort the classes in one static chunk of a template literal without changing
+ * what the template evaluates to.
+ *
+ * - Whitespace stays exactly where it was (leading, trailing, newlines and
+ *   indentation between classes); only the words move.
+ * - A word glued to an interpolation (`text-${size}`, `${a}-active`) is part
+ *   of a class the sorter can't see, so it keeps its place at the edge.
+ * - Chunks with escapes or anything that looks like a placeholder are left
+ *   alone.
+ */
+function sortQuasi(raw, afterExpr, beforeExpr) {
+  if (!raw.trim() || /[\\`]|\$\{|[{}]/.test(raw)) return raw;
+  const pieces = raw.split(/(\s+)/);           // words at even indexes, gaps at odd
+  const wordIdx = [];
+  for (let i = 0; i < pieces.length; i += 2) if (pieces[i]) wordIdx.push(i);
+  let lo = 0, hi = wordIdx.length;
+  if (afterExpr && pieces[0] !== '') lo++;      // first word touches the `${…}` before
+  if (beforeExpr && pieces[pieces.length - 1] !== '') hi--; // last word touches the `${…}` after
+  if (hi - lo < 2) return raw;
+  const movable = wordIdx.slice(lo, hi);
+  const sorted = sortClasses(movable.map(i => pieces[i]).join(' ')).split(' ');
+  if (sorted.length !== movable.length) return raw;
+  movable.forEach((idx, k) => { pieces[idx] = sorted[k]; });
+  return pieces.join('');
+}
+
 /** Rewrite class strings inside an expression: literals, ternaries, template heads. */
 function transformExpression(expr, seen) {
   if (!expr || typeof expr !== 'object') return;
 
   if (expr.type === 'StringLiteral' || (expr.type === 'Literal' && typeof expr.value === 'string')) {
+    const raw = (expr.extra && expr.extra.raw) || expr.raw;
+    // Escapes (\n, \', \u…) make raw and value differ; rebuilding raw from
+    // the value would change the string, so leave those literals alone.
+    if (typeof raw === 'string' && raw.slice(1, -1) !== expr.value) return;
     const sorted = sortClasses(expr.value);
+    if (sorted === expr.value) return;
     expr.value = sorted;
     if (expr.extra) { expr.extra.raw = expr.extra.raw[0] + sorted + expr.extra.raw.slice(-1); expr.extra.rawValue = sorted; }
     if (expr.raw) expr.raw = expr.raw[0] + sorted + expr.raw[expr.raw.length - 1];
@@ -101,14 +137,12 @@ function transformExpression(expr, seen) {
     return;
   }
   if (expr.type === 'TemplateLiteral') {
-    // Only the static chunks are safe to sort; interpolations may concatenate
-    // with the text either side of them.
-    for (const q of expr.quasis || []) {
-      if (q.value && typeof q.value.raw === 'string' && !/[{}$]/.test(q.value.raw)) {
-        const sorted = sortClasses(q.value.raw);
-        q.value.raw = sorted;
-        q.value.cooked = sorted;
-      }
+    const quasis = expr.quasis || [];
+    for (let i = 0; i < quasis.length; i++) {
+      const q = quasis[i];
+      if (!q.value || typeof q.value.raw !== 'string') continue;
+      const sorted = sortQuasi(q.value.raw, i > 0, i < quasis.length - 1);
+      if (sorted !== q.value.raw) { q.value.raw = sorted; q.value.cooked = sorted; }
     }
     return;
   }
@@ -172,4 +206,5 @@ module.exports = {
   // Exposed so an ESLint rule or codemod can reuse the same ordering.
   sortClasses,
   transform,
+  sortQuasi,
 };
