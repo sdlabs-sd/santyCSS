@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SantyCSS — Interactive Demo</title>
+  <meta name="description" content="SantyCSS utilities rendered side by side: spacing, colour, borders, typography, layout and animation.">
+  <link rel="canonical" href="https://santycss.com/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SantyCSS — Interactive Demo">
+  <meta property="og:description" content="SantyCSS utilities rendered side by side: spacing, colour, borders, typography, layout and animation.">
+  <meta property="og:url" content="https://santycss.com/demo.html">
+  <meta property="og:image" content="https://santycss.com/assest/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
   <style>
@@ -38,6 +46,7 @@
       .demo-grid { grid-template-columns: 1fr !important; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-gray-50">
 
@@ -46,7 +55,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -67,7 +76,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -101,7 +110,7 @@
 <div class="container padding-y-48">
 
   <!-- ── SPACING ─────────────────────────────────────────────────────── -->
-  <p class="section-label">Spacing — add-padding / add-margin / gap</p>
+  <p class="section-label">Spacing — padding / margin / gap</p>
   <div class="demo-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));">
     <div class="padding-8 background-blue-50 border-1 border-color-blue-200 radius-8 text-center text-size-13 color-blue-700"><span class="code">padding-8</span></div>
     <div class="padding-16 background-blue-100 border-1 border-color-blue-300 radius-8 text-center text-size-13 color-blue-800"><span class="code">padding-16</span></div>
@@ -112,7 +121,7 @@
   </div>
 
   <!-- ── BORDERS ─────────────────────────────────────────────────────── -->
-  <p class="section-label">Borders — add-border / round-corners / radius-pill</p>
+  <p class="section-label">Borders — border / radius / radius-pill</p>
   <div class="demo-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
     <div class="border-1 border-color-gray-400 padding-16 radius-4 text-center text-size-13 color-gray-700"><span class="code">border-1</span></div>
     <div class="border-2 border-color-blue-500 padding-16 radius-8 text-center text-size-13 color-blue-700"><span class="code">border-2 blue</span></div>
@@ -120,18 +129,18 @@
     <div class="border-left-6 border-color-purple-500 padding-left-16 padding-y-12 text-size-13 color-purple-700"><span class="code">border-left-6</span></div>
     <div class="border-top-4 border-bottom-4 border-color-pink-500 padding-16 text-size-13 color-pink-700 text-center"><span class="code">border-y-4</span></div>
     <div class="border-3 border-color-orange-400 border-dashed padding-16 radius-pill text-center text-size-13 color-orange-700"><span class="code">border-dashed radius-pill</span></div>
-    <div class="padding-20 radius-circle background-pink-100 border-color-pink-400 border-3 text-size-12 color-pink-700 display-flex align-center justify-center text-center set-width-90 set-height-90 margin-x-auto"><span class="code">radius-circle</span></div>
+    <div class="padding-20 radius-circle background-pink-100 border-color-pink-400 border-3 text-size-12 color-pink-700 display-flex align-center justify-center text-center width-90 height-90 margin-x-auto"><span class="code">radius-circle</span></div>
   </div>
 
   <!-- ── TYPOGRAPHY ─────────────────────────────────────────────────── -->
-  <p class="section-label">Typography — set-text / text-bold / text-center</p>
+  <p class="section-label">Typography — text-size / text-bold / text-center</p>
   <div class="background-white radius-16 padding-32 shadow-sm margin-bottom-48">
     <p class="text-size-48 text-bold color-gray-900" style="line-height:1.1;">text-size-48 text-bold</p>
     <p class="text-size-36 text-semibold color-blue-700" style="line-height:1.2;">text-size-36 text-semibold color-blue-700</p>
     <p class="text-size-24 text-medium color-gray-700">text-size-24 text-medium — Section heading</p>
     <p class="text-size-18 text-normal color-gray-600 line-height-relaxed">text-size-18 text-normal — Body text with line-height-relaxed for comfortable reading.</p>
     <p class="text-size-14 color-gray-500">text-size-14 — Caption or secondary text</p>
-    <p class="text-size-12 color-gray-400 text-uppercase letter-spacing-wider">text-size-12 text-uppercase letter-spacing-wider</p>
+    <p class="text-size-12 color-gray-500 text-uppercase letter-spacing-wider">text-size-12 text-uppercase letter-spacing-wider</p>
     <hr style="border-color:#e5e7eb;margin:20px 0;">
     <div class="display-flex flex-wrap gap-16">
       <span class="text-size-16 text-thin color-gray-700">text-thin (100)</span>
@@ -160,7 +169,7 @@
   <p class="section-label">Flexbox — display-flex / align / justify / flex-wrap</p>
   <div class="background-white radius-16 padding-24 shadow-sm margin-bottom-48 display-flex flex-column gap-20">
     <div>
-      <p class="text-size-12 color-gray-400 margin-bottom-8"><span class="code">display-flex justify-between align-center</span></p>
+      <p class="text-size-12 color-gray-500 margin-bottom-8"><span class="code">display-flex justify-between align-center</span></p>
       <div class="display-flex justify-between align-center background-gray-50 padding-12 radius-8">
         <div class="padding-10 background-blue-200 radius-6 text-size-12">Item 1</div>
         <div class="padding-10 background-blue-300 radius-6 text-size-12">Item 2</div>
@@ -168,7 +177,7 @@
       </div>
     </div>
     <div>
-      <p class="text-size-12 color-gray-400 margin-bottom-8"><span class="code">display-flex flex-column gap-8</span></p>
+      <p class="text-size-12 color-gray-500 margin-bottom-8"><span class="code">display-flex flex-column gap-8</span></p>
       <div class="display-flex flex-column gap-8 background-gray-50 padding-12 radius-8" style="max-width:200px;">
         <div class="padding-10 background-green-200 radius-6 text-size-12">Stacked 1</div>
         <div class="padding-10 background-green-300 radius-6 text-size-12">Stacked 2</div>
@@ -176,7 +185,7 @@
       </div>
     </div>
     <div>
-      <p class="text-size-12 color-gray-400 margin-bottom-8"><span class="code">display-flex flex-wrap gap-8 justify-center</span></p>
+      <p class="text-size-12 color-gray-500 margin-bottom-8"><span class="code">display-flex flex-wrap gap-8 justify-center</span></p>
       <div class="display-flex flex-wrap gap-8 justify-center background-gray-50 padding-12 radius-8">
         <div class="padding-10 background-purple-100 radius-6 text-size-12 color-purple-700">Wrapped</div>
         <div class="padding-10 background-purple-200 radius-6 text-size-12 color-purple-700">Items</div>
@@ -191,7 +200,7 @@
   <p class="section-label">Grid — display-grid / grid-cols / gap / span-col</p>
   <div class="margin-bottom-48 display-flex flex-column gap-16">
     <div>
-      <p class="text-size-12 color-gray-400 margin-bottom-8"><span class="code">display-grid grid-columns-3 gap-16</span></p>
+      <p class="text-size-12 color-gray-500 margin-bottom-8"><span class="code">display-grid grid-columns-3 gap-16</span></p>
       <div class="display-grid grid-columns-3 gap-16">
         <div class="background-teal-100 radius-8 padding-16 text-center text-size-13 color-teal-700">1</div>
         <div class="background-teal-200 radius-8 padding-16 text-center text-size-13 color-teal-800">2</div>
@@ -202,7 +211,7 @@
       </div>
     </div>
     <div>
-      <p class="text-size-12 color-gray-400 margin-bottom-8"><span class="code">display-grid grid-columns-4 gap-12</span></p>
+      <p class="text-size-12 color-gray-500 margin-bottom-8"><span class="code">display-grid grid-columns-4 gap-12</span></p>
       <div class="display-grid grid-columns-4 gap-12">
         <div class="background-indigo-100 radius-8 padding-16 text-center text-size-13 color-indigo-700">A</div>
         <div class="background-indigo-200 radius-8 padding-16 text-center text-size-13 color-indigo-700">B</div>
@@ -258,7 +267,7 @@
     <button class="btn transition-normal rotate-0 on-hover:rotate-180" style="background:#f3f4f6;color:#374151;">Hover to rotate 180°</button>
     <div class="group padding-16 background-gray-100 radius-12 cursor-pointer transition-normal on-hover:background-blue-50">
       <span class="color-gray-700 group-hover:color-blue-600 transition-colors text-size-14 text-semibold">group-hover: demo</span>
-      <p class="text-size-12 color-gray-400 margin-top-4 group-hover:color-blue-400 transition-colors">Hover the parent to change all children</p>
+      <p class="text-size-12 color-gray-500 margin-top-4 group-hover:color-blue-400 transition-colors">Hover the parent to change all children</p>
     </div>
   </div>
 
@@ -287,7 +296,7 @@
       <div class="padding-12 background-teal-100 color-teal-700 radius-8 text-size-13 animation-zoom-in">animation-zoom-in</div>
     </div>
     <div class="display-flex flex-column align-center gap-8">
-      <div class="set-width-120 height-16 skeleton radius-4"></div>
+      <div class="width-120 height-16 skeleton radius-4"></div>
       <div class="width-80 height-16 skeleton radius-4"></div>
       <span class="text-size-11 color-gray-500">skeleton</span>
     </div>
@@ -326,7 +335,7 @@
           <div class="avatar avatar-sm background-blue-600 color-white text-size-12 text-semibold flex-shrink-none">JD</div>
           <div class="flex-equal">
             <p class="text-size-14 color-gray-800 line-height-snug"><strong>Jane Doe</strong> commented on your post.</p>
-            <p class="text-size-12 color-gray-400 margin-top-2">2 minutes ago</p>
+            <p class="text-size-12 color-gray-500 margin-top-2">2 minutes ago</p>
           </div>
           <span class="width-8 height-8 background-blue-500 radius-circle flex-shrink-none margin-top-4"></span>
         </div>
@@ -334,7 +343,7 @@
           <div class="avatar avatar-sm background-green-600 color-white text-size-12 text-semibold flex-shrink-none">AB</div>
           <div class="flex-equal">
             <p class="text-size-14 color-gray-800 line-height-snug"><strong>Alice Brown</strong> liked your project.</p>
-            <p class="text-size-12 color-gray-400 margin-top-2">15 minutes ago</p>
+            <p class="text-size-12 color-gray-500 margin-top-2">15 minutes ago</p>
           </div>
           <span class="width-8 height-8 background-blue-500 radius-circle flex-shrink-none margin-top-4"></span>
         </div>
@@ -342,7 +351,7 @@
           <div class="avatar avatar-sm background-purple-600 color-white text-size-12 text-semibold flex-shrink-none">CM</div>
           <div class="flex-equal">
             <p class="text-size-14 color-gray-500 line-height-snug"><strong>Charlie M.</strong> shared your post.</p>
-            <p class="text-size-12 color-gray-400 margin-top-2">1 hour ago</p>
+            <p class="text-size-12 color-gray-500 margin-top-2">1 hour ago</p>
           </div>
         </div>
       </div>
@@ -355,9 +364,9 @@
 <footer class="background-gray-900 padding-y-32 text-center">
   <p class="text-size-14 color-gray-400 margin-bottom-12">SantyCSS Demo Page — <a href="index.html" class="color-blue-400 text-no-decoration">Back to Docs</a></p>
   <div class="display-flex justify-center gap-20">
-    <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">LinkedIn</a>
-    <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">Instagram</a>
-    <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">GitHub</a>
+    <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">LinkedIn</a>
+    <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">Instagram</a>
+    <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">GitHub</a>
   </div>
 </footer>
 

@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Templates — SantyCSS</title>
-  <meta name="description" content="Ready-to-use HTML templates built entirely with SantyCSS. Copy the code and use anywhere — no build step required." />
+  <meta name="description" content="Ready-to-use HTML templates built entirely with SantyCSS. Copy the code and use anywhere — no build step required.">
+  <link rel="canonical" href="https://santycss.com/templates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Templates — SantyCSS">
+  <meta property="og:description" content="Ready-to-use HTML templates built entirely with SantyCSS. Copy the code and use anywhere — no build step required.">
+  <meta property="og:url" content="https://santycss.com/templates.html">
+  <meta property="og:image" content="https://santycss.com/assest/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
   <style>
@@ -102,6 +109,7 @@
     .site-header { position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid #e5e7eb; transition:background .3s, border-color .3s; }
     .dark .site-header { background:#0f172a; border-color:#1e293b; }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -111,7 +119,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -132,7 +140,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -199,7 +207,7 @@
         <button class="tpl-filter-btn" data-filter="brewery">Brewery</button>
         <button class="tpl-filter-btn" data-filter="school">School</button>
       </div>
-      <span style="font-size:13px;color:#94a3b8;" id="tplCount">13 templates</span>
+      <span style="font-size:13px;color:#64748b;" id="tplCount">13 templates</span>
     </div>
 
     <!-- Grid -->
@@ -1129,8 +1137,8 @@
       </div>
     </div>
     <div class="border-top-1" style="border-color:rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <span class="text-size-13" style="color:rgba(255,255,255,0.4);">© 2025 SantyCSS. MIT Licensed.</span>
-      <span class="text-size-13" style="color:rgba(255,255,255,0.4);">Made with SantyCSS</span>
+      <span class="text-size-13" style="color:rgba(255,255,255,0.7);">© 2025 SantyCSS. MIT Licensed.</span>
+      <span class="text-size-13" style="color:rgba(255,255,255,0.7);">Made with SantyCSS</span>
     </div>
   </div>
 </footer>

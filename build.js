@@ -6035,6 +6035,16 @@ const minCSS = withBanner(minifyCSS(OUT_CSS['santy.css']));
 OUT_CSS['santy.min.css'] = minCSS;
 OUT_CSS['santy-next.min.css'] = withBanner(minifyCSS(OUT_CSS['santy-next.css']));
 
+// The class registry: name → real CSS, variants, aliases. The site, CLI,
+// validator, MCP server and ESLint rule read it (see lib/registry.js).
+const REGISTRY_JSON = JSON.stringify(require('./lib/registry').buildRegistry({
+  version: pkgVersion,
+  nextCSS: OUT_CSS['santy-next.css'],
+  fullCSS: OUT_CSS['santy.css'],
+  uiCSS: OUT_CSS['santy-ui.css'],
+  deprecated: DEPRECATED,
+}));
+
 const OUT_FILES = {
   ...OUT_CSS,
   'santy-scroll.js': SCROLL_JS,
@@ -6051,6 +6061,12 @@ const OUT_FILES = {
   'santy-icons.css': ICONS_CSS,
   'santy-classmap.json': CLASSMAP_JSON,
   'santy-renames.json': RENAMES_JSON,
+};
+// New files go to dist/ (or the custom output folder) only; the copies in the
+// repo root exist for old URLs, which these never had.
+const DIST_ONLY = {
+  'santy-registry.json': REGISTRY_JSON,
+  'santy-tools.js': require('./lib/tools').browserBundle(pkgVersion),
 };
 
 // ─── WRITE OUTPUT FILES ──────────────────────────────────────────────────────
@@ -6071,6 +6087,9 @@ for (const [name, content] of Object.entries(OUT_FILES)) {
     fs.writeFileSync(name, content);
     fs.writeFileSync(path.join(distDir, name), content);
   }
+}
+for (const [name, content] of Object.entries(DIST_ONLY)) {
+  fs.writeFileSync(path.join(outDir || distDir, name), content);
 }
 if (outDir) console.log(`📁 Output written to ${outDir}`);
 
@@ -6096,6 +6115,7 @@ console.log(`✅ santy-themes.css   — ${kb(THEMES_CSS.length)} (5 prebuilt dat
 console.log(`✅ santy-ui.css       — ${kb(OUT_CSS['santy-ui.css'].length)} (theme "Persimmon" + 9 components, grammar names)`);
 console.log(`✅ santy-next.css     — ${kb(OUT_CSS['santy-next.css'].length)} (new projects: theme + components + grammar-only utilities)`);
 console.log(`✅ santy-classmap.json — ${kb(CLASSMAP_JSON.length)} (${classSet.size.toLocaleString()} class names for IntelliSense/AI)`);
+console.log(`✅ santy-registry.json — ${kb(REGISTRY_JSON.length)} (real CSS, variants and aliases per class)`);
 console.log(`✅ dist/              — mirrored for NPM package`);
 console.log('');
 console.log('📦 Granular modules:');

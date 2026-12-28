@@ -164,31 +164,36 @@ user-select-none    user-select-text
 transition-all    transition-colors    transition-opacity    transition-transform
 scale-90   scale-95   scale-100   scale-105   scale-110   scale-125   scale-150
 rotate-45   rotate-90   rotate-180   rotate-270
-translate-x-{n}   translate-y-{n}
+translate-x-{n}   translate-y-{n}      /* build step only */
 opacity-0   opacity-25   opacity-50   opacity-75   opacity-100
 ```
 
-## State Variants
+## State variants
+
+In `santy-next.css`:
 
 ```
-on-hover:{class}       on-focus:{class}       on-active:{class}
-dark:{class}           group-hover:{class}    peer-hover:{class}
-peer-checked:{class}   on-visited:{class}
-has-checked:{class}    has-focus:{class}      has-invalid:{class}   (parent :has() — v2.7.0)
-has-hover:{class}      has-disabled:{class}   group-has-checked:{class}
+on-hover:{class}     text, border and background colours (background shades 300-700), shadow-sm/md/lg, scale, opacity, some animations
+on-focus:{class}     colours and shadow-sm/md/lg
+dark:{class}         text, border and background colours
+has-checked:{class}  has-focus:{class}  has-invalid:{class}  has-hover:{class}  has-disabled:{class}    (parent styles from its children)
 ```
 
-## Responsive Breakpoints
+With the build step (`npx santycss generate`, Vite, PostCSS), these and `on-active:`, `on-visited:`, `group-hover:`, `peer-checked:`, `before:`, `after:` and more work on every class, and they stack: `md:dark:on-hover:background-gray-800`.
+There is no `hover:`, `focus:` or `tablet:`.
+
+## Responsive breakpoints
 
 ```
-sm:{class}   (640px+)
-md:{class}   (768px+)
-lg:{class}   (1024px+)
-xl:{class}   (1280px+)
-on-mobile:{class}    (max 767px)
-on-tablet:{class}    (768–1023px)
-on-desktop:{class}   (1024px+)
+sm:{class}   640px and up
+md:{class}   768px and up
+lg:{class}   1024px and up
+xl:{class}   1280px and up
 ```
+
+Mobile first: the plain class is the phone layout, and the prefixes change it upwards (`grid-columns-1 md:grid-columns-2 lg:grid-columns-3`).
+In `santy-next.css` they cover display, flex, alignment, grid columns, gap, common padding, margin and text sizes. The build step adds them to any class.
+Range prefixes need the build step or a classic file: `on-mobile:` (up to 639px), `on-tablet:` (640-1023px), `on-desktop:` (1024px and up).
 
 ## Animations
 
@@ -207,7 +212,7 @@ animation-heartbeat        animation-shake-x        animation-wobble         ani
 
 ```
 gradient-to-right   gradient-to-left   gradient-to-bottom   gradient-to-top
-gradient-to-br      gradient-to-bl      gradient-to-tr       gradient-to-tl
+gradient-to-top-left   gradient-to-top-right   gradient-to-bottom-left   gradient-to-bottom-right
 from-{color}-{shade}    /* sets --grad-from */
 to-{color}-{shade}      /* sets --grad-to   */
 ```
@@ -224,7 +229,9 @@ to-{color}-{shade}      /* sets --grad-to   */
 }
 ```
 
-## Components
+## Classic components (not in santy-next.css)
+
+Everything from here to "Semantic theme utilities" exists only in the classic files (`santy-start.css`, `santy.css`). Use it when a project already loads one of them. In new code use the components near the top of this file.
 
 ```
 .btn   .btn-primary   .btn-secondary   .btn-outline   .btn-ghost   .btn-danger
@@ -257,9 +264,9 @@ to-{color}-{shade}      /* sets --grad-to   */
 .file-drop
 ```
 
-## Behavior Layer — santy.js (v2.9.0)
+## Behavior layer — santy.js
 
-Components are styled by CSS but driven by `santy.js`. Load it once:
+`santy.js` drives the classic components: drawer, dropdown, accordion, carousel, combobox, data table and so on. The modal, tabs and navbar of `santy-next.css` need no JavaScript. Load it once:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.js" defer></script>
@@ -301,7 +308,7 @@ Santy.init(container);           // re-scan after injecting markup
 Lifecycle events (cancelable — `preventDefault()` vetoes the transition):
 `santy:show` → `santy:shown` → `santy:hide` → `santy:hidden`
 
-### Example: modal wired with zero custom JS
+### Example: classic modal with no custom JavaScript
 
 ```html
 <button class="btn btn-danger" data-santy-toggle="modal" data-santy-target="#confirm">
@@ -376,7 +383,7 @@ New JS modules: `Santy.table.sort(th)`, `Santy.table.selectAll(cb)`,
 Events: `santy:sort`/`santy:sorted`, `santy:select`, `santy:change`,
 `santy:complete` (pin), `santy:files` (uploader), `santy:loadmore` (infinite scroll).
 
-## Semantic Theme Utilities (v2.7.0 — flip with data-theme / .dark)
+## Semantic theme utilities (in every file; they follow data-theme / .dark)
 
 ```
 background-surface   background-surface-alt   background-surface-raised
@@ -416,29 +423,36 @@ Prebuilt themes (santy-themes.css): <html data-theme="ocean|sunset|forest|midnig
 ## Example: Responsive flex hero
 
 ```html
-<section class="display-flex flex-column align-center justify-center text-center padding-y-80 background-gray-50">
-  <h1 class="text-size-56 text-bold color-gray-900 margin-bottom-16 md:text-size-40 on-mobile:text-size-32">
-    Build faster
-  </h1>
-  <p class="text-size-20 color-gray-500 line-height-relaxed margin-bottom-32">
-    Plain-English CSS that reads like you wrote it.
-  </p>
-  <a href="#" class="btn btn-primary btn-lg on-hover:scale-105 transition-all">Get started →</a>
+<section class="display-flex flex-column align-center justify-center text-center padding-x-24 padding-y-80 background-surface-alt">
+  <h1 class="text-size-32 md:text-size-48 text-bold color-text margin-bottom-16">Build faster</h1>
+  <p class="text-size-20 color-text-muted line-height-relaxed margin-bottom-32">Plain-English CSS that reads like you wrote it.</p>
+  <a href="#" class="button button-primary button-lg">Get started</a>
 </section>
 ```
 
 ## Example: Dark-mode card grid
 
 ```html
-<div class="display-grid grid-columns-3 gap-24 on-mobile:grid-columns-1 md:grid-columns-2">
-  <div class="card background-white dark:background-gray-800 shadow-sm on-hover:shadow-lg transition-all radius-16 padding-24">
+<div class="display-grid grid-columns-1 md:grid-columns-2 lg:grid-columns-3 gap-24">
+  <div class="card background-white dark:background-gray-800 on-hover:shadow-lg transition-all padding-24">
     <span class="badge badge-primary margin-bottom-12">New</span>
-    <h4 class="text-size-18 text-semibold color-gray-900 dark:color-white">Feature</h4>
-    <p class="text-size-14 color-gray-500 dark:color-gray-400 line-height-relaxed">Description.</p>
+    <h3 class="text-size-18 text-semibold color-gray-900 dark:color-white">Feature</h3>
+    <p class="text-size-14 color-gray-600 dark:color-gray-400 line-height-relaxed">Description.</p>
   </div>
 </div>
 ```
 
+## Check your output
+
+AI tools guess class names. Check them before you ship:
+
+- `npx santycss validate src/` reports unknown classes, old names and wrong variants, with the current name.
+- `npx santycss lookup "font-size: 18px"` finds classes by name, old name or CSS.
+- `npx santycss mcp` is an MCP server with the same lookups: `search_classes`, `get_css_rule`, `validate_classes`, `convert_tailwind`, `generate_styles`, `get_component`.
+- `santycss/eslint` is an ESLint rule: `import santycss from 'santycss/eslint'; export default [santycss.configs.recommended];`
+
+These four ship from the release after 2.13.1. If a class isn't found, don't invent one: use another class, a `[…]` value with the build step, or a line of CSS.
+
 ---
 
-*Generated from SantyCSS v2.7.0 · https://santycss.com · https://github.com/Santy-Labs/santyCSS*
+*For SantyCSS v<!--stat:version-->2.13.1<!--/stat--> · https://santycss.com · https://github.com/sdlabs-sd/santyCSS*

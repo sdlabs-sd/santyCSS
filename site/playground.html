@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SantyCSS Playground — Try it live</title>
+  <meta name="description" content="Write SantyCSS in the browser with a live preview, class search and shareable links. Nothing to install.">
+  <link rel="canonical" href="https://santycss.com/playground.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SantyCSS Playground — Try it live">
+  <meta property="og:description" content="Write SantyCSS in the browser with a live preview, class search and shareable links. Nothing to install.">
+  <meta property="og:url" content="https://santycss.com/playground.html">
+  <meta property="og:image" content="https://santycss.com/assest/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assest/santy_css.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css">
   <style>
@@ -41,7 +49,7 @@
     .nav-logo-name { font-size: 17px; font-weight: 800; color: #f1f5f9; letter-spacing: -.3px; }
     .nav-logo-name span { color: #3b82f6; }
     .nav-sep { width: 1px; height: 18px; background: #334155; }
-    .nav-tag { font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .06em; }
+    .nav-tag { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
     .nav-badge {
       background: #1e3a5f;
       color: #93c5fd;
@@ -168,7 +176,7 @@
     .e-btn.g:hover { background: #0f2e15; color: #3fb950; border-color: #3fb950; }
     .e-btn.r:hover { background: #2d0e0e; color: #f85149; border-color: #f85149; }
     .e-spacer { flex: 1; }
-    .e-count { font-size: 11px; color: #484f58; font-family: ui-monospace, monospace; }
+    .e-count { font-size: 11px; color: #8b949e; font-family: ui-monospace, monospace; }
 
     .editor-wrap { flex: 1; min-height: 0; position: relative; }
     .editor-gutter {
@@ -180,7 +188,7 @@
       border-right: 1px solid var(--ed-border);
       font-family: ui-monospace, monospace;
       font-size: 12px;
-      color: #484f58;
+      color: #8b949e;
       padding-top: 18px;
       line-height: 1.7;
       text-align: right;
@@ -231,7 +239,7 @@
       font-family: inherit;
     }
     .ai-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px #3b82f620; }
-    .ai-input::placeholder { color: #484f58; }
+    .ai-input::placeholder { color: #8b949e; }
     .ai-go {
       background: #1d4ed8;
       color: #fff;
@@ -302,7 +310,7 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      color: #94a3b8;
+      color: #64748b;
       transition: all .15s;
       display: flex;
       align-items: center;
@@ -369,7 +377,7 @@
       border-radius: 6px;
       padding: 3px 10px;
       font-size: 12px;
-      color: #94a3b8;
+      color: #64748b;
       font-family: ui-monospace, monospace;
     }
 
@@ -412,7 +420,7 @@
       gap: 3px;
       border-top: 1px solid #f1f5f9;
     }
-    .picker-title { font-size: 11px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: .07em; flex-shrink: 0; }
+    .picker-title { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: .07em; flex-shrink: 0; }
     .picker-tabs { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
     .picker-tabs::-webkit-scrollbar { display: none; }
     .ptab {
@@ -422,14 +430,14 @@
       padding: 5px 13px;
       font-size: 12px;
       font-weight: 700;
-      color: #94a3b8;
+      color: #64748b;
       cursor: pointer;
       white-space: nowrap;
       transition: all .15s;
     }
     .ptab.active { background: #eff6ff; color: #2563eb; }
     .ptab:hover:not(.active) { background: #f8fafc; color: #64748b; }
-    .picker-toggle { background: none; border: none; cursor: pointer; color: #94a3b8; font-size: 14px; padding: 4px 8px; border-radius: 7px; transition: all .15s; flex-shrink: 0; }
+    .picker-toggle { background: none; border: none; cursor: pointer; color: #64748b; font-size: 14px; padding: 4px 8px; border-radius: 7px; transition: all .15s; flex-shrink: 0; }
     .picker-toggle:hover { background: #f1f5f9; color: #475569; }
 
     .picker-body {
@@ -498,7 +506,7 @@
     .ac-item .ac-match { color: #60a5fa; font-weight: 700; }
     .ac-item .ac-cat {
       font-size: 10px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .05em; color: #484f58; flex-shrink: 0;
+      letter-spacing: .05em; color: #8b949e; flex-shrink: 0;
     }
     .ac-item.active .ac-cat { color: #6e7681; }
 
@@ -542,7 +550,7 @@
       scrollbar-width: none;
     }
     .inspector-bar::-webkit-scrollbar { display: none; }
-    .inspector-bar .ins-label { color: #484f58; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; flex-shrink: 0; }
+    .inspector-bar .ins-label { color: #8b949e; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; flex-shrink: 0; }
     .inspector-chip {
       background: #1c2333; border: 1px solid #30363d; border-radius: 4px;
       padding: 1px 7px; cursor: pointer; transition: all .1s; color: #58a6ff;
@@ -578,6 +586,10 @@
       .editor-panel { width: 100%; height: 50%; }
       .resizer { display: none; }
     }
+    .chip, .inspector-chip { font-family: inherit; }
+    .picker-empty { padding: 14px; color: #475569; font-size: 13px; }
+    :is(button, input, select, textarea, a):focus-visible { outline: 3px solid #3b82f6 !important; outline-offset: 1px; }
+    .code-editor:focus-visible { outline-offset: -3px !important; }
   </style>
 </head>
 <body>
@@ -590,7 +602,7 @@
   </a>
   <div class="nav-sep"></div>
   <span class="nav-tag">Playground</span>
-  <span class="nav-badge">v2.8.0</span>
+  <span class="nav-badge">v<span data-stat="version">2.13.1</span></span>
   <div class="nav-right">
     <a href="classes.html" class="nav-link" target="_blank">📖 Classes</a>
     <a href="animations.html" class="nav-link" target="_blank">🎬 Animations</a>
@@ -603,7 +615,7 @@
   <span class="challenge-icon">🎯</span>
   <span class="challenge-text"><strong>Challenge:</strong> <span id="challengeText">Build a card with a blue left border, hover shadow, and a "New" badge</span></span>
   <button class="ch-btn" onclick="nextChallenge()">Next →</button>
-  <button class="ch-btn" onclick="document.getElementById('challengeBar').style.display='none'" style="padding:5px 8px;">✕</button>
+  <button class="ch-btn" onclick="document.getElementById('challengeBar').style.display='none'" style="padding:5px 8px;" aria-label="Hide the challenge">✕</button>
 </div>
 
 <!-- Main content wrapper -->
@@ -616,7 +628,7 @@
 
       <!-- Toolbar -->
       <div class="editor-toolbar">
-        <select class="e-select" id="presetSel" onchange="loadPreset(this.value)">
+        <select class="e-select" id="presetSel" aria-label="Load a preset" onchange="loadPreset(this.value)">
           <option value="">📂 Load preset…</option>
           <option value="card">📇 Card</option>
           <option value="hero">🦸 Hero Section</option>
@@ -640,13 +652,18 @@
           Save
         </button>
 
+        <button class="e-btn" onclick="shareLink()">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+          Share
+        </button>
+
         <button class="e-btn" onclick="formatCode()">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h8M4 18h12"/></svg>
           Format
         </button>
 
         <div class="e-spacer"></div>
-        <span class="e-count" id="classCount">0 classes</span>
+        <span class="e-count" id="classCount" role="status">0 classes</span>
 
         <button class="e-btn r" onclick="clearEditor()">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
@@ -657,22 +674,23 @@
       <!-- Code area -->
       <div class="editor-wrap">
         <div class="editor-gutter" id="gutter"></div>
-        <textarea class="code-editor" id="codeEditor"
+        <textarea class="code-editor" id="codeEditor" aria-label="HTML editor" aria-describedby="editorHelp"
           spellcheck="false" autocorrect="off" autocapitalize="off"
           placeholder="Write SantyCSS HTML here…&#10;&#10;Or load a preset from the dropdown above."></textarea>
+        <span id="editorHelp" class="sr-only">Tab indents. Press Escape, then Tab, to leave the editor.</span>
       </div>
 
       <!-- AI prompt bar -->
       <div class="ai-bar">
         <span class="ai-label">✨</span>
-        <input class="ai-input" id="aiInput" type="text"
+        <input class="ai-input" id="aiInput" type="text" aria-label="Describe a component to add"
           placeholder="Describe a component… e.g. 'blue card with shadow and button'">
         <button class="ai-go" onclick="aiGenerate()">Generate</button>
       </div>
     </div>
 
     <!-- ── Resizer ── -->
-    <div class="resizer" id="resizer"></div>
+    <div class="resizer" id="resizer" aria-hidden="true"></div>
 
     <!-- ── Preview ── -->
     <div class="preview-panel" id="previewPanel">
@@ -706,15 +724,15 @@
             <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
             <div class="url-bar">santycss-playground</div>
           </div>
-          <iframe class="preview-frame" id="previewFrame"
-            sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+          <iframe class="preview-frame" id="previewFrame" title="Live preview of the HTML editor"
+            sandbox="allow-scripts"></iframe>
         </div>
       </div>
 
       <!-- ── Inspector bar ── -->
       <div class="inspector-bar" id="inspectorBar">
         <span class="ins-label">Inspector</span>
-        <span style="color:#30363d;">Click an element in the preview to inspect its classes</span>
+        <span style="color:#8b949e;">Click an element in the preview to inspect its classes</span>
       </div>
     </div>
 
@@ -725,8 +743,8 @@
     <div class="picker-header">
       <div class="picker-header-top">
         <span class="picker-title">Class Picker</span>
-        <input class="picker-search" id="pickerSearch" placeholder="🔍 Search classes…" oninput="searchPicker(this.value)" title="Search all SantyCSS classes">
-        <button class="picker-toggle" id="pickerToggle" onclick="togglePicker()">▼</button>
+        <input class="picker-search" id="pickerSearch" type="search" aria-label="Search all SantyCSS classes" placeholder="🔍 Search classes…" oninput="searchPicker(this.value)" title="Search all SantyCSS classes">
+        <button class="picker-toggle" id="pickerToggle" aria-label="Show or hide the class picker" aria-expanded="true" onclick="togglePicker()">▼</button>
       </div>
       <div class="picker-header-tabs">
         <div class="picker-tabs">
@@ -747,139 +765,109 @@
 </div><!-- /body-wrap -->
 
 <!-- Toast -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <!-- Autocomplete dropdown -->
 <div class="autocomplete" id="autocomplete"></div>
 
+<script src="dist/santy-tools.js"></script>
+<script src="class-lookup.js"></script>
 <script>
 // ─── Class data ───────────────────────────────────────────────────────────────
+// Every name here is checked against santy-next.css by test/site.js.
 const CATS = {
-  layout: [
-    'display-flex','display-grid','display-block','display-inline-flex','display-none',
-    'flex-row','flex-column','flex-wrap','flex-nowrap',
-    'align-center','align-start','align-end','align-stretch',
-    'justify-center','justify-between','justify-start','justify-end','justify-around',
-    'grid-columns-1','grid-columns-2','grid-columns-3','grid-columns-4','grid-columns-6','grid-columns-12',
-    'gap-4','gap-8','gap-12','gap-16','gap-20','gap-24','gap-32','gap-48',
-    'container','overflow-hidden','overflow-auto','overflow-scroll',
-    'inset-center','top-0','bottom-0',
-    'make-relative','make-absolute','make-fixed','make-sticky',
-  ],
-  spacing: [
-    'padding-4','padding-8','padding-12','padding-16','padding-20',
-    'padding-24','padding-32','padding-40','padding-48','padding-64',
-    'padding-x-8','padding-x-16','padding-x-24','padding-x-32','padding-x-48',
-    'padding-y-8','padding-y-16','padding-y-24','padding-y-32','padding-y-48',
-    'margin-4','margin-8','margin-16','margin-24','margin-32',
-    'margin-bottom-8','margin-bottom-12','margin-bottom-16','margin-bottom-24','margin-bottom-32',
-    'margin-top-8','margin-top-16','margin-top-24',
-    'margin-x-auto','margin-left-auto','margin-right-auto',
-    'gap-x-8','gap-x-16','gap-y-8','gap-y-16',
-  ],
-  type: [
-    'text-size-10','text-size-12','text-size-13','text-size-14','text-size-16','text-size-18',
-    'text-size-20','text-size-24','text-size-28','text-size-32','text-size-40','text-size-48','text-size-56','text-size-64',
-    'text-bold','text-semibold','text-medium','text-regular','text-light',
-    'text-center','text-left','text-right',
-    'text-uppercase','text-lowercase','text-capitalize',
-    'line-height-tight','line-height-normal','line-height-relaxed','line-height-loose',
-    'text-no-decoration','text-underline','text-italic',
-    'text-clamp-1','text-clamp-2','text-clamp-3',
-    'text-balance','text-pretty','drop-cap',
-    'text-fluid-sm','text-fluid-md','text-fluid-lg','text-fluid-xl','text-fluid-hero',
-  ],
-  color: [
-    'color-blue-400','color-blue-500','color-blue-600','color-blue-700',
-    'color-red-500','color-red-600',
-    'color-green-500','color-green-600','color-green-700',
-    'color-amber-500','color-yellow-500',
-    'color-purple-500','color-purple-600',
-    'color-pink-500','color-teal-500','color-indigo-500',
-    'color-gray-400','color-gray-500','color-gray-600','color-gray-700','color-gray-900',
-    'color-white',
-    'background-blue-50','background-blue-100','background-blue-500','background-blue-600','background-blue-700',
-    'background-green-50','background-green-100','background-green-500',
-    'background-red-50','background-red-100','background-red-500',
-    'background-purple-50','background-purple-100','background-purple-500',
-    'background-amber-50','background-amber-100','background-amber-400',
-    'background-gray-50','background-gray-100','background-gray-800','background-gray-900',
-    'background-white',
-  ],
-  border: [
-    'border-1','border-2','border-4',
-    'border-top-1','border-bottom-1','border-left-2','border-left-4','border-right-2',
-    'border-color-blue-500','border-color-blue-300','border-color-green-500','border-color-red-500',
-    'border-color-gray-100','border-color-gray-200','border-color-gray-300',
-    'radius-4','radius-6','radius-8','radius-12',
-    'radius-16','radius-20','radius-24','radius-32',
-    'radius-circle','radius-pill',
-  ],
-  fx: [
-    'shadow-sm','shadow-md','shadow-lg','shadow-xl','shadow-none',
-    'opacity-0','opacity-25','opacity-50','opacity-75','opacity-100',
-    'transition-all','transition-colors','transition-transform',
-    'on-hover:shadow-md','on-hover:shadow-lg','on-hover:add-shadow-xl',
-    'on-hover:scale-105','on-hover:scale-110','on-hover:scale-95','on-hover:opacity-75',
-    'on-hover:color-blue-500','on-hover:background-blue-50',
-    'dark:background-gray-800','dark:background-gray-900','dark:color-white',
-    'cursor-pointer','cursor-default','cursor-not-allowed','cursor-grab',
-    'select-none','will-change-transform',
-    'isolate','z-index-modal','z-index-tooltip','z-index-toast',
-  ],
-  comp: [
-    'btn','btn-primary','btn-secondary','btn-success','btn-danger','btn-warning',
-    'btn-outline','btn-ghost','btn-dark','btn-sm','btn-lg',
-    'make-button','style-primary','style-secondary','style-success','style-danger',
-    'style-warning','style-info','style-outline','style-ghost','style-dark',
-    'size-small','size-large','size-xl','size-full',
-    'shape-pill','shape-rounded','shape-square',
-    'card','card-body','card-hover',
-    'badge','badge-primary','badge-success','badge-danger','badge-warning',
-    'make-badge','make-card','make-alert',
-    'alert','alert-success','alert-warning','alert-danger',
-    'input','input-sm','input-lg',
-    'spinner','skeleton','progress',
-    'avatar','avatar-sm','avatar-lg',
-    'table','table-bordered','table-striped',
-  ],
-  anim: [
-    'animation-spin','animation-pulse','animation-bounce',
-    'animation-fade-in','animation-fade-out',
-    'animation-slide-up','animation-slide-down','animate-slide-left','animate-slide-right',
-    'animation-zoom-in','animation-zoom-out',
-    'animation-flip-in-x','animation-flip-in-y',
-    'animation-bounce-in','animation-bounce-in-from-left','animation-bounce-in-from-right',
-    'animation-rubber-band','animate-shake','animation-wobble','animation-tada','animate-jello',
-    'animation-heartbeat','animation-flash','animation-swing',
-    'animation-text-gradient-flow','animation-text-glitch','animation-text-neon-pulse',
-    'animation-border-spin','animation-morph-blob','animation-error-shake',
-    'animation-toast-in','animation-modal-in',
-    'animation-on-scroll-slide-up','animation-on-scroll-fade-in',
-    'animation-stagger-slide-up','animation-stagger-children-100','animation-stagger-children-200',
-    'on-hover:animate-bounce','on-hover:animate-rubber-band','on-hover:animate-tada',
-    'on-hover:animate-shake','on-hover:animate-wobble',
-    'animation-pause-on-hover','animation-ease-bounce','animation-ease-elastic',
-    'animation-delay-100','animation-delay-200','animation-delay-500','animation-delay-1000',
-  ],
+  layout: (
+    'display-flex display-grid display-block display-inline-flex display-none flex-row flex-column ' +
+    'flex-wrap flex-nowrap align-center align-start align-end align-stretch justify-center ' +
+    'justify-between justify-start justify-end justify-around grid-columns-1 grid-columns-2 ' +
+    'grid-columns-3 grid-columns-4 grid-columns-6 grid-columns-12 gap-4 gap-8 gap-12 gap-16 gap-20 gap-24 ' +
+    'gap-32 gap-48 overflow-hidden overflow-auto overflow-scroll inset-center top-0 bottom-0 ' +
+    'position-relative position-absolute position-fixed position-sticky'
+  ).split(' '),
+  spacing: (
+    'padding-4 padding-8 padding-12 padding-16 padding-20 padding-24 padding-32 padding-40 padding-48 ' +
+    'padding-64 padding-x-8 padding-x-16 padding-x-24 padding-x-32 padding-x-48 padding-y-8 padding-y-16 ' +
+    'padding-y-24 padding-y-32 padding-y-48 margin-4 margin-8 margin-16 margin-24 margin-32 ' +
+    'margin-bottom-8 margin-bottom-12 margin-bottom-16 margin-bottom-24 margin-bottom-32 margin-top-8 ' +
+    'margin-top-16 margin-top-24 margin-x-auto margin-left-auto margin-right-auto gap-x-8 gap-x-16 ' +
+    'gap-y-8 gap-y-16'
+  ).split(' '),
+  type: (
+    'text-size-10 text-size-12 text-size-13 text-size-14 text-size-16 text-size-18 text-size-20 ' +
+    'text-size-24 text-size-28 text-size-32 text-size-40 text-size-48 text-size-56 text-size-64 text-bold ' +
+    'text-semibold text-medium text-normal text-light text-center text-left text-right text-uppercase ' +
+    'text-lowercase text-capitalize line-height-tight line-height-normal line-height-relaxed ' +
+    'line-height-loose text-no-decoration text-underline text-italic text-clamp-1 text-clamp-2 ' +
+    'text-clamp-3 text-balance text-pretty drop-cap text-fluid-sm text-fluid-md text-fluid-lg ' +
+    'text-fluid-xl text-fluid-hero'
+  ).split(' '),
+  color: (
+    'color-blue-400 color-blue-500 color-blue-600 color-blue-700 color-red-500 color-red-600 ' +
+    'color-green-500 color-green-600 color-green-700 color-amber-500 color-yellow-500 color-purple-500 ' +
+    'color-purple-600 color-pink-500 color-teal-500 color-indigo-500 color-gray-400 color-gray-500 ' +
+    'color-gray-600 color-gray-700 color-gray-900 color-white background-blue-50 background-blue-100 ' +
+    'background-blue-500 background-blue-600 background-blue-700 background-green-50 background-green-100 ' +
+    'background-green-500 background-red-50 background-red-100 background-red-500 background-purple-50 ' +
+    'background-purple-100 background-purple-500 background-amber-50 background-amber-100 ' +
+    'background-amber-400 background-gray-50 background-gray-100 background-gray-800 background-gray-900 ' +
+    'background-white'
+  ).split(' '),
+  border: (
+    'border-1 border-2 border-4 border-top-1 border-bottom-1 border-left-2 border-left-4 border-right-2 ' +
+    'border-color-blue-500 border-color-blue-300 border-color-green-500 border-color-red-500 ' +
+    'border-color-gray-100 border-color-gray-200 border-color-gray-300 radius-4 radius-6 radius-8 ' +
+    'radius-12 radius-16 radius-20 radius-24 radius-32 radius-circle radius-pill'
+  ).split(' '),
+  fx: (
+    'shadow-sm shadow-md shadow-lg shadow-xl shadow-none opacity-0 opacity-25 opacity-50 opacity-75 ' +
+    'opacity-100 transition-all transition-colors transition-transform on-hover:shadow-md ' +
+    'on-hover:shadow-lg on-hover:scale-105 on-hover:scale-110 on-hover:scale-95 on-hover:opacity-75 ' +
+    'on-hover:color-blue-500 on-hover:background-blue-600 dark:background-gray-800 ' +
+    'dark:background-gray-900 dark:color-white cursor-pointer cursor-default cursor-not-allowed ' +
+    'cursor-grab user-select-none will-change-transform isolate z-index-modal z-index-tooltip ' +
+    'z-index-toast'
+  ).split(' '),
+  comp: (
+    'button button-primary button-secondary button-outline button-ghost button-success button-danger ' +
+    'button-sm button-lg button-pill button-block button-icon card card-header card-title card-text ' +
+    'card-body card-footer card-primary card-outline badge badge-primary badge-success badge-warning ' +
+    'badge-danger badge-pill alert alert-info alert-success alert-warning alert-danger input input-label ' +
+    'input-hint input-error input-sm input-lg tabs tabs-item tabs-panel navbar navbar-brand navbar-links ' +
+    'navbar-link modal modal-panel modal-title modal-body modal-footer pricing pricing-plan pricing-price ' +
+    'eyebrow'
+  ).split(' '),
+  anim: (
+    'animation-spin animation-pulse animation-bounce animation-fade-in animation-fade-out ' +
+    'animation-slide-up animation-slide-down animation-slide-in-from-left animation-slide-in-from-right ' +
+    'animation-zoom-in animation-zoom-out animation-flip-in-x animation-flip-in-y animation-bounce-in ' +
+    'animation-bounce-in-from-left animation-bounce-in-from-right animation-rubber-band animation-shake-x ' +
+    'animation-wobble animation-tada animation-heartbeat animation-flash animation-swing ' +
+    'animation-text-gradient-flow animation-text-glitch animation-text-neon-pulse animation-border-spin ' +
+    'animation-morph-blob animation-error-shake animation-toast-in animation-modal-in ' +
+    'animation-on-scroll-slide-up animation-on-scroll-fade-in animation-stagger-slide-up ' +
+    'animation-stagger-children-100 animation-stagger-children-200 on-hover:animation-bounce ' +
+    'on-hover:animation-rubber-band on-hover:animation-tada on-hover:animation-shake-x ' +
+    'on-hover:animation-wobble animation-pause-on-hover animation-ease-bounce animation-ease-elastic ' +
+    'animation-delay-100 animation-delay-200 animation-delay-500 animation-delay-1000'
+  ).split(' '),
 };
 
 // ─── Presets ─────────────────────────────────────────────────────────────────
 const PRESETS = {
   card: `<div class="display-flex justify-center align-center padding-48 background-gray-50" style="min-height:100vh;">
-  <div class="background-white radius-20 shadow-lg border-1 border-color-gray-100 add-padding-36 on-hover:add-shadow-xl transition-all border-left-4 border-color-blue-500 cursor-pointer" style="width:360px;">
+  <div class="background-white radius-20 shadow-lg border-1 border-color-gray-100 padding-40 on-hover:shadow-lg transition-all border-left-4 border-color-blue-500 cursor-pointer" style="width:360px;">
     <span class="badge badge-primary margin-bottom-16">New Feature</span>
     <h2 class="text-size-22 text-bold color-gray-900 margin-bottom-10">Beautiful Components</h2>
     <p class="text-size-14 color-gray-500 line-height-relaxed margin-bottom-24">SantyCSS makes building UI fast and readable. Class names that just work — no lookup tables.</p>
     <div class="display-flex gap-10">
-      <button class="make-button style-primary shape-pill">Get started</button>
-      <button class="make-button style-outline shape-pill">Learn more</button>
+      <button class="button button-primary button-pill">Get started</button>
+      <button class="button button-outline button-pill">Learn more</button>
     </div>
   </div>
 </div>`,
 
   hero: `<section class="display-flex flex-column align-center justify-center text-center padding-y-96 padding-x-24" style="min-height:100vh;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%);">
-  <span class="badge margin-bottom-24 animation-fade-in" style="background:rgba(255,255,255,.1);color:#a5b4fc;border:1px solid rgba(255,255,255,.15);">✦ Plain English · No Build Step · 723KB</span>
+  <span class="badge margin-bottom-24 animation-fade-in" style="background:rgba(255,255,255,.1);color:#a5b4fc;border:1px solid rgba(255,255,255,.15);">✦ Plain English · No Build Step</span>
   <h1 class="text-size-64 text-bold color-white margin-bottom-20 animation-slide-up" style="line-height:1.1;letter-spacing:-2px;">
     CSS that reads like<br><span style="color:#818cf8;">plain English</span>
   </h1>
@@ -887,8 +875,8 @@ const PRESETS = {
     No cryptic abbreviations. No lookup tables. Class names that describe exactly what they do.
   </p>
   <div class="display-flex gap-16 flex-wrap justify-center animation-slide-up animation-delay-500">
-    <button class="make-button style-primary size-large shape-pill on-hover:scale-105 transition-all">Get started →</button>
-    <button class="make-button size-large shape-pill on-hover:scale-105 transition-all" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);">View docs</button>
+    <button class="button button-primary button-lg button-pill on-hover:scale-105 transition-all">Get started →</button>
+    <button class="button button-lg button-pill on-hover:scale-105 transition-all" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);">View docs</button>
   </div>
 </section>`,
 
@@ -898,22 +886,22 @@ const PRESETS = {
   <div class="display-grid grid-columns-3 gap-24" style="max-width:960px;width:100%;">
     <div class="background-white radius-20 shadow-sm border-1 border-color-gray-200 padding-32 on-hover:shadow-md transition-all">
       <div class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-12">Starter</div>
-      <div class="text-size-40 text-bold color-gray-900 margin-bottom-4">$0 <span class="text-size-16 text-regular color-gray-400">/mo</span></div>
+      <div class="text-size-40 text-bold color-gray-900 margin-bottom-4">$0 <span class="text-size-16 text-normal color-gray-400">/mo</span></div>
       <p class="text-size-14 color-gray-500 margin-bottom-28">Perfect for side projects</p>
-      <button class="make-button style-outline shape-pill" style="width:100%;">Get started free</button>
+      <button class="button button-outline button-pill" style="width:100%;">Get started free</button>
     </div>
     <div class="background-blue-600 radius-20 shadow-xl padding-32 on-hover:scale-105 transition-all" style="position:relative;">
       <span class="badge background-white color-blue-600" style="position:absolute;top:-14px;right:20px;font-weight:700;">Most Popular</span>
       <div class="text-size-13 text-semibold text-uppercase letter-spacing-wide margin-bottom-12" style="color:rgba(255,255,255,.7);">Pro</div>
       <div class="text-size-40 text-bold color-white margin-bottom-4">$29 <span class="text-size-16" style="opacity:.65;">/mo</span></div>
       <p class="text-size-14 margin-bottom-28" style="color:rgba(255,255,255,.75);">For growing teams</p>
-      <button class="make-button shape-pill" style="width:100%;background:#fff;color:#1d4ed8;font-weight:700;">Get Pro →</button>
+      <button class="button button-pill" style="width:100%;background:#fff;color:#1d4ed8;font-weight:700;">Get Pro →</button>
     </div>
     <div class="background-white radius-20 shadow-sm border-1 border-color-gray-200 padding-32 on-hover:shadow-md transition-all">
       <div class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-12">Enterprise</div>
-      <div class="text-size-40 text-bold color-gray-900 margin-bottom-4">$99 <span class="text-size-16 text-regular color-gray-400">/mo</span></div>
+      <div class="text-size-40 text-bold color-gray-900 margin-bottom-4">$99 <span class="text-size-16 text-normal color-gray-400">/mo</span></div>
       <p class="text-size-14 color-gray-500 margin-bottom-28">For large organisations</p>
-      <button class="make-button style-outline shape-pill" style="width:100%;">Contact sales</button>
+      <button class="button button-outline button-pill" style="width:100%;">Contact sales</button>
     </div>
   </div>
 </div>`,
@@ -926,7 +914,7 @@ const PRESETS = {
     </div>
     <div class="display-flex gap-8 align-center">
       <span class="badge badge-success animation-pulse">● Live</span>
-      <button class="make-button style-primary size-small">Export CSV</button>
+      <button class="button button-primary button-sm">Export CSV</button>
     </div>
   </div>
   <div class="display-grid grid-columns-4 gap-20 margin-bottom-28">
@@ -953,7 +941,7 @@ const PRESETS = {
   </div>
   <div class="background-white radius-16 padding-28 shadow-sm">
     <h3 class="text-size-16 text-semibold color-gray-800 margin-bottom-20">Recent Orders</h3>
-    <table class="table table-bordered" style="width:100%;font-size:13px;">
+    <table class="width-full text-left text-size-13">
       <thead style="background:#f8fafc;"><tr><th>Order</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead>
       <tbody>
         <tr><td>#1042</td><td>Alex Johnson</td><td><span class="badge badge-success">Shipped</span></td><td class="text-bold">$128.00</td></tr>
@@ -970,23 +958,23 @@ const PRESETS = {
     <p class="text-size-14 color-gray-500 margin-bottom-28">Start building with SantyCSS today.</p>
     <div class="display-grid grid-columns-2 gap-16 margin-bottom-16">
       <div>
-        <label class="text-size-13 text-semibold color-gray-700 margin-bottom-6" style="display:block;">First name</label>
-        <input class="input" placeholder="Alex" style="width:100%;">
+        <label class="display-block text-size-13 text-semibold color-gray-700 margin-bottom-6" for="first-name">First name</label>
+        <input id="first-name" class="input" placeholder="Alex" style="width:100%;">
       </div>
       <div>
-        <label class="text-size-13 text-semibold color-gray-700 margin-bottom-6" style="display:block;">Last name</label>
-        <input class="input" placeholder="Johnson" style="width:100%;">
+        <label class="display-block text-size-13 text-semibold color-gray-700 margin-bottom-6" for="last-name">Last name</label>
+        <input id="last-name" class="input" placeholder="Johnson" style="width:100%;">
       </div>
     </div>
     <div class="margin-bottom-16">
-      <label class="text-size-13 text-semibold color-gray-700 margin-bottom-6" style="display:block;">Email</label>
-      <input class="input" type="email" placeholder="alex@example.com" style="width:100%;">
+      <label class="display-block text-size-13 text-semibold color-gray-700 margin-bottom-6" for="email">Email</label>
+      <input id="email" class="input" type="email" placeholder="alex@example.com" style="width:100%;">
     </div>
     <div class="margin-bottom-28">
-      <label class="text-size-13 text-semibold color-gray-700 margin-bottom-6" style="display:block;">Password</label>
-      <input class="input" type="password" placeholder="8+ characters" style="width:100%;">
+      <label class="display-block text-size-13 text-semibold color-gray-700 margin-bottom-6" for="password">Password</label>
+      <input id="password" class="input" type="password" placeholder="8+ characters" style="width:100%;">
     </div>
-    <button class="make-button style-primary on-hover:scale-105 transition-all" style="width:100%;">Create account →</button>
+    <button class="button button-primary on-hover:scale-105 transition-all" style="width:100%;">Create account →</button>
     <p class="text-size-13 color-gray-400 text-center margin-top-20">
       Already have an account? <a href="#" style="color:#3b82f6;font-weight:600;">Sign in</a>
     </p>
@@ -995,43 +983,42 @@ const PRESETS = {
 
   buttons: `<div class="padding-40 background-gray-50" style="min-height:100vh;">
   <h2 class="text-size-24 text-bold color-gray-900 margin-bottom-4">Button Gallery</h2>
-  <p class="text-size-14 color-gray-500 margin-bottom-32">Every button style in SantyCSS v1.3</p>
+  <p class="text-size-14 color-gray-500 margin-bottom-32">Every button variant in santy-next.css</p>
 
   <h4 class="text-size-11 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-12">Styles</h4>
   <div class="display-flex flex-wrap gap-10 margin-bottom-32">
-    <button class="make-button style-primary">Primary</button>
-    <button class="make-button style-secondary">Secondary</button>
-    <button class="make-button style-success">Success</button>
-    <button class="make-button style-danger">Danger</button>
-    <button class="make-button style-warning">Warning</button>
-    <button class="make-button style-outline">Outline</button>
-    <button class="make-button style-ghost">Ghost</button>
-    <button class="make-button style-dark">Dark</button>
+    <button class="button button-primary">Primary</button>
+    <button class="button button-secondary">Secondary</button>
+    <button class="button button-success">Success</button>
+    <button class="button button-danger">Danger</button>
+    <button class="button button-primary" disabled>Disabled</button>
+    <button class="button button-outline">Outline</button>
+    <button class="button button-ghost">Ghost</button>
+    <button class="button background-gray-900 color-white">Dark</button>
   </div>
 
   <h4 class="text-size-11 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-12">Sizes</h4>
   <div class="display-flex flex-wrap align-center gap-10 margin-bottom-32">
-    <button class="make-button style-primary size-small">Small</button>
-    <button class="make-button style-primary">Default</button>
-    <button class="make-button style-primary size-large">Large</button>
-    <button class="make-button style-primary size-xl">XL</button>
+    <button class="button button-primary button-sm">Small</button>
+    <button class="button button-primary">Default</button>
+    <button class="button button-primary button-lg">Large</button>
   </div>
 
   <h4 class="text-size-11 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-12">Shapes</h4>
   <div class="display-flex flex-wrap gap-10 margin-bottom-32">
-    <button class="make-button style-primary shape-square">Square</button>
-    <button class="make-button style-primary shape-rounded">Rounded</button>
-    <button class="make-button style-primary shape-pill">Pill</button>
+    <button class="button button-primary radius-0">Square</button>
+    <button class="button button-primary radius-12">Rounded</button>
+    <button class="button button-primary button-pill">Pill</button>
   </div>
 
   <h4 class="text-size-11 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-12">Hover animations</h4>
   <div class="display-flex flex-wrap gap-10">
-    <button class="make-button style-primary on-hover:scale-105 transition-all">Scale</button>
-    <button class="make-button style-success on-hover:animate-bounce">Bounce</button>
-    <button class="make-button style-danger on-hover:animate-rubber-band">Rubber band</button>
-    <button class="make-button style-warning on-hover:animate-tada">Tada! 🎉</button>
-    <button class="make-button style-outline on-hover:animate-shake">Shake</button>
-    <button class="make-button style-dark on-hover:animate-wobble">Wobble</button>
+    <button class="button button-primary on-hover:scale-105 transition-all">Scale</button>
+    <button class="button button-success on-hover:animation-bounce">Bounce</button>
+    <button class="button button-danger on-hover:animation-rubber-band">Rubber band</button>
+    <button class="button button-secondary on-hover:animation-tada">Tada! 🎉</button>
+    <button class="button button-outline on-hover:animation-shake-x">Shake</button>
+    <button class="button background-gray-900 color-white on-hover:animation-wobble">Wobble</button>
   </div>
 </div>`,
 
@@ -1055,15 +1042,15 @@ const PRESETS = {
       <div class="text-size-36 margin-bottom-12">🎯</div>
       <code class="text-size-11 color-blue-400">bounce-in</code>
     </div>
-    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animate-rubber-band">
+    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animation-rubber-band">
       <div class="text-size-36 margin-bottom-12">🎸</div>
       <code class="text-size-11 color-teal-400">hover: rubber-band</code>
     </div>
-    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animate-tada">
+    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animation-tada">
       <div class="text-size-36 margin-bottom-12">🎉</div>
       <code class="text-size-11 color-teal-400">hover: tada</code>
     </div>
-    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animate-wobble">
+    <div class="background-gray-800 radius-16 padding-24 text-center border-1 border-color-gray-700 cursor-pointer on-hover:animation-wobble">
       <div class="text-size-36 margin-bottom-12">🌊</div>
       <code class="text-size-11 color-teal-400">hover: wobble</code>
     </div>
@@ -1094,18 +1081,18 @@ const PRESETS = {
       <div class="text-size-13" style="opacity:.85;">Uptime</div>
     </div>
     <div class="background-purple-500 radius-16 padding-24 color-white">
-      <div class="text-size-28 text-bold margin-bottom-4">120+</div>
-      <div class="text-size-13" style="opacity:.85;">Animations</div>
+      <div class="text-size-28 text-bold margin-bottom-4">42</div>
+      <div class="text-size-13" style="opacity:.85;">New projects</div>
     </div>
     <div class="background-red-400 radius-16 padding-24 color-white">
-      <div class="text-size-28 text-bold margin-bottom-4">20k+</div>
-      <div class="text-size-13" style="opacity:.85;">Downloads</div>
+      <div class="text-size-28 text-bold margin-bottom-4">1.2k</div>
+      <div class="text-size-13" style="opacity:.85;">Orders</div>
     </div>
   </div>
   <div class="display-grid grid-columns-3 gap-16">
     <div class="background-white radius-16 padding-24 shadow-sm border-1 border-color-gray-100">Plain card</div>
     <div class="background-white radius-16 padding-24 shadow-sm border-left-4 border-color-blue-500">Accent border</div>
-    <div class="background-white radius-16 padding-24 shadow-sm on-hover:add-shadow-xl on-hover:scale-105 transition-all cursor-pointer">Hover me!</div>
+    <div class="background-white radius-16 padding-24 shadow-sm on-hover:shadow-lg on-hover:scale-105 transition-all cursor-pointer">Hover me!</div>
   </div>
 </div>`,
 
@@ -1117,51 +1104,51 @@ const PRESETS = {
           <span class="color-white text-bold">S</span>
         </div>
         <span class="text-size-18 text-bold color-gray-900">SantyCSS</span>
-        <span class="badge badge-primary">v1.3</span>
+        <span class="badge badge-primary">New</span>
       </div>
       <div class="display-flex align-center gap-4">
-        <a href="#" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:background-gray-100 transition-all text-no-decoration">Docs</a>
-        <a href="components.html" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:background-gray-100 transition-all text-no-decoration">Components</a>
-        <a href="#" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:background-gray-100 transition-all text-no-decoration">Playground</a>
+        <a href="#" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:color-blue-600 transition-all text-no-decoration">Docs</a>
+        <a href="components.html" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:color-blue-600 transition-all text-no-decoration">Components</a>
+        <a href="#" class="text-size-14 text-semibold color-gray-600 padding-x-12 padding-y-8 radius-8 on-hover:color-blue-600 transition-all text-no-decoration">Playground</a>
         <div style="width:1px;height:20px;background:#e2e8f0;margin:0 4px;"></div>
-        <button class="make-button style-outline size-small">Log in</button>
-        <button class="make-button style-primary size-small shape-pill">Sign up →</button>
+        <button class="button button-outline button-sm">Log in</button>
+        <button class="button button-primary button-sm button-pill">Sign up →</button>
       </div>
     </div>
   </nav>
   <div class="display-flex flex-column align-center justify-center text-center padding-y-96">
     <h1 class="text-size-48 text-bold color-gray-900 margin-bottom-16" style="letter-spacing:-1.5px;">A clean navbar</h1>
     <p class="text-size-18 color-gray-500 margin-bottom-32">Edit the HTML on the left to make it yours.</p>
-    <button class="make-button style-primary size-large shape-pill">Explore →</button>
+    <button class="button button-primary button-lg button-pill">Explore →</button>
   </div>
 </div>`,
 
   testimonial: `<div class="display-flex flex-column align-center padding-64 background-gray-50" style="min-height:100vh;">
-  <h2 class="text-size-36 text-bold color-gray-900 margin-bottom-8 text-center" style="letter-spacing:-.5px;">What developers say</h2>
-  <p class="text-size-16 color-gray-500 margin-bottom-48 text-center">Loved by teams worldwide.</p>
+  <h2 class="text-size-36 text-bold color-gray-900 margin-bottom-8 text-center" style="letter-spacing:-.5px;">What our customers say</h2>
+  <p class="text-size-16 color-gray-500 margin-bottom-48 text-center">Sample text. Replace it with real quotes.</p>
   <div class="display-grid grid-columns-3 gap-24" style="max-width:960px;width:100%;">
     <div class="background-white radius-20 padding-28 shadow-sm border-1 border-color-gray-100 on-hover:shadow-lg transition-all">
       <div class="margin-bottom-16" style="color:#f59e0b;font-size:18px;letter-spacing:2px;">★★★★★</div>
-      <p class="text-size-15 color-gray-700 line-height-relaxed margin-bottom-20">"I built a whole landing page in 30 minutes. The class names are so readable I barely had to think."</p>
+      <p class="text-size-15 color-gray-700 line-height-relaxed margin-bottom-20">“Checkout took one minute, and the parcel arrived the next day.”</p>
       <div class="display-flex align-center gap-12">
-        <div class="background-blue-500 display-flex align-center justify-center round-corners-full color-white text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;">A</div>
-        <div><div class="text-size-14 text-semibold color-gray-900">Alex Chen</div><div class="text-size-12 color-gray-400">Frontend Dev</div></div>
+        <div class="background-blue-500 display-flex align-center justify-center radius-circle color-white text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;">A</div>
+        <div><div class="text-size-14 text-semibold color-gray-900">Alex Chen</div><div class="text-size-12 color-gray-400">Customer</div></div>
       </div>
     </div>
     <div class="background-blue-600 radius-20 padding-28 shadow-xl">
       <div class="margin-bottom-16" style="color:#fbbf24;font-size:18px;letter-spacing:2px;">★★★★★</div>
-      <p class="text-size-15 color-white line-height-relaxed margin-bottom-20" style="opacity:.9;">"Finally, CSS class names I can read like plain English. Switched from Tailwind and never looked back."</p>
+      <p class="text-size-15 color-white line-height-relaxed margin-bottom-20" style="opacity:.9;">“Support answered in ten minutes and solved it in one message.”</p>
       <div class="display-flex align-center gap-12">
-        <div class="background-white display-flex align-center justify-center round-corners-full text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;color:#2563eb;">S</div>
-        <div><div class="text-size-14 text-semibold color-white">Sarah Kim</div><div class="text-size-12 color-white" style="opacity:.7;">UI Designer</div></div>
+        <div class="background-white display-flex align-center justify-center radius-circle text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;color:#2563eb;">S</div>
+        <div><div class="text-size-14 text-semibold color-white">Sarah Kim</div><div class="text-size-12 color-white" style="opacity:.7;">Customer</div></div>
       </div>
     </div>
     <div class="background-white radius-20 padding-28 shadow-sm border-1 border-color-gray-100 on-hover:shadow-lg transition-all">
       <div class="margin-bottom-16" style="color:#f59e0b;font-size:18px;letter-spacing:2px;">★★★★★</div>
-      <p class="text-size-15 color-gray-700 line-height-relaxed margin-bottom-20">"Zero config, zero build step, and the class names are self-documenting. Game changer for rapid prototyping."</p>
+      <p class="text-size-15 color-gray-700 line-height-relaxed margin-bottom-20">“The team uses it every morning. It just works.”</p>
       <div class="display-flex align-center gap-12">
-        <div class="background-green-500 display-flex align-center justify-center round-corners-full color-white text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;">M</div>
-        <div><div class="text-size-14 text-semibold color-gray-900">Marcus Webb</div><div class="text-size-12 color-gray-400">Full-stack Dev</div></div>
+        <div class="background-green-500 display-flex align-center justify-center radius-circle color-white text-bold text-size-16" style="width:40px;height:40px;flex-shrink:0;">M</div>
+        <div><div class="text-size-14 text-semibold color-gray-900">Marcus Webb</div><div class="text-size-12 color-gray-400">Customer</div></div>
       </div>
     </div>
   </div>
@@ -1178,49 +1165,12 @@ const CHALLENGES = [
   'Build a sign-up form with a two-column name row and email/password fields',
   'Make a navbar with a logo, nav links, and a sign-up button on the right',
   'Create a testimonial card with a star rating and a circular avatar',
-  'Build an animation showcase: 4 cards using different animate-* classes',
+  'Build an animation showcase: 4 cards using different animation-* classes',
   'Make a dark-mode card (background-gray-900, color-white) with a glow shadow',
   'Create a badge group: success, warning, danger — all in a flex row',
   'Build a bento grid with one tall featured card spanning two rows',
 ];
 let challengeIdx = 0;
-
-// ─── AI map ───────────────────────────────────────────────────────────────────
-const AI_MAP = [
-  [/flex|row|inline/,            'display-flex flex-row align-center gap-16'],
-  [/column|stack|vertical/,      'display-flex flex-column gap-16'],
-  [/grid/,                       (t) => { const m=t.match(/(\d)\s*col/); return `display-grid grid-cols-${m?m[1]:'3'} gap-20`; }],
-  [/center(ed)?|middle/,         'display-flex align-center justify-center'],
-  [/hero|banner|jumbotron/,      'display-flex flex-column align-center justify-center text-center padding-y-96'],
-  [/card/,                       'background-white radius-16 shadow-md padding-28 border-1 border-color-gray-100'],
-  [/button|btn/,                 'make-button style-primary shape-pill size-large'],
-  [/badge|tag|chip/,             'badge badge-primary'],
-  [/form|input/,                 'input radius-8 padding-12'],
-  [/nav(bar)?/,                  'background-white shadow-sm padding-y-16 padding-x-24 display-flex align-center justify-between'],
-  [/shadow/,                     'shadow-lg on-hover:add-shadow-xl transition-all'],
-  [/hover/,                      'on-hover:scale-105 on-hover:shadow-lg transition-all'],
-  [/blue/,                       'background-blue-500 color-white'],
-  [/green/,                      'background-green-500 color-white'],
-  [/red|danger/,                 'background-red-500 color-white'],
-  [/purple/,                     'background-purple-500 color-white'],
-  [/dark|night/,                 'background-gray-900 color-white'],
-  [/gradient/,                   (t) => `style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)"`],
-  [/rounded|pill/,               'radius-24'],
-  [/bounce|jump/,                'animation-bounce'],
-  [/fade/,                       'animation-fade-in'],
-  [/slide/,                      'animation-slide-up'],
-  [/spin|rotate/,                'animation-spin'],
-  [/pulse|glow/,                 'animation-pulse'],
-  [/rubber|elastic/,             'on-hover:animate-rubber-band'],
-  [/shake|error/,                'animate-shake'],
-  [/large|big|huge/,             'text-size-32 padding-32'],
-  [/small|tiny|sm/,              'text-size-12 padding-8'],
-  [/bold|strong/,                'text-bold'],
-  [/border/,                     'border-2 border-color-blue-500'],
-  [/circle|round/,               'radius-circle padding-20'],
-  [/padding|space/,              'padding-24'],
-  [/white|light|clean/,          'background-white color-gray-900 shadow-sm'],
-];
 
 // ─── Flat class list (for autocomplete + search) ─────────────────────────────
 const ALL_CLASSES = [];
@@ -1236,22 +1186,43 @@ const countEl   = document.getElementById('classCount');
 let darkPreview = false;
 let debounce;
 
+// Pinned by scripts/sync-cdn-version.js to the version in package.json.
+var SANTY_CDN = 'https://cdn.jsdelivr.net/npm/santycss@2.13.1/';
+const escAttr = v => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** Class count, and how many of them SantyCSS doesn't know or has renamed. */
+function showStatus(html) {
+  const names = new Set();
+  new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[class]').forEach(n => n.classList.forEach(c => names.add(c)));
+  const count = names.size + (names.size === 1 ? ' class' : ' classes');
+  countEl.textContent = count;
+  countEl.title = '';
+  SantyTools.load().then(tools => {
+    if (editor.value !== html) return;
+    const { unknown, deprecated } = SantyLookup.cssFor(html, tools);
+    const bad = unknown.concat(deprecated);
+    if (!bad.length) return;
+    countEl.textContent = count + ', ' + [unknown.length && unknown.length + ' unknown', deprecated.length && deprecated.length + ' old'].filter(Boolean).join(', ');
+    countEl.title = bad.map(r => r.message || r.class).join('\n');
+  }).catch(() => {});
+}
+
 // ─── Preview update ───────────────────────────────────────────────────────────
+// The markup may come from a shared link, so the frame is sandboxed with
+// allow-scripts and nothing else. Its origin is opaque: scripts in the preview
+// run, but can't read this page, its localStorage or its cookies, and can't
+// open windows, show dialogs, submit forms or navigate this tab.
 function updatePreview() {
   const html = editor.value;
-  // Class count
-  const all = html.match(/class="([^"]*)"/g) || [];
-  let n = 0;
-  all.forEach(m => { n += m.replace(/class="|"/g,'').trim().split(/\s+/).filter(Boolean).length; });
-  countEl.textContent = `${n} class${n!==1?'es':''}`;
+  showStatus(html);
 
   const base = location.href.replace(/[^/]*$/,'');
   const bg   = darkPreview ? '#0f172a' : '#ffffff';
-  frame.srcdoc = `<!DOCTYPE html><html><head>
-  <base href="${base}">
+  frame.srcdoc = `<!DOCTYPE html><html lang="en"${darkPreview ? ' data-theme="dark"' : ''}><head>
+  <base href="${escAttr(base)}">
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css">
-  <style>*{box-sizing:border-box;}body{margin:0;padding:0;background:${bg};font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;}</style>
+  <link rel="stylesheet" href="${SANTY_CDN}dist/santy-next.min.css">
+  <style>*{box-sizing:border-box;}body{margin:0;padding:0;background:${bg};color:${darkPreview ? '#f1f5f9' : '#111827'};font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;}</style>
 </head><body>${html}
 <script>
   function ping(){window.parent.postMessage({t:'h',v:document.documentElement.scrollHeight},'*');}
@@ -1262,13 +1233,6 @@ function updatePreview() {
   });
 <\/script></body></html>`;
 }
-
-// ─── Auto-resize frame ────────────────────────────────────────────────────────
-window.addEventListener('message', e => {
-  if (e.data && e.data.t === 'h') {
-    frame.style.height = Math.max(e.data.v, 300) + 'px';
-  }
-});
 
 editor.addEventListener('input', () => {
   clearTimeout(debounce);
@@ -1284,6 +1248,9 @@ function updateGutter() {
 }
 editor.addEventListener('scroll', () => { gutter.scrollTop = editor.scrollTop; });
 
+let tabLeaves = false;
+editor.addEventListener('focus', () => { tabLeaves = false; });
+
 // ─── Tab key + autocomplete keyboard nav ────────────────────────────────────
 editor.addEventListener('keydown', e => {
   if (acVisible) {
@@ -1292,13 +1259,15 @@ editor.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); selectAC(acIdx); return; }
     if (e.key === 'Escape') { hideAutocomplete(); return; }
   }
-  if (e.key === 'Tab') {
+  // Esc, then Tab, leaves the editor, so the keyboard is never trapped in it.
+  if (e.key === 'Escape') { tabLeaves = true; return; }
+  if (e.key === 'Tab' && !tabLeaves && !e.shiftKey) {
     e.preventDefault();
     const s = editor.selectionStart, val = editor.value;
     editor.value = val.slice(0,s) + '  ' + val.slice(editor.selectionEnd);
     editor.selectionStart = editor.selectionEnd = s + 2;
     editor.dispatchEvent(new Event('input'));
-  }
+  } else if (e.key !== 'Tab' && e.key !== 'Shift') tabLeaves = false;
   if ((e.ctrlKey||e.metaKey) && e.key==='s') { e.preventDefault(); copyHTML(); }
   if ((e.ctrlKey||e.metaKey) && e.shiftKey && e.key==='F') { e.preventDefault(); formatCode(); }
 });
@@ -1309,6 +1278,7 @@ function loadPreset(key) {
   editor.value = PRESETS[key];
   updatePreview(); updateGutter();
   document.getElementById('presetSel').value = '';
+  if (location.hash) history.replaceState(null, '', location.pathname);
 }
 function clearEditor() {
   if (!editor.value || confirm('Clear the editor?')) { editor.value=''; updatePreview(); updateGutter(); }
@@ -1319,8 +1289,7 @@ function copyHTML() {
   navigator.clipboard.writeText(editor.value).then(() => toast('✅ HTML copied!'));
 }
 function downloadHTML() {
-  const base = location.href.replace(/[^/]*/,'');
-  const full = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>SantyCSS Component</title>\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.css">\n</head>\n<body style="font-family:ui-sans-serif,system-ui,sans-serif;">\n${editor.value}\n</body>\n</html>`;
+  const full = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>SantyCSS Component</title>\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.min.css">\n</head>\n<body style="font-family:ui-sans-serif,system-ui,sans-serif;">\n${editor.value}\n</body>\n</html>`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([full],{type:'text/html'}));
   a.download = 'santycss-component.html';
@@ -1370,11 +1339,18 @@ function showTab(tab, btn) {
   btn.classList.add('active');
   renderChips(tab);
 }
+function chip(cls, cat) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.dataset.cat = cat;
+  b.title = 'Insert or copy ' + cls;
+  b.textContent = cls;
+  b.addEventListener('click', () => chipClick(cls));
+  return b;
+}
 function renderChips(tab) {
-  const body = document.getElementById('pickerBody');
-  body.innerHTML = (CATS[tab]||[]).map(cls =>
-    `<span class="chip" data-cat="${tab}" onclick="chipClick('${cls}')" title="Click to insert / copy">${cls}</span>`
-  ).join('');
+  document.getElementById('pickerBody').replaceChildren(...(CATS[tab] || []).map(c => chip(c, tab)));
 }
 function chipClick(cls) {
   const sel = editor.selectionStart, val = editor.value;
@@ -1396,46 +1372,37 @@ function togglePicker() {
   pickerOpen = !pickerOpen;
   document.getElementById('picker').classList.toggle('closed', !pickerOpen);
   document.getElementById('pickerToggle').textContent = pickerOpen ? '▼' : '▲';
+  document.getElementById('pickerToggle').setAttribute('aria-expanded', pickerOpen);
 }
-
-// ─── AI generator ─────────────────────────────────────────────────────────────
-function aiGenerate() {
-  const raw = document.getElementById('aiInput').value.toLowerCase().trim();
-  if (!raw) return;
-  const classes = [], styles = [];
-  AI_MAP.forEach(([pat, res]) => {
-    if (pat.test(raw)) {
-      const r = typeof res === 'function' ? res(raw) : res;
-      if (r.startsWith('style=')) styles.push(r.replace(/^style="/,'').replace(/"$/,''));
-      else classes.push(...r.split(' ').filter(Boolean));
-    }
-  });
-  if (!classes.length && !styles.length) { toast('🤔 Try: "blue card with shadow" or "hero section"'); return; }
-  const cls = [...new Set(classes)].join(' ');
-  const sty = styles.join(';');
-  const sAttr = sty ? ` style="${sty}"` : '';
-  let snippet;
-  if (/hero|banner/.test(raw))
-    snippet = `<section class="${cls}"${sAttr}>\n  <h1 class="text-size-56 text-bold margin-bottom-16">Hero Heading</h1>\n  <p class="text-size-18 margin-bottom-32" style="opacity:.8;">Your subtitle goes here.</p>\n  <button class="make-button style-primary size-large shape-pill">Get started →</button>\n</section>`;
-  else if (/button|btn/.test(raw))
-    snippet = `<button class="${cls}"${sAttr}>Click me</button>`;
-  else if (/nav/.test(raw))
-    snippet = `<nav class="${cls}"${sAttr}>\n  <span class="text-size-18 text-bold">Logo</span>\n  <div class="display-flex gap-16">\n    <a href="#">Home</a>\n    <a href="#">About</a>\n    <button class="make-button style-primary size-small">Sign up</button>\n  </div>\n</nav>`;
-  else
-    snippet = `<div class="${cls}"${sAttr}>\n  <h3 class="text-size-18 text-bold margin-bottom-8">Card Title</h3>\n  <p class="text-size-14 color-gray-500 line-height-relaxed">Your content goes here.</p>\n</div>`;
-
-  editor.value = (editor.value ? editor.value + '\n\n' : '') + snippet;
-  updatePreview(); updateGutter();
-  document.getElementById('aiInput').value = '';
-  toast('✨ Generated!');
-}
-document.getElementById('aiInput').addEventListener('keydown', e => { if (e.key==='Enter') aiGenerate(); });
 
 // ─── Challenges ───────────────────────────────────────────────────────────────
 function nextChallenge() {
   challengeIdx = (challengeIdx + 1) % CHALLENGES.length;
   document.getElementById('challengeText').textContent = CHALLENGES[challengeIdx];
 }
+
+// ─── Generator ────────────────────────────────────────────────────────────────
+// Same rules as the homepage, the CLI's MCP server and lib/style-generator.js.
+function aiGenerate() {
+  const input = document.getElementById('aiInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+  SantyTools.load().then(tools => {
+    const out = tools.generateStyles(raw);
+    if (!out.classes) { toast('Nothing recognised. Try: "blue card with shadow and 24px padding"'); return; }
+    const has = c => (' ' + out.classes + ' ').includes(' ' + c + ' ');
+    const cls = 'class="' + out.classes + '"';
+    let snippet;
+    if (has('button')) snippet = `<button ${cls}>Click me</button>`;
+    else if (has('display-grid') || has('display-flex')) snippet = `<div ${cls}>\n  <div class="card padding-24">One</div>\n  <div class="card padding-24">Two</div>\n  <div class="card padding-24">Three</div>\n</div>`;
+    else snippet = `<div ${cls}>\n  <h3 class="text-size-18 text-bold margin-bottom-8">Title</h3>\n  <p class="text-size-14 line-height-relaxed">Your content goes here.</p>\n</div>`;
+    editor.value = (editor.value ? editor.value + '\n\n' : '') + snippet;
+    updatePreview(); updateGutter();
+    input.value = '';
+    toast(out.unsupported.length ? 'Added. Not included: ' + out.unsupported.map(u => u.text).join(', ') : 'Added to the editor');
+  }).catch(() => toast('The class data could not be loaded'));
+}
+document.getElementById('aiInput').addEventListener('keydown', e => { if (e.key === 'Enter') aiGenerate(); });
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 let toastT;
@@ -1444,7 +1411,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastT);
-  toastT = setTimeout(() => el.classList.remove('show'), 2000);
+  toastT = setTimeout(() => el.classList.remove('show'), Math.max(2000, msg.length * 60));
 }
 
 // ─── Drag resizer ─────────────────────────────────────────────────────────────
@@ -1552,60 +1519,84 @@ document.addEventListener('mousedown', e => {
 editor.addEventListener('blur', () => setTimeout(hideAutocomplete, 150));
 
 // ─── Picker search ────────────────────────────────────────────────────────────
+// Every class in the registry, not only the ones on the tabs.
 function searchPicker(q) {
-  q = q.trim().toLowerCase();
+  q = q.trim();
   if (!q) { renderChips(activeTab); return; }
-
   const body = document.getElementById('pickerBody');
-  const results = [];
-  Object.entries(CATS).forEach(([cat, classes]) => {
-    const hit = classes.filter(c => c.toLowerCase().includes(q));
-    if (hit.length) results.push({ cat, hit });
-  });
-
-  if (!results.length) {
-    body.innerHTML = '<div style="padding:14px;color:#94a3b8;font-size:13px;">No classes match "<b>' + q + '</b>"</div>';
-    return;
-  }
-
-  const re = new RegExp('(' + escRe(q) + ')', 'gi');
-  body.innerHTML = results.map(({ cat, hit }) =>
-    `<span class="chip-cat-label">${cat}</span>` +
-    hit.map(cls => {
-      const hi = cls.replace(re, '<mark style="background:transparent;color:#3b82f6;font-weight:900;">$1</mark>');
-      return `<span class="chip" data-cat="${cat}" onclick="chipClick('${cls}')" title="${cls}">${hi}</span>`;
-    }).join('')
-  ).join('');
+  SantyTools.load().then(tools => {
+    if (document.getElementById('pickerSearch').value.trim() !== q) return;
+    const res = tools.search(q, 60);
+    const names = [...new Set(res.results.map(r => (r.status === 'deprecated' ? r.replacement : r.class)))];
+    body.replaceChildren(...names.map(n => chip(n, 'search')));
+    if (!names.length) {
+      const p = document.createElement('p');
+      p.className = 'picker-empty';
+      p.textContent = 'No classes match “' + q + '”.' + (res.suggestions.length ? ' Did you mean ' + res.suggestions.join(', ') + '?' : '');
+      body.append(p);
+    }
+  }).catch(() => {});
 }
 
-
-// ─── Inspector: relay click events from iframe ────────────────────────────────
+// ─── Messages from the preview ────────────────────────────────────────────────
+// Only from our own frame, and still untrusted: the markup in it can post
+// anything. Values are checked and only ever written as text.
 window.addEventListener('message', e => {
-  if (!e.data) return;
-  if (e.data.t === 'h') {
-    frame.style.height = Math.max(e.data.v, 300) + 'px';
-    return;
-  }
-  if (e.data.t === 'inspect') {
-    const bar   = document.getElementById('inspectorBar');
-    const tag   = e.data.tag || 'div';
-    const classes = (e.data.classes || []).filter(Boolean);
-    if (!classes.length) {
-      bar.innerHTML = `<span class="ins-label">Inspector</span><span style="color:#30363d;">&lt;${tag}&gt; — no classes</span>`;
-      return;
-    }
-    const chips = classes.map(c => {
-      const isSanty = ALL_CLASSES.some(({ cls }) => cls === c);
-      return `<span class="inspector-chip${isSanty ? ' santy' : ''}" onclick="navigator.clipboard.writeText('${c}').then(()=>toast('📋 ${c}'))" title="Copy class">${c}</span>`;
-    });
-    bar.innerHTML = `<span class="ins-label">&lt;${tag}&gt;</span>${chips.join('')}`;
+  if (e.source !== frame.contentWindow || !e.data || typeof e.data !== 'object') return;
+  if (e.data.t === 'h' && Number.isFinite(e.data.v)) {
+    frame.style.height = Math.min(Math.max(e.data.v, 300), 20000) + 'px';
+  } else if (e.data.t === 'inspect') {
+    const list = Array.isArray(e.data.classes) ? e.data.classes : [];
+    showInspector(String(e.data.tag || 'div').slice(0, 40), list.filter(c => typeof c === 'string' && c).slice(0, 100));
   }
 });
+function showInspector(tag, classes) {
+  const label = document.createElement('span');
+  label.className = 'ins-label';
+  label.textContent = '<' + tag + '>';
+  const chips = classes.map(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'inspector-chip';
+    b.textContent = c;
+    b.title = 'Copy class';
+    b.addEventListener('click', () => navigator.clipboard.writeText(c).then(() => toast('Copied ' + c)));
+    return b;
+  });
+  document.getElementById('inspectorBar').replaceChildren(label, ...(chips.length ? chips : ['No classes on this element']));
+  SantyTools.load().then(tools => chips.forEach(b => {
+    const r = tools.validate(b.textContent);
+    b.classList.toggle('santy', r.status === 'valid' || r.status === 'deprecated');
+    b.title = r.css ? r.css.slice(0, 300) + '\n\nClick to copy' : 'Your own class. Click to copy';
+  })).catch(() => {});
+}
+
+// ─── Shared snippets ──────────────────────────────────────────────────────────
+// #code=<base64>. The part after # never reaches a server. Older links used ?code=.
+function sharedCode() {
+  const raw = new URLSearchParams(location.hash.slice(1)).get('code') || new URLSearchParams(location.search).get('code');
+  if (!raw) return null;
+  try {
+    const bytes = Uint8Array.from(atob(raw.replace(/ /g, '+')), c => c.charCodeAt(0));
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes).slice(0, 200000);
+  } catch (e) { toast('This shared link is damaged'); return null; }
+}
+function shareLink() {
+  let bin = '';
+  new TextEncoder().encode(editor.value).forEach(b => { bin += String.fromCharCode(b); });
+  const url = location.origin + location.pathname + '#code=' + encodeURIComponent(btoa(bin));
+  navigator.clipboard.writeText(url).then(() => toast('Link copied. It contains your HTML, so check it before sharing.'));
+}
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 renderChips('layout');
-loadPreset('card');
+const shared = sharedCode();
+if (shared !== null) { editor.value = shared; updatePreview(); } else loadPreset('card');
 updateGutter();
+window.addEventListener('hashchange', () => {
+  const code = sharedCode();
+  if (code !== null) { editor.value = code; updatePreview(); updateGutter(); }
+});
 </script>
 </body>
 </html>

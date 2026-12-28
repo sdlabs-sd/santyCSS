@@ -55,4 +55,19 @@ for (const f of fs.readdirSync(ROOT)) {
 // The AI prompt file, which the homepage offers as a download.
 fs.copyFileSync(path.join(ROOT, 'santycss.context.md'), path.join(OUT, 'santycss.context.md'));
 fs.cpSync(path.join(ROOT, 'dist'), path.join(OUT, 'dist'), { recursive: true });
+
+// For AI tools: written from the class registry on every deploy.
+const { llmsTxt, llmsFullTxt } = require('../lib/llms');
+const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'santy-registry.json'), 'utf8'));
+fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsTxt(registry));
+fs.writeFileSync(path.join(OUT, 'llms-full.txt'), llmsFullTxt(registry, fs.readFileSync(path.join(ROOT, 'santycss.context.md'), 'utf8')));
+
+// Every page with a canonical URL, so a new page can't be forgotten.
+const urls = fs.readdirSync(path.join(ROOT, 'site')).filter(f => f.endsWith('.html')).map(f =>
+  (fs.readFileSync(path.join(ROOT, 'site', f), 'utf8').match(/<link rel="canonical" href="([^"]+)"/) || [])[1]).filter(Boolean).sort();
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+</urlset>
+`);
 console.log(`Site assembled in ${path.relative(process.cwd(), OUT) || '.'}`);

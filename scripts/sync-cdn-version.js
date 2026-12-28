@@ -22,10 +22,12 @@ const check = process.argv.includes('--check');
 const ROOT_FILES = new Set(['santy-jit.js']);
 const cdnUrl = (name) => `${CDN}/${ROOT_FILES.has(name) ? '' : 'dist/'}${name}`;
 
+// Only <link> and <script>: an <a href> is a link to a chosen release, such as
+// the ones in the changelog.
 // Local references (santy.css, ../santy-variants.css) and previously pinned
 // CDN references (…/santycss@x.y.z/dist/santy.css) are both rewritten.
 const PATTERN = new RegExp(
-  '((?:href|src)=")' +
+  '(<(?:link|script)\\b[^>]*?\\s(?:href|src)=")' +
   '(?:(?:\\.\\./)*|https://cdn\\.jsdelivr\\.net/npm/santycss@\\d+\\.\\d+\\.\\d+/(?:dist/)?)' +
   '(santy(?:-[a-z]+)*\\.(?:css|js))"',
   'g'

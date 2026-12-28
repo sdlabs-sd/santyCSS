@@ -24,11 +24,14 @@ There are no runtime dependencies; Node 18+ is all you need.
 | --- | --- |
 | `build.js` | The generator — design tokens, utilities, variants, components |
 | `santy-jit.js` | Runtime JIT engine (generates classes on the fly in the browser) |
-| `cli.js` | `npx santycss` CLI (`init`, `build`, `purge`, `classes`) |
+| `cli.js` | `npx santycss` CLI (`init`, `build`, `generate`, `validate`, `lookup`, `migrate`, `mcp`, `classes`) |
 | `postcss/`, `vite-plugin-santycss.js` | Build-tool integrations |
 | `lib/purge-core.js`, `purge.js` | Tree-shaking / purge tooling |
 | `migrate.js` | Tailwind → SantyCSS migration tool |
-| `test/run-tests.js` | Regression suite (runs in CI) |
+| `lib/registry.js` → `dist/santy-registry.json` | Every class with its CSS, variants, files and replacement, read from the built CSS |
+| `lib/tools.js`, `lib/validate.js`, `lib/style-generator.js` | Validator, search and style generator on top of the registry. `build.js` bundles them for the browser as `dist/santy-tools.js` |
+| `lib/mcp-server.js`, `packages/eslint/`, `lib/llms.js` | MCP server, ESLint rule, and the `llms.txt` files |
+| `test/` | `run-tests.js`, `css.js`, `tooling.js`, `browser-runtime.js`, `registry.js` and `site.js`, all run in CI |
 | `dist/` | Files published to npm — generated, do not hand-edit |
 | `site/` | The website (santycss.com): docs pages, demo sites, images. `node scripts/build-site.js` assembles it with the CSS into `_site/` |
 
@@ -41,13 +44,15 @@ There are no runtime dependencies; Node 18+ is all you need.
    committed CSS doesn't match what `build.js` produces.
 5. If you add user-facing classes or features, update `README.md`, the relevant
    docs page, and `CHANGELOG.md`.
-6. Open a pull request describing *what* changed and *why*.
+6. Sizes, versions and class counts on the site and in the README are generated: mark
+   them with `data-stat` (HTML) or `<!--stat:KEY-->` (Markdown) and run `npm run build`.
+7. Open a pull request describing *what* changed and *why*.
 
 ## Naming conventions
 
 Class names follow the grammar `property-[modifier]-value`, with the CSS
 property first and literal pixel values: `display-flex`, `padding-16`,
-`text-20`, `md:display-none`. [NAMING.md](NAMING.md) has the full rules.
+`text-size-20`, `md:display-none`. [NAMING.md](NAMING.md) has the full rules.
 
 ## Never rename or remove a class in a minor release
 

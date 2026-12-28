@@ -3,6 +3,31 @@
 All notable changes to SantyCSS are documented here.
 The full illustrated changelog lives at [santycss.com/changelog.html](https://santycss.com/changelog.html).
 
+## [Unreleased]
+
+Class names, sizes and versions on the website and in the docs now come from the CSS itself, and new tools check yours. No class or CSS changed.
+
+### Added
+- **Class registry.** `dist/santy-registry.json` (`santycss/registry`) lists every class with its CSS, variants, files and replacement. The build reads it from the CSS it just wrote.
+- **`npx santycss validate`** reports unknown classes, old names and wrong variants with file and line, and exits 1. **`npx santycss lookup`** finds a class by name, old name or CSS.
+- **`santycss/eslint`**, an ESLint rule for `className`, Vue templates and `cn()` / `clsx()` / `cva()` strings. `--fix` renames old names that have the same CSS.
+- **`npx santycss mcp`**, a read-only MCP server: `search_classes`, `get_css_rule`, `validate_classes`, `generate_styles`, `convert_tailwind`, `get_component`, `get_theme_tokens`.
+- **`santycss/tools`** and `dist/santy-tools.js` (browser): `validate`, `search`, `css`, `generateStyles`.
+- `require('santycss').next`, the path of `santy-next.css`.
+
+### Fixed
+- **`santycss.context.md`** gave AI tools wrong breakpoints for `on-mobile:` and `on-tablet:`, gradient names that don't exist, and examples that didn't work with the CDN file it recommends.
+- **NAMING.md and the homepage** showed `npx santycss migrate` commands without `--write`, which has been needed since 2.13.0.
+
+### Website
+- Class search finds every class, including concrete numbers, variants, old names and CSS. About 70 rows of the reference named classes that don't exist.
+- The homepage CSS tab shows the real rules and flags unknown classes. The generator uses the registry and says what it left out.
+- The playground preview is cut off from the page, its storage and its cookies. Before, markup in it could run code in the page. Snippets in share links stay after the `#`, out of server logs.
+- One recommended file, `santy-next.css`; everything else is labelled classic or optional. Sizes are generated from the build, with Brotli.
+- Old releases in the changelog link to their own files again. The CDN sync script had been moving them to the current version.
+- Labels, frame titles, focus rings and text contrast on the main pages, checked with axe in CI.
+- `llms.txt`, `llms-full.txt` and the sitemap are generated on each deploy.
+
 ## [2.13.1] — 2026-12-21
 
 ### Changed

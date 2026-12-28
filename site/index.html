@@ -15,13 +15,13 @@
   <meta property="og:title"       content="SantyCSS — Plain-English Utility CSS Framework | No Build Step" />
   <meta property="og:description" content="5,100+ utility classes, 120+ animations, 2,100+ icons, and an AI generator. Plain-English class names — no build step, no config, just link the CSS." />
   <meta property="og:url"         content="https://santycss.com/" />
-  <meta property="og:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="SantyCSS — Plain-English Utility CSS Framework" />
   <meta name="twitter:description" content="5,100+ classes, 120+ animations, 2,100+ icons. No build step — just link the CSS and start building." />
-  <meta name="twitter:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta name="twitter:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -60,7 +60,7 @@
     .code-block .c-str   { color: #fcd34d; }
     .code-block .c-tag   { color: #f472b6; }
     .code-block .c-attr  { color: #a5b4fc; }
-    .code-block .c-com   { color: #64748b; font-style: italic; }
+    .code-block .c-com   { color: #94a3b8; font-style: italic; }
     .nav-link { transition: color 0.2s; }
     .nav-link:hover { color: #3b82f6; }
     .nav-resources { position: relative; }
@@ -243,6 +243,7 @@
       [style*="min-width:260px"] { min-width: 0 !important; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-gray-50">
 
@@ -279,7 +280,7 @@
           <a href="snippets.html">⚡ Code Snippets</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -314,7 +315,7 @@
       🤖 AI-first — plain English = no lookup table
     </div>
     <div style="display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;padding:4px 14px;border-radius:9999px;font-size:12.5px;font-weight:600;">
-      ✨ New in 2.10: one naming grammar + the Persimmon theme
+      <span>✨ Version <span data-stat="version">2.13.1</span>: one naming grammar, its own theme</span>
     </div>
   </div>
   <!-- H1 -->
@@ -325,7 +326,7 @@
   <p style="font-size:16px;color:#6b7280;margin:0 auto 32px;max-width:520px;line-height:1.6;">
     Write <code style="background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:14px;color:#374151;">padding-24</code> and get 24px of padding.
     Every class is whole words with literal pixels, so you and your AI tools can read it without a lookup table.
-    On an older version? <code style="background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:14px;color:#166534;">npx santycss migrate</code> updates your class names.
+    On an older version? <code style="background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:14px;color:#166534;">npx santycss migrate src/</code> previews the new class names, and <code style="background:#f3f4f6;padding:1px 6px;border-radius:4px;font-size:14px;color:#166534;">--write</code> applies them.
   </p>
 
   <!-- ── INLINE EDITOR SHELL ── -->
@@ -341,7 +342,7 @@
       <!-- Tab switcher -->
       <div style="display:flex;gap:2px;background:#e5e7eb;border-radius:7px;padding:2px;flex-shrink:0;">
         <button id="tab-html" onclick="switchEditorTab('html')" style="padding:4px 12px;border-radius:5px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:#111827;box-shadow:0 1px 3px rgba(0,0,0,0.08);">HTML</button>
-        <button id="tab-css" onclick="switchEditorTab('css')" style="padding:4px 12px;border-radius:5px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:#6b7280;">CSS output</button>
+        <button id="tab-css" onclick="switchEditorTab('css')" style="padding:4px 12px;border-radius:5px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:#374151;">CSS output</button>
       </div>
       <!-- Preset pills (scrollable) -->
       <div style="display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;min-width:0;padding:0 2px;" id="preset-row">
@@ -355,8 +356,8 @@
       </div>
       <!-- Viewport toggles -->
       <div style="display:flex;gap:2px;flex-shrink:0;">
-        <button id="vp-desktop" onclick="setViewport('desktop')" title="Desktop" style="width:30px;height:30px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#fff'">🖥</button>
-        <button id="vp-mobile" onclick="setViewport('mobile')" title="Mobile (375px)" style="width:30px;height:30px;border-radius:6px;border:1px solid #e5e7eb;background:transparent;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='transparent'">📱</button>
+        <button id="vp-desktop" onclick="setViewport('desktop')" title="Desktop" aria-label="Desktop preview" style="width:30px;height:30px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#fff'">🖥</button>
+        <button id="vp-mobile" onclick="setViewport('mobile')" title="Mobile (375px)" aria-label="Mobile preview, 375px" style="width:30px;height:30px;border-radius:6px;border:1px solid #e5e7eb;background:transparent;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='transparent'">📱</button>
       </div>
     </div>
 
@@ -370,7 +371,7 @@
           <button onclick="copyEditor()" id="copy-editor-btn" style="font-size:11.5px;padding:3px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#374151;cursor:pointer;font-weight:500;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Copy</button>
         </div>
         <div id="html-editor-wrap" style="flex:1;position:relative;">
-          <textarea id="hero-textarea" oninput="scheduleRender()" style="
+          <textarea id="hero-textarea" aria-label="HTML editor" spellcheck="false" oninput="scheduleRender()" style="
             width:100%;height:100%;min-height:248px;
             padding:14px;
             font-family:'SF Mono','Fira Code',monospace;
@@ -380,7 +381,8 @@
           "></textarea>
         </div>
         <div id="css-output-wrap" style="flex:1;display:none;position:relative;overflow:auto;max-height:280px;">
-          <pre id="css-output-pre" style="margin:0;padding:14px;font-family:'SF Mono','Fira Code',monospace;font-size:11px;line-height:1.7;color:#374151;background:#fafafa;"></pre>
+          <div id="css-output-notes" role="status" style="padding:12px 14px 0;font-size:12.5px;line-height:1.6;color:#374151;"></div>
+          <pre id="css-output-pre" tabindex="0" aria-label="CSS for the classes in the editor" style="margin:0;padding:14px;font-family:'SF Mono','Fira Code',monospace;font-size:11px;line-height:1.7;color:#374151;background:#fafafa;white-space:pre-wrap;overflow-wrap:anywhere;"></pre>
         </div>
       </div>
 
@@ -394,7 +396,7 @@
           </div>
         </div>
         <div id="preview-wrap" style="flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;">
-          <iframe id="hero-preview" sandbox="allow-scripts allow-same-origin" style="
+          <iframe id="hero-preview" title="Live preview of the HTML editor" sandbox="" style="
             width:100%;height:248px;
             border:none;border-radius:8px;
             background:#fff;
@@ -410,14 +412,14 @@
       <div style="display:flex;gap:6px;">
         <button onclick="formatHTML()" style="font-size:12px;padding:4px 12px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;color:#374151;cursor:pointer;font-weight:500;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Format</button>
         <button onclick="shareSnippet()" style="font-size:12px;padding:4px 12px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;color:#374151;cursor:pointer;font-weight:500;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'">Share</button>
-        <button onclick="window.location='/playground.html'" style="font-size:12px;padding:4px 14px;border-radius:7px;border:1px solid #2563eb;background:#eff6ff;color:#2563eb;cursor:pointer;font-weight:600;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">Open full playground →</button>
+        <button onclick="openPlayground()" style="font-size:12px;padding:4px 14px;border-radius:7px;border:1px solid #2563eb;background:#eff6ff;color:#2563eb;cursor:pointer;font-weight:600;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">Open full playground →</button>
       </div>
     </div>
   </div><!-- /hero-editor -->
 
   <!-- CDN STRIP -->
   <div style="max-width:900px;margin:14px auto 0;display:flex;align-items:center;gap:8px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:10px 16px;flex-wrap:wrap;">
-    <code id="cdn-code" style="flex:1;font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"&gt;</code>
+    <code id="cdn-code" style="flex:1;font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.min.css"&gt;</code>
     <a href="https://www.npmjs.com/package/santycss" target="_blank" rel="noopener" style="flex-shrink:0;text-decoration:none;"><img src="https://img.shields.io/npm/dw/santycss.svg?style=flat-square&label=weekly+downloads&color=2563eb" alt="npm weekly downloads" style="height:20px;vertical-align:middle;border-radius:4px;"></a>
     <button onclick="copyCDNStrip()" id="cdn-strip-btn" style="flex-shrink:0;padding:5px 14px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;font-size:12px;font-weight:600;color:#374151;cursor:pointer;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#fff'">Copy CDN</button>
   </div>
@@ -443,7 +445,7 @@
     <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px 22px;">
       <div style="width:36px;height:36px;background:#dcfce7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px;">✏️</div>
       <h3 style="font-size:15px;font-weight:700;color:#111827;margin:0 0 6px;">Plain English names</h3>
-      <p style="font-size:13.5px;color:#6b7280;margin:0;line-height:1.55;"><code style="background:#e5e7eb;padding:1px 5px;border-radius:3px;font-size:12px;">padding-24</code> is 24px of padding. Read it, remember it.</p>
+      <p style="font-size:13.5px;color:#6b7280;margin:0;line-height:1.55;"><code style="background:#e5e7eb;color:#374151;padding:1px 5px;border-radius:3px;font-size:12px;">padding-24</code> is 24px of padding. Read it, remember it.</p>
     </div>
     <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px 22px;">
       <div style="width:36px;height:36px;background:#fef3c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px;">🖥</div>
@@ -459,14 +461,13 @@
     <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin:0 0 10px;">5,100+ Plain-English Classes — Try One</p>
     <div style="position:relative;display:flex;align-items:center;gap:0;background:#f9fafb;border:2px solid #e5e7eb;border-radius:12px;overflow:hidden;transition:border-color .2s;" id="class-search-wrap">
       <span style="padding:0 12px;font-size:18px;flex-shrink:0;">🔍</span>
-      <input id="class-search-input" type="text" placeholder='Type a class name… e.g. "padding-24" or "display-flex"'
+      <input id="class-search-input" aria-label="Search SantyCSS classes" type="text" placeholder='Type a class name… e.g. "padding-24" or "display-flex"'
         style="flex:1;padding:14px 8px;border:none;outline:none;background:transparent;font-size:14px;color:#111827;font-family:ui-monospace,'SF Mono',monospace;"
-        oninput="searchClass(this.value)"
         onfocus="document.getElementById('class-search-wrap').style.borderColor='#3b82f6'"
         onblur="document.getElementById('class-search-wrap').style.borderColor='#e5e7eb'">
-      <button onclick="document.getElementById('class-search-input').value='';searchClass('');" style="padding:0 14px;background:none;border:none;cursor:pointer;color:#94a3b8;font-size:16px;flex-shrink:0;" title="Clear">✕</button>
+      <button onclick="var i=document.getElementById('class-search-input');i.value='';i.dispatchEvent(new Event('input'));i.focus();" aria-label="Clear search" style="padding:0 14px;background:none;border:none;cursor:pointer;color:#94a3b8;font-size:16px;flex-shrink:0;" title="Clear">✕</button>
     </div>
-    <div id="class-search-result" style="margin-top:12px;min-height:48px;"></div>
+    <div id="class-search-result" aria-live="polite" style="margin-top:12px;min-height:48px;"></div>
   </div>
 </section>
 
@@ -598,16 +599,16 @@
         <div style="width:11px;height:11px;border-radius:50%;background:#ef4444;"></div>
         <div style="width:11px;height:11px;border-radius:50%;background:#f59e0b;"></div>
         <div style="width:11px;height:11px;border-radius:50%;background:#22c55e;"></div>
-        <span style="color:#475569;font-size:12px;margin-left:10px;font-family:ui-monospace,monospace;">AI prompt → SantyCSS classes</span>
+        <span style="color:#94a3b8;font-size:12px;margin-left:10px;font-family:ui-monospace,monospace;">AI prompt → SantyCSS classes</span>
       </div>
       <div style="padding:32px 36px;display:grid;grid-template-columns:1fr 1fr;gap:40px;">
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6366f1;margin-bottom:14px;">You tell the AI</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc;margin-bottom:14px;">You tell the AI</div>
           <p style="color:#94a3b8;font-size:15px;line-height:1.75;font-style:italic;">"a card with shadow, blue left border, rounded corners and hover scale effect"</p>
         </div>
         <div>
           <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#22c55e;margin-bottom:14px;">AI outputs</div>
-          <code style="display:block;color:#a78bfa;font-size:13px;font-family:ui-monospace,monospace;line-height:2;">make-card style-bordered<br>border-left-4<br>border-color-blue-500<br>radius-16<br>shadow-md<br>on-hover:scale-105<br>transition-all</code>
+          <code style="display:block;color:#a78bfa;font-size:13px;font-family:ui-monospace,monospace;line-height:2;">card<br>border-left-4<br>border-color-blue-500<br>radius-16<br>shadow-md<br>on-hover:scale-105<br>transition-all</code>
         </div>
       </div>
     </div>
@@ -637,7 +638,7 @@
           <svg width="24" height="24" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
         </div>
         <h3 class="text-size-18 text-semibold color-gray-900 margin-bottom-8">Zero Build Step</h3>
-        <p class="text-size-14 color-gray-500 line-height-relaxed">Drop <code class="chip">santy.css</code> into any project and start building. No Node, no config, no CLI tools needed.</p>
+        <p class="text-size-14 color-gray-500 line-height-relaxed">Drop <code class="chip">santy-next.css</code> into any project and start building. No Node, no config, no CLI tools needed.</p>
       </div>
 
       <div class="feature-card background-white shadow-sm">
@@ -669,7 +670,7 @@
           <svg width="24" height="24" fill="none" stroke="#0f766e" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
         </div>
         <h3 class="text-size-18 text-semibold color-gray-900 margin-bottom-8">Component Shortcuts</h3>
-        <p class="text-size-14 color-gray-500 line-height-relaxed">Pre-built components: <code class="chip">.btn</code>, <code class="chip">.card</code>, <code class="chip">.input</code>, <code class="chip">.badge</code>, <code class="chip">.alert</code>, <code class="chip">.spinner</code>, and more.</p>
+        <p class="text-size-14 color-gray-500 line-height-relaxed">Pre-built components: <code class="chip">.button</code>, <code class="chip">.card</code>, <code class="chip">.input</code>, <code class="chip">.badge</code>, <code class="chip">.alert</code>, <code class="chip">.spinner</code>, and more.</p>
       </div>
 
     </div>
@@ -697,22 +698,17 @@
 <pre><span class="c-com"># Install</span>
 npm install santycss
 
-<span class="c-com"># Option A — Import full CSS (React / Vue / Vite / Next.js)</span>
-import 'santycss/css';
+<span class="c-com"># Import the one file new projects need (React / Vue / Vite / Next.js)</span>
+import 'santycss/css/next';
 
-<span class="c-com"># Option B — Import individual parts</span>
-import 'santycss/css/core';
-import 'santycss/css/components';
-import 'santycss/css/animations';
+<span class="c-com"># Or in CSS / SCSS</span>
+@import 'santycss/dist/santy-next.css';
 
-<span class="c-com"># Option C — In CSS / SCSS</span>
-@import 'santycss/dist/santy.css';
+<span class="c-com"># Production: ship only the classes you use</span>
+npx santycss generate src --out=public/santy.css
 
-<span class="c-com"># Option D — Resolve path (webpack / rollup config)</span>
-const santy = require('santycss');
-// santy.css        → absolute path to dist/santy.css
-// santy.core       → absolute path to dist/santy-core.css
-// santy.components → absolute path to dist/santy-components.css</pre>
+<span class="c-com"># Existing projects on the classic bundle keep</span>
+import 'santycss/css';</pre>
         </div>
         <div class="display-flex gap-10 flex-wrap">
           <a href="https://www.npmjs.com/package/santycss" target="_blank" rel="noopener" class="chip" style="background:#cb3837;color:#fff;text-decoration:none;">npm ↗</a>
@@ -733,7 +729,7 @@ const santy = require('santycss');
         <!-- The starting file -->
         <div style="border:2px solid #2563eb;border-radius:10px;overflow:hidden;margin-bottom:10px;">
           <div style="background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;">
-            START HERE — theme, components and every utility, one file <span style="font-weight:400;opacity:.85;">(<span data-stat="size:santy-next.css">870 KB</span> · <span data-stat="gz:santy-next.css">107 KB</span> gzipped; a few KB once built)</span>
+            START HERE — theme, components and every utility, one file <span style="font-weight:400;">(<span data-stat="size:santy-next.css">870 KB</span> · <span data-stat="gz:santy-next.css">107 KB</span> gzipped; a few KB once built)</span>
           </div>
           <div class="code-block" style="border-radius:0;border:none;margin:0;">
 <pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
@@ -764,23 +760,16 @@ const santy = require('santycss');
       <div>
         <div class="display-flex align-center gap-12 margin-bottom-16">
           <span class="width-28 height-28 background-blue-600 radius-circle display-flex align-center justify-center color-white text-bold text-size-14">2</span>
-          <h3 class="text-size-20 text-semibold color-gray-900">Or load only what you need — modular</h3>
+          <h3 class="text-size-20 text-semibold color-gray-900">Optional: only the theme and components</h3>
         </div>
-        <p class="text-size-14 color-gray-500 margin-bottom-12">Split CSS into 3 independent files. Load only the parts your page needs for optimal performance.</p>
+        <p class="text-size-14 color-gray-500 margin-bottom-12">Already have utilities from somewhere else? <code>santy-ui.css</code> is the theme and components alone. To make any file smaller, use the build step rather than splitting it by hand.</p>
         <div class="code-block">
-<pre><span class="c-com">&lt;!-- Utilities only (layout, spacing, colors, typography) --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-core.css"</span><span class="c-tag">&gt;</span>
-
-<span class="c-com">&lt;!-- Components only (btn, card, modal, drawer, table…) --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-components.css"</span><span class="c-tag">&gt;</span>
-
-<span class="c-com">&lt;!-- 120+ animations — only when you need them --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-animations.css"</span><span class="c-tag">&gt;</span></pre>
+<pre><span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span>
+      <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-ui.css"</span><span class="c-tag">&gt;</span></pre>
         </div>
         <div class="display-flex gap-12 margin-top-12 flex-wrap">
-          <span class="chip chip-blue">santy-core.css — <span data-stat="size:santy-core.css">752 KB</span></span>
-          <span class="chip chip-green">santy-components.css — <span data-stat="size:santy-components.css">386 KB</span></span>
-          <span class="chip chip-purple">santy-animations.css — <span data-stat="size:santy-animations.css">79 KB</span></span>
+          <span class="chip chip-blue">santy-ui.css: <span data-stat="size:santy-ui.css">49 KB</span> · <span data-stat="gz:santy-ui.css">10 KB</span> gzipped</span>
+          <a href="docs.html#cdn" class="chip">Classic files for existing sites</a>
         </div>
       </div>
 
@@ -804,7 +793,7 @@ const santy = require('santycss');
     <span class="c-tag">&lt;/div&gt;</span>
 
     <span class="c-com">&lt;!-- Button --&gt;</span>
-    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"btn btn-primary on-hover:scale-105
+    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"button button-primary on-hover:scale-105
                   transition-normal"</span><span class="c-tag">&gt;</span>
       Click me
     <span class="c-tag">&lt;/button&gt;</span>
@@ -840,18 +829,13 @@ const santy = require('santycss');
     <div id="fw-react" class="fw-tab-content active">
       <div class="display-grid grid-columns-2 gap-24">
         <div>
-          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">1. Copy santy.css into your project</p>
-          <div class="code-block"><pre>your-app/
-  public/
-    santy.css   ← copy here
-  src/
-    app/
-      layout.js</pre></div>
+          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">1. Install</p>
+          <div class="code-block"><pre>npm install santycss</pre></div>
         </div>
         <div>
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">2. Import in layout.js (App Router) or _app.js</p>
           <div class="code-block"><pre><span class="c-com">// app/layout.js  (Next.js 13+)</span>
-<span class="c-key">import</span> <span class="c-str">'../public/santy.css'</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>
 
 <span class="c-key">export default function</span> RootLayout({ children }) {
   <span class="c-key">return</span> (
@@ -875,7 +859,7 @@ module.exports = {
   ],
 }
 
-<span class="c-com">// Result: <span data-stat="size:santy.css">2.07 MB</span> → ~<span data-stat="purged-gz">3 KB</span> gzipped for a typical page</span></pre></div>
+<span class="c-com">// Result: <span data-stat="size:santy-next.css">870 KB</span> → ~<span data-stat="built-gz">7 KB</span> gzipped for a typical page</span></pre></div>
       </div>
       <div class="margin-top-20">
         <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">4. Use in components</p>
@@ -884,7 +868,7 @@ module.exports = {
     <span class="c-tag">&lt;div</span> <span class="c-attr">className</span>=<span class="c-str">"card padding-24 on-hover:shadow-lg transition-normal"</span><span class="c-tag">&gt;</span>
       <span class="c-tag">&lt;h2</span> <span class="c-attr">className</span>=<span class="c-str">"text-size-20 text-semibold color-gray-900"</span><span class="c-tag">&gt;</span>{title}<span class="c-tag">&lt;/h2&gt;</span>
       <span class="c-tag">&lt;span</span> <span class="c-attr">className</span>=<span class="c-str">"badge background-blue-100 color-blue-700"</span><span class="c-tag">&gt;</span>{badge}<span class="c-tag">&lt;/span&gt;</span>
-      <span class="c-tag">&lt;button</span> <span class="c-attr">className</span>=<span class="c-str">"btn btn-primary margin-top-16"</span><span class="c-tag">&gt;</span>Go<span class="c-tag">&lt;/button&gt;</span>
+      <span class="c-tag">&lt;button</span> <span class="c-attr">className</span>=<span class="c-str">"button button-primary margin-top-16"</span><span class="c-tag">&gt;</span>Go<span class="c-tag">&lt;/button&gt;</span>
     <span class="c-tag">&lt;/div&gt;</span>
   )
 }</pre></div>
@@ -898,14 +882,14 @@ module.exports = {
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">main.js — import once globally</p>
           <div class="code-block"><pre><span class="c-com">// src/main.js (Vue 3)</span>
 <span class="c-key">import</span> { createApp } <span class="c-key">from</span> <span class="c-str">'vue'</span>
-<span class="c-key">import</span> <span class="c-str">'./assets/santy.css'</span>   <span class="c-com">← copy santy.css here</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>
 <span class="c-key">import</span> App <span class="c-key">from</span> <span class="c-str">'./App.vue'</span>
 createApp(App).mount(<span class="c-str">'#app'</span>)</pre></div>
         </div>
         <div>
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Nuxt 3 — nuxt.config.ts</p>
           <div class="code-block"><pre><span class="c-key">export default</span> defineNuxtConfig({
-  css: [<span class="c-str">'~/assets/santy.css'</span>],
+  css: [<span class="c-str">'santycss/css/next'</span>],
 
   <span class="c-com">// Purge via PostCSS:</span>
   postcss: {
@@ -922,7 +906,7 @@ createApp(App).mount(<span class="c-str">'#app'</span>)</pre></div>
         <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Use in .vue components</p>
         <div class="code-block"><pre><span class="c-tag">&lt;template&gt;</span>
   <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"display-flex align-center gap-16 padding-24"</span><span class="c-tag">&gt;</span>
-    <span class="c-tag">&lt;span</span> <span class="c-attr">:class</span>=<span class="c-str">`set-text-${size} ${active ? 'color-blue-600' : 'color-gray-500'}`</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;span</span> <span class="c-attr">:class</span>=<span class="c-str">`text-size-${size} ${active ? 'color-blue-600' : 'color-gray-500'}`</span><span class="c-tag">&gt;</span>
       {{ label }}
     <span class="c-tag">&lt;/span&gt;</span>
   <span class="c-tag">&lt;/div&gt;</span>
@@ -949,14 +933,11 @@ createApp(App).mount(<span class="c-str">'#app'</span>)</pre></div>
 })</pre></div>
         </div>
         <div>
-          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">main.js — import the virtual module</p>
-          <div class="code-block"><pre><span class="c-com">// Instead of importing the file directly,</span>
-<span class="c-com">// import it as a virtual module so Vite</span>
-<span class="c-com">// can intercept and serve purged CSS:</span>
-<span class="c-key">import</span> <span class="c-str">'santy.css'</span>
+          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">main.js — import the bundle</p>
+          <div class="code-block"><pre><span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>
 
-<span class="c-com">// Dev  → serves full <span data-stat="size:santy.css">2.07 MB</span> CSS (all classes available)</span>
-<span class="c-com">// Build → inlines only used classes (~<span data-stat="purged-gz">3 KB</span> gzipped)</span></pre></div>
+<span class="c-com">// Dev  → serves the full <span data-stat="size:santy-next.css">870 KB</span> CSS (all classes available)</span>
+<span class="c-com">// Build → inlines only used classes (~<span data-stat="built-gz">7 KB</span> gzipped)</span></pre></div>
         </div>
       </div>
       <div class="margin-top-24">
@@ -966,7 +947,7 @@ vite
 
 <span class="c-com"># Production build — auto-purges to minimal CSS</span>
 vite build
-<span class="c-com"># → dist/assets/santy-[hash].css (~<span data-stat="purged">9 KB</span> raw, ~<span data-stat="purged-gz">3 KB</span> gzip for a full landing page)</span></pre></div>
+<span class="c-com"># → dist/assets/santy-[hash].css (~<span data-stat="built">30 KB</span> raw, ~<span data-stat="built-gz">7 KB</span> gzip for a full landing page)</span></pre></div>
       </div>
     </div>
 
@@ -976,7 +957,7 @@ vite build
         <div>
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">+layout.svelte — import globally</p>
           <div class="code-block"><pre><span class="c-tag">&lt;script&gt;</span>
-  <span class="c-key">import</span> <span class="c-str">'$lib/santy.css'</span>  <span class="c-com">// copy santy.css → src/lib/</span>
+  <span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>
 <span class="c-tag">&lt;/script&gt;</span>
 
 <span class="c-tag">&lt;slot /&gt;</span></pre></div>
@@ -998,7 +979,7 @@ vite build
         <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Use in .svelte files</p>
         <div class="code-block"><pre><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"card padding-24 display-flex flex-column gap-16"</span><span class="c-tag">&gt;</span>
   <span class="c-tag">&lt;h1</span> <span class="c-attr">class</span>=<span class="c-str">"text-size-28 text-bold color-gray-900"</span><span class="c-tag">&gt;</span>{title}<span class="c-tag">&lt;/h1&gt;</span>
-  <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"btn btn-primary on-hover:scale-105 transition-fast"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"button button-primary on-hover:scale-105 transition-fast"</span><span class="c-tag">&gt;</span>
     Click
   <span class="c-tag">&lt;/button&gt;</span>
 <span class="c-tag">&lt;/div&gt;</span></pre></div>
@@ -1011,7 +992,7 @@ vite build
         <div>
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">src/layouts/Base.astro</p>
           <div class="code-block"><pre><span class="c-tag">---</span>
-<span class="c-key">import</span> <span class="c-str">'../styles/santy.css'</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>
 <span class="c-tag">---</span>
 <span class="c-tag">&lt;html&gt;</span>
   <span class="c-tag">&lt;head&gt;</span><span class="c-tag">&lt;/head&gt;</span>
@@ -1043,28 +1024,24 @@ vite build
           <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Development — link full CSS</p>
           <div class="code-block"><pre><span class="c-tag">&lt;head&gt;</span>
   <span class="c-com">&lt;!-- Full CSS — all classes available --&gt;</span>
-  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy-next.css"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;/head&gt;</span></pre></div>
         </div>
         <div>
-          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Production — purge before deploy</p>
+          <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Production — build before deploy</p>
           <div class="code-block"><pre><span class="c-com"># Run once before deploying</span>
-node purge.js --input=./src --out=dist/santy.min.css
+npx santycss generate . --out=dist/santy.css
 
-<span class="c-com"># Then link the minified version:</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"santy.min.css"</span><span class="c-tag">&gt;</span>
+<span class="c-com"># Then link the built file:</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"dist/santy.css"</span><span class="c-tag">&gt;</span>
 
-<span class="c-com"># Result: <span data-stat="size:santy.css">2.07 MB</span> → ~<span data-stat="purged">9 KB</span> (<span data-stat="purged-gz">3 KB</span> gzip) for a full landing page</span></pre></div>
+<span class="c-com"># Result: <span data-stat="size:santy-next.css">870 KB</span> → ~<span data-stat="built">30 KB</span> (<span data-stat="built-gz">7 KB</span> gzip) for a full landing page</span></pre></div>
         </div>
       </div>
       <div class="margin-top-24">
-        <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Safelist — protect dynamic classes</p>
-        <div class="code-block"><pre><span class="c-com"># Classes added by JS won't be detected — safelist them:</span>
-node purge.js --input=./src --keep=display-none,display-flex,animation-spin,color-red-500
-
-<span class="c-com"># Or via a JSON file:</span>
-echo '["display-none","animation-spin"]' > safelist.json
-node purge.js --input=./src --safelist=safelist.json</pre></div>
+        <p class="text-size-13 text-semibold margin-bottom-12" style="color:#7dd3fc;">Class names built in JavaScript</p>
+        <div class="code-block"><pre><span class="c-com"># A name like "padding-" + n can't be found by a scan. Keep it with a safelist:</span>
+npx santycss generate . --out=dist/santy.css --safelist=display-none,animation-spin</pre></div>
       </div>
     </div>
 
@@ -1074,19 +1051,19 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <div class="display-grid grid-columns-4 gap-20">
         <div class="text-center">
           <div class="text-size-32 text-bold color-red-400" style="line-height:1;"><span data-stat="size:santy.min.css">1.81 MB</span></div>
-          <div class="text-size-12 margin-top-6" style="color:#64748b;">Full (raw, minified)</div>
+          <div class="text-size-12 margin-top-6" style="color:#cbd5e1;">Full (raw, minified)</div>
         </div>
         <div class="text-center">
           <div class="text-size-32 text-bold color-orange-400" style="line-height:1;"><span data-stat="gz:santy.min.css">211 KB</span></div>
-          <div class="text-size-12 margin-top-6" style="color:#64748b;">Full (gzip)</div>
+          <div class="text-size-12 margin-top-6" style="color:#cbd5e1;">Full (gzip)</div>
         </div>
         <div class="text-center">
-          <div class="text-size-32 text-bold color-yellow-400" style="line-height:1;"><span data-stat="purged">9 KB</span></div>
-          <div class="text-size-12 margin-top-6" style="color:#64748b;">Purged (raw)</div>
+          <div class="text-size-32 text-bold color-yellow-400" style="line-height:1;"><span data-stat="built">30 KB</span></div>
+          <div class="text-size-12 margin-top-6" style="color:#cbd5e1;">Purged (raw)</div>
         </div>
         <div class="text-center">
-          <div class="text-size-32 text-bold color-green-400" style="line-height:1;"><span data-stat="purged-gz">3 KB</span></div>
-          <div class="text-size-12 margin-top-6" style="color:#64748b;">Purged (gzip) ✦</div>
+          <div class="text-size-32 text-bold color-green-400" style="line-height:1;"><span data-stat="built-gz">7 KB</span></div>
+          <div class="text-size-12 margin-top-6" style="color:#cbd5e1;">Purged (gzip) ✦</div>
         </div>
       </div>
       <div class="margin-top-20 padding-16 radius-8" style="background:#1e293b;">
@@ -1157,7 +1134,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div class="text-size-32 margin-bottom-12">🔁</div>
         <h3 class="text-size-16 text-semibold color-gray-900 margin-bottom-8">Upgrades that don't break</h3>
         <p class="text-size-14 color-gray-500 line-height-relaxed margin-bottom-12">Old class names stay as aliases with identical CSS, and one command moves a project to the new ones.</p>
-        <div class="code-block" style="padding:8px 12px;font-size:12px;"><span style="color:#86efac;">npx santycss migrate src/</span></div>
+        <div class="code-block" style="padding:8px 12px;font-size:12px;"><span style="color:#86efac;">npx santycss migrate src/ --write</span></div>
       </div>
     </div>
   </div>
@@ -1168,7 +1145,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
   <div class="container">
     <div class="text-center margin-bottom-48">
       <span style="display:inline-block;background:rgba(255,111,69,.15);color:#ff9a78;border:1px solid rgba(255,111,69,.35);border-radius:9999px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">New in v2.10</span>
-      <h2 class="text-size-40 text-bold color-white margin-bottom-12" style="letter-spacing:-1px;">Upgrade to the new names in one command</h2>
+      <h2 class="text-size-40 text-bold color-white margin-bottom-12" style="letter-spacing:-1px;">Upgrade to the new names in three steps</h2>
       <p class="text-size-18 margin-bottom-0" style="color:#c8bfb4;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6;">v2.10 gives every class the same shape: <code style="color:#ff9a78;">property-modifier-value</code>. Your old class names keep working, and one command rewrites them across HTML, JSX, TSX and Vue whenever you're ready.</p>
     </div>
 
@@ -1177,15 +1154,15 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div style="width:36px;height:36px;background:#cc4520;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-bottom:16px;">1</div>
         <h3 class="text-size-16 text-semibold color-white margin-bottom-8">Preview every rename</h3>
         <div class="code-block" style="background:#0f172a;border:1px solid #334155;font-size:13px;">
-          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#64748b;">src/ --dry-run --diff</span>
+          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#94a3b8;">src/ --diff</span>
         </div>
-        <p class="text-size-13 margin-top-12 margin-bottom-0" style="color:#94a3b8;">Lists each change as <code style="color:#fbbf24;">file:line old → new</code>. Nothing is written.</p>
+        <p class="text-size-13 margin-top-12 margin-bottom-0" style="color:#94a3b8;">Lists each change as <code style="color:#fbbf24;">file:line old → new</code>. Without <code style="color:#fbbf24;">--write</code>, no file is ever changed.</p>
       </div>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;">
         <div style="width:36px;height:36px;background:#8a5a12;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-bottom:16px;">2</div>
         <h3 class="text-size-16 text-semibold color-white margin-bottom-8">Rewrite in place</h3>
         <div class="code-block" style="background:#0f172a;border:1px solid #334155;font-size:13px;">
-          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#64748b;">src/</span>
+          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#94a3b8;">src/ --write</span>
         </div>
         <p class="text-size-13 margin-top-12 margin-bottom-0" style="color:#94a3b8;">Updates class attributes, <code style="color:#fbbf24;">className=&#123;…&#125;</code>, <code style="color:#fbbf24;">:class</code>, <code style="color:#fbbf24;">cn()</code> and <code style="color:#fbbf24;">classList</code> calls. Runtime-built names are listed for review.</p>
       </div>
@@ -1193,7 +1170,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div style="width:36px;height:36px;background:#1d6b45;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-bottom:16px;">3</div>
         <h3 class="text-size-16 text-semibold color-white margin-bottom-8">Keep it clean in CI</h3>
         <div class="code-block" style="background:#0f172a;border:1px solid #334155;font-size:13px;">
-          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#64748b;">src/ --check</span>
+          <span style="color:#86efac;">npx santycss migrate</span> <span style="color:#94a3b8;">src/ --check</span>
         </div>
         <p class="text-size-13 margin-top-12 margin-bottom-0" style="color:#94a3b8;">Fails the build if an old name slips back in.</p>
       </div>
@@ -1349,7 +1326,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <p class="text-size-18 color-gray-500 margin-bottom-24">The full class name catalogue, organized by category.</p>
       <!-- Search box -->
       <div style="max-width:480px;margin:0 auto;position:relative;">
-        <input id="util-search" type="text" placeholder="Search utilities… e.g. padding, flex, color-blue" oninput="searchUtils(this.value)"
+        <input id="util-search" aria-label="Filter the utility reference" type="text" placeholder="Search utilities… e.g. padding, flex, color-blue" oninput="searchUtils(this.value)"
           style="width:100%;padding:12px 16px 12px 44px;font-size:15px;border:2px solid #e5e7eb;border-radius:12px;outline:none;transition:border-color .2s;"
           onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'" />
         <svg style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -1378,23 +1355,23 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <table>
           <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td>add-padding-{n}</td><td>padding: {n}px</td><td>All sides</td></tr>
-            <tr><td>add-padding-top-{n}</td><td>padding-top: {n}px</td><td>Top only</td></tr>
-            <tr><td>add-padding-bottom-{n}</td><td>padding-bottom: {n}px</td><td>Bottom only</td></tr>
-            <tr><td>add-padding-left-{n}</td><td>padding-left: {n}px</td><td>Left only</td></tr>
-            <tr><td>add-padding-right-{n}</td><td>padding-right: {n}px</td><td>Right only</td></tr>
-            <tr><td>add-padding-x-{n}</td><td>padding-left + right: {n}px</td><td>Horizontal axis</td></tr>
-            <tr><td>add-padding-y-{n}</td><td>padding-top + bottom: {n}px</td><td>Vertical axis</td></tr>
-            <tr><td>add-margin-{n}</td><td>margin: {n}px</td><td>All sides</td></tr>
-            <tr><td>add-margin-top-{n}</td><td>margin-top: {n}px</td><td>Top only</td></tr>
-            <tr><td>add-margin-bottom-{n}</td><td>margin-bottom: {n}px</td><td>Bottom only</td></tr>
-            <tr><td>add-margin-left-{n}</td><td>margin-left: {n}px</td><td>Left only</td></tr>
-            <tr><td>add-margin-right-{n}</td><td>margin-right: {n}px</td><td>Right only</td></tr>
-            <tr><td>add-margin-x-{n}</td><td>margin-left + right: {n}px</td><td>Horizontal</td></tr>
-            <tr><td>add-margin-y-{n}</td><td>margin-top + bottom: {n}px</td><td>Vertical</td></tr>
+            <tr><td>padding-{n}</td><td>padding: {n}px</td><td>All sides</td></tr>
+            <tr><td>padding-top-{n}</td><td>padding-top: {n}px</td><td>Top only</td></tr>
+            <tr><td>padding-bottom-{n}</td><td>padding-bottom: {n}px</td><td>Bottom only</td></tr>
+            <tr><td>padding-left-{n}</td><td>padding-left: {n}px</td><td>Left only</td></tr>
+            <tr><td>padding-right-{n}</td><td>padding-right: {n}px</td><td>Right only</td></tr>
+            <tr><td>padding-x-{n}</td><td>padding-left + right: {n}px</td><td>Horizontal axis</td></tr>
+            <tr><td>padding-y-{n}</td><td>padding-top + bottom: {n}px</td><td>Vertical axis</td></tr>
+            <tr><td>margin-{n}</td><td>margin: {n}px</td><td>All sides</td></tr>
+            <tr><td>margin-top-{n}</td><td>margin-top: {n}px</td><td>Top only</td></tr>
+            <tr><td>margin-bottom-{n}</td><td>margin-bottom: {n}px</td><td>Bottom only</td></tr>
+            <tr><td>margin-left-{n}</td><td>margin-left: {n}px</td><td>Left only</td></tr>
+            <tr><td>margin-right-{n}</td><td>margin-right: {n}px</td><td>Right only</td></tr>
+            <tr><td>margin-x-{n}</td><td>margin-left + right: {n}px</td><td>Horizontal</td></tr>
+            <tr><td>margin-y-{n}</td><td>margin-top + bottom: {n}px</td><td>Vertical</td></tr>
             <tr><td>margin-x-auto</td><td>margin-left: auto; margin-right: auto</td><td>Center horizontally</td></tr>
             <tr><td>margin-x-auto</td><td>margin: 0 auto</td><td>Center block element</td></tr>
-            <tr><td>subtract-margin-{n}</td><td>margin: -{n}px</td><td>Negative margin</td></tr>
+            <tr><td>margin-minus-{n}</td><td>margin: -{n}px</td><td>Negative margin</td></tr>
             <tr><td>gap-{n}</td><td>gap: {n}px</td><td>Flex/grid gap</td></tr>
             <tr><td>gap-x-{n}</td><td>column-gap: {n}px</td><td>Column gap only</td></tr>
             <tr><td>gap-y-{n}</td><td>row-gap: {n}px</td><td>Row gap only</td></tr>
@@ -1403,12 +1380,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       </div>
       <!-- Live demo -->
       <div class="margin-top-32 background-gray-50 radius-12 padding-24">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Live Demo</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-16">Live Demo</p>
         <div class="display-flex flex-wrap gap-12">
           <div class="padding-8 background-blue-100 radius-8 text-size-12 color-blue-700">padding-8</div>
           <div class="padding-16 background-blue-200 radius-8 text-size-12 color-blue-800">padding-16</div>
           <div class="padding-24 background-blue-300 radius-8 text-size-12 color-blue-900">padding-24</div>
-          <div class="padding-32 background-blue-400 radius-8 text-size-12 color-white">padding-32</div>
+          <div class="padding-32 background-blue-700 radius-8 text-size-12 color-white">padding-32</div>
         </div>
         <div class="display-flex flex-wrap gap-0 margin-top-16">
           <div class="margin-right-8 padding-12 background-green-100 radius-8 text-size-12 color-green-800">margin-right-8</div>
@@ -1426,27 +1403,27 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <table>
           <thead><tr><th>Class</th><th>CSS Output</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td>add-border-{n}</td><td>border: {n}px solid</td><td>All sides</td></tr>
-            <tr><td>add-border-top-{n}</td><td>border-top: {n}px solid</td><td>Top</td></tr>
-            <tr><td>add-border-bottom-{n}</td><td>border-bottom: {n}px solid</td><td>Bottom</td></tr>
-            <tr><td>add-border-left-{n}</td><td>border-left: {n}px solid</td><td>Left</td></tr>
-            <tr><td>add-border-right-{n}</td><td>border-right: {n}px solid</td><td>Right</td></tr>
-            <tr><td>add-border-x-{n}</td><td>border-left + right: {n}px solid</td><td>Horizontal</td></tr>
-            <tr><td>add-border-y-{n}</td><td>border-top + bottom: {n}px solid</td><td>Vertical</td></tr>
+            <tr><td>border-{n}</td><td>border: {n}px solid</td><td>All sides</td></tr>
+            <tr><td>border-top-{n}</td><td>border-top: {n}px solid</td><td>Top</td></tr>
+            <tr><td>border-bottom-{n}</td><td>border-bottom: {n}px solid</td><td>Bottom</td></tr>
+            <tr><td>border-left-{n}</td><td>border-left: {n}px solid</td><td>Left</td></tr>
+            <tr><td>border-right-{n}</td><td>border-right: {n}px solid</td><td>Right</td></tr>
+            <tr><td>border-x-{n}</td><td>border-left + right: {n}px solid</td><td>Horizontal</td></tr>
+            <tr><td>border-y-{n}</td><td>border-top + bottom: {n}px solid</td><td>Vertical</td></tr>
             <tr><td>border-color-{name}-{shade}</td><td>border-color: {hex}</td><td>e.g. border-color-blue-500</td></tr>
             <tr><td>border-solid / dashed / dotted / double</td><td>border-style: …</td><td>Border style</td></tr>
-            <tr><td>round-corners-{n}</td><td>border-radius: {n}px</td><td>0–128px</td></tr>
+            <tr><td>radius-{n}</td><td>border-radius: {n}px</td><td>0–128px</td></tr>
             <tr><td>radius-circle</td><td>border-radius: 50%</td><td>Perfect circle</td></tr>
             <tr><td>radius-pill</td><td>border-radius: 9999px</td><td>Pill/capsule shape</td></tr>
-            <tr><td>round-top-{n}</td><td>border-top-left/right-radius: {n}px</td><td>Top corners</td></tr>
-            <tr><td>round-bottom-{n}</td><td>border-bottom-left/right-radius: {n}px</td><td>Bottom corners</td></tr>
-            <tr><td>round-left-{n}</td><td>border-top/bottom-left-radius: {n}px</td><td>Left corners</td></tr>
-            <tr><td>round-right-{n}</td><td>border-top/bottom-right-radius: {n}px</td><td>Right corners</td></tr>
+            <tr><td>radius-top-{n}</td><td>border-top-left/right-radius: {n}px</td><td>Top corners</td></tr>
+            <tr><td>radius-bottom-{n}</td><td>border-bottom-left/right-radius: {n}px</td><td>Bottom corners</td></tr>
+            <tr><td>radius-left-{n}</td><td>border-top/bottom-left-radius: {n}px</td><td>Left corners</td></tr>
+            <tr><td>radius-right-{n}</td><td>border-top/bottom-right-radius: {n}px</td><td>Right corners</td></tr>
           </tbody>
         </table>
       </div>
       <div class="margin-top-32 background-gray-50 radius-12 padding-24">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Live Demo</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-16">Live Demo</p>
         <div class="display-flex flex-wrap gap-16">
           <div class="border-1 border-color-gray-400 padding-16 radius-0 text-size-12 color-gray-700">border-1</div>
           <div class="border-2 border-color-blue-500 padding-16 radius-8 text-size-12 color-blue-700">border-2<br>radius-8</div>
@@ -1465,7 +1442,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <table>
           <thead><tr><th>Class</th><th>CSS Output</th></tr></thead>
           <tbody>
-            <tr><td>set-text-{n}</td><td>font-size: {n}px (8–144)</td></tr>
+            <tr><td>text-size-{n}</td><td>font-size: {n}px (8–144)</td></tr>
             <tr><td>text-thin</td><td>font-weight: 100</td></tr>
             <tr><td>text-extra-light</td><td>font-weight: 200</td></tr>
             <tr><td>text-light</td><td>font-weight: 300</td></tr>
@@ -1483,19 +1460,19 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>text-truncate</td><td>Ellipsis overflow truncation</td></tr>
             <tr><td>text-nowrap</td><td>white-space: nowrap</td></tr>
             <tr><td>line-height-none / tight / snug / normal / relaxed / loose</td><td>line-height presets</td></tr>
-            <tr><td>add-letter-space-{n}</td><td>letter-spacing: {n}px</td></tr>
+            <tr><td>letter-spacing-{n}</td><td>letter-spacing: {n}px</td></tr>
             <tr><td>letter-spacing-wide / wider / widest</td><td>em-based letter spacing</td></tr>
           </tbody>
         </table>
       </div>
       <div class="margin-top-32 background-gray-50 radius-12 padding-32">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-24">Font Scale</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-24">Font Scale</p>
         <p class="text-size-48 text-bold color-gray-900 line-height-none">text-size-48</p>
         <p class="text-size-36 text-bold color-gray-800 line-height-tight">text-size-36 text-bold</p>
         <p class="text-size-24 text-semibold color-gray-700">text-size-24 text-semibold</p>
         <p class="text-size-18 text-medium color-gray-600">text-size-18 text-medium</p>
         <p class="text-size-14 text-normal color-gray-500">text-size-14 text-normal — body text</p>
-        <p class="text-size-12 color-gray-400 text-uppercase letter-spacing-wider">text-size-12 letter-spacing-wider uppercase</p>
+        <p class="text-size-12 color-gray-500 text-uppercase letter-spacing-wider">text-size-12 letter-spacing-wider uppercase</p>
       </div>
     </div>
 
@@ -1514,9 +1491,9 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>flex-grow / flex-shrink / flex-none / flex-equal</td><td>flex shorthand values</td></tr>
             <tr><td>align-self-center / align-self-start / align-self-end / align-self-stretch</td><td>align-self</td></tr>
             <tr><td>place-center</td><td>place-items: center; place-content: center</td></tr>
-            <tr><td>grid-cols-{1-12}</td><td>grid-template-columns: repeat(n, 1fr)</td></tr>
+            <tr><td>grid-columns-{1-12}</td><td>grid-template-columns: repeat(n, 1fr)</td></tr>
             <tr><td>grid-rows-{1-6}</td><td>grid-template-rows: repeat(n, 1fr)</td></tr>
-            <tr><td>span-col-{n}</td><td>grid-column: span n</td></tr>
+            <tr><td>grid-column-span-{n}</td><td>grid-column: span n</td></tr>
             <tr><td>grid-column-span-full</td><td>grid-column: 1 / -1</td></tr>
             <tr><td>gap-{n} / gap-x-{n} / gap-y-{n}</td><td>gap / column-gap / row-gap</td></tr>
             <tr><td>order-{1-12} / order-first / order-last</td><td>order</td></tr>
@@ -1525,7 +1502,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         </table>
       </div>
       <div class="margin-top-32 background-gray-50 radius-12 padding-24">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Grid Demo — grid-columns-4 gap-16</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-16">Grid Demo — grid-columns-4 gap-16</p>
         <div class="display-grid grid-columns-4 gap-16">
           <div class="demo-box padding-16">1</div>
           <div class="demo-box padding-16 grid-column-span-2" style="background:#dbeafe;border-color:#93c5fd;">grid-column-span-2</div>
@@ -1544,7 +1521,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <table>
           <thead><tr><th>Class</th><th>CSS Output</th></tr></thead>
           <tbody>
-            <tr><td>set-width-{n}</td><td>width: {n}px (0–1024)</td></tr>
+            <tr><td>width-{n}</td><td>width: {n}px (0–1024)</td></tr>
             <tr><td>width-full</td><td>width: 100%</td></tr>
             <tr><td>width-screen</td><td>width: 100vw</td></tr>
             <tr><td>width-auto</td><td>width: auto</td></tr>
@@ -1552,7 +1529,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>width-1-of-2</td><td>width: 50%</td></tr>
             <tr><td>width-1-of-3 / 2-of-3</td><td>width: 33.33% / 66.66%</td></tr>
             <tr><td>width-1-of-4 … 3-of-4</td><td>width: 25% / 50% / 75%</td></tr>
-            <tr><td>set-height-{n}</td><td>height: {n}px (0–1024)</td></tr>
+            <tr><td>height-{n}</td><td>height: {n}px (0–1024)</td></tr>
             <tr><td>height-full</td><td>height: 100%</td></tr>
             <tr><td>height-screen</td><td>height: 100vh</td></tr>
             <tr><td>min-width-{n} / max-width-{n}</td><td>min/max-width: {n}px</td></tr>
@@ -1608,13 +1585,13 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>brightness-{50–200} / contrast-{50–200}</td><td>filter: brightness/contrast</td></tr>
             <tr><td>animation-spin / ping / pulse / bounce</td><td>Looping animations</td></tr>
             <tr><td>animation-fade-in / fade-in-from-top / …</td><td>9 fade entrances</td></tr>
-            <tr><td>animate-bounce-in-from-{top/bottom/left/right}</td><td>5 bounce entrances</td></tr>
-            <tr><td>animate-slide-in-from-{side} / slide-out-to-{side}</td><td>4+4 slide variants</td></tr>
+            <tr><td>animation-bounce-in-from-{top/bottom/left/right}</td><td>5 bounce entrances</td></tr>
+            <tr><td>animation-slide-in-from-{side} / slide-out-to-{side}</td><td>4+4 slide variants</td></tr>
             <tr><td>animation-zoom-in / zoom-in-from-{side} / zoom-out-…</td><td>5+5 zoom variants</td></tr>
             <tr><td>animation-flip / flip-in-x / flip-in-y / flip-out-x / y</td><td>5 flip variants</td></tr>
             <tr><td>animation-shake-x / shake-y / rubber-band / tada / wobble</td><td>Attention seekers</td></tr>
             <tr><td>animation-rotate-in / rotate-in-from-{corner}</td><td>5+5 rotate variants</td></tr>
-            <tr><td>animate-back-in-from-{side} / back-out-to-{side}</td><td>4+4 back variants</td></tr>
+            <tr><td>animation-back-in-from-{side} / back-out-to-{side}</td><td>4+4 back variants</td></tr>
             <tr><td>animation-hinge / jack-in-box / roll-in / roll-out</td><td>Specials</td></tr>
             <tr><td>animation-speed-{fastest → glacial}</td><td>Duration helpers (0.3s–3s)</td></tr>
             <tr><td>animation-delay-{100–3000}</td><td>Delay in ms</td></tr>
@@ -1627,7 +1604,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         </table>
       </div>
       <div class="margin-top-32 background-gray-50 radius-12 padding-24">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-20">Animation Demo</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-20">Animation Demo</p>
         <div class="display-flex flex-wrap gap-24 align-center margin-bottom-20">
           <div class="width-40 height-40 background-blue-500 radius-circle animation-spin"></div>
           <div class="width-40 height-40 background-green-500 radius-8 animation-pulse"></div>
@@ -1640,9 +1617,9 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div class="padding-16 background-white shadow-md radius-12 text-size-14 color-gray-700 animation-rubber-band animation-delay-200">animation-rubber-band</div>
           <div class="padding-16 background-white shadow-md radius-12 text-size-14 color-gray-700 animation-zoom-in animation-delay-400">animation-zoom-in</div>
           <div class="width-48 height-48 skeleton radius-8"></div>
-          <div class="progress set-width-200"><div class="progress-bar" style="width:65%"></div></div>
+          <div class="progress width-200"><div class="progress-bar" style="width:65%"></div></div>
         </div>
-        <p class="text-size-12 color-gray-400 margin-top-16">→ <a href="animations.html" style="color:#3b82f6;text-decoration:none;font-weight:600;">See all 70+ animations with live previews</a></p>
+        <p class="text-size-12 color-gray-500 margin-top-16">→ <a href="animations.html" style="color:#2563eb;text-decoration:none;font-weight:600;">See all 70+ animations with live previews</a></p>
       </div>
     </div>
 
@@ -1678,8 +1655,8 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>on-active:</td><td>:active</td><td>on-active:scale-95</td></tr>
             <tr><td>on-disabled:</td><td>:disabled</td><td>on-disabled:opacity-50</td></tr>
             <tr><td>on-checked:</td><td>:checked</td><td>on-checked:background-blue-500</td></tr>
-            <tr><td>on-first:</td><td>:first-child</td><td>on-first:add-margin-top-0</td></tr>
-            <tr><td>on-last:</td><td>:last-child</td><td>on-last:add-margin-bottom-0</td></tr>
+            <tr><td>on-first:</td><td>:first-child</td><td>on-first:margin-top-0</td></tr>
+            <tr><td>on-last:</td><td>:last-child</td><td>on-last:margin-bottom-0</td></tr>
             <tr><td>on-odd: / on-even:</td><td>nth-child</td><td>on-odd:background-gray-50</td></tr>
             <tr><td>on-placeholder:</td><td>::placeholder</td><td>on-placeholder:color-gray-400</td></tr>
             <tr><td>on-focus-within:</td><td>:focus-within</td><td>on-focus-within:shadow-md</td></tr>
@@ -1720,7 +1697,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>position-fixed</td><td>position: fixed</td></tr>
             <tr><td>position-sticky</td><td>position: sticky</td></tr>
             <tr><td>pin-top / pin-bottom / pin-left / pin-right</td><td>top/bottom/left/right: 0</td></tr>
-            <tr><td>pin-top-{n} / pin-left-{n} / …</td><td>top/left/…: {n}px</td></tr>
+            <tr><td>top-{n} / left-{n} / …</td><td>top/left/…: {n}px</td></tr>
             <tr><td>inset-0</td><td>top/right/bottom/left: 0</td></tr>
           </tbody>
         </table>
@@ -1739,7 +1716,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <tr><td>z-index-50</td><td>z-index: 50</td></tr>
             <tr><td>z-index-100</td><td>z-index: 100</td></tr>
             <tr><td>z-index-auto</td><td>z-index: auto</td></tr>
-            <tr><td>layer-{n} / z-index-auto</td><td>z-index: n (alternate name)</td></tr>
+            <tr><td>z-index-{n} / z-index-auto</td><td>z-index: n (alternate name)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1832,7 +1809,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       </div>
       <!-- Gradient demo -->
       <div class="margin-bottom-32 background-gray-50 radius-12 padding-24">
-        <p class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Gradient Demo</p>
+        <p class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide margin-bottom-16">Gradient Demo</p>
         <div class="display-flex flex-wrap gap-12">
           <div class="gradient-to-right from-blue-500 to-purple-600 padding-16 radius-8 color-white text-size-13 text-semibold">blue → purple</div>
           <div class="gradient-to-right from-green-500 to-teal-500 padding-16 radius-8 color-white text-size-13 text-semibold">green → teal</div>
@@ -1949,7 +1926,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div style="background:#0f172a;border-radius:12px;padding:20px;" class="display-flex flex-column gap-10">
           <div style="background:#1e293b;border-radius:8px;padding:12px 16px;color:#f1f5f9;border:1px solid #334155;font-size:13px;font-weight:500;">Dark Card</div>
           <div class="display-flex gap-8">
-            <button style="background:#3b82f6;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;">Primary</button>
+            <button style="background:#2563eb;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;">Primary</button>
             <button style="border:1px solid #475569;color:#e2e8f0;background:transparent;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;">Outline</button>
           </div>
           <div style="background:#052e16;border:1px solid #166534;color:#86efac;padding:8px 12px;border-radius:6px;font-size:12px;">✅ Dark alert-success</div>
@@ -2017,9 +1994,9 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <p class="text-size-15 color-gray-500 margin-bottom-20 line-height-relaxed">Built-in accessibility and print utilities — no plugins or extra config.</p>
         <div class="code-block margin-bottom-20">
 <pre><span class="c-com">&lt;!-- Print styles --&gt;</span>
-<span class="c-tag">&lt;nav</span> <span class="c-attr">class</span>=<span class="c-str">"print:make-hidden"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/nav&gt;</span>
-<span class="c-tag">&lt;footer</span> <span class="c-attr">class</span>=<span class="c-str">"print:make-hidden"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/footer&gt;</span>
-<span class="c-tag">&lt;article</span> <span class="c-attr">class</span>=<span class="c-str">"print:set-text-12 print:color-black"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/article&gt;</span>
+<span class="c-tag">&lt;nav</span> <span class="c-attr">class</span>=<span class="c-str">"print:display-none"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/nav&gt;</span>
+<span class="c-tag">&lt;footer</span> <span class="c-attr">class</span>=<span class="c-str">"print:display-none"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/footer&gt;</span>
+<span class="c-tag">&lt;article</span> <span class="c-attr">class</span>=<span class="c-str">"print:text-size-12 print:color-black"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/article&gt;</span>
 
 <span class="c-com">&lt;!-- Motion accessibility --&gt;</span>
 <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"motion-safe:animation-spin
@@ -2037,8 +2014,8 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <thead><tr><th>Variant</th><th>Description</th></tr></thead>
             <tbody>
               <tr><td>print:{cls}</td><td>Applied only when printing</td></tr>
-              <tr><td>print:make-hidden</td><td>Hide element in print</td></tr>
-              <tr><td>print:make-block</td><td>Show element only in print</td></tr>
+              <tr><td>print:display-none</td><td>Hide element in print</td></tr>
+              <tr><td>print:display-block</td><td>Show element only in print</td></tr>
               <tr><td>motion-safe:{cls}</td><td>Only if user has no reduce-motion preference</td></tr>
               <tr><td>motion-reduce:{cls}</td><td>Applied when reduce-motion is set</td></tr>
               <tr><td>motion-reduce:animation-none</td><td>Kills animations for accessibility</td></tr>
@@ -2071,8 +2048,8 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <table>
             <thead><tr><th>Class</th><th>Logical Property</th></tr></thead>
             <tbody>
-              <tr><td>ps-{n}</td><td>padding-inline-start (LTR: left, RTL: right)</td></tr>
-              <tr><td>pe-{n}</td><td>padding-inline-end (LTR: right, RTL: left)</td></tr>
+              <tr><td>padding-start-{n}</td><td>padding-inline-start (LTR: left, RTL: right)</td></tr>
+              <tr><td>padding-end-{n}</td><td>padding-inline-end (LTR: right, RTL: left)</td></tr>
               <tr><td>margin-start-auto</td><td>margin-inline-start: auto</td></tr>
               <tr><td>margin-end-auto</td><td>margin-inline-end: auto</td></tr>
               <tr><td>border-start-1/2/4</td><td>border-inline-start (flips in RTL)</td></tr>
@@ -2091,8 +2068,8 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
 <section id="components" class="section background-gray-50 padding-y-80">
   <div class="container">
     <div class="text-center margin-bottom-56">
-      <h2 class="text-size-40 text-bold color-gray-900 margin-bottom-12" style="letter-spacing:-1px;">Component Shortcuts</h2>
-      <p class="text-size-18 color-gray-500">High-level classes for common patterns — built on top of utilities.</p>
+      <h2 class="text-size-40 text-bold color-gray-900 margin-bottom-12" style="letter-spacing:-1px;">Classic components</h2>
+      <p class="text-size-18 color-gray-500">For sites already on <code class="chip">santy.css</code>. New projects get <code class="chip">button</code>, <code class="chip">card</code>, <code class="chip">navbar</code> and more in <code class="chip">santy-next.css</code>: <a href="classes.html" class="color-blue-600">see the current components</a>.</p>
     </div>
 
     <!-- Component grid: 3 columns on desktop -->
@@ -2280,11 +2257,11 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <div class="background-white radius-16 padding-28 shadow-sm">
         <h3 class="text-size-16 text-semibold color-gray-800 margin-bottom-16">Toggle &amp; Range</h3>
         <div class="display-flex align-center gap-16 margin-bottom-16">
-          <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
-          <label class="toggle toggle-green"><input type="checkbox"><span class="toggle-slider"></span></label>
-          <label class="toggle toggle-purple"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          <label class="toggle"><input type="checkbox" aria-label="Example option" checked><span class="toggle-slider"></span></label>
+          <label class="toggle toggle-green"><input type="checkbox" aria-label="Example option"><span class="toggle-slider"></span></label>
+          <label class="toggle toggle-purple"><input type="checkbox" aria-label="Example option" checked><span class="toggle-slider"></span></label>
         </div>
-        <input class="range" type="range" value="60" />
+        <input class="range" aria-label="Example range" type="range" value="60" />
         <code class="chip margin-top-12">.toggle .toggle-slider / .range</code>
       </div>
 
@@ -2321,7 +2298,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <h3 class="text-size-16 text-semibold color-gray-800 margin-bottom-16">Form Inputs</h3>
         <div class="display-flex flex-column gap-10">
           <input class="input" type="text" placeholder="Default input" />
-          <select class="select"><option>Select option</option><option>Option 1</option></select>
+          <select class="select" aria-label="Example select"><option>Select option</option><option>Option 1</option></select>
           <textarea class="textarea" rows="2" placeholder="Textarea..."></textarea>
           <div class="input-group">
             <span class="input-addon">https://</span>
@@ -2436,7 +2413,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
             <li class="display-flex align-center gap-10 text-size-14 color-gray-600">
               <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>2GB Storage
             </li>
-            <li class="display-flex align-center gap-10 text-size-14 color-gray-400">
+            <li class="display-flex align-center gap-10 text-size-14 color-gray-500">
               <svg width="16" height="16" fill="none" stroke="#d1d5db" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Team features
             </li>
           </ul>
@@ -2446,12 +2423,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div class="background-blue-600 radius-20 padding-32 display-flex flex-column shadow-xl" style="transform:scale(1.04);">
           <div class="display-flex justify-between align-start margin-bottom-24">
             <div>
-              <p class="text-size-13 text-semibold color-blue-200 text-uppercase letter-spacing-wide margin-bottom-8">Pro</p>
+              <p class="text-size-13 text-semibold color-white text-uppercase letter-spacing-wide margin-bottom-8">Pro</p>
               <div class="display-flex align-end gap-4 margin-bottom-8">
                 <span class="text-size-48 text-bold color-white" style="line-height:1;">$29</span>
-                <span class="text-size-16 color-blue-200 margin-bottom-8">/month</span>
+                <span class="text-size-16 color-white margin-bottom-8">/month</span>
               </div>
-              <p class="text-size-14 color-blue-200">For growing teams.</p>
+              <p class="text-size-14 color-white">For growing teams.</p>
             </div>
             <span class="badge background-white color-blue-600">Popular</span>
           </div>
@@ -2536,53 +2513,53 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div class="background-white radius-16 padding-24 shadow-sm border-1 border-color-gray-100">
           <div class="display-flex align-center justify-between margin-bottom-16">
             <span class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide">Revenue</span>
-            <div class="set-width-36 set-height-36 background-green-100 radius-8 display-flex align-center justify-center">
+            <div class="width-36 height-36 background-green-100 radius-8 display-flex align-center justify-center">
               <svg width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
             </div>
           </div>
           <div class="text-size-32 text-bold color-gray-900 margin-bottom-4">$84,250</div>
           <div class="display-flex align-center gap-4 text-size-13">
-            <span class="color-green-600 text-semibold">↑ 12.5%</span>
-            <span class="color-gray-400">vs last month</span>
+            <span class="color-green-800 text-semibold">↑ 12.5%</span>
+            <span class="color-gray-500">vs last month</span>
           </div>
         </div>
         <div class="background-white radius-16 padding-24 shadow-sm border-1 border-color-gray-100">
           <div class="display-flex align-center justify-between margin-bottom-16">
             <span class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide">Users</span>
-            <div class="set-width-36 set-height-36 background-blue-100 radius-8 display-flex align-center justify-center">
+            <div class="width-36 height-36 background-blue-100 radius-8 display-flex align-center justify-center">
               <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
             </div>
           </div>
           <div class="text-size-32 text-bold color-gray-900 margin-bottom-4">24,891</div>
           <div class="display-flex align-center gap-4 text-size-13">
-            <span class="color-green-600 text-semibold">↑ 8.2%</span>
-            <span class="color-gray-400">vs last month</span>
+            <span class="color-green-800 text-semibold">↑ 8.2%</span>
+            <span class="color-gray-500">vs last month</span>
           </div>
         </div>
         <div class="background-white radius-16 padding-24 shadow-sm border-1 border-color-gray-100">
           <div class="display-flex align-center justify-between margin-bottom-16">
             <span class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide">Orders</span>
-            <div class="set-width-36 set-height-36 background-purple-100 radius-8 display-flex align-center justify-center">
+            <div class="width-36 height-36 background-purple-100 radius-8 display-flex align-center justify-center">
               <svg width="18" height="18" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
             </div>
           </div>
           <div class="text-size-32 text-bold color-gray-900 margin-bottom-4">1,429</div>
           <div class="display-flex align-center gap-4 text-size-13">
-            <span class="color-red-500 text-semibold">↓ 3.1%</span>
-            <span class="color-gray-400">vs last month</span>
+            <span class="color-red-700 text-semibold">↓ 3.1%</span>
+            <span class="color-gray-500">vs last month</span>
           </div>
         </div>
         <div class="background-white radius-16 padding-24 shadow-sm border-1 border-color-gray-100">
           <div class="display-flex align-center justify-between margin-bottom-16">
             <span class="text-size-13 text-semibold color-gray-500 text-uppercase letter-spacing-wide">Conversion</span>
-            <div class="set-width-36 set-height-36 background-amber-100 radius-8 display-flex align-center justify-center">
+            <div class="width-36 height-36 background-amber-100 radius-8 display-flex align-center justify-center">
               <svg width="18" height="18" fill="none" stroke="#b45309" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
             </div>
           </div>
           <div class="text-size-32 text-bold color-gray-900 margin-bottom-4">5.74%</div>
           <div class="display-flex align-center gap-4 text-size-13">
-            <span class="color-green-600 text-semibold">↑ 1.4%</span>
-            <span class="color-gray-400">vs last month</span>
+            <span class="color-green-800 text-semibold">↑ 1.4%</span>
+            <span class="color-gray-500">vs last month</span>
           </div>
         </div>
       </div>
@@ -2597,9 +2574,9 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
 <section id="ai-generator" class="section padding-y-80" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);">
   <div class="container">
     <div class="text-center margin-bottom-48">
-      <span class="chip margin-bottom-16" style="display:inline-block;background:rgba(139,92,246,.2);color:#a78bfa;border-color:rgba(139,92,246,.3);">✨ AI-Powered</span>
+      <span class="chip margin-bottom-16" style="display:inline-block;background:rgba(139,92,246,.2);color:#a78bfa;border-color:rgba(139,92,246,.3);">✨ Rule based, no account needed</span>
       <h2 class="text-size-40 text-bold margin-bottom-16" style="color:#f1f5f9;">Prompt → SantyCSS Classes</h2>
-      <p class="text-size-18 line-height-relaxed" style="color:#94a3b8;max-width:540px;margin:0 auto;">Describe what you want in plain English and get ready-to-use SantyCSS classes instantly.</p>
+      <p class="text-size-18 line-height-relaxed" style="color:#94a3b8;max-width:540px;margin:0 auto;">Describe a style in plain English. Numbers are used exactly as you write them, every class is checked against the framework, and anything it can’t do is listed.</p>
     </div>
 
     <div style="max-width:760px;margin:0 auto;">
@@ -2612,10 +2589,10 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <div id="ai-key-input-wrap" style="display:none;align-items:center;gap:6px;">
-            <input id="ai-key-input" type="password" placeholder="sk-ant-..." style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 10px;font-size:12px;color:#f1f5f9;outline:none;width:220px;font-family:ui-monospace,monospace;" />
+            <input id="ai-key-input" type="password" aria-label="Claude API key" autocomplete="off" placeholder="sk-ant-..." style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:5px 10px;font-size:12px;color:#f1f5f9;outline:none;width:220px;font-family:ui-monospace,monospace;" />
             <button onclick="aiSaveKey()" style="background:#6366f1;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;">Save</button>
             <button onclick="aiClearKey()" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.3);border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;">Clear</button>
-            <span style="font-size:11px;color:#94a3b8;max-width:260px;line-height:1.4;">Saved only in this browser (localStorage). Requests go straight from your browser to api.anthropic.com — never to SantyCSS servers. Clear removes it.</span>
+            <span style="font-size:11px;color:#94a3b8;max-width:260px;line-height:1.4;">Kept only until you close this tab. Requests go straight from your browser to api.anthropic.com, never to SantyCSS servers. Clear removes it now.</span>
           </div>
           <button onclick="aiToggleKeyInput()" style="background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.25);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;" id="ai-key-toggle-btn">+ Claude AI (optional)</button>
         </div>
@@ -2623,8 +2600,8 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
 
       <!-- Input area -->
       <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:8px;margin-bottom:16px;">
-        <textarea id="ai-prompt" rows="3" placeholder="e.g. a card with a blue left border, shadow, and hover scale effect..."
-          style="width:100%;background:transparent;border:none;outline:none;color:#f1f5f9;font-size:16px;font-family:inherit;resize:none;padding:16px;line-height:1.6;"></textarea>
+        <textarea id="ai-prompt" rows="3" aria-label="Describe the style you want" placeholder="e.g. responsive grid with one column on mobile, three on desktop, 24px padding"
+          style="width:100%;background:transparent;border:none;color:#f1f5f9;font-size:16px;font-family:inherit;resize:none;padding:16px;line-height:1.6;"></textarea>
         <div class="display-flex justify-between align-center" style="padding:8px 12px 4px;border-top:1px solid rgba(255,255,255,.07);">
           <div class="display-flex flex-wrap gap-8">
             <button onclick="aiSetExample('a card with a blue left border shadow and hover scale effect')" style="background:rgba(99,102,241,.15);color:#818cf8;border:1px solid rgba(99,102,241,.3);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;">card + blue border</button>
@@ -2641,21 +2618,23 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
         <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;margin-bottom:16px;">
           <div class="display-flex justify-between align-center margin-bottom-12">
             <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6366f1;">Generated classes</span>
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc;">Generated classes</span>
               <span id="ai-source-badge" style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:9999px;background:rgba(99,102,241,.2);color:#818cf8;display:none;">via Claude AI</span>
             </div>
             <button onclick="aiCopyClasses()" style="background:rgba(99,102,241,.15);color:#818cf8;border:1px solid rgba(99,102,241,.3);border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;" id="ai-copy-btn">Copy</button>
           </div>
-          <code id="ai-classes" style="display:block;font-family:ui-monospace,monospace;font-size:14px;color:#a78bfa;line-height:1.8;word-break:break-all;"></code>
+          <code id="ai-classes" style="display:block;font-family:ui-monospace,monospace;font-size:14px;color:#a78bfa;line-height:1.8;overflow-wrap:anywhere;"></code>
+          <div id="ai-explain" role="status" style="font-size:13.5px;line-height:1.6;color:#cbd5e1;margin-top:12px;"></div>
+          <details style="margin-top:12px;color:#cbd5e1;font-size:13px;"><summary style="cursor:pointer;">CSS it produces</summary><pre id="ai-css" style="margin:10px 0 0;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;"></pre></details>
         </div>
         <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6366f1;margin-bottom:12px;">Live preview</div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc;margin-bottom:12px;">Live preview</div>
           <div id="ai-preview" style="min-height:80px;display:flex;align-items:center;justify-content:center;padding:24px;border-radius:8px;background:rgba(255,255,255,.02);"></div>
-          <div style="font-size:12px;color:#475569;margin-top:12px;font-style:italic;" id="ai-explain"></div>
+          
         </div>
       </div>
 
-      <p class="text-size-13 text-center margin-top-20" style="color:#475569;" id="ai-footer-note">Free rule engine works out of the box · add a Claude API key for smarter, context-aware results</p>
+      <p class="text-size-13 text-center margin-top-20" style="color:#94a3b8;" id="ai-footer-note">Same generator as the <code>generate_styles</code> tool of the SantyCSS MCP server. With your own Claude API key, Claude writes the classes and the same validator checks them.</p>
     </div>
   </div>
 </section>
@@ -2680,7 +2659,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">AI Prompt-to-Classes</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Type a description → get SantyCSS classes instantly</p>
           </div>
@@ -2695,7 +2674,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">VS Code Extension</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Autocomplete, hover docs &amp; live preview — inside VS Code</p>
           </div>
@@ -2714,12 +2693,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Design Token System</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Brand your entire UI with CSS vars — zero build step</p>
           </div>
         </div>
-        <a href="#theming" class="text-size-13 color-green-600 text-no-decoration text-semibold">See theming docs ↑</a>
+        <a href="#theming" class="text-size-13 color-green-800 text-no-decoration text-semibold">See theming docs ↑</a>
       </div>
 
       <!-- 4 Component Variants -->
@@ -2729,12 +2708,11 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Component Variant System</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#fef3c7;color:#b45309;">IN PROGRESS</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
-            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Composable, AI-friendly class naming for components</p>
+            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">One naming pattern for component options: button button-primary button-lg</p>
           </div>
         </div>
-        <!-- <p class="text-size-13 color-gray-400">e.g. <code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">make-button style-primary size-large shape-rounded</code></p> -->
       </div>
 
       <!-- 5 Figma Plugin -->
@@ -2744,7 +2722,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">SantyCSS Inspector</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">BUILT v1.0</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">BUILT v1.0</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Figma plugin — select any layer, get exact SantyCSS classes instantly</p>
           </div>
@@ -2764,12 +2742,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">SantyCSS Playground</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#fef3c7;color:#b45309;">IN PROGRESS</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">In-browser editor — try SantyCSS in 30 seconds</p>
           </div>
         </div>
-        <a href="jit-demo.html" class="text-size-13 color-cyan-600 text-no-decoration text-semibold">Try the JIT demo →</a>
+        <a href="playground.html" class="text-size-13 color-cyan-800 text-no-decoration text-semibold">Open the playground →</a>
       </div>
 
       <!-- 7 Explain This Class -->
@@ -2778,13 +2756,13 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#9333ea,#a855f7);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">💡</div>
           <div>
             <div class="display-flex align-center gap-8">
-              <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">"Explain This Class"</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#fef3c7;color:#b45309;">IN PROGRESS</span>
+              <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Class Lookup</h3>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
-            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Hover any class → see the raw CSS it generates</p>
+            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Search any class, old name or CSS and see the exact rule</p>
           </div>
         </div>
-        <p class="text-size-13 color-gray-400">Class names that explain themselves, so you don't have to explain them to your AI.</p>
+        <a href="classes.html" class="text-size-13 color-purple-600 text-no-decoration text-semibold">Search the class reference →</a>
       </div>
 
       <!-- 8 CLI -->
@@ -2794,12 +2772,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Framework CLI</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
-            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Scaffold, purge, and manage SantyCSS from the terminal</p>
+            <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Start a page, build only the CSS you use, and migrate old names</p>
           </div>
         </div>
-        <code style="font-family:ui-monospace,monospace;font-size:12px;color:#475569;display:block;background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e5e7eb;">npx santycss [your-html-files]</code>
+        <code style="font-family:ui-monospace,monospace;font-size:12px;color:#475569;display:block;background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e5e7eb;">npx santycss generate src --out=public/santy.css</code>
       </div>
 
       <!-- 9 Accessibility (v1.7 LIVE) -->
@@ -2809,12 +2787,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Accessibility Utilities</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">v1.7 LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">v1.7 LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Skip-to-content, focus traps, ARIA live regions, reduced motion, high-contrast mode</p>
           </div>
         </div>
-        <p class="text-size-13 color-gray-400"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">skip-to-content</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">screen-reader-only</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">aria-live-polite</code></p>
+        <p class="text-size-13 color-gray-500"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">skip-to-content</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">screen-reader-only</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">aria-live-polite</code></p>
       </div>
 
       <!-- 11 i18n -->
@@ -2824,12 +2802,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">i18n &amp; RTL Support</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">v1.7 LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">v1.7 LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Logical properties, writing modes, RTL text direction &amp; vertical CJK layouts</p>
           </div>
         </div>
-        <p class="text-size-13 color-gray-400"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">padding-inline-16</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">text-vertical</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">text-direction-rtl</code></p>
+        <p class="text-size-13 color-gray-500"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">padding-inline-16</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">text-vertical</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">text-direction-rtl</code></p>
       </div>
 
       <!-- 12 Mobile-first -->
@@ -2839,12 +2817,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">Mobile-First Components</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">v1.7 LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">v1.7 LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Bottom sheet, swipeable carousel, pull-to-refresh &amp; safe area insets</p>
           </div>
         </div>
-        <p class="text-size-13 color-gray-400"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">bottom-sheet</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">swipe-carousel</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">padding-safe-bottom</code></p>
+        <p class="text-size-13 color-gray-500"><code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">bottom-sheet</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">swipe-carousel</code> &nbsp;<code style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;padding:1px 5px;border-radius:4px;">padding-safe-bottom</code></p>
       </div>
 
       <!-- 10 LLM Context -->
@@ -2854,12 +2832,12 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <div>
             <div class="display-flex align-center gap-8">
               <h3 class="text-size-16 text-semibold color-gray-900" style="margin:0;">SantyCSS for LLMs</h3>
-              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;">LIVE</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#166534;">LIVE</span>
             </div>
             <p class="text-size-13 color-gray-500" style="margin:4px 0 0;">Paste into Claude / ChatGPT / Cursor and the AI writes SantyCSS with current class names</p>
           </div>
         </div>
-        <a href="santycss.context.md" target="_blank" class="text-size-13 color-orange-600 text-no-decoration text-semibold">Download santycss.context.md →</a>
+        <a href="santycss.context.md" target="_blank" class="text-size-13 color-orange-800 text-no-decoration text-semibold">Download santycss.context.md →</a>
       </div>
 
     </div>
@@ -2891,7 +2869,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.603-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
           Open GitHub Discussions
         </a>
-        <p class="text-size-12 color-gray-400 margin-top-16" style="margin-bottom:0;">Opens in a new tab — no account needed to read, GitHub login required to post.</p>
+        <p class="text-size-12 color-gray-500 margin-top-16" style="margin-bottom:0;">Opens in a new tab — no account needed to read, GitHub login required to post.</p>
       </div>
     </div>
   </div>
@@ -2931,7 +2909,7 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
       <div>
         <h5 class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Quick Stats</h5>
         <ul class="list-none display-flex flex-column gap-10">
-          <li class="text-size-14 color-gray-400">📦 <span data-stat="gz:santy.min.css">211 KB</span> full (gzip) · <span data-stat="gz:santy-core.css">88 KB</span> core · <span data-stat="purged-gz">3 KB</span> purged page</li>
+          <li class="text-size-14 color-gray-400">📦 <span data-stat="gz:santy.min.css">211 KB</span> full (gzip) · <span data-stat="gz:santy-core.css">88 KB</span> core · <span data-stat="built-gz">7 KB</span> purged page</li>
           <li class="text-size-14 color-gray-400">🎨 20 color families</li>
           <li class="text-size-14 color-gray-400">🎬 120+ animations</li>
           <li class="text-size-14 color-gray-400">⚡ No build step</li>
@@ -2942,17 +2920,19 @@ node purge.js --input=./src --safelist=safelist.json</pre></div>
     </div>
     <hr style="border-color:#374151;margin-bottom:24px;">
     <div class="display-flex align-center justify-between flex-wrap gap-16">
-      <p class="text-size-13 color-gray-500">© 2026 SantyCSS. Built with plain English.</p>
+      <p class="text-size-13 color-gray-400">© 2026 SantyCSS. Built with plain English.</p>
       <div class="display-flex align-center gap-16">
-        <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">LinkedIn</a>
-        <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">Instagram</a>
-        <span class="text-size-13 color-gray-500">MIT License</span>
+        <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">LinkedIn</a>
+        <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">Instagram</a>
+        <span class="text-size-13 color-gray-400">MIT License</span>
       </div>
     </div>
   </div>
 </footer>
 
 <!-- ─── SCRIPTS ────────────────────────────────────────────────────────────── -->
+<script src="dist/santy-tools.js"></script>
+<script src="class-lookup.js"></script>
 <script>
 // ─── Download CSS ──────────────────────────────────────────────────────────
 // Framework files are served from npm via jsDelivr. The version is kept in
@@ -3187,19 +3167,19 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
   <div id="download-menu" style="display:none;flex-direction:column;gap:6px;background:#1e293b;border-radius:16px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.35);">
     <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:0 0 8px;">Download SantyCSS</p>
 
-    <button onclick="downloadCSS('santy.css')" style="display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;width:100%;transition:background .15s;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='#0f172a'">
+    <button onclick="downloadCSS('santy-next.css')" style="display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;width:100%;transition:background .15s;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='#0f172a'">
       <svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
       <span>
-        <span style="display:block;">santy.css</span>
-        <span style="font-size:11px;color:#64748b;font-weight:400;">Full framework · <span data-stat="size:santy.css">2.07 MB</span></span>
+        <span style="display:block;">santy-next.css</span>
+        <span style="font-size:11px;color:#64748b;font-weight:400;">For new projects · <span data-stat="size:santy-next.css">870 KB</span></span>
       </span>
     </button>
 
-    <button onclick="downloadCSS('santy.min.css')" style="display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;width:100%;transition:background .15s;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='#0f172a'">
+    <button onclick="downloadCSS('santy-next.min.css')" style="display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;width:100%;transition:background .15s;" onmouseover="this.style.background='#1e293b'" onmouseout="this.style.background='#0f172a'">
       <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
       <span>
-        <span style="display:block;">santy.min.css</span>
-        <span style="font-size:11px;color:#64748b;font-weight:400;">Minified, everything · <span data-stat="size:santy.min.css">1.81 MB</span></span>
+        <span style="display:block;">santy-next.min.css</span>
+        <span style="font-size:11px;color:#64748b;font-weight:400;">The same, minified · <span data-stat="size:santy-next.min.css">740 KB</span></span>
       </span>
     </button>
 
@@ -3310,340 +3290,134 @@ document.querySelectorAll('#main-nav .nav-link, #main-nav .btn').forEach(functio
   });
 });
 
-// ── AI Prompt-to-SantyCSS Generator ──────────────────────────────────────────
-// ─── SantyCSS AI Generator ──────────────────────────────────────────────────
-// Context-aware NLP: detects background/text/border colors in their correct roles
+// ── Prompt → classes ─────────────────────────────────────────────────────────
+// The rules live in lib/style-generator.js (dist/santy-tools.js). A Claude API
+// key is optional, stays in this tab, and its answer goes through the same
+// validator: a name that isn't a current SantyCSS class is never shown as one.
+var AI_KEY = 'santycss_ai_key';
+function aiGetKey() { try { return sessionStorage.getItem(AI_KEY); } catch (e) { return null; } }
+// Earlier versions of this page kept the key in localStorage for good.
+try { localStorage.removeItem(AI_KEY); } catch (e) {}
 
-var AI_NAMED_COLORS = 'blue|red|green|yellow|purple|pink|orange|gray|indigo|cyan|teal|rose|violet|emerald|amber|lime|sky|slate|zinc|neutral|stone';
-var AI_ALL_COLORS   = AI_NAMED_COLORS + '|white|black|transparent|dark|light';
-
-// Parse contextual color roles from a prompt
-function aiParseColors(p) {
-  var NAMED = AI_NAMED_COLORS, ALL = AI_ALL_COLORS;
-  var result = { bg: null, text: null, border: null, accent: null };
-
-  // Background: "green background" / "background green" / "bg-green"
-  var m = p.match(new RegExp('\\b(' + ALL + ')\\s+(?:background|bg)\\b'));
-  if (!m) m = p.match(new RegExp('\\b(?:background|bg)[-\\s]+(' + ALL + ')\\b'));
-  if (m) result.bg = m[1];
-
-  // Text color: "white text" / "text white" / "blue text" / "text blue"
-  var mtxt = p.match(new RegExp('\\b(white|black|' + NAMED + ')\\s+text\\b'));
-  if (!mtxt) mtxt = p.match(new RegExp('\\btext[-\\s]+(white|black|' + NAMED + ')\\b'));
-  if (mtxt) result.text = mtxt[1];
-
-  // Border color: "blue border" / "border blue" / "blue left border"
-  var mbrd = p.match(new RegExp('\\b(' + NAMED + ')\\s+(?:left |right |top |bottom )?border\\b'));
-  if (!mbrd) mbrd = p.match(new RegExp('\\bborder(?:-color)?[-\\s]+(' + NAMED + ')\\b'));
-  if (mbrd) result.border = mbrd[1];
-
-  // Accent: first named color mentioned (fallback for generic usage)
-  var acRe = new RegExp('\\b(' + NAMED + ')\\b');
-  var acm = p.match(acRe);
-  if (acm) result.accent = acm[1];
-
-  return result;
+function aiHideKeyInput() {
+  document.getElementById('ai-key-input').value = '';
+  document.getElementById('ai-key-input-wrap').style.display = 'none';
+  document.getElementById('ai-key-toggle-btn').textContent = '+ Claude AI (optional)';
 }
-
-function aiShade(p, base) {
-  base = base || '500';
-  if (/\bdark\b/.test(p) && base === '500') return '700';
-  if (/\blight\b/.test(p) && base === '500') return '300';
-  return base;
-}
-
-/* ── AI key management ──────────────────────────── */
 function aiToggleKeyInput() {
   var wrap = document.getElementById('ai-key-input-wrap');
   var isVisible = wrap.style.display === 'flex';
   wrap.style.display = isVisible ? 'none' : 'flex';
   document.getElementById('ai-key-toggle-btn').textContent = isVisible ? '+ Claude AI (optional)' : 'Hide';
 }
-
 function aiSaveKey() {
   var key = (document.getElementById('ai-key-input').value || '').trim();
   if (!key) return;
-  localStorage.setItem('santycss_ai_key', key);
-  document.getElementById('ai-key-input').value = '';
-  document.getElementById('ai-key-input-wrap').style.display = 'none';
-  document.getElementById('ai-key-toggle-btn').textContent = '+ Claude AI (optional)';
-  aiUpdateKeyStatus(true);
+  try { sessionStorage.setItem(AI_KEY, key); } catch (e) {}
+  aiHideKeyInput();
+  aiUpdateKeyStatus(!!aiGetKey());
 }
-
 function aiClearKey() {
-  localStorage.removeItem('santycss_ai_key');
-  document.getElementById('ai-key-input').value = '';
-  document.getElementById('ai-key-input-wrap').style.display = 'none';
-  document.getElementById('ai-key-toggle-btn').textContent = '+ Claude AI (optional)';
+  try { sessionStorage.removeItem(AI_KEY); } catch (e) {}
+  aiHideKeyInput();
   aiUpdateKeyStatus(false);
 }
-
 function aiUpdateKeyStatus(hasKey) {
-  var dot  = document.getElementById('ai-key-status-dot');
-  var text = document.getElementById('ai-key-status-text');
-  var bar  = document.getElementById('ai-key-bar');
-  var badge = document.getElementById('ai-source-badge');
-  if (hasKey) {
-    dot.style.background  = '#22c55e';
-    text.textContent      = 'Claude API connected — using smarter AI results';
-    text.style.color      = '#86efac';
-    if (bar) { bar.style.background = 'rgba(99,102,241,.12)'; bar.style.borderColor = 'rgba(99,102,241,.25)'; }
-    if (badge) { badge.style.display = 'inline'; }
-  } else {
-    dot.style.background  = '#10b981';
-    text.textContent      = 'Ready — rule engine active. Works instantly, no API key needed.';
-    text.style.color      = '#6ee7b7';
-    if (bar) { bar.style.background = 'rgba(16,185,129,.1)'; bar.style.borderColor = 'rgba(16,185,129,.3)'; }
-    if (badge) { badge.style.display = 'none'; }
-  }
+  document.getElementById('ai-key-status-text').textContent = hasKey
+    ? 'Your Claude API key is in use for this tab.'
+    : 'Ready. The rule engine runs in your browser, no API key needed.';
+}
+
+async function aiAskClaude(prompt, key) {
+  var res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'content-type': 'application/json',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 400,
+      system: 'You write SantyCSS utility classes. Reply with one space-separated list of class names and nothing else. '
+        + 'Names are whole words with literal pixel values: padding-24, margin-top-16, gap-12, display-flex, display-grid, grid-columns-3, '
+        + 'align-center, justify-between, text-size-18, text-bold, color-gray-900, background-blue-600, radius-12, shadow-lg, border-1, '
+        + 'border-color-gray-200, width-full, position-sticky, transition-all, animation-fade-in. Components: card, button button-primary, badge, input. '
+        + 'Variants go in front: on-hover:shadow-lg, md:grid-columns-2, lg:grid-columns-3, dark:background-gray-900. Mobile first: the plain class is the phone value. '
+        + 'Use the exact numbers in the request.',
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!res.ok) throw new Error('the Claude API answered ' + res.status);
+  var data = await res.json();
+  return (data.content || []).filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join(' ');
 }
 
 async function generateAIClasses() {
   var raw = (document.getElementById('ai-prompt').value || '').trim();
   if (!raw) return;
-
-  var apiKey = localStorage.getItem('santycss_ai_key');
-  if (apiKey) {
-    var btn = document.getElementById('ai-gen-btn');
-    btn.textContent = 'Generating…';
-    btn.disabled = true;
-    try {
-      var sysPrompt = 'You are a SantyCSS class generator. Output ONLY a single space-separated list of valid SantyCSS utility classes — no explanation, no markdown, no punctuation. Use classes like: make-button style-primary size-large shape-pill make-card style-bordered display-flex align-center justify-between padding-20 shadow-md background-blue-500 color-white radius-10 text-bold transition-all on-hover:scale-105 animation-fade-in overflow-hidden cursor-pointer dark:background-gray-900 etc. Output nothing else.';
-      var res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json',
-          'anthropic-dangerous-allow-browser': 'true'
-        },
-        body: JSON.stringify({
-          model: 'claude-haiku-4-5-20251001',
-          max_tokens: 300,
-          system: sysPrompt,
-          messages: [{ role: 'user', content: raw }]
-        })
-      });
-      if (!res.ok) throw new Error('API ' + res.status);
-      var data = await res.json();
-      var out = (data.content && data.content[0] && data.content[0].text || '').trim();
-      if (out) {
-        document.getElementById('ai-classes').textContent = out;
-        document.getElementById('ai-explain').textContent = '';
-        var preview = document.getElementById('ai-preview');
-        preview.innerHTML = '';
-        var el = document.createElement('div');
-        var safeClasses = out.split(/\s+/).filter(function(c){ return /^[a-z0-9:_\-\/]+$/i.test(c); });
-        el.className = safeClasses.join(' ');
-        if (!el.className.includes('add-padding')) el.style.cssText += 'padding:14px 24px;';
-        if (!el.className.includes('set-height') && !el.className.includes('display-grid') && !el.className.includes('display-flex')) el.style.minHeight = '52px';
-        el.style.minWidth = '120px';
-        el.textContent = el.className.includes('make-button') ? 'Button' : el.className.includes('make-card') ? '' : 'Preview';
-        if (el.className.includes('make-card')) {
-          el.innerHTML = '<div class="card-body" style="padding:16px"><strong>Card Title</strong><p style="margin:6px 0 0;font-size:13px;opacity:.7;">Card body content.</p></div>';
+  var btn = document.getElementById('ai-gen-btn');
+  btn.textContent = 'Generating…';
+  btn.disabled = true;
+  try {
+    var tools = await SantyTools.load();
+    var notes = [], out = null, key = aiGetKey();
+    if (key) {
+      try {
+        var names = (await aiAskClaude(raw, key)).split(/\s+/).filter(Boolean);
+        var checked = tools.validateAll(names).results;
+        var good = checked.map(function(r) { return r.status === 'valid' ? r.class : r.status === 'deprecated' && !r.looksDifferent ? r.replacement : null; }).filter(Boolean);
+        var bad = checked.filter(function(r) { return r.status !== 'valid' && !(r.status === 'deprecated' && !r.looksDifferent); }).map(function(r) { return r.class; });
+        if (good.length) {
+          out = { classes: good.join(' '), css: good.map(tools.css).join('\n'), viaClaude: true };
+          if (bad.length) notes.push(['Removed, not current SantyCSS classes', bad.join(', ')]);
+          notes.push(['Written by Claude', 'the names are real, but check that they match what you asked for']);
         }
-        preview.appendChild(el);
-        document.getElementById('ai-output').style.display = 'block';
-        return;
-      }
-    } catch(e) {
-      console.warn('Claude API error, falling back to rule engine:', e);
-    } finally {
-      btn.textContent = 'Generate ✨';
-      btn.disabled = false;
+      } catch (e) { notes.push(['Claude was not used', e.message + '. This is the rule engine’s answer.']); }
     }
-  }
-
-  /* ── Rule engine fallback ─────────────────────── */
-  var p = raw.toLowerCase();
-
-  var classes = [], explain = [];
-  var colors  = aiParseColors(p);
-  var shade   = aiShade(p);
-
-  // ── Components ──────────────────────────────────────
-  if (/\bcard\b/.test(p)) {
-    var cv = /elevated|raised/.test(p) ? 'style-elevated' : /flat|no.shadow/.test(p) ? 'style-flat' : /dark/.test(p) ? 'style-dark' : 'style-bordered';
-    classes.push('make-card', cv); explain.push('card (' + cv + ')');
-  }
-
-  var isButton = /\b(btn|button|cta)\b/.test(p) && !/no.?button/.test(p);
-  if (isButton) {
-    var bstyle = /outline/.test(p) ? 'style-outline'
-               : /ghost/.test(p) ? 'style-ghost'
-               : /\b(green|success)\b/.test(p) ? 'style-success'
-               : /\b(red|danger|delete|remove|error)\b/.test(p) ? 'style-danger'
-               : /\b(yellow|warning|warn)\b/.test(p) ? 'style-warning'
-               : /\b(gray|grey|secondary|neutral)\b/.test(p) ? 'style-secondary'
-               : /\b(dark|black)\b/.test(p) ? 'style-dark'
-               : /\b(blue|primary)\b/.test(p) ? 'style-primary'
-               : colors.accent ? ('style-' + (colors.accent === 'green' ? 'success' : colors.accent === 'red' ? 'danger' : colors.accent === 'yellow' ? 'warning' : 'primary'))
-               : 'style-primary';
-    var bsize  = /\b(large|big|lg|xl)\b/.test(p) ? 'size-large' : /\b(small|sm|tiny)\b/.test(p) ? 'size-small' : /\b(full.?width|full width|wide)\b/.test(p) ? 'size-full' : '';
-    var bshape = /\bpill\b/.test(p) ? 'shape-pill' : /\b(rounded|round)\b/.test(p) ? 'shape-rounded' : /\bsquare\b/.test(p) ? 'shape-square' : '';
-    classes.push('make-button', bstyle);
-    if (bsize)  classes.push(bsize);
-    if (bshape) classes.push(bshape);
-    explain.push('button → ' + bstyle + (bsize ? ' ' + bsize : '') + (bshape ? ' ' + bshape : ''));
-  }
-
-  if (/\bbadge\b|\blabel\b|\btag\b/.test(p) && !isButton) {
-    var bs = /\b(success|green)\b/.test(p) ? 'style-success' : /\b(danger|red|error)\b/.test(p) ? 'style-danger' : /\b(warning|yellow)\b/.test(p) ? 'style-warning' : /dark/.test(p) ? 'style-dark' : /outline/.test(p) ? 'style-outline' : 'style-primary';
-    classes.push('make-badge', bs); explain.push('badge (' + bs + ')');
-  }
-
-  if (/\balert\b|\bnotification\b|\btoast\b|\bbanner\b/.test(p) && !isButton) {
-    var as = /\b(success|green)\b/.test(p) ? 'style-success' : /\b(danger|red|error)\b/.test(p) ? 'style-danger' : /\b(warning|yellow)\b/.test(p) ? 'style-warning' : 'style-info';
-    classes.push('make-alert', as); explain.push('alert (' + as + ')');
-  }
-
-  // ── Layout ──────────────────────────────────────────
-  if (/\b(flex|flexbox|horizontal)\b/.test(p)) { classes.push('display-flex'); explain.push('flex'); }
-  if (/\b(grid)\b/.test(p)) {
-    var gc = /(\d+).col/.test(p) ? p.match(/(\d+).col/)[1] : /two|2/.test(p) ? '2' : /four|4/.test(p) ? '4' : '3';
-    classes.push('display-grid', 'grid-cols-' + gc); explain.push(gc + '-col grid');
-  }
-  if (/\bcenter(ed)?\b/.test(p))               { classes.push('align-center', 'justify-center'); explain.push('centered'); }
-  if (/\bcolumn\b|\bvertical\b|\bstack\b/.test(p)) { classes.push('flex-column'); explain.push('column'); }
-  if (/\bwrap\b/.test(p))                      { classes.push('flex-wrap'); }
-  if (/space.between|\bbetween\b/.test(p))     { classes.push('justify-between'); }
-  if (/full.?width|full width/.test(p))        { classes.push('width-full'); }
-  if (/full.?screen|viewport|full.?height/.test(p)) { classes.push('height-screen'); }
-  if (/\bgap\b/.test(p)) {
-    var gv = /large|big/.test(p) ? '32' : /small|sm/.test(p) ? '8' : '16';
-    classes.push('gap-' + gv); explain.push('gap ' + gv + 'px');
-  }
-
-  // ── Borders ─────────────────────────────────────────
-  var bside = /left.?border|border.?left/.test(p) ? 'left'
-            : /right.?border|border.?right/.test(p) ? 'right'
-            : /top.?border|border.?top/.test(p) ? 'top'
-            : /bottom.?border|border.?bottom/.test(p) ? 'bottom' : null;
-  if (bside) {
-    var bc = colors.border || colors.accent || 'blue';
-    classes.push('border-' + bside + '-4', 'border-color-' + bc + '-' + shade);
-    explain.push(bc + ' ' + bside + ' border');
-  } else if (/\bborder\b/.test(p) && !isButton) {
-    var bc2 = colors.border || colors.accent;
-    classes.push('border-1');
-    classes.push('border-color-' + (bc2 ? bc2 + '-300' : 'gray-200'));
-    explain.push('border');
-  }
-
-  // ── Shape ───────────────────────────────────────────
-  if (/\bcircle\b/.test(p))                          { classes.push('radius-circle'); explain.push('circle'); }
-  else if (/\bpill\b/.test(p) && !isButton)          { classes.push('radius-pill'); explain.push('pill'); }
-  else if (/\b(rounded|round.corners)\b/.test(p) && !isButton) {
-    var rv = /very|full|extra/.test(p) ? '24' : /\b(large|big)\b/.test(p) ? '16' : /\b(small|sm)\b/.test(p) ? '4' : '10';
-    classes.push('radius-' + rv); explain.push('rounded-' + rv);
-  }
-
-  // ── Shadow ──────────────────────────────────────────
-  if (/\bshadow\b/.test(p)) {
-    var sv = /\b(large|lg|big|heavy|deep)\b/.test(p) ? 'lg' : /\b(small|sm|light|subtle)\b/.test(p) ? 'sm' : /\bxl\b/.test(p) ? 'xl' : 'md';
-    classes.push('shadow-' + sv); explain.push(sv + ' shadow');
-  }
-
-  // ── Background (context-aware: ignores "white text") ──
-  if (!isButton) {
-    var bgColor = colors.bg;
-    if (bgColor) {
-      if (bgColor === 'white')       classes.push('background-white');
-      else if (bgColor === 'black' || bgColor === 'dark') classes.push('background-gray-900');
-      else if (bgColor === 'transparent') classes.push('background-transparent');
-      else { classes.push('background-' + bgColor + '-' + shade); explain.push(bgColor + ' bg'); }
-    } else if (/\b(dark.?mode|dark.?background|night.?mode)\b/.test(p)) {
-      classes.push('background-gray-900');
+    if (!out) {
+      out = tools.generateStyles(raw);
+      if (out.assumed.length) notes.push(['Assumed', out.assumed.join('; ')]);
+      if (out.unsupported.length) notes.push(['Not included', out.unsupported.map(function(u) { return '“' + u.text + '” (' + u.reason + ')'; }).join('; ')]);
+      if (out.needsBuildStep.length) notes.push(['Needs the build step or the JIT', out.needsBuildStep.join(', ')]);
     }
+    aiShow(out, notes);
+  } catch (e) {
+    aiShow({ classes: '', css: '' }, [['Error', 'the class data could not be loaded. Check your connection and try again.']]);
+  } finally {
+    btn.textContent = 'Generate ✨';
+    btn.disabled = false;
   }
+}
 
-  // ── Text color (context-aware) ────────────────────
-  if (colors.text) {
-    if (colors.text === 'white')  { classes.push('color-white'); explain.push('white text'); }
-    else if (colors.text === 'black') { classes.push('color-gray-900'); explain.push('dark text'); }
-    else { classes.push('color-' + colors.text + '-700'); explain.push(colors.text + ' text'); }
-  } else if (!isButton && !colors.bg && colors.accent && /\b(text|heading|title|label)\b/.test(p)) {
-    classes.push('color-' + colors.accent + '-600'); explain.push(colors.accent + ' text');
-  }
-
-  // ── Gradient text ─────────────────────────────────
-  if (/gradient.text|text.gradient/.test(p)) {
-    var gc1 = colors.accent || 'blue';
-    var gc2 = gc1 === 'purple' ? 'pink' : gc1 === 'blue' ? 'purple' : gc1 === 'green' ? 'cyan' : gc1 === 'red' ? 'orange' : 'purple';
-    classes.push('gradient-to-right', 'from-' + gc1 + '-500', 'to-' + gc2 + '-500');
-    explain.push('gradient text');
-  }
-
-  // ── Spacing ─────────────────────────────────────────
-  if (/\b(padding|padded)\b/.test(p) && !isButton) {
-    var pv = /\b(large|lg|big)\b/.test(p) ? '32' : /\b(small|sm)\b/.test(p) ? '12' : '20';
-    classes.push('padding-' + pv); explain.push('padding-' + pv);
-  }
-  if (/\bmargin\b/.test(p) && !isButton) { classes.push('margin-16'); }
-
-  // ── Typography ──────────────────────────────────────
-  if (/\bbold\b/.test(p))                              { classes.push('text-bold'); explain.push('bold'); }
-  if (/semibold|semi.bold/.test(p))                    { classes.push('text-semibold'); }
-  if (/\bitalic\b/.test(p))                            { classes.push('text-italic'); }
-  if (/uppercase|all.caps/.test(p))                    { classes.push('text-uppercase'); }
-  if (/center.text|text.center/.test(p))               { classes.push('text-center'); }
-  if (/\b(heading|title|large.text|big.text)\b/.test(p)) { classes.push('text-size-32'); explain.push('32px text'); }
-  else if (/small.text|tiny.text/.test(p))             { classes.push('text-size-12'); }
-  if (/line.height|leading|readable/.test(p))          { classes.push('line-height-relaxed'); }
-
-  // ── Hover ───────────────────────────────────────────
-  if (/\bhover\b/.test(p)) {
-    if (/\b(scale|grow|zoom|enlarge)\b/.test(p))       { classes.push('on-hover:scale-110'); explain.push('scale on hover'); }
-    if (/shadow.*hover|hover.*shadow/.test(p))         { classes.push('on-hover:shadow-lg'); }
-    if (/\b(lift|float|raise)\b/.test(p))              { classes.push('on-hover:scale-105', 'on-hover:shadow-lg'); explain.push('lift on hover'); }
-    if (/\b(opacity|fade|dim)\b/.test(p))              { classes.push('on-hover:opacity-75'); }
-    classes.push('transition-all');
-  }
-
-  // ── Animations ──────────────────────────────────────
-  if (/fade.in|fade in/.test(p))                       { classes.push('animation-fade-in'); explain.push('fade-in'); }
-  if (/\bbounce\b/.test(p))                            { classes.push('animation-bounce'); explain.push('bounce'); }
-  if (/\bspin\b|spinning/.test(p))                     { classes.push('animation-spin'); explain.push('spin'); }
-  if (/\bpulse\b/.test(p))                             { classes.push('animation-pulse'); explain.push('pulse'); }
-  if (/slide.up|slide up/.test(p))                     { classes.push('animation-slide-up'); explain.push('slide-up'); }
-  if (/zoom.in|zoom in/.test(p))                       { classes.push('animation-zoom-in'); explain.push('zoom-in'); }
-  if (/shake/.test(p))                                 { classes.push('animate-shake'); }
-  if (/swing/.test(p))                                 { classes.push('animation-swing'); }
-
-  // ── Misc ─────────────────────────────────────────────
-  if (/overflow.hidden|no.overflow/.test(p))           { classes.push('overflow-hidden'); }
-  if (/\bscroll\b/.test(p))                            { classes.push('overflow-y-auto'); }
-  if (/\bsticky\b/.test(p))                            { classes.push('position-sticky', 'top-0', 'z-index-50'); }
-  if (/\bfixed\b/.test(p) && !/position/.test(p))     { classes.push('position-fixed'); }
-  if (/\b(pointer|clickable|interactive)\b/.test(p))  { classes.push('cursor-pointer'); }
-  if (/\b(transition|smooth|animate)\b/.test(p) && !classes.includes('transition-all')) { classes.push('transition-all'); }
-  if (/dark.mode|dark mode/.test(p))                   { classes.push('dark:background-gray-900', 'dark:color-white'); explain.push('dark mode'); }
-  if (/\bhidden\b/.test(p) && !/overflow/.test(p))    { classes.push('display-none'); }
-
-  // ── Deduplicate & output ────────────────────────────
-  var unique = [], seen = {};
-  classes.forEach(function(c) { if (c && !seen[c]) { seen[c] = 1; unique.push(c); } });
-
-  var out = unique.join(' ') || '/* No patterns found — try: "green success button large pill" or "centered flex with gap and blue left border" */';
-
-  document.getElementById('ai-classes').textContent = out;
-  document.getElementById('ai-explain').textContent = explain.length ? '📌 ' + explain.join(' · ') : '';
-
-  // Live preview element
+function aiShow(out, notes) {
+  document.getElementById('ai-classes').textContent = out.classes || 'No classes for this one.';
+  document.getElementById('ai-css').textContent = out.css;
+  document.getElementById('ai-source-badge').style.display = out.viaClaude ? 'inline' : 'none';
+  var box = document.getElementById('ai-explain');
+  box.textContent = '';
+  notes.forEach(function(n) {
+    var p = document.createElement('p'), b = document.createElement('strong');
+    p.style.margin = '0 0 4px';
+    b.textContent = n[0] + ': ';
+    p.appendChild(b);
+    p.appendChild(document.createTextNode(n[1]));
+    box.appendChild(p);
+  });
+  // Preview with the CSS itself, so build-step values show too.
   var preview = document.getElementById('ai-preview');
-  preview.innerHTML = '';
-  var el = document.createElement('div');
-  var safeClasses = unique.filter(function(c){ return /^[a-z0-9:_\-\/]+$/i.test(c); });
-  el.className = safeClasses.join(' ');
-  if (!el.className.includes('add-padding')) el.style.cssText += 'padding:14px 24px;';
-  if (!el.className.includes('set-height') && !el.className.includes('display-grid') && !el.className.includes('display-flex')) el.style.minHeight = '52px';
-  el.style.minWidth = '120px';
-  el.textContent = isButton ? 'Button' : el.className.includes('make-card') ? '' : 'Preview';
-  if (el.className.includes('make-card')) {
-    el.innerHTML = '<div class="card-body" style="padding:16px"><strong>Card Title</strong><p style="margin:6px 0 0;font-size:13px;opacity:.7;">Card body content.</p></div>';
-  }
-  preview.appendChild(el);
-
+  var isButton = /(^|\s)button(\s|$)/.test(out.classes);
+  var isGrid = /(^|\s)display-(grid|flex)(\s|$)/.test(out.classes);
+  var frame = document.createElement('iframe');
+  frame.title = 'Preview of the generated classes';
+  frame.setAttribute('sandbox', '');
+  frame.style.cssText = 'width:100%;height:180px;border:0;border-radius:8px;background:#fff;';
+  frame.srcdoc = '<!DOCTYPE html><link rel="stylesheet" href="' + SANTY_CDN + 'dist/santy-next.min.css"><style>body{margin:0;padding:24px;font-family:system-ui,sans-serif}\n'
+    + out.css.replace(/<\//g, '<\\/') + '</style><' + (isButton ? 'button' : 'div') + ' class="' + out.classes.replace(/[&"<>]/g, '') + '">'
+    + (isGrid ? '<div>One</div><div>Two</div><div>Three</div>' : isButton ? 'Button' : 'The quick brown fox') + '</' + (isButton ? 'button' : 'div') + '>';
+  preview.textContent = '';
+  preview.appendChild(frame);
   document.getElementById('ai-output').style.display = 'block';
 }
 
@@ -3661,16 +3435,9 @@ function aiCopyClasses() {
   });
 }
 
-// VS Code notify me
-function vsNotify() {
-  const email = document.getElementById('vscode-email').value.trim();
-  if (!email || !email.includes('@')) { document.getElementById('vscode-email').style.borderColor='#ef4444'; return; }
-  document.getElementById('vscode-notify-form').innerHTML = '<span style="font-size:13px;color:#16a34a;font-weight:600;">✓ You\'re on the list! We\'ll email '+email+' when it ships.</span>';
-}
-
 // Copy CDN link
 function copyCDN() {
-  const cdn = 'https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css';
+  const cdn = 'https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.min.css';
   navigator.clipboard.writeText(`<link rel="stylesheet" href="${cdn}">`).then(() => {
     const btn = document.getElementById('cdn-copy-btn');
     btn.textContent = '✓ Copied!';
@@ -3721,7 +3488,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (ta) ta.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generateAIClasses(); }
   });
-  try { aiUpdateKeyStatus(!!localStorage.getItem('santycss_ai_key')); } catch(e){}
+  aiUpdateKeyStatus(!!aiGetKey());
 });
 
 </script>
@@ -3733,109 +3500,109 @@ const PRESETS = {
             border-color-blue-500 on-hover:shadow-lg
             transition-normal">
   <span class="badge background-blue-100 color-blue-700">New</span>
-  <h3 class="text-size-18 text-semibold color-gray-900 margin-top-8">
-    SantyCSS v2
+  <h3 class="text-size-18 text-semibold color-text margin-top-8">
+    SantyCSS
   </h3>
-  <p class="text-size-14 color-gray-500 margin-top-4">
+  <p class="text-size-14 color-text-muted margin-top-4">
     Plain-English CSS
   </p>
-  <button class="btn btn-primary margin-top-16">Get started</button>
+  <button class="button button-primary margin-top-16">Get started</button>
 </div>`,
 
   hero: `<div class="padding-48 text-center">
-  <h1 class="text-size-40 text-bold color-gray-900">Hello, world</h1>
-  <p class="text-size-18 color-gray-500 margin-top-12">
+  <h1 class="text-size-40 text-bold color-text">Hello, world</h1>
+  <p class="text-size-18 color-text-muted margin-top-12">
     Built with SantyCSS
   </p>
-  <button class="btn btn-primary margin-top-24 padding-x-32">
+  <button class="button button-primary margin-top-24 padding-x-32">
     Get started
   </button>
 </div>`,
 
   pricing: `<div class="display-flex gap-16">
   <div class="card padding-24 width-1-of-2">
-    <p class="text-size-14 text-semibold color-gray-500">Starter</p>
-    <p class="text-size-32 text-bold color-gray-900 margin-top-4">Free</p>
-    <button class="btn btn-outline margin-top-16 width-full">Get started</button>
+    <p class="text-size-14 text-semibold color-text-muted">Starter</p>
+    <p class="text-size-32 text-bold color-text margin-top-4">Free</p>
+    <button class="button button-outline margin-top-16 width-full">Get started</button>
   </div>
   <div class="card padding-24 width-1-of-2 border-2 border-color-blue-500">
     <p class="text-size-14 text-semibold color-blue-600">Pro</p>
-    <p class="text-size-32 text-bold color-gray-900 margin-top-4">$9<span class="text-size-16 color-gray-400">/mo</span></p>
-    <button class="btn btn-primary margin-top-16 width-full">Start free trial</button>
+    <p class="text-size-32 text-bold color-text margin-top-4">$9<span class="text-size-16 color-text-muted">/mo</span></p>
+    <button class="button button-primary margin-top-16 width-full">Start free trial</button>
   </div>
 </div>`,
 
   dashboard: `<div class="display-grid grid-columns-2 gap-12">
   <div class="card padding-16">
-    <p class="text-size-12 color-gray-500 text-uppercase">Revenue</p>
-    <p class="text-size-28 text-bold color-gray-900 margin-top-4">$84,250</p>
+    <p class="text-size-12 color-text-muted text-uppercase">Revenue</p>
+    <p class="text-size-28 text-bold color-text margin-top-4">$84,250</p>
     <p class="text-size-12 color-green-600 margin-top-4">+12.5% vs last month</p>
   </div>
   <div class="card padding-16">
-    <p class="text-size-12 color-gray-500 text-uppercase">Users</p>
-    <p class="text-size-28 text-bold color-gray-900 margin-top-4">24,891</p>
+    <p class="text-size-12 color-text-muted text-uppercase">Users</p>
+    <p class="text-size-28 text-bold color-text margin-top-4">24,891</p>
     <p class="text-size-12 color-green-600 margin-top-4">+8.2% vs last month</p>
   </div>
   <div class="card padding-16">
-    <p class="text-size-12 color-gray-500 text-uppercase">Orders</p>
-    <p class="text-size-28 text-bold color-gray-900 margin-top-4">1,429</p>
+    <p class="text-size-12 color-text-muted text-uppercase">Orders</p>
+    <p class="text-size-28 text-bold color-text margin-top-4">1,429</p>
     <p class="text-size-12 color-red-500 margin-top-4">-3.1% vs last month</p>
   </div>
   <div class="card padding-16">
-    <p class="text-size-12 color-gray-500 text-uppercase">Conversion</p>
-    <p class="text-size-28 text-bold color-gray-900 margin-top-4">5.74%</p>
+    <p class="text-size-12 color-text-muted text-uppercase">Conversion</p>
+    <p class="text-size-28 text-bold color-text margin-top-4">5.74%</p>
     <p class="text-size-12 color-green-600 margin-top-4">+1.4% vs last month</p>
   </div>
 </div>`,
 
   form: `<div class="card padding-24 width-full">
-  <h3 class="text-size-18 text-semibold color-gray-900 margin-bottom-16">Sign up</h3>
+  <h3 class="text-size-18 text-semibold color-text margin-bottom-16">Sign up</h3>
   <div class="display-flex flex-column gap-12">
-    <input class="input" type="text" placeholder="Full name">
-    <input class="input" type="email" placeholder="Email address">
-    <button class="btn btn-primary">Create account</button>
+    <input class="input" type="text" aria-label="Full name" placeholder="Full name">
+    <input class="input" type="email" aria-label="Email address" placeholder="Email address">
+    <button class="button button-primary">Create account</button>
   </div>
-  <p class="text-size-12 color-gray-400 margin-top-12 text-center">No credit card required</p>
+  <p class="text-size-12 color-text-muted margin-top-12 text-center">No credit card required</p>
 </div>`,
 
-  navbar: `<nav class="background-white shadow-sm padding-x-20 padding-y-14" style="border-bottom:1px solid #e5e7eb;">
+  navbar: `<nav class="background-surface shadow-sm padding-x-20 padding-y-14">
   <div class="display-flex align-center justify-between">
     <div class="display-flex align-center gap-8">
       <div style="width:28px;height:28px;border-radius:7px;background:#2563eb;"></div>
-      <span class="text-size-16 text-bold color-gray-900">BrandName</span>
+      <span class="text-size-16 text-bold color-text">BrandName</span>
     </div>
     <div class="display-flex align-center gap-20">
-      <a href="#" class="text-size-14 color-gray-500 text-no-decoration on-hover:color-blue-600">Home</a>
-      <a href="#" class="text-size-14 color-gray-500 text-no-decoration on-hover:color-blue-600">Docs</a>
-      <a href="#" class="text-size-14 color-gray-500 text-no-decoration on-hover:color-blue-600">Pricing</a>
-      <button class="btn btn-primary" style="font-size:13px;padding:6px 16px;">Get started</button>
+      <a href="#" class="text-size-14 color-text-muted text-no-decoration on-hover:color-blue-600">Home</a>
+      <a href="#" class="text-size-14 color-text-muted text-no-decoration on-hover:color-blue-600">Docs</a>
+      <a href="#" class="text-size-14 color-text-muted text-no-decoration on-hover:color-blue-600">Pricing</a>
+      <button class="button button-primary button-sm">Get started</button>
     </div>
   </div>
 </nav>`,
 
-  table: `<div class="background-white radius-12 shadow-sm" style="overflow:hidden;border:1px solid #e5e7eb;">
+  table: `<div class="background-surface radius-12 shadow-sm overflow-hidden border-1 border-color-default">
   <table style="width:100%;border-collapse:collapse;font-size:13px;">
     <thead>
-      <tr style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
-        <th class="padding-12 text-left text-size-12 text-semibold color-gray-500 text-uppercase">Name</th>
-        <th class="padding-12 text-left text-size-12 text-semibold color-gray-500 text-uppercase">Role</th>
-        <th class="padding-12 text-left text-size-12 text-semibold color-gray-500 text-uppercase">Status</th>
+      <tr>
+        <th class="padding-12 text-left text-size-12 text-semibold color-text-muted text-uppercase">Name</th>
+        <th class="padding-12 text-left text-size-12 text-semibold color-text-muted text-uppercase">Role</th>
+        <th class="padding-12 text-left text-size-12 text-semibold color-text-muted text-uppercase">Status</th>
       </tr>
     </thead>
     <tbody>
       <tr style="border-bottom:1px solid #f3f4f6;">
-        <td class="padding-12 color-gray-900 text-semibold">Priya Sharma</td>
-        <td class="padding-12 color-gray-500">Designer</td>
+        <td class="padding-12 color-text text-semibold">Priya Sharma</td>
+        <td class="padding-12 color-text-muted">Designer</td>
         <td class="padding-12"><span class="badge background-green-100 color-green-700">Active</span></td>
       </tr>
       <tr style="border-bottom:1px solid #f3f4f6;">
-        <td class="padding-12 color-gray-900 text-semibold">Arjun Mehta</td>
-        <td class="padding-12 color-gray-500">Engineer</td>
+        <td class="padding-12 color-text text-semibold">Arjun Mehta</td>
+        <td class="padding-12 color-text-muted">Engineer</td>
         <td class="padding-12"><span class="badge background-blue-100 color-blue-700">On leave</span></td>
       </tr>
       <tr>
-        <td class="padding-12 color-gray-900 text-semibold">Sara Khan</td>
-        <td class="padding-12 color-gray-500">Manager</td>
+        <td class="padding-12 color-text text-semibold">Sara Khan</td>
+        <td class="padding-12 color-text-muted">Manager</td>
         <td class="padding-12"><span class="badge background-yellow-100 color-yellow-700">Pending</span></td>
       </tr>
     </tbody>
@@ -3860,6 +3627,8 @@ function togglePreviewDark() {
   renderIframe();
 }
 
+// The preview runs in a fully sandboxed frame: no scripts, and no access to
+// this page, its storage or its cookies.
 function renderIframe() {
   const ta = document.getElementById('hero-textarea');
   if (!ta) return;
@@ -3867,10 +3636,10 @@ function renderIframe() {
   const iframe = document.getElementById('hero-preview');
   if (!iframe) return;
   const darkStyles = previewDark
-    ? 'body{background:#0f172a;color:#f1f5f9;} .card{background:#1e293b!important;border-color:#334155!important;} .input{background:#1e293b!important;color:#f1f5f9!important;border-color:#334155!important;}'
+    ? 'body{background:#0f172a;color:#f1f5f9;}'
     : '';
   const srcdoc = `<!DOCTYPE html><html${previewDark?' data-theme="dark"':''}><head>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css">
+<link rel="stylesheet" href="${SANTY_CDN}dist/santy-next.min.css">
 <style>body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:${previewDark?'#0f172a':'#fff'};color:${previewDark?'#f1f5f9':'inherit'};}${darkStyles}</style>
 </head><body>${html}</body></html>`;
   iframe.srcdoc = srcdoc;
@@ -3952,7 +3721,7 @@ function switchEditorTab(tab) {
     tabCss.style.color = '#111827';
     tabCss.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
     tabHtml.style.background = 'transparent';
-    tabHtml.style.color = '#6b7280';
+    tabHtml.style.color = '#374151';
     tabHtml.style.boxShadow = 'none';
   } else {
     htmlWrap.style.display = 'block';
@@ -3961,29 +3730,44 @@ function switchEditorTab(tab) {
     tabHtml.style.color = '#111827';
     tabHtml.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
     tabCss.style.background = 'transparent';
-    tabCss.style.color = '#6b7280';
+    tabCss.style.color = '#374151';
     tabCss.style.boxShadow = 'none';
   }
 }
 
+/** The CSS tab: the real rules for every class in the editor. */
+let cssOutput = '';
 function showCSSOutput(html) {
   const pre = document.getElementById('css-output-pre');
+  const notes = document.getElementById('css-output-notes');
   if (!pre) return;
-  const classes = new Set();
-  (html.match(/class="([^"]*)"/g) || []).forEach(m => {
-    m.replace(/class="([^"]*)"/, (_, c) => {
-      c.trim().split(/\s+/).forEach(cls => cls && classes.add(cls));
-    });
+  SantyTools.load().then(tools => {
+    const res = SantyLookup.cssFor(html, tools);
+    cssOutput = res.css;
+    pre.textContent = res.css || '/* No SantyCSS classes in the editor yet */';
+    notes.textContent = '';
+    const note = (label, list, color) => {
+      if (!list.length) return;
+      const p = document.createElement('p');
+      p.style.cssText = 'margin:0 0 6px;color:' + color;
+      p.textContent = label + ': ' + list.map(r => r.class + (r.replacement ? ' → ' + r.replacement : r.suggestions ? ' (did you mean ' + r.suggestions[0] + '?)' : '')).join(', ');
+      notes.appendChild(p);
+    };
+    note('Not SantyCSS classes', res.unknown, '#b91c1c');
+    note('Deprecated names', res.deprecated, '#92400e');
+  }).catch(() => {
+    cssOutput = '';
+    pre.textContent = '';
+    notes.textContent = 'The class data could not be loaded. Check your connection and try again.';
   });
-  pre.textContent = '/* Classes used in this snippet */\n' + [...classes].map(c => '.' + c + ' { ... }').join('\n');
 }
 
 function copyEditor() {
   const ta = document.getElementById('hero-textarea');
   if (!ta) return;
-  navigator.clipboard.writeText(ta.value).then(() => {
+  navigator.clipboard.writeText(currentTab === 'css' ? cssOutput : ta.value).then(() => {
     const btn = document.getElementById('copy-editor-btn');
-    if (btn) { btn.textContent = 'Copied!'; btn.style.color = '#16a34a'; setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = '#374151'; }, 1500); }
+    if (btn) { btn.textContent = 'Copied!'; btn.style.color = '#15803d'; setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = '#374151'; }, 1500); }
   });
 }
 
@@ -3996,94 +3780,14 @@ function dismissVSCodeBanner() {
 (function(){ try { if(sessionStorage.getItem('vscodeBannerDismissed')) { var s = document.getElementById('vscode-banner-section'); if(s) s.style.display='none'; } } catch(e){} })();
 
 /* ── Class search ── */
-const CLASS_DICT = [
-  ['add-padding-{n}','Adds padding of {n}px to all sides. E.g. padding-16 → padding:16px'],
-  ['add-padding-x-{n}','Adds horizontal padding (left & right). E.g. padding-x-24'],
-  ['add-padding-y-{n}','Adds vertical padding (top & bottom). E.g. padding-y-32'],
-  ['add-padding-top-{n}','Adds top padding. E.g. padding-top-8'],
-  ['add-padding-bottom-{n}','Adds bottom padding. E.g. padding-bottom-8'],
-  ['add-margin-{n}','Adds margin of {n}px on all sides'],
-  ['add-margin-x-{n}','Adds horizontal margin (left & right)'],
-  ['add-margin-y-{n}','Adds vertical margin (top & bottom)'],
-  ['add-margin-top-{n}','Adds top margin. E.g. margin-top-16'],
-  ['add-margin-bottom-{n}','Adds bottom margin. E.g. margin-bottom-24'],
-  ['display-flex','Sets display:flex — enables flexbox layout'],
-  ['display-grid','Sets display:grid — enables grid layout'],
-  ['align-center','Aligns flex/grid items to center (align-items:center)'],
-  ['align-start','Aligns flex/grid items to start'],
-  ['align-end','Aligns flex/grid items to end'],
-  ['justify-center','Justifies flex/grid content to center'],
-  ['justify-between','Distributes items with space between (justify-content:space-between)'],
-  ['justify-end','Justifies flex content to end'],
-  ['flex-column','Sets flex-direction:column — stacks items vertically'],
-  ['flex-wrap','Allows flex items to wrap onto multiple lines'],
-  ['gap-{n}','Sets gap between flex/grid items. E.g. gap-16 → gap:16px'],
-  ['set-text-{n}','Sets font-size to {n}px. E.g. text-size-16 → font-size:16px'],
-  ['text-bold','Sets font-weight:700 (bold)'],
-  ['text-semibold','Sets font-weight:600'],
-  ['text-center','Centers text (text-align:center)'],
-  ['text-left','Left-aligns text'],
-  ['text-right','Right-aligns text'],
-  ['text-uppercase','Transforms text to UPPERCASE'],
-  ['text-no-decoration','Removes text underline/decoration'],
-  ['color-gray-{n}','Sets text color to gray shade {n}. E.g. color-gray-700'],
-  ['color-blue-{n}','Sets text color to blue shade {n}. E.g. color-blue-600'],
-  ['color-red-{n}','Sets text color to red shade {n}'],
-  ['color-green-{n}','Sets text color to green shade {n}'],
-  ['background-white','Sets background-color:white'],
-  ['background-blue-{n}','Sets background to blue shade. E.g. background-blue-500'],
-  ['background-gray-{n}','Sets background to gray shade. E.g. background-gray-100'],
-  ['round-corners-{n}','Sets border-radius to {n}px. E.g. radius-12 → border-radius:12px'],
-  ['shadow-sm','Adds a small box-shadow'],
-  ['shadow-md','Adds a medium box-shadow'],
-  ['shadow-lg','Adds a large box-shadow'],
-  ['add-border-{n}','Adds border of {n}px width. E.g. border-1'],
-  ['add-border-left-{n}','Adds left border of {n}px. E.g. border-left-4'],
-  ['border-color-blue-{n}','Sets border color to blue shade'],
-  ['width-full','Sets width:100%'],
-  ['set-width-{n}-of-{d}','Sets fractional width. E.g. width-1-of-2 → width:50%'],
-  ['height-full','Sets height:100%'],
-  ['position-sticky','Sets position:sticky'],
-  ['position-relative','Sets position:relative'],
-  ['position-absolute','Sets position:absolute'],
-  ['pin-top-{n}','Sets top:{n}px on positioned element'],
-  ['layer-{n}','Sets z-index:{n}. E.g. z-index-50 → z-index:50'],
-  ['on-hover:shadow-lg','Applies shadow-lg on hover'],
-  ['on-hover:color-blue-600','Changes text color to blue-600 on hover'],
-  ['transition-normal','Adds CSS transition for smooth animations'],
-  ['card','SantyCSS card component — white bg, rounded corners, subtle shadow'],
-  ['btn','SantyCSS base button class'],
-  ['btn-primary','Primary button — blue background, white text'],
-  ['btn-outline','Outline button — transparent bg with border'],
-  ['badge','Small inline label/tag — use with background/color classes'],
-  ['input','Styled form input — border, padding, border-radius'],
-  ['grid-cols-{n}','Sets grid-template-columns to {n} equal columns. E.g. grid-columns-3'],
-  ['line-height-relaxed','Sets line-height:1.625 for comfortable reading'],
-  ['overflow-hidden','Sets overflow:hidden'],
-  ['text-ellipsis','Truncates text with ... (text-overflow:ellipsis)'],
-  ['add-border-radius-full','Sets border-radius:9999px — pill shape'],
-];
-
-function searchClass(q) {
-  const out = document.getElementById('class-search-result');
-  if (!out) return;
-  q = q.trim().toLowerCase();
-  if (!q) { out.innerHTML = ''; return; }
-  const matches = CLASS_DICT.filter(([cls]) => cls.toLowerCase().includes(q) || cls.replace(/-\{[^}]+\}/g,'').includes(q));
-  if (!matches.length) {
-    out.innerHTML = '<p style="font-size:13px;color:#9ca3af;margin:0;">No match found — try <a href="classes.html" style="color:#3b82f6;">the full class reference</a> for all 5,100+ classes.</p>';
-    return;
-  }
-  out.innerHTML = matches.slice(0,4).map(([cls,desc]) =>
-    `<div style="display:flex;align-items:flex-start;gap:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;text-align:left;margin-bottom:6px;">
-      <code style="font-family:ui-monospace,'SF Mono',monospace;font-size:12px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:5px;white-space:nowrap;flex-shrink:0;">.${cls}</code>
-      <span style="font-size:13px;color:#374151;line-height:1.5;">${desc}</span>
-    </div>`
-  ).join('') + (matches.length > 4 ? `<p style="font-size:12px;color:#9ca3af;margin:4px 0 0;text-align:center;">+${matches.length-4} more — <a href="classes.html" style="color:#3b82f6;">view all</a></p>` : '');
-}
+SantyLookup.attach({
+  input: document.getElementById('class-search-input'),
+  output: document.getElementById('class-search-result'),
+  limit: 4
+});
 
 function copyCDNStrip() {
-  const text = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss/dist/santy.min.css">';
+  const text = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.min.css">';
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById('cdn-strip-btn');
     if (btn) { btn.textContent = 'Copied!'; btn.style.color = '#16a34a'; setTimeout(() => { btn.textContent = 'Copy CDN'; btn.style.color = '#374151'; }, 1500); }
@@ -4109,11 +3813,19 @@ function formatHTML() {
   scheduleRender();
 }
 
+/** The playground with the current code after the #, which never reaches a server. */
+function playgroundUrl() {
+  let bin = '';
+  new TextEncoder().encode(document.getElementById('hero-textarea').value).forEach(b => { bin += String.fromCharCode(b); });
+  return window.location.origin + '/playground.html#code=' + encodeURIComponent(btoa(bin));
+}
+function openPlayground() { window.location.href = playgroundUrl(); }
+
 function shareSnippet() {
   const ta = document.getElementById('hero-textarea');
   if (!ta) return;
-  const encoded = btoa(unescape(encodeURIComponent(ta.value)));
-  const url = window.location.origin + '/playground.html?code=' + encoded;
+  // After the #, so the snippet is never sent to a server or written to its logs.
+  const url = playgroundUrl();
   navigator.clipboard.writeText(url).then(() => alert('Share link copied to clipboard!'));
 }
 

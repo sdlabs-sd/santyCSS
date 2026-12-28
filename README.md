@@ -118,12 +118,12 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 | JS behaviour | Optional `santy.js` for focus traps, Esc-to-close and ARIA. The new components need no JS |
 | Icons | 2,100+ included |
 | AI tools | Readable without a lookup table; [`santycss.context.md`](santycss.context.md) is a ready-made prompt |
-| CSS shipped | 94KB gz for `santy-next.min.css` from the CDN, a few KB gz built for a real page |
+| CSS shipped | <!--stat:gz:santy-next.min.css-->93 KB<!--/stat--> gz for `santy-next.min.css` from the CDN, a few KB gz built for a real page |
 
 ### Trade-offs
 
 - **Longer class names mean larger HTML.** Gzip removes most of the difference, but the source is wordier.
-- **The CDN file is large** (94KB gzipped minified, because it carries every utility and the animation library). Add a build step for production and it drops to what you use.
+- **The CDN file is large** (<!--stat:gz:santy-next.min.css-->93 KB<!--/stat--> gzipped minified, because it carries every utility and the animation library). Add a build step for production and it drops to what you use.
 - **Arbitrary values need a build step or `santy-jit.js`.** From the plain CDN file, only the values the bundle ships work; `npx santycss generate` or the Vite/PostCSS plugin generate any other number.
 - **Not the best fit** if your design system needs a Sass pipeline.
 
@@ -146,7 +146,7 @@ PostCSS, Vite and every module import are in the [docs](https://santycss.com/doc
 
 ### Ship only what you use
 
-With a build step, SantyCSS writes only the CSS your files use: the [SaaS landing example](https://santycss.com/examples/saas-landing.html) comes to 7KB gzipped. Classes come from `santy-next.css` exactly as the CDN serves them. Anything the file doesn't ship is generated on the spot: other numbers (`padding-137`, `text-size-19`, `width-1-of-7`), any variant on any class (`dark:on-hover:shadow-md`, `md:before:inset-0`), and `[…]` values (`width-[calc(100%-32px)]`, `color-[#2e026d]`). No runtime JavaScript is involved.
+With a build step, SantyCSS writes only the CSS your files use: the [SaaS landing example](https://santycss.com/examples/saas-landing.html) comes to <!--stat:built-gz-->7 KB<!--/stat--> gzipped. Classes come from `santy-next.css` exactly as the CDN serves them. Anything the file doesn't ship is generated on the spot: other numbers (`padding-137`, `text-size-19`, `width-1-of-7`), any variant on any class (`dark:on-hover:shadow-md`, `md:before:inset-0`), and `[…]` values (`width-[calc(100%-32px)]`, `color-[#2e026d]`). No runtime JavaScript is involved.
 
 **Vite:**
 
@@ -239,17 +239,19 @@ The classic bundles carry both old and new class names until v3. Set `"legacyNam
 
 ### Sizes
 
-| File | Raw | Gzipped |
-|---|---|---|
-| `santy-next.min.css` (the starting file) | 739KB | 94KB |
-| `santy-next.css` (unminified) | 870KB | 107KB |
-| `santy-ui.css` (theme + components only) | 48KB | 10KB |
-| `santy-core.css` | 752KB | 89KB |
-| `santy-start.css` | 1016KB | 133KB |
-| `santy.min.css` (classic, every name) | 1.8MB | 214KB |
-| `santy-icons.css` | 1.3MB | 246KB |
-| `santy.js` | 86KB | 22KB |
-| Generated, real page ([SaaS landing](https://santycss.com/examples/saas-landing.html)) | 30KB | **7KB** |
+Generated from the build by `scripts/sync-site-stats.js`; CI fails when they are out of date.
+
+| File | Raw | Gzipped | Brotli |
+|---|---|---|---|
+| `santy-next.min.css` (the starting file) | <!--stat:size:santy-next.min.css-->740 KB<!--/stat--> | <!--stat:gz:santy-next.min.css-->93 KB<!--/stat--> | <!--stat:br:santy-next.min.css-->55 KB<!--/stat--> |
+| `santy-next.css` (unminified) | <!--stat:size:santy-next.css-->870 KB<!--/stat--> | <!--stat:gz:santy-next.css-->107 KB<!--/stat--> | <!--stat:br:santy-next.css-->65 KB<!--/stat--> |
+| `santy-ui.css` (theme + components only) | <!--stat:size:santy-ui.css-->49 KB<!--/stat--> | <!--stat:gz:santy-ui.css-->10 KB<!--/stat--> | <!--stat:br:santy-ui.css-->9 KB<!--/stat--> |
+| `santy-core.css` | <!--stat:size:santy-core.css-->752 KB<!--/stat--> | <!--stat:gz:santy-core.css-->88 KB<!--/stat--> | <!--stat:br:santy-core.css-->50 KB<!--/stat--> |
+| `santy-start.css` | <!--stat:size:santy-start.css-->1017 KB<!--/stat--> | <!--stat:gz:santy-start.css-->133 KB<!--/stat--> | <!--stat:br:santy-start.css-->82 KB<!--/stat--> |
+| `santy.min.css` (classic, every name) | <!--stat:size:santy.min.css-->1.81 MB<!--/stat--> | <!--stat:gz:santy.min.css-->211 KB<!--/stat--> | <!--stat:br:santy.min.css-->110 KB<!--/stat--> |
+| `santy-icons.css` | <!--stat:size:santy-icons.css-->1.28 MB<!--/stat--> | <!--stat:gz:santy-icons.css-->244 KB<!--/stat--> | <!--stat:br:santy-icons.css-->192 KB<!--/stat--> |
+| `santy.js` | <!--stat:size:santy.js-->86 KB<!--/stat--> | <!--stat:gz:santy.js-->23 KB<!--/stat--> | <!--stat:br:santy.js-->19 KB<!--/stat--> |
+| Generated, real page ([SaaS landing](https://santycss.com/examples/saas-landing.html)) | <!--stat:built-->30 KB<!--/stat--> | <!--stat:built-gz-->7 KB<!--/stat--> | <!--stat:built-br-->6 KB<!--/stat--> |
 
 
 ---
@@ -300,10 +302,38 @@ Older docs also used these spellings:
 
 ---
 
+## Check class names
+
+> New in the next release (after 2.13.1).
+
+```bash
+npx santycss validate src/              # unknown classes, old names, wrong variants (exit 1 if any)
+npx santycss lookup "font-size: 18px"   # find a class by name, old name or CSS
+```
+
+In ESLint, for JSX, TSX, Vue and `cn()` / `clsx()` / `cva()` strings:
+
+```js
+import santycss from 'santycss/eslint';
+export default [santycss.configs.recommended];
+```
+
+`santycss/tools` gives your own scripts the same `validate()`, `search()`, `css()` and `generateStyles()`, and `santycss/registry` is the data behind them.
+
+---
+
 ## AI integration
 
 - **[`santycss.context.md`](https://cdn.jsdelivr.net/npm/santycss@2/santycss.context.md)** is a ready-made system prompt. Paste it into your AI tool and it writes SantyCSS with the current class names.
 - **[`santy-classmap.json`](https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-classmap.json)** lists every class name. It's also importable as `santycss/classmap`, for linters, autocomplete and validating AI output.
+- **[`llms.txt`](https://santycss.com/llms.txt)** and **[`llms-full.txt`](https://santycss.com/llms-full.txt)** describe the framework and every current class, generated from the CSS on each deploy.
+- **MCP server** (next release): `npx santycss mcp` lets an assistant look classes up and check its own markup. It is read-only and works offline.
+
+  ```json
+  { "mcpServers": { "santycss": { "command": "npx", "args": ["-y", "santycss", "mcp"] } } }
+  ```
+
+AI tools can still get a class wrong. Run `npx santycss validate` on what they write. [Instructions to paste into your project](https://santycss.com/docs.html#ai-tools).
 
 ---
 

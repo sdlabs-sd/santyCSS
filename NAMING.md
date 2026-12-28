@@ -125,10 +125,10 @@ The full list of 1,632 renames is in [`dist/santy-renames.json`](dist/santy-rena
 ## Migrating
 
 ```bash
-npx santycss migrate src/ --dry-run --diff   # preview every rename
-npx santycss migrate src/                    # rewrite in place
-npx santycss migrate src/ --check            # CI: fail if old names remain
-npx santycss migrate src/ --components       # also move classic components
+npx santycss migrate src/ --diff          # preview every rename (nothing is written)
+npx santycss migrate src/ --write         # rewrite in place
+npx santycss migrate src/ --check         # CI: fail if old names remain
+npx santycss migrate src/ --components --write   # also move classic components
 ```
 
 The migrator reads HTML, JSX, TSX and Vue (add more with `--ext=.svelte,.astro`). It rewrites `class` and `className` attributes, string literals inside `className={…}` and `:class="…"`, `cn()` / `clsx()` / `classList.*()` calls, and `el.className = …`. Class names built at runtime (`add-padding-${n}`) are listed for you to fix by hand.

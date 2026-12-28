@@ -15,13 +15,13 @@
   <meta property="og:title"       content="SantyCSS Icons — 2,100+ Free SVG Icons for Web Development" />
   <meta property="og:description" content="2,100+ free SVG icons for SantyCSS. Brand, business & finance, and communication icons. Colorize with any CSS utility class — no JS, no build step." />
   <meta property="og:url"         content="https://santycss.com/icons.html" />
-  <meta property="og:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="SantyCSS Icons — 2,100+ Free SVG Icons for Web Development" />
   <meta name="twitter:description" content="2,100+ free SVG icons — brand, business & finance, communication. CSS mask-image, any color, any size." />
-  <meta name="twitter:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta name="twitter:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -196,7 +196,7 @@
     .code-block .c-tag  { color: #f472b6; }
     .code-block .c-attr { color: #a5b4fc; }
     .code-block .c-str  { color: #fcd34d; }
-    .code-block .c-com  { color: #64748b; font-style: italic; }
+    .code-block .c-com  { color: #94a3b8; font-style: italic; }
 
     /* ── Category pills ── */
     .cat-pill {
@@ -359,6 +359,7 @@
     .usage-table td:first-child { font-family: ui-monospace, monospace; color: #2563eb; }
     .usage-table tr:last-child td { border-bottom: none; }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-gray-50">
 
@@ -368,7 +369,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
 
     <button class="nav-hamburger" id="hamburger-btn" aria-label="Toggle menu">
@@ -392,7 +393,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -413,7 +414,7 @@
 <!-- ─── HERO ────────────────────────────────────────────────────────────────── -->
 <section class="hero-gradient padding-y-80 padding-x-24">
   <div style="max-width:860px;margin:0 auto;text-align:center;">
-    <span class="chip margin-bottom-20" style="display:inline-block;">🎨 Icons v2.6.1</span>
+    <span class="chip margin-bottom-20" style="display:inline-block;">🎨 Icons v<span data-stat="version">2.13.1</span></span>
     <h1 class="text-size-56 text-bold margin-bottom-16" style="color:#f8fafc;letter-spacing:-2px;line-height:1.1;">
       SantyCSS Icons
     </h1>
@@ -458,7 +459,7 @@
       <!-- Step 1 -->
       <div class="background-white radius-12 padding-24" style="border:1px solid #e5e7eb;">
         <div class="display-flex align-center gap-8 margin-bottom-16">
-          <span class="display-flex align-center justify-center background-blue-600 round-corners-full" style="width:24px;height:24px;color:#fff;font-size:12px;font-weight:700;">1</span>
+          <span class="display-flex align-center justify-center background-blue-600 radius-circle" style="width:24px;height:24px;color:#fff;font-size:12px;font-weight:700;">1</span>
           <span class="text-semibold color-gray-800">Include the CSS</span>
         </div>
         <div class="code-block">
@@ -469,7 +470,7 @@
       <!-- Step 2 -->
       <div class="background-white radius-12 padding-24" style="border:1px solid #e5e7eb;">
         <div class="display-flex align-center gap-8 margin-bottom-16">
-          <span class="display-flex align-center justify-center background-blue-600 round-corners-full" style="width:24px;height:24px;color:#fff;font-size:12px;font-weight:700;">2</span>
+          <span class="display-flex align-center justify-center background-blue-600 radius-circle" style="width:24px;height:24px;color:#fff;font-size:12px;font-weight:700;">2</span>
           <span class="text-semibold color-gray-800">Use any icon</span>
         </div>
         <div class="code-block">
@@ -750,24 +751,24 @@
         <p class="text-semibold color-gray-700 margin-bottom-16">Social links footer</p>
         <!-- Preview -->
         <div class="display-flex gap-12 margin-bottom-16">
-          <a href="#" class="display-flex align-center justify-center round-corners-full" style="width:40px;height:40px;background:#1DA1F2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1DA1F2;">
             <span class="brand-icon brand-icon-twitter" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center round-corners-full" style="width:40px;height:40px;background:#1877F2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1877F2;">
             <span class="brand-icon brand-icon-facebook" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center round-corners-full" style="width:40px;height:40px;background:#E4405F;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#E4405F;">
             <span class="brand-icon brand-icon-instagram" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center round-corners-full" style="width:40px;height:40px;background:#0A66C2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#0A66C2;">
             <span class="brand-icon brand-icon-linkedin" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center round-corners-full" style="width:40px;height:40px;background:#181717;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#181717;">
             <span class="brand-icon brand-icon-github" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
         </div>
         <div class="code-block" style="font-size:11px;">
-&lt;<span class="c-tag">a</span> <span class="c-attr">href</span>=<span class="c-str">"#"</span> <span class="c-attr">class</span>=<span class="c-str">"display-flex align-center justify-center round-corners-full"</span>
+&lt;<span class="c-tag">a</span> <span class="c-attr">href</span>=<span class="c-str">"#"</span> <span class="c-attr">class</span>=<span class="c-str">"display-flex align-center justify-center radius-circle"</span>
    <span class="c-attr">style</span>=<span class="c-str">"width:40px;height:40px;background:#1DA1F2;"</span>&gt;
   &lt;<span class="c-tag">span</span> <span class="c-attr">class</span>=<span class="c-str">"brand-icon brand-icon-twitter"</span>
         <span class="c-attr">style</span>=<span class="c-str">"background-color:#fff;width:18px;height:18px;"</span>&gt;&lt;/<span class="c-tag">span</span>&gt;
@@ -807,7 +808,7 @@
       <!-- Pattern: Login buttons -->
       <div class="background-gray-50 radius-12 padding-24" style="border:1px solid #e5e7eb;">
         <p class="text-semibold color-gray-700 margin-bottom-16">OAuth login buttons</p>
-        <div class="display-flex flex-col gap-10 margin-bottom-16">
+        <div class="display-flex flex-column gap-10 margin-bottom-16">
           <button class="display-flex align-center justify-center gap-10 padding-x-20 padding-y-12 radius-8 text-semibold text-size-14 background-white" style="border:1px solid #e5e7eb;cursor:pointer;color:#374151;">
             <span class="brand-icon brand-icon-google" style="background-color:#4285F4;width:18px;height:18px;"></span>
             Continue with Google
@@ -897,7 +898,7 @@ GitHub</div>
 <!-- ─── FOOTER ────────────────────────────────────────────────────────────────── -->
 <footer class="padding-y-32 padding-x-24 background-gray-900">
   <div style="max-width:1200px;margin:0 auto;" class="display-flex align-center justify-between" style="flex-wrap:wrap;gap:16px;">
-    <span class="color-gray-400 text-size-14">© 2026 SantyCSS — Icons v2.6.1</span>
+    <span class="color-gray-400 text-size-14">© 2026 SantyCSS — Icons v<span data-stat="version">2.13.1</span></span>
     <div class="display-flex gap-20">
       <a href="index.html"    class="color-gray-400 text-no-decoration text-size-14 nav-link">Home</a>
       <a href="classes.html"  class="color-gray-400 text-no-decoration text-size-14 nav-link">Classes</a>

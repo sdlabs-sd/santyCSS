@@ -15,13 +15,13 @@
   <meta property="og:title"       content="SantyCSS Classes — Complete Reference of 5,100+ Utility Classes" />
   <meta property="og:description" content="Full reference for all 5,100+ SantyCSS utility classes. Layout, typography, colors, spacing, flexbox, grid, and more — all with plain-English class names." />
   <meta property="og:url"         content="https://santycss.com/classes.html" />
-  <meta property="og:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="SantyCSS Classes — 5,100+ Utility Class Reference" />
   <meta name="twitter:description" content="Browse every SantyCSS utility class. Plain-English names, grouped by category with live examples." />
-  <meta name="twitter:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta name="twitter:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -193,12 +193,6 @@
     #back-to-top:hover { transform: translateY(-2px); }
 
     /* ── No results message ───────────────────────────────────── */
-    #no-results {
-      display: none;
-      text-align: center;
-      padding: 64px 16px;
-      color: #94a3b8;
-    }
 
     /* ── Mobile / Tablet ─────────────────────────────────────── */
     @media (max-width: 640px) {
@@ -229,6 +223,7 @@
       border: 1px solid #334155;
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-gray-50">
 
@@ -238,7 +233,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -260,7 +255,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -307,12 +302,13 @@
           type="search"
           id="class-search"
           class="search-input"
-          placeholder="Search classes, e.g. flex, padding, color…"
-          oninput="filterClasses()"
+          aria-label="Search classes by name, old name or CSS"
+          aria-describedby="result-count"
+          placeholder="padding-24, on-hover:shadow-lg, font-size: 18px…"
           autocomplete="off"
         />
       </div>
-      <span class="text-size-13 color-gray-400" id="result-count"></span>
+      <span class="text-size-13 color-gray-600" id="result-count" role="status"></span>
     </div>
     <div class="pills-row" id="cat-pills">
       <button class="pill active" data-cat="all" onclick="filterCat(this)">All</button>
@@ -330,7 +326,7 @@
       <button class="pill" data-cat="responsive" onclick="filterCat(this)">Responsive</button>
       <button class="pill" data-cat="display" onclick="filterCat(this)">Display &amp; Overflow</button>
       <button class="pill" data-cat="gradients" onclick="filterCat(this)">Gradients</button>
-      <button class="pill" data-cat="components" onclick="filterCat(this)">Component Variants</button>
+      <button class="pill" data-cat="components" onclick="filterCat(this)">Components</button>
       <button class="pill" data-cat="scroll" onclick="filterCat(this)">Scroll</button>
       <button class="pill" data-cat="logical" onclick="filterCat(this)">Logical Properties</button>
       <button class="pill" data-cat="viewport" onclick="filterCat(this)">Viewport</button>
@@ -342,11 +338,10 @@
 <!-- ─── CONTENT ──────────────────────────────────────────────────────────────── -->
 <main class="container padding-y-48 padding-x-16">
 
-  <div id="no-results">
-    <svg width="48" height="48" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 12px;display:block;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-    <p class="text-size-16 color-gray-400">No classes matched your search.</p>
-    <p class="text-size-13 color-gray-300">Try a different keyword or clear the search.</p>
-  </div>
+  <!-- Results from the class registry (dist/santy-registry.json) -->
+  <section id="lookup" class="margin-bottom-40" aria-label="Matching classes" hidden>
+    <div id="lookup-results"></div>
+  </section>
 
   <!-- ── LAYOUT ─────────────────────────────────────────────────────────────── -->
   <section class="cat-section margin-bottom-56" id="layout" data-cat="layout">
@@ -371,7 +366,7 @@
           <tr><td>flex-column-reverse</td><td>flex-direction: column-reverse</td><td>Reverse vertical flex</td></tr>
           <tr><td>flex-wrap</td><td>flex-wrap: wrap</td><td>Allow flex items to wrap</td></tr>
           <tr><td>flex-nowrap</td><td>flex-wrap: nowrap</td><td>Prevent flex wrapping</td></tr>
-          <tr><td>flex-1</td><td>flex: 1 1 0%</td><td>Flex grow and shrink equally</td></tr>
+          <tr><td>flex-equal</td><td>flex: 1</td><td>Flex grow and shrink equally</td></tr>
           <tr><td>flex-auto</td><td>flex: 1 1 auto</td><td>Flex based on natural size</td></tr>
           <tr><td>flex-none</td><td>flex: none</td><td>Prevent flex grow/shrink</td></tr>
           <tr><td>flex-grow</td><td>flex-grow: 1</td><td>Grow to fill available space</td></tr>
@@ -387,14 +382,14 @@
           <tr><td>justify-between</td><td>justify-content: space-between</td><td>Equal space between items</td></tr>
           <tr><td>justify-around</td><td>justify-content: space-around</td><td>Equal space around items</td></tr>
           <tr><td>justify-evenly</td><td>justify-content: space-evenly</td><td>Evenly distributed space</td></tr>
-          <tr><td>grid-cols-{1-12}</td><td>grid-template-columns: repeat(n, minmax(0,1fr))</td><td>Define grid column count</td></tr>
+          <tr><td>grid-columns-{1-12}</td><td>grid-template-columns: repeat(n, minmax(0,1fr))</td><td>Define grid column count</td></tr>
           <tr><td>grid-rows-{1-6}</td><td>grid-template-rows: repeat(n, minmax(0,1fr))</td><td>Define grid row count</td></tr>
-          <tr><td>col-span-{1-12}</td><td>grid-column: span n / span n</td><td>Column span</td></tr>
-          <tr><td>row-span-{1-6}</td><td>grid-row: span n / span n</td><td>Row span</td></tr>
+          <tr><td>grid-column-span-{1-12}</td><td>grid-column: span n / span n</td><td>Column span</td></tr>
+          <tr><td>grid-row-span-{1-6}</td><td>grid-row: span n / span n</td><td>Row span</td></tr>
           <tr><td>gap-{n}</td><td>gap: {n}px</td><td>Grid/flex gap (0–200)</td></tr>
           <tr><td>gap-x-{n}</td><td>column-gap: {n}px</td><td>Horizontal gap only</td></tr>
           <tr><td>gap-y-{n}</td><td>row-gap: {n}px</td><td>Vertical gap only</td></tr>
-          <tr><td>place-center</td><td>place-items: center</td><td>Center items on both axes</td></tr>
+          <tr><td>place-center</td><td>place-items: center; place-content: center</td><td>Center items on both axes</td></tr>
           <tr><td>align-self-auto</td><td>align-self: auto</td><td>Self alignment auto</td></tr>
           <tr><td>align-self-start</td><td>align-self: flex-start</td><td>Self align to start</td></tr>
           <tr><td>align-self-end</td><td>align-self: flex-end</td><td>Self align to end</td></tr>
@@ -403,7 +398,7 @@
           <tr><td>order-{0-12}</td><td>order: {n}</td><td>Item order in flex/grid</td></tr>
           <tr><td>order-first</td><td>order: -9999</td><td>Force item to be first</td></tr>
           <tr><td>order-last</td><td>order: 9999</td><td>Force item to be last</td></tr>
-          <tr><td>container</td><td>max-width: 1200px; margin: 0 auto; padding: 0 16px</td><td>Centered max-width wrapper</td></tr>
+          <tr><td>container</td><td>width: 100%; margin-left: auto; margin-right: auto; padding-left: 16px; padding-right: 16px</td><td>Centered max-width wrapper</td></tr>
         </tbody>
       </table>
     </div>
@@ -422,20 +417,20 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>add-padding-{n}</td><td>padding: {n}px</td><td>Padding on all sides</td></tr>
-          <tr><td>add-padding-x-{n}</td><td>padding-left: {n}px; padding-right: {n}px</td><td>Horizontal padding</td></tr>
-          <tr><td>add-padding-y-{n}</td><td>padding-top: {n}px; padding-bottom: {n}px</td><td>Vertical padding</td></tr>
-          <tr><td>add-padding-top-{n}</td><td>padding-top: {n}px</td><td>Top padding</td></tr>
-          <tr><td>add-padding-bottom-{n}</td><td>padding-bottom: {n}px</td><td>Bottom padding</td></tr>
-          <tr><td>add-padding-left-{n}</td><td>padding-left: {n}px</td><td>Left padding</td></tr>
-          <tr><td>add-padding-right-{n}</td><td>padding-right: {n}px</td><td>Right padding</td></tr>
-          <tr><td>add-margin-{n}</td><td>margin: {n}px</td><td>Margin on all sides</td></tr>
-          <tr><td>add-margin-x-{n}</td><td>margin-left: {n}px; margin-right: {n}px</td><td>Horizontal margin</td></tr>
-          <tr><td>add-margin-y-{n}</td><td>margin-top: {n}px; margin-bottom: {n}px</td><td>Vertical margin</td></tr>
-          <tr><td>add-margin-top-{n}</td><td>margin-top: {n}px</td><td>Top margin</td></tr>
-          <tr><td>add-margin-bottom-{n}</td><td>margin-bottom: {n}px</td><td>Bottom margin</td></tr>
-          <tr><td>add-margin-left-{n}</td><td>margin-left: {n}px</td><td>Left margin</td></tr>
-          <tr><td>add-margin-right-{n}</td><td>margin-right: {n}px</td><td>Right margin</td></tr>
+          <tr><td>padding-{n}</td><td>padding: {n}px</td><td>Padding on all sides</td></tr>
+          <tr><td>padding-x-{n}</td><td>padding-left: {n}px; padding-right: {n}px</td><td>Horizontal padding</td></tr>
+          <tr><td>padding-y-{n}</td><td>padding-top: {n}px; padding-bottom: {n}px</td><td>Vertical padding</td></tr>
+          <tr><td>padding-top-{n}</td><td>padding-top: {n}px</td><td>Top padding</td></tr>
+          <tr><td>padding-bottom-{n}</td><td>padding-bottom: {n}px</td><td>Bottom padding</td></tr>
+          <tr><td>padding-left-{n}</td><td>padding-left: {n}px</td><td>Left padding</td></tr>
+          <tr><td>padding-right-{n}</td><td>padding-right: {n}px</td><td>Right padding</td></tr>
+          <tr><td>margin-{n}</td><td>margin: {n}px</td><td>Margin on all sides</td></tr>
+          <tr><td>margin-x-{n}</td><td>margin-left: {n}px; margin-right: {n}px</td><td>Horizontal margin</td></tr>
+          <tr><td>margin-y-{n}</td><td>margin-top: {n}px; margin-bottom: {n}px</td><td>Vertical margin</td></tr>
+          <tr><td>margin-top-{n}</td><td>margin-top: {n}px</td><td>Top margin</td></tr>
+          <tr><td>margin-bottom-{n}</td><td>margin-bottom: {n}px</td><td>Bottom margin</td></tr>
+          <tr><td>margin-left-{n}</td><td>margin-left: {n}px</td><td>Left margin</td></tr>
+          <tr><td>margin-right-{n}</td><td>margin-right: {n}px</td><td>Right margin</td></tr>
           <tr><td>margin-auto</td><td>margin: auto</td><td>Auto margin (centering)</td></tr>
           <tr><td>margin-x-auto</td><td>margin-left: auto; margin-right: auto</td><td>Horizontal auto margin</td></tr>
           <tr><td>margin-left-auto</td><td>margin-left: auto</td><td>Push left with auto margin</td></tr>
@@ -460,19 +455,19 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>set-width-{n}</td><td>width: {n}px</td><td>Fixed pixel width</td></tr>
-          <tr><td>set-height-{n}</td><td>height: {n}px</td><td>Fixed pixel height</td></tr>
-          <tr><td>set-size-{n}</td><td>width: {n}px; height: {n}px</td><td>Fixed square size</td></tr>
-          <tr><td>set-min-width-{n}</td><td>min-width: {n}px</td><td>Minimum width</td></tr>
-          <tr><td>set-min-height-{n}</td><td>min-height: {n}px</td><td>Minimum height</td></tr>
-          <tr><td>set-max-width-{n}</td><td>max-width: {n}px</td><td>Maximum width</td></tr>
-          <tr><td>set-max-height-{n}</td><td>max-height: {n}px</td><td>Maximum height</td></tr>
+          <tr><td>width-{n}</td><td>width: {n}px</td><td>Fixed pixel width</td></tr>
+          <tr><td>height-{n}</td><td>height: {n}px</td><td>Fixed pixel height</td></tr>
+          <tr><td>size-{n}</td><td>width: {n}px; height: {n}px</td><td>Fixed square size</td></tr>
+          <tr><td>min-width-{n}</td><td>min-width: {n}px</td><td>Minimum width</td></tr>
+          <tr><td>min-height-{n}</td><td>min-height: {n}px</td><td>Minimum height</td></tr>
+          <tr><td>max-width-{n}</td><td>max-width: {n}px</td><td>Maximum width</td></tr>
+          <tr><td>max-height-{n}</td><td>max-height: {n}px</td><td>Maximum height</td></tr>
           <tr><td>width-full</td><td>width: 100%</td><td>Full width</td></tr>
           <tr><td>width-screen</td><td>width: 100vw</td><td>Full viewport width</td></tr>
           <tr><td>width-auto</td><td>width: auto</td><td>Auto width</td></tr>
-          <tr><td>width-half</td><td>width: 50%</td><td>Half width</td></tr>
-          <tr><td>width-third</td><td>width: 33.333%</td><td>One-third width</td></tr>
-          <tr><td>width-quarter</td><td>width: 25%</td><td>One-quarter width</td></tr>
+          <tr><td>width-half</td><td>width: calc(50% - 8px)</td><td>Half width</td></tr>
+          <tr><td>width-third</td><td>width: calc(33.333% - 11px)</td><td>One-third width</td></tr>
+          <tr><td>width-quarter</td><td>width: calc(25% - 12px)</td><td>One-quarter width</td></tr>
           <tr><td>height-full</td><td>height: 100%</td><td>Full height</td></tr>
           <tr><td>height-screen</td><td>height: 100vh</td><td>Full viewport height</td></tr>
           <tr><td>height-auto</td><td>height: auto</td><td>Auto height</td></tr>
@@ -480,9 +475,9 @@
           <tr><td>aspect-square</td><td>aspect-ratio: 1 / 1</td><td>Square aspect ratio</td></tr>
           <tr><td>aspect-video</td><td>aspect-ratio: 16 / 9</td><td>16:9 video aspect ratio</td></tr>
           <tr><td>aspect-portrait</td><td>aspect-ratio: 3 / 4</td><td>Portrait aspect ratio</td></tr>
-          <tr><td>object-cover</td><td>object-fit: cover</td><td>Cover container preserving ratio</td></tr>
-          <tr><td>object-contain</td><td>object-fit: contain</td><td>Contain within bounds</td></tr>
-          <tr><td>object-fill</td><td>object-fit: fill</td><td>Stretch to fill</td></tr>
+          <tr><td>object-fit-cover</td><td>object-fit: cover</td><td>Cover container preserving ratio</td></tr>
+          <tr><td>object-fit-contain</td><td>object-fit: contain</td><td>Contain within bounds</td></tr>
+          <tr><td>object-fit-fill</td><td>object-fit: fill</td><td>Stretch to fill</td></tr>
           <tr><td>object-position-center</td><td>object-position: center</td><td>Center object position</td></tr>
         </tbody>
       </table>
@@ -512,7 +507,6 @@
           <tr><td>background-transparent</td><td>background-color: transparent</td><td>Transparent background</td></tr>
           <tr><td>color-current</td><td>color: currentColor</td><td>Inherit current color</td></tr>
           <tr><td>opacity-{0-100}</td><td>opacity: {n/100}</td><td>Element opacity (0, 10, 20 … 100)</td></tr>
-          <tr><td>bg-opacity-{0-100}</td><td>--bg-opacity: {n/100}</td><td>Background opacity variable</td></tr>
         </tbody>
       </table>
     </div>
@@ -535,20 +529,20 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>add-border-{n}</td><td>border: {n}px solid currentColor</td><td>Border on all sides</td></tr>
-          <tr><td>add-border-top-{n}</td><td>border-top: {n}px solid currentColor</td><td>Top border only</td></tr>
-          <tr><td>add-border-bottom-{n}</td><td>border-bottom: {n}px solid currentColor</td><td>Bottom border only</td></tr>
-          <tr><td>add-border-left-{n}</td><td>border-left: {n}px solid currentColor</td><td>Left border only</td></tr>
-          <tr><td>add-border-right-{n}</td><td>border-right: {n}px solid currentColor</td><td>Right border only</td></tr>
+          <tr><td>border-{n}</td><td>border: {n}px solid currentColor</td><td>Border on all sides</td></tr>
+          <tr><td>border-top-{n}</td><td>border-top: {n}px solid currentColor</td><td>Top border only</td></tr>
+          <tr><td>border-bottom-{n}</td><td>border-bottom: {n}px solid currentColor</td><td>Bottom border only</td></tr>
+          <tr><td>border-left-{n}</td><td>border-left: {n}px solid currentColor</td><td>Left border only</td></tr>
+          <tr><td>border-right-{n}</td><td>border-right: {n}px solid currentColor</td><td>Right border only</td></tr>
           <tr><td>border-solid</td><td>border-style: solid</td><td>Solid border style</td></tr>
           <tr><td>border-dashed</td><td>border-style: dashed</td><td>Dashed border style</td></tr>
           <tr><td>border-dotted</td><td>border-style: dotted</td><td>Dotted border style</td></tr>
-          <tr><td>border-none</td><td>border: none</td><td>Remove all borders</td></tr>
-          <tr><td>round-corners-{n}</td><td>border-radius: {n}px</td><td>Rounded corners (0–48)</td></tr>
-          <tr><td>round-corners-top-{n}</td><td>border-top-left-radius: {n}px; border-top-right-radius: {n}px</td><td>Top corners only</td></tr>
-          <tr><td>round-corners-bottom-{n}</td><td>border-bottom-left-radius: {n}px; border-bottom-right-radius: {n}px</td><td>Bottom corners only</td></tr>
-          <tr><td>round-corners-left-{n}</td><td>border-top-left-radius: {n}px; border-bottom-left-radius: {n}px</td><td>Left corners only</td></tr>
-          <tr><td>round-corners-right-{n}</td><td>border-top-right-radius: {n}px; border-bottom-right-radius: {n}px</td><td>Right corners only</td></tr>
+          <tr><td>border-none</td><td>border-style: none</td><td>Remove all borders</td></tr>
+          <tr><td>radius-{n}</td><td>border-radius: {n}px</td><td>Rounded corners (0–48)</td></tr>
+          <tr><td>radius-top-{n}</td><td>border-top-left-radius: {n}px; border-top-right-radius: {n}px</td><td>Top corners only</td></tr>
+          <tr><td>radius-bottom-{n}</td><td>border-bottom-left-radius: {n}px; border-bottom-right-radius: {n}px</td><td>Bottom corners only</td></tr>
+          <tr><td>radius-left-{n}</td><td>border-top-left-radius: {n}px; border-bottom-left-radius: {n}px</td><td>Left corners only</td></tr>
+          <tr><td>radius-right-{n}</td><td>border-top-right-radius: {n}px; border-bottom-right-radius: {n}px</td><td>Right corners only</td></tr>
           <tr><td>radius-circle</td><td>border-radius: 50%</td><td>Fully round (circle/ellipse)</td></tr>
           <tr><td>radius-pill</td><td>border-radius: 9999px</td><td>Pill / capsule shape</td></tr>
           <tr><td>outline-none</td><td>outline: none</td><td>Remove focus outline</td></tr>
@@ -571,14 +565,14 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>set-text-{n}</td><td>font-size: {n}px</td><td>Font size in px (8–144)</td></tr>
+          <tr><td>text-size-{n}</td><td>font-size: {n}px</td><td>Font size in px (8–144)</td></tr>
           <tr><td>text-bold</td><td>font-weight: 700</td><td>Bold text</td></tr>
           <tr><td>text-semibold</td><td>font-weight: 600</td><td>Semibold text</td></tr>
           <tr><td>text-medium</td><td>font-weight: 500</td><td>Medium weight</td></tr>
           <tr><td>text-normal</td><td>font-weight: 400</td><td>Normal weight</td></tr>
           <tr><td>text-light</td><td>font-weight: 300</td><td>Light weight</td></tr>
           <tr><td>text-thin</td><td>font-weight: 100</td><td>Thin / hairline weight</td></tr>
-          <tr><td>text-extrabold</td><td>font-weight: 800</td><td>Extra bold</td></tr>
+          <tr><td>text-extra-bold</td><td>font-weight: 800</td><td>Extra bold</td></tr>
           <tr><td>text-weight-black</td><td>font-weight: 900</td><td>Black / heaviest weight</td></tr>
           <tr><td>text-italic</td><td>font-style: italic</td><td>Italic text</td></tr>
           <tr><td>text-not-italic</td><td>font-style: normal</td><td>Remove italic</td></tr>
@@ -591,25 +585,25 @@
           <tr><td>text-capitalize</td><td>text-transform: capitalize</td><td>Capitalize first letters</td></tr>
           <tr><td>text-no-transform</td><td>text-transform: none</td><td>Remove text transform</td></tr>
           <tr><td>text-underline</td><td>text-decoration: underline</td><td>Underline text</td></tr>
-          <tr><td>text-line-through</td><td>text-decoration: line-through</td><td>Strikethrough text</td></tr>
+          <tr><td>text-strikethrough</td><td>text-decoration: line-through</td><td>Strikethrough text</td></tr>
           <tr><td>text-no-decoration</td><td>text-decoration: none</td><td>Remove text decoration</td></tr>
           <tr><td>text-overline</td><td>text-decoration: overline</td><td>Overline text</td></tr>
           <tr><td>line-height-tight</td><td>line-height: 1.25</td><td>Tight line height</td></tr>
           <tr><td>line-height-normal</td><td>line-height: 1.5</td><td>Normal line height</td></tr>
-          <tr><td>line-height-relaxed</td><td>line-height: 1.75</td><td>Relaxed line height</td></tr>
+          <tr><td>line-height-relaxed</td><td>line-height: 1.625</td><td>Relaxed line height</td></tr>
           <tr><td>line-height-loose</td><td>line-height: 2</td><td>Loose line height</td></tr>
           <tr><td>letter-spacing-tight</td><td>letter-spacing: -0.05em</td><td>Tight letter spacing</td></tr>
-          <tr><td>letter-spacing-normal</td><td>letter-spacing: 0</td><td>Normal letter spacing</td></tr>
-          <tr><td>letter-spacing-wide</td><td>letter-spacing: 0.05em</td><td>Wide letter spacing</td></tr>
-          <tr><td>letter-spacing-wider</td><td>letter-spacing: 0.1em</td><td>Wider letter spacing</td></tr>
+          <tr><td>letter-spacing-normal</td><td>letter-spacing: 0em</td><td>Normal letter spacing</td></tr>
+          <tr><td>letter-spacing-wide</td><td>letter-spacing: 0.025em</td><td>Wide letter spacing</td></tr>
+          <tr><td>letter-spacing-wider</td><td>letter-spacing: 0.05em</td><td>Wider letter spacing</td></tr>
           <tr><td>text-truncate</td><td>overflow: hidden; text-overflow: ellipsis; white-space: nowrap</td><td>Single-line text truncation</td></tr>
-          <tr><td>text-nowrap</td><td>white-space: nowrap</td><td>Prevent line wrapping</td></tr>
-          <tr><td>text-wrap</td><td>white-space: normal</td><td>Allow line wrapping</td></tr>
-          <tr><td>text-break</td><td>word-break: break-all</td><td>Break long words</td></tr>
-          <tr><td>font-mono</td><td>font-family: ui-monospace, monospace</td><td>Monospace font</td></tr>
-          <tr><td>font-sans</td><td>font-family: ui-sans-serif, system-ui, sans-serif</td><td>Sans-serif font stack</td></tr>
-          <tr><td>font-serif</td><td>font-family: ui-serif, Georgia, serif</td><td>Serif font stack</td></tr>
-          <tr><td>list-none</td><td>list-style: none; padding: 0; margin: 0</td><td>Remove list markers</td></tr>
+          <tr><td>text-nowrap</td><td>text-wrap: nowrap; white-space: nowrap; white-space: nowrap</td><td>Prevent line wrapping</td></tr>
+          <tr><td>text-wrap</td><td>text-wrap: wrap; white-space: normal; white-space: normal</td><td>Allow line wrapping</td></tr>
+          <tr><td>text-break-all</td><td>word-break: break-all</td><td>Break long words</td></tr>
+          <tr><td>font-mono</td><td>font-family: var(--santy-font-mono)</td><td>Monospace font</td></tr>
+          <tr><td>font-sans</td><td>font-family: var(--santy-font-sans)</td><td>Sans-serif font stack</td></tr>
+          <tr><td>font-serif</td><td>font-family: var(--santy-font-serif)</td><td>Serif font stack</td></tr>
+          <tr><td>list-none</td><td>list-style-type: none; padding-left: 0</td><td>Remove list markers</td></tr>
           <tr><td>list-disc</td><td>list-style-type: disc</td><td>Bullet list</td></tr>
           <tr><td>list-decimal</td><td>list-style-type: decimal</td><td>Numbered list</td></tr>
         </tbody>
@@ -631,16 +625,13 @@
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td>shadow-none</td><td>box-shadow: none</td><td>Remove shadow</td></tr>
-          <tr><td>add-shadow-xs</td><td>box-shadow: 0 1px 2px rgba(0,0,0,0.05)</td><td>Extra small shadow</td></tr>
-          <tr><td>shadow-sm</td><td>box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)</td><td>Small shadow</td></tr>
-          <tr><td>shadow-md</td><td>box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06)</td><td>Medium shadow</td></tr>
-          <tr><td>shadow-lg</td><td>box-shadow: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)</td><td>Large shadow</td></tr>
-          <tr><td>shadow-xl</td><td>box-shadow: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04)</td><td>Extra large shadow</td></tr>
-          <tr><td>add-shadow-2xl</td><td>box-shadow: 0 25px 50px rgba(0,0,0,0.25)</td><td>2xl shadow</td></tr>
-          <tr><td>shadow-inner</td><td>box-shadow: inset 0 2px 4px rgba(0,0,0,0.06)</td><td>Inner shadow</td></tr>
-          <tr><td>add-shadow-colored-{name}</td><td>box-shadow: 0 4px 14px var(--{name}-shadow)</td><td>Colored shadow (e.g. add-shadow-colored-blue)</td></tr>
+          <tr><td>shadow-sm</td><td>box-shadow: var(--santy-shadow-sm)</td><td>Small shadow</td></tr>
+          <tr><td>shadow-md</td><td>box-shadow: var(--santy-shadow-md)</td><td>Medium shadow</td></tr>
+          <tr><td>shadow-lg</td><td>box-shadow: var(--santy-shadow-lg)</td><td>Large shadow</td></tr>
+          <tr><td>shadow-xl</td><td>box-shadow: var(--santy-shadow-xl)</td><td>Extra large shadow</td></tr>
+          <tr><td>shadow-inner</td><td>box-shadow: var(--santy-shadow-inner)</td><td>Inner shadow</td></tr>
           <tr><td>text-shadow-sm</td><td>text-shadow: 0 1px 2px rgba(0,0,0,0.2)</td><td>Small text shadow</td></tr>
-          <tr><td>text-shadow-md</td><td>text-shadow: 0 2px 4px rgba(0,0,0,0.3)</td><td>Medium text shadow</td></tr>
+          <tr><td>text-shadow</td><td>text-shadow: 0 2px 4px rgba(0,0,0,0.3)</td><td>Medium text shadow</td></tr>
           <tr><td>text-shadow-lg</td><td>text-shadow: 0 4px 8px rgba(0,0,0,0.4)</td><td>Large text shadow</td></tr>
           <tr><td>text-shadow-none</td><td>text-shadow: none</td><td>Remove text shadow</td></tr>
         </tbody>
@@ -666,15 +657,15 @@
           <tr><td>position-fixed</td><td>position: fixed</td><td>Fixed to viewport</td></tr>
           <tr><td>position-sticky</td><td>position: sticky</td><td>Sticky positioning</td></tr>
           <tr><td>position-static</td><td>position: static</td><td>Default static positioning</td></tr>
-          <tr><td>pin-top-{n}</td><td>top: {n}px</td><td>Top inset (0–100)</td></tr>
-          <tr><td>pin-bottom-{n}</td><td>bottom: {n}px</td><td>Bottom inset</td></tr>
-          <tr><td>pin-left-{n}</td><td>left: {n}px</td><td>Left inset</td></tr>
-          <tr><td>pin-right-{n}</td><td>right: {n}px</td><td>Right inset</td></tr>
-          <tr><td>inset-center</td><td>top: 50%; left: 50%; transform: translate(-50%,-50%)</td><td>Absolutely center element</td></tr>
-          <tr><td>inset-center-x</td><td>left: 50%; transform: translateX(-50%)</td><td>Center horizontally</td></tr>
-          <tr><td>inset-center-y</td><td>top: 50%; transform: translateY(-50%)</td><td>Center vertically</td></tr>
-          <tr><td>pin-inset-0</td><td>inset: 0</td><td>Stretch to all edges</td></tr>
-          <tr><td>layer-{n}</td><td>z-index: {n}</td><td>Z-index (0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)</td></tr>
+          <tr><td>top-{n}</td><td>top: {n}px</td><td>Top inset (0–100)</td></tr>
+          <tr><td>bottom-{n}</td><td>bottom: {n}px</td><td>Bottom inset</td></tr>
+          <tr><td>left-{n}</td><td>left: {n}px</td><td>Left inset</td></tr>
+          <tr><td>right-{n}</td><td>right: {n}px</td><td>Right inset</td></tr>
+          <tr><td>inset-center</td><td>top: 50%; left: 50%; --santy-translate-x: -50%; --santy-translate-y: -50%; transform: var(--santy-transform)</td><td>Absolutely center element</td></tr>
+          <tr><td>inset-center-x</td><td>left: 50%; --santy-translate-x: -50%; transform: var(--santy-transform)</td><td>Center horizontally</td></tr>
+          <tr><td>inset-center-y</td><td>top: 50%; --santy-translate-y: -50%; transform: var(--santy-transform)</td><td>Center vertically</td></tr>
+          <tr><td>inset-0</td><td>top: 0px; right: 0px; bottom: 0px; left: 0px</td><td>Stretch to all edges</td></tr>
+          <tr><td>z-index-{n}</td><td>z-index: {n}</td><td>Z-index (0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)</td></tr>
           <tr><td>z-index-auto</td><td>z-index: auto</td><td>Auto z-index</td></tr>
           <tr><td>float-left</td><td>float: left</td><td>Float element left</td></tr>
           <tr><td>float-right</td><td>float: right</td><td>Float element right</td></tr>
@@ -700,28 +691,28 @@
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td>transition</td><td>transition: all 0.15s ease</td><td>Default transition all properties</td></tr>
-          <tr><td>transition-colors</td><td>transition: color, background-color, border-color 0.15s ease</td><td>Transition color properties</td></tr>
-          <tr><td>transition-opacity</td><td>transition: opacity 0.15s ease</td><td>Transition opacity</td></tr>
-          <tr><td>transition-transform</td><td>transition: transform 0.15s ease</td><td>Transition transforms</td></tr>
-          <tr><td>transition-shadow</td><td>transition: box-shadow 0.15s ease</td><td>Transition box-shadow</td></tr>
-          <tr><td>duration-75</td><td>transition-duration: 75ms</td><td>75ms transition</td></tr>
-          <tr><td>duration-100</td><td>transition-duration: 100ms</td><td>100ms transition</td></tr>
-          <tr><td>duration-150</td><td>transition-duration: 150ms</td><td>150ms transition</td></tr>
-          <tr><td>duration-200</td><td>transition-duration: 200ms</td><td>200ms transition</td></tr>
-          <tr><td>duration-300</td><td>transition-duration: 300ms</td><td>300ms transition</td></tr>
-          <tr><td>duration-500</td><td>transition-duration: 500ms</td><td>500ms transition</td></tr>
-          <tr><td>duration-700</td><td>transition-duration: 700ms</td><td>700ms transition</td></tr>
-          <tr><td>duration-1000</td><td>transition-duration: 1000ms</td><td>1000ms transition</td></tr>
-          <tr><td>ease-linear</td><td>transition-timing-function: linear</td><td>Linear easing</td></tr>
-          <tr><td>ease-in</td><td>transition-timing-function: ease-in</td><td>Ease in</td></tr>
-          <tr><td>ease-out</td><td>transition-timing-function: ease-out</td><td>Ease out</td></tr>
-          <tr><td>ease-in-out</td><td>transition-timing-function: ease-in-out</td><td>Ease in and out</td></tr>
+          <tr><td>transition-colors</td><td>transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease</td><td>Transition color properties</td></tr>
+          <tr><td>transition-opacity</td><td>transition: opacity 0.3s ease</td><td>Transition opacity</td></tr>
+          <tr><td>transition-transform</td><td>transition: transform 0.3s ease</td><td>Transition transforms</td></tr>
+          <tr><td>transition-shadow</td><td>transition: box-shadow 0.3s ease</td><td>Transition box-shadow</td></tr>
+          <tr><td>transition-duration-75</td><td>transition-duration: 75ms</td><td>75ms transition</td></tr>
+          <tr><td>transition-duration-100</td><td>transition-duration: 100ms</td><td>100ms transition</td></tr>
+          <tr><td>transition-duration-150</td><td>transition-duration: 150ms</td><td>150ms transition</td></tr>
+          <tr><td>transition-duration-200</td><td>transition-duration: 200ms</td><td>200ms transition</td></tr>
+          <tr><td>transition-duration-300</td><td>transition-duration: 300ms</td><td>300ms transition</td></tr>
+          <tr><td>transition-duration-500</td><td>transition-duration: 500ms</td><td>500ms transition</td></tr>
+          <tr><td>transition-duration-700</td><td>transition-duration: 700ms</td><td>700ms transition</td></tr>
+          <tr><td>transition-duration-1000</td><td>transition-duration: 1000ms</td><td>1000ms transition</td></tr>
+          <tr><td>transition-ease-linear</td><td>transition-timing-function: linear</td><td>Linear easing</td></tr>
+          <tr><td>transition-ease-in</td><td>transition-timing-function: ease-in</td><td>Ease in</td></tr>
+          <tr><td>transition-ease-out</td><td>transition-timing-function: ease-out</td><td>Ease out</td></tr>
+          <tr><td>transition-ease-in-out</td><td>transition-timing-function: ease-in-out</td><td>Ease in and out</td></tr>
           <tr><td>scale-{n}</td><td>transform: scale({n/100})</td><td>Scale transform (e.g. scale-110 = 1.1)</td></tr>
           <tr><td>rotate-{n}</td><td>transform: rotate({n}deg)</td><td>Rotation (0, 45, 90, 135, 180, 270)</td></tr>
           <tr><td>translate-x-{n}</td><td>transform: translateX({n}px)</td><td>Horizontal translate</td></tr>
           <tr><td>translate-y-{n}</td><td>transform: translateY({n}px)</td><td>Vertical translate</td></tr>
-          <tr><td>skew-x-{n}</td><td>transform: skewX({n}deg)</td><td>Horizontal skew</td></tr>
-          <tr><td>skew-y-{n}</td><td>transform: skewY({n}deg)</td><td>Vertical skew</td></tr>
+          <tr><td>skew-x-{3|6|12}</td><td>transform: skewX({n}deg)</td><td>Horizontal skew</td></tr>
+          <tr><td>skew-y-{3|6|12}</td><td>transform: skewY({n}deg)</td><td>Vertical skew</td></tr>
           <tr><td>will-change-transform</td><td>will-change: transform</td><td>Hint GPU acceleration for transforms</td></tr>
           <tr><td>will-change-opacity</td><td>will-change: opacity</td><td>Hint GPU acceleration for opacity</td></tr>
         </tbody>
@@ -742,29 +733,26 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>animation-spin</td><td>animation: spin 1s linear infinite</td><td>Continuous rotation</td></tr>
-          <tr><td>animation-ping</td><td>animation: ping 1s cubic-bezier(0,0,0.2,1) infinite</td><td>Ripple / beacon pulse</td></tr>
-          <tr><td>animation-pulse</td><td>animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite</td><td>Slow opacity pulse</td></tr>
-          <tr><td>animation-bounce</td><td>animation: bounce 1s infinite</td><td>Up-and-down bounce</td></tr>
-          <tr><td>animation-fade-in</td><td>animation: fadeIn 0.5s ease forwards</td><td>Fade in on load</td></tr>
-          <tr><td>animation-fade-out</td><td>animation: fadeOut 0.5s ease forwards</td><td>Fade out</td></tr>
-          <tr><td>animation-slide-up</td><td>animation: slideUp 0.4s ease forwards</td><td>Slide in from below</td></tr>
-          <tr><td>animation-slide-down</td><td>animation: slideDown 0.4s ease forwards</td><td>Slide in from above</td></tr>
-          <tr><td>animate-slide-left</td><td>animation: slideLeft 0.4s ease forwards</td><td>Slide in from right</td></tr>
-          <tr><td>animate-slide-right</td><td>animation: slideRight 0.4s ease forwards</td><td>Slide in from left</td></tr>
-          <tr><td>animation-zoom-in</td><td>animation: zoomIn 0.3s ease forwards</td><td>Scale up from 0.8</td></tr>
-          <tr><td>animation-zoom-out</td><td>animation: zoomOut 0.3s ease forwards</td><td>Scale down to 0.8</td></tr>
-          <tr><td>animate-shake</td><td>animation: shake 0.5s ease</td><td>Horizontal shake</td></tr>
-          <tr><td>animate-wiggle</td><td>animation: wiggle 0.5s ease</td><td>Rotation wiggle</td></tr>
-          <tr><td>animate-flip-x</td><td>animation: flipX 0.5s ease forwards</td><td>Flip on X axis</td></tr>
-          <tr><td>animate-flip-y</td><td>animation: flipY 0.5s ease forwards</td><td>Flip on Y axis</td></tr>
-          <tr><td>animation-heartbeat</td><td>animation: heartbeat 1s ease infinite</td><td>Pulsing heartbeat scale</td></tr>
-          <tr><td>animate-float</td><td>animation: float 3s ease-in-out infinite</td><td>Gentle floating effect</td></tr>
-          <tr><td>animate-glow</td><td>animation: glow 2s ease-in-out infinite</td><td>Glowing box-shadow pulse</td></tr>
+          <tr><td>animation-spin</td><td>animation: santy-spin 1s linear infinite</td><td>Continuous rotation</td></tr>
+          <tr><td>animation-ping</td><td>animation: santy-ping 1s cubic-bezier(0,0,.2,1) infinite</td><td>Ripple / beacon pulse</td></tr>
+          <tr><td>animation-pulse</td><td>animation: santy-pulse 2s cubic-bezier(.4,0,.6,1) infinite</td><td>Slow opacity pulse</td></tr>
+          <tr><td>animation-bounce</td><td>animation: santy-bounce 1s infinite</td><td>Up-and-down bounce</td></tr>
+          <tr><td>animation-fade-in</td><td>animation: santy-fade-in 0.5s ease both</td><td>Fade in on load</td></tr>
+          <tr><td>animation-fade-out</td><td>animation: santy-fade-out 0.5s ease both</td><td>Fade out</td></tr>
+          <tr><td>animation-slide-up</td><td>animation: santy-slide-up 0.4s ease both</td><td>Slide in from below</td></tr>
+          <tr><td>animation-slide-down</td><td>animation: santy-slide-down 0.4s ease both</td><td>Slide in from above</td></tr>
+          <tr><td>animation-slide-in-from-left</td><td>animation: santy-slide-in-from-left 0.4s ease both</td><td>Slide in from right</td></tr>
+          <tr><td>animation-slide-in-from-right</td><td>animation: santy-slide-in-from-right 0.4s ease both</td><td>Slide in from left</td></tr>
+          <tr><td>animation-zoom-in</td><td>animation: santy-zoom-in 0.3s ease both</td><td>Scale up from 0.8</td></tr>
+          <tr><td>animation-zoom-out</td><td>animation: santy-zoom-out 0.3s ease both</td><td>Scale down to 0.8</td></tr>
+          <tr><td>animation-shake-x</td><td>animation: santy-shake-x 1s ease both</td><td>Horizontal shake</td></tr>
+          <tr><td>animation-flip-in-x</td><td>animation: santy-flip-in-x 0.75s ease both; backface-visibility: visible !important</td><td>Flip on X axis</td></tr>
+          <tr><td>animation-flip-in-y</td><td>animation: santy-flip-in-y 0.75s ease both; backface-visibility: visible !important</td><td>Flip on Y axis</td></tr>
+          <tr><td>animation-heartbeat</td><td>animation: santy-heartbeat 1.3s ease-in-out both</td><td>Pulsing heartbeat scale</td></tr>
           <tr><td>animation-typewriter</td><td>animation: typewriter steps(30) forwards</td><td>Typewriter reveal effect</td></tr>
-          <tr><td>animate-none</td><td>animation: none</td><td>Disable animation</td></tr>
-          <tr><td>delay-{n}</td><td>animation-delay: {n}ms</td><td>Animation delay (75, 100, 150, 200, 300, 500, 700, 1000)</td></tr>
-          <tr><td>iteration-{n}</td><td>animation-iteration-count: {n}</td><td>Play count (1, 2, 3, infinite)</td></tr>
+          <tr><td>animation-none</td><td>animation: none</td><td>Disable animation</td></tr>
+          <tr><td>animation-delay-{n}</td><td>animation-delay: {n}ms</td><td>Animation delay (75, 100, 150, 200, 300, 500, 700, 1000)</td></tr>
+          <tr><td>animation-iteration-{2|4|5}</td><td>animation-iteration-count: {n}</td><td>Play count (1, 2, 3, infinite)</td></tr>
         </tbody>
       </table>
     </div>
@@ -793,10 +781,10 @@
           <tr><td>group-hover:{utility}</td><td>.group:hover .group-hover\\:{utility} { … }</td><td>Apply when parent .group is hovered</td></tr>
           <tr><td>group-focus:{utility}</td><td>.group:focus-within .group-focus\\:{utility} { … }</td><td>Apply when child inside group is focused</td></tr>
           <tr><td>dark:{utility}</td><td>@media (prefers-color-scheme: dark) { … }</td><td>Apply in dark mode</td></tr>
-          <tr><td>first:{utility}</td><td>.first\\:{utility}:first-child { … }</td><td>Apply on first child</td></tr>
-          <tr><td>last:{utility}</td><td>.last\\:{utility}:last-child { … }</td><td>Apply on last child</td></tr>
-          <tr><td>odd:{utility}</td><td>.odd\\:{utility}:nth-child(odd) { … }</td><td>Apply on odd children</td></tr>
-          <tr><td>even:{utility}</td><td>.even\\:{utility}:nth-child(even) { … }</td><td>Apply on even children</td></tr>
+          <tr><td>on-first:{utility}</td><td>.on-first\\:{utility}:first-child { … }</td><td>Apply on first child</td></tr>
+          <tr><td>on-last:{utility}</td><td>.on-last\\:{utility}:last-child { … }</td><td>Apply on last child</td></tr>
+          <tr><td>on-odd:{utility}</td><td>.on-odd\\:{utility}:nth-child(odd) { … }</td><td>Apply on odd children</td></tr>
+          <tr><td>on-even:{utility}</td><td>.on-even\\:{utility}:nth-child(even) { … }</td><td>Apply on even children</td></tr>
         </tbody>
       </table>
     </div>
@@ -820,8 +808,8 @@
           <tr><td>lg:{utility}</td><td>@media (min-width: 1024px)</td><td>Large screens and up</td></tr>
           <tr><td>xl:{utility}</td><td>@media (min-width: 1280px)</td><td>Extra large screens and up</td></tr>
           <tr><td>2xl:{utility}</td><td>@media (min-width: 1536px)</td><td>2XL screens and up</td></tr>
-          <tr><td>on-mobile:{utility}</td><td>@media (max-width: 767px)</td><td>Mobile only (max 767px)</td></tr>
-          <tr><td>on-tablet:{utility}</td><td>@media (min-width: 768px) and (max-width: 1023px)</td><td>Tablet only</td></tr>
+          <tr><td>on-mobile:{utility}</td><td>@media (max-width: 639.98px)</td><td>Phones only (up to 639px)</td></tr>
+          <tr><td>on-tablet:{utility}</td><td>@media (min-width: 640px) and (max-width: 1023.98px)</td><td>Tablets only (640px to 1023px)</td></tr>
           <tr><td>on-desktop:{utility}</td><td>@media (min-width: 1024px)</td><td>Desktop and above</td></tr>
         </tbody>
       </table>
@@ -852,8 +840,6 @@
           <tr><td>visibility-hidden</td><td>visibility: hidden</td><td>Hide but keep space</td></tr>
           <tr><td>visibility-visible</td><td>visibility: visible</td><td>Make visible</td></tr>
           <tr><td>make-table</td><td>display: table</td><td>Table display</td></tr>
-          <tr><td>make-table-cell</td><td>display: table-cell</td><td>Table cell display</td></tr>
-          <tr><td>make-table-row</td><td>display: table-row</td><td>Table row display</td></tr>
           <tr><td>overflow-hidden</td><td>overflow: hidden</td><td>Hide overflow content</td></tr>
           <tr><td>overflow-auto</td><td>overflow: auto</td><td>Scroll when needed</td></tr>
           <tr><td>overflow-scroll</td><td>overflow: scroll</td><td>Always show scrollbar</td></tr>
@@ -871,7 +857,7 @@
           <tr><td>cursor-wait</td><td>cursor: wait</td><td>Wait / spinner cursor</td></tr>
           <tr><td>pointer-events-none</td><td>pointer-events: none</td><td>Disable mouse events</td></tr>
           <tr><td>pointer-events-auto</td><td>pointer-events: auto</td><td>Enable mouse events</td></tr>
-          <tr><td>select-none</td><td>user-select: none</td><td>Disable text selection</td></tr>
+          <tr><td>select-none</td><td>user-select: none; user-select: none; -webkit-user-select: none</td><td>Disable text selection</td></tr>
           <tr><td>select-all</td><td>user-select: all</td><td>Select all on click</td></tr>
           <tr><td>select-text</td><td>user-select: text</td><td>Allow text selection</td></tr>
           <tr><td>resize-none</td><td>resize: none</td><td>Disable textarea resize</td></tr>
@@ -879,9 +865,9 @@
           <tr><td>resize-x</td><td>resize: horizontal</td><td>Horizontal resize only</td></tr>
           <tr><td>resize-y</td><td>resize: vertical</td><td>Vertical resize only</td></tr>
           <tr><td>isolate</td><td>isolation: isolate</td><td>Create new stacking context</td></tr>
-          <tr><td>mix-blend-multiply</td><td>mix-blend-mode: multiply</td><td>Multiply blend mode</td></tr>
-          <tr><td>mix-blend-screen</td><td>mix-blend-mode: screen</td><td>Screen blend mode</td></tr>
-          <tr><td>mix-blend-overlay</td><td>mix-blend-mode: overlay</td><td>Overlay blend mode</td></tr>
+          <tr><td>blend-multiply</td><td>mix-blend-mode: multiply</td><td>Multiply blend mode</td></tr>
+          <tr><td>blend-screen</td><td>mix-blend-mode: screen</td><td>Screen blend mode</td></tr>
+          <tr><td>blend-overlay</td><td>mix-blend-mode: overlay</td><td>Overlay blend mode</td></tr>
         </tbody>
       </table>
     </div>
@@ -900,67 +886,62 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>gradient-to-r</td><td>background-image: linear-gradient(to right, var(--from-color), var(--to-color))</td><td>Gradient left to right</td></tr>
-          <tr><td>gradient-to-l</td><td>background-image: linear-gradient(to left, var(--from-color), var(--to-color))</td><td>Gradient right to left</td></tr>
-          <tr><td>gradient-to-t</td><td>background-image: linear-gradient(to top, var(--from-color), var(--to-color))</td><td>Gradient bottom to top</td></tr>
-          <tr><td>gradient-to-b</td><td>background-image: linear-gradient(to bottom, var(--from-color), var(--to-color))</td><td>Gradient top to bottom</td></tr>
-          <tr><td>gradient-to-tr</td><td>background-image: linear-gradient(to top right, …)</td><td>Diagonal gradient (bottom-left to top-right)</td></tr>
-          <tr><td>gradient-to-br</td><td>background-image: linear-gradient(to bottom right, …)</td><td>Diagonal gradient (top-left to bottom-right)</td></tr>
+          <tr><td>gradient-to-right</td><td>background-image: linear-gradient(to right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Gradient left to right</td></tr>
+          <tr><td>gradient-to-left</td><td>background-image: linear-gradient(to left, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Gradient right to left</td></tr>
+          <tr><td>gradient-to-top</td><td>background-image: linear-gradient(to top, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Gradient bottom to top</td></tr>
+          <tr><td>gradient-to-bottom</td><td>background-image: linear-gradient(to bottom, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Gradient top to bottom</td></tr>
+          <tr><td>gradient-to-top-right</td><td>background-image: linear-gradient(to top right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Diagonal gradient (bottom-left to top-right)</td></tr>
+          <tr><td>gradient-to-bottom-right</td><td>background-image: linear-gradient(to bottom right, var(--grad-stops, var(--grad-from, transparent), var(--grad-to, transparent)))</td><td>Diagonal gradient (top-left to bottom-right)</td></tr>
           <tr><td>from-{name}-{shade}</td><td>--from-color: var(--{name}-{shade})</td><td>Gradient start color</td></tr>
           <tr><td>via-{name}-{shade}</td><td>--via-color: var(--{name}-{shade})</td><td>Gradient middle stop</td></tr>
           <tr><td>to-{name}-{shade}</td><td>--to-color: var(--{name}-{shade})</td><td>Gradient end color</td></tr>
-          <tr><td>text-gradient</td><td>background-clip: text; -webkit-background-clip: text; color: transparent</td><td>Apply gradient to text (combine with gradient-to-r)</td></tr>
-          <tr><td>gradient-blue-purple</td><td>linear-gradient(135deg, #3b82f6, #8b5cf6)</td><td>Blue to purple preset</td></tr>
-          <tr><td>gradient-pink-orange</td><td>linear-gradient(135deg, #ec4899, #f97316)</td><td>Pink to orange preset</td></tr>
-          <tr><td>gradient-green-teal</td><td>linear-gradient(135deg, #22c55e, #14b8a6)</td><td>Green to teal preset</td></tr>
-          <tr><td>gradient-dark</td><td>linear-gradient(135deg, #0f172a, #1e293b)</td><td>Dark hero gradient</td></tr>
+          <tr><td>text-gradient</td><td>-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent</td><td>Apply gradient to text (combine with gradient-to-right)</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- ── COMPONENT VARIANTS ─────────────────────────────────────────────────── -->
+  <!-- ── COMPONENTS ─────────────────────────────────────────────────────────── -->
   <section class="cat-section margin-bottom-56" id="components" data-cat="components">
     <div class="section-header">
       <div class="section-icon background-emerald-100">🧩</div>
       <div>
-        <h2 class="text-size-24 text-bold color-gray-900">Component Variants</h2>
-        <p class="text-size-13 color-gray-500">make-button, style-*, size-*, and other component modifier classes.</p>
+        <h2 class="text-size-24 text-bold color-gray-900">Components</h2>
+        <p class="text-size-13 color-gray-600">Themed components in santy-next.css and santy-ui.css. Use these in new projects.</p>
       </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Class</th><th>CSS Output / Notes</th><th>Description</th></tr></thead>
+        <thead><tr><th>Class</th><th>Parts and variants</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>make-button</td><td>display:inline-flex; align-items:center; …</td><td>Base button reset &amp; layout</td></tr>
-          <tr><td>style-primary</td><td>background:#2563eb; color:#fff; …</td><td>Primary (blue) button style</td></tr>
-          <tr><td>style-secondary</td><td>background:#f1f5f9; color:#1e293b; …</td><td>Secondary (gray) button style</td></tr>
-          <tr><td>style-danger</td><td>background:#dc2626; color:#fff; …</td><td>Danger (red) button style</td></tr>
-          <tr><td>style-success</td><td>background:#16a34a; color:#fff; …</td><td>Success (green) button style</td></tr>
-          <tr><td>style-warning</td><td>background:#d97706; color:#fff; …</td><td>Warning (amber) button style</td></tr>
-          <tr><td>style-ghost</td><td>background:transparent; border:1.5px solid currentColor; …</td><td>Ghost / outlined button style</td></tr>
-          <tr><td>style-link</td><td>background:none; color:#2563eb; text-decoration:underline</td><td>Link-style button</td></tr>
-          <tr><td>size-small</td><td>padding: 6px 14px; font-size: 13px</td><td>Small button size</td></tr>
-          <tr><td>size-medium</td><td>padding: 10px 20px; font-size: 15px</td><td>Medium button size (default)</td></tr>
-          <tr><td>size-large</td><td>padding: 14px 28px; font-size: 17px</td><td>Large button size</td></tr>
-          <tr><td>size-xl</td><td>padding: 18px 36px; font-size: 19px</td><td>Extra large button size</td></tr>
-          <tr><td>.btn</td><td>Component class — styled button</td><td>Pre-built button component</td></tr>
-          <tr><td>.btn-primary / btn-secondary / btn-danger</td><td>Colored button variants</td><td>Button color variants (component API)</td></tr>
-          <tr><td>.btn-sm / .btn-lg</td><td>Small/large size variants</td><td>Button size variants (component API)</td></tr>
-          <tr><td>.card</td><td>background:#fff; border-radius:12px; box-shadow:…</td><td>Card component wrapper</td></tr>
-          <tr><td>.card-header / .card-body / .card-footer</td><td>Padded sections inside card</td><td>Card layout sub-components</td></tr>
-          <tr><td>.badge</td><td>inline-flex; padding; border-radius:999px; …</td><td>Badge / chip component</td></tr>
-          <tr><td>.alert / .alert-success / .alert-danger / .alert-warning</td><td>Colored alert box</td><td>Alert component variants</td></tr>
-          <tr><td>.input</td><td>Styled form input</td><td>Base input component</td></tr>
-          <tr><td>.avatar / .avatar-sm / .avatar-lg</td><td>Circular image container</td><td>Avatar component</td></tr>
-          <tr><td>.spinner</td><td>Animated border spinner</td><td>Loading spinner component</td></tr>
-          <tr><td>.skeleton</td><td>Shimmer loading placeholder</td><td>Skeleton screen component</td></tr>
-          <tr><td>.progress / .progress-bar</td><td>Progress bar container and fill</td><td>Progress bar component</td></tr>
-          <tr><td>.tooltip</td><td>[data-tooltip]::after content</td><td>CSS-only tooltip component</td></tr>
-          <tr><td>.modal / .modal-content / .modal-header / .modal-body / .modal-footer</td><td>Overlay modal layout</td><td>Modal dialog component</td></tr>
-          <tr><td>.table / .table-striped / .table-bordered</td><td>Styled table variants</td><td>Table component classes</td></tr>
-          <tr><td>.nav / .nav-link / .nav-link-active</td><td>Navigation bar helpers</td><td>Nav component classes</td></tr>
-          <tr><td>.breadcrumb / .breadcrumb-item</td><td>Breadcrumb navigation</td><td>Breadcrumb component</td></tr>
+          <tr><td>button</td><td>button-primary, button-secondary, button-outline, button-ghost, button-danger, button-success, button-sm, button-lg, button-block, button-pill, button-icon</td><td>Button</td></tr>
+          <tr><td>card</td><td>card-header, card-title, card-text, card-body, card-media, card-footer</td><td>Card</td></tr>
+          <tr><td>badge</td><td>badge-primary, badge-success, badge-warning, badge-danger, badge-pill, badge-dot</td><td>Badge or chip</td></tr>
+          <tr><td>alert</td><td>alert-info, alert-success, alert-warning, alert-danger, alert-title, alert-icon, alert-close</td><td>Alert box</td></tr>
+          <tr><td>input</td><td>input-label, input-hint, input-error, input-sm, input-lg</td><td>Form input</td></tr>
+          <tr><td>modal</td><td>modal-panel, modal-header, modal-title, modal-body, modal-footer, modal-close</td><td>Modal dialog</td></tr>
+          <tr><td>navbar</td><td>navbar-brand, navbar-links, navbar-link, navbar-actions, navbar-toggle, navbar-sticky</td><td>Navigation bar</td></tr>
+          <tr><td>tabs</td><td>tabs-item, tabs-panel, tabs-input</td><td>Tabs</td></tr>
+          <tr><td>pricing</td><td>pricing-plan, pricing-featured, pricing-name, pricing-price, pricing-features</td><td>Pricing table</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="text-size-18 text-semibold color-gray-900 margin-top-32 margin-bottom-8">Classic components <span class="badge background-yellow-100 color-yellow-800">Legacy</span></h3>
+    <p class="text-size-13 color-gray-600 margin-bottom-16">Only in santy.css, for existing projects. They will be removed in 3.0 and look different from the components above, so <code>santycss migrate</code> leaves them alone.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Class</th><th>Parts and variants</th><th>Use instead</th></tr></thead>
+        <tbody>
+          <tr><td>make-button</td><td>style-primary, style-danger, style-ghost, size-small, size-large</td><td>button</td></tr>
+          <tr><td>btn</td><td>btn-primary, btn-secondary, btn-outline, btn-danger, btn-sm, btn-lg</td><td>button</td></tr>
+          <tr><td>make-card</td><td>make-badge, make-alert, make-input, make-navbar, make-modal</td><td>card, badge, alert, input, navbar, modal</td></tr>
+          <tr><td>table</td><td>table-striped, table-bordered, table-hover</td><td>No theme version yet</td></tr>
+          <tr><td>avatar</td><td>avatar-sm, avatar-lg</td><td>No theme version yet</td></tr>
+          <tr><td>spinner</td><td>spinner-sm, spinner-lg</td><td>No theme version yet</td></tr>
+          <tr><td>skeleton</td><td>skeleton-text, skeleton-circle, skeleton-rect</td><td>No theme version yet</td></tr>
+          <tr><td>progress</td><td>progress-bar</td><td>No theme version yet</td></tr>
+          <tr><td>tooltip</td><td>tooltip-top, tooltip-bottom, tooltip-left, tooltip-right</td><td>No theme version yet</td></tr>
+          <tr><td>breadcrumb</td><td>breadcrumb-item</td><td>No theme version yet</td></tr>
         </tbody>
       </table>
     </div>
@@ -981,14 +962,14 @@
         <tbody>
           <tr><td>scroll-smooth</td><td>scroll-behavior: smooth</td><td>Smooth page scrolling</td></tr>
           <tr><td>scroll-auto</td><td>scroll-behavior: auto</td><td>Instant scroll jump</td></tr>
-          <tr><td>scroll-snap-x</td><td>scroll-snap-type: x mandatory</td><td>Horizontal scroll snap container</td></tr>
-          <tr><td>scroll-snap-y</td><td>scroll-snap-type: y mandatory</td><td>Vertical scroll snap container</td></tr>
+          <tr><td>scroll-snap-x</td><td>scroll-snap-type: x mandatory; overflow-x: scroll</td><td>Horizontal scroll snap container</td></tr>
+          <tr><td>scroll-snap-y</td><td>scroll-snap-type: y mandatory; overflow-y: scroll</td><td>Vertical scroll snap container</td></tr>
           <tr><td>scroll-snap-start</td><td>scroll-snap-align: start</td><td>Snap item to start</td></tr>
           <tr><td>scroll-snap-center</td><td>scroll-snap-align: center</td><td>Snap item to center</td></tr>
           <tr><td>scroll-snap-end</td><td>scroll-snap-align: end</td><td>Snap item to end</td></tr>
-          <tr><td>scroll-margin-{n}</td><td>scroll-margin-top: {n}px</td><td>Offset for scroll anchors (sticky header compensation)</td></tr>
-          <tr><td>scrollbar-hide</td><td>scrollbar-width: none; &amp;::-webkit-scrollbar { display:none }</td><td>Hide scrollbar visually</td></tr>
-          <tr><td>scrollbar-thin</td><td>scrollbar-width: thin</td><td>Thin native scrollbar</td></tr>
+          <tr><td>scroll-margin-top-{16|64|80}</td><td>scroll-margin-top: {n}px</td><td>Offset for scroll anchors (sticky header compensation)</td></tr>
+          <tr><td>scrollbar-hidden</td><td>-ms-overflow-style:none; scrollbar-width:none</td><td>Hide scrollbar visually</td></tr>
+          <tr><td>scrollbar-thin</td><td>scrollbar-width:thin; scrollbar-color:#d1d5db transparent</td><td>Thin native scrollbar</td></tr>
           <tr><td>overscroll-none</td><td>overscroll-behavior: none</td><td>Prevent scroll chaining</td></tr>
           <tr><td>overscroll-contain</td><td>overscroll-behavior: contain</td><td>Contain scroll bounce to element</td></tr>
           <tr><td>touch-pan-x</td><td>touch-action: pan-x</td><td>Allow horizontal touch pan only</td></tr>
@@ -1013,18 +994,16 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>add-padding-inline-{n}</td><td>padding-inline: {n}px</td><td>Inline-axis padding (LTR: left+right)</td></tr>
-          <tr><td>add-padding-block-{n}</td><td>padding-block: {n}px</td><td>Block-axis padding (LTR: top+bottom)</td></tr>
-          <tr><td>add-padding-inline-start-{n}</td><td>padding-inline-start: {n}px</td><td>Logical padding start</td></tr>
-          <tr><td>add-padding-inline-end-{n}</td><td>padding-inline-end: {n}px</td><td>Logical padding end</td></tr>
-          <tr><td>add-margin-inline-{n}</td><td>margin-inline: {n}px</td><td>Inline-axis margin</td></tr>
-          <tr><td>add-margin-block-{n}</td><td>margin-block: {n}px</td><td>Block-axis margin</td></tr>
-          <tr><td>add-margin-inline-start-{n}</td><td>margin-inline-start: {n}px</td><td>Logical margin start</td></tr>
-          <tr><td>add-margin-inline-end-{n}</td><td>margin-inline-end: {n}px</td><td>Logical margin end</td></tr>
+          <tr><td>padding-inline-{n}</td><td>padding-inline: {n}px</td><td>Inline-axis padding (LTR: left+right)</td></tr>
+          <tr><td>padding-block-{n}</td><td>padding-block: {n}px</td><td>Block-axis padding (LTR: top+bottom)</td></tr>
+          <tr><td>padding-start-{n}</td><td>padding-inline-start: {n}px</td><td>Logical padding start</td></tr>
+          <tr><td>padding-end-{n}</td><td>padding-inline-end: {n}px</td><td>Logical padding end</td></tr>
+          <tr><td>margin-inline-{n}</td><td>margin-inline: {n}px</td><td>Inline-axis margin</td></tr>
+          <tr><td>margin-block-{n}</td><td>margin-block: {n}px</td><td>Block-axis margin</td></tr>
           <tr><td>border-inline-{n}</td><td>border-inline: {n}px solid</td><td>Logical inline border</td></tr>
           <tr><td>border-block-{n}</td><td>border-block: {n}px solid</td><td>Logical block border</td></tr>
-          <tr><td>inset-inline-{n}</td><td>inset-inline: {n}px</td><td>Logical inline inset (pin left+right)</td></tr>
-          <tr><td>inset-block-{n}</td><td>inset-block: {n}px</td><td>Logical block inset (pin top+bottom)</td></tr>
+          <tr><td>inset-inline-0</td><td>inset-inline: 0</td><td>Logical inline inset (pin left+right)</td></tr>
+          <tr><td>inset-block-0</td><td>inset-block: 0</td><td>Logical block inset (pin top+bottom)</td></tr>
         </tbody>
       </table>
     </div>
@@ -1043,19 +1022,19 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>height-dvh</td><td>height: 100dvh</td><td>Dynamic viewport height (accounts for mobile chrome)</td></tr>
-          <tr><td>min-height-dvh</td><td>min-height: 100dvh</td><td>Minimum dynamic viewport height</td></tr>
-          <tr><td>height-svh</td><td>height: 100svh</td><td>Small viewport height (keyboard-visible)</td></tr>
-          <tr><td>height-lvh</td><td>height: 100lvh</td><td>Large viewport height (keyboard-hidden)</td></tr>
-          <tr><td>width-dvw</td><td>width: 100dvw</td><td>Dynamic viewport width</td></tr>
-          <tr><td>width-svw</td><td>width: 100svw</td><td>Small viewport width</td></tr>
-          <tr><td>width-lvw</td><td>width: 100lvw</td><td>Large viewport width</td></tr>
+          <tr><td>height-dvh</td><td>height: 100vh; height: 100dvh</td><td>Dynamic viewport height (accounts for mobile chrome)</td></tr>
+          <tr><td>min-height-dvh</td><td>min-height: 100vh; min-height: 100dvh</td><td>Minimum dynamic viewport height</td></tr>
+          <tr><td>height-svh</td><td>height: 100vh; height: 100svh</td><td>Small viewport height (keyboard-visible)</td></tr>
+          <tr><td>height-lvh</td><td>height: 100vh; height: 100lvh</td><td>Large viewport height (keyboard-hidden)</td></tr>
+          <tr><td>width-dvw</td><td>width: 100vw; width: 100dvw</td><td>Dynamic viewport width</td></tr>
+          <tr><td>width-svw</td><td>width: 100vw; width: 100svw</td><td>Small viewport width</td></tr>
+          <tr><td>width-lvw</td><td>width: 100vw; width: 100lvw</td><td>Large viewport width</td></tr>
           <tr><td>height-fit</td><td>height: fit-content</td><td>Height based on content</td></tr>
           <tr><td>width-fit</td><td>width: fit-content</td><td>Width based on content</td></tr>
-          <tr><td>width-min-content</td><td>width: min-content</td><td>Minimum content width</td></tr>
-          <tr><td>width-max-content</td><td>width: max-content</td><td>Maximum content width</td></tr>
-          <tr><td>height-min-content</td><td>height: min-content</td><td>Minimum content height</td></tr>
-          <tr><td>height-max-content</td><td>height: max-content</td><td>Maximum content height</td></tr>
+          <tr><td>width-min</td><td>width: min-content</td><td>Minimum content width</td></tr>
+          <tr><td>width-max</td><td>width: max-content</td><td>Maximum content width</td></tr>
+          <tr><td>height-min</td><td>height: min-content</td><td>Minimum content height</td></tr>
+          <tr><td>height-max</td><td>height: max-content</td><td>Maximum content height</td></tr>
         </tbody>
       </table>
     </div>
@@ -1074,14 +1053,14 @@
       <table>
         <thead><tr><th>Class</th><th>CSS Output</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>print:make-hidden</td><td>@media print { display: none }</td><td>Hide element when printing</td></tr>
-          <tr><td>print:make-block</td><td>@media print { display: block }</td><td>Show as block when printing</td></tr>
-          <tr><td>print:make-flex</td><td>@media print { display: flex }</td><td>Show as flex when printing</td></tr>
+          <tr><td>print:display-none</td><td>@media print { display: none }</td><td>Hide element when printing</td></tr>
+          <tr><td>print:display-block</td><td>@media print { display: block }</td><td>Show as block when printing</td></tr>
+          <tr><td>print:display-flex</td><td>@media print { display: flex }</td><td>Show as flex when printing</td></tr>
           <tr><td>print:color-black</td><td>@media print { color: #000 }</td><td>Force black text for print</td></tr>
           <tr><td>print:background-white</td><td>@media print { background: #fff }</td><td>Force white background for print</td></tr>
-          <tr><td>print:add-shadow-none</td><td>@media print { box-shadow: none }</td><td>Remove shadows for print</td></tr>
-          <tr><td>print:break-before</td><td>@media print { page-break-before: always }</td><td>Page break before element</td></tr>
-          <tr><td>print:break-after</td><td>@media print { page-break-after: always }</td><td>Page break after element</td></tr>
+          <tr><td>print:shadow-none</td><td>@media print { box-shadow: none }</td><td>Remove shadows for print</td></tr>
+          <tr><td>print:break-before-always</td><td>@media print { page-break-before: always }</td><td>Page break before element</td></tr>
+          <tr><td>print:break-after-always</td><td>@media print { page-break-after: always }</td><td>Page break after element</td></tr>
           <tr><td>print:break-inside-avoid</td><td>@media print { page-break-inside: avoid }</td><td>Prevent breaking inside element</td></tr>
         </tbody>
       </table>
@@ -1119,15 +1098,15 @@
           <li><a href="animations.html" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Animations Showcase</a></li>
           <li><a href="jit-demo.html" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">JIT Demo</a></li>
           <li><a href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Download CSS</a></li>
-          <li><a href="build.js" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Build Script</a></li>
+          <li><a href="changelog.html" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Changelog</a></li>
         </ul>
       </div>
       <div>
         <h5 class="text-size-13 text-semibold color-gray-400 text-uppercase letter-spacing-wide margin-bottom-16">Quick Stats</h5>
         <ul class="list-none display-flex flex-column gap-10">
-          <li class="text-size-14 color-gray-400">📦 ~661KB full · 35KB components · 33KB animations</li>
+          <li class="text-size-14 color-gray-400">📦 <span data-stat="gz:santy-next.min.css">93 KB</span> gzipped, <span data-stat="built-gz">7 KB</span> for a built page</li>
           <li class="text-size-14 color-gray-400">🎨 20 color families</li>
-          <li class="text-size-14 color-gray-400">🎬 70+ animations</li>
+          <li class="text-size-14 color-gray-400">🎬 <span data-stat="animations">130+</span> animations</li>
           <li class="text-size-14 color-gray-400">⚡ No build step</li>
           <li class="text-size-14 color-gray-400">📱 Responsive variants</li>
           <li class="text-size-14 color-gray-400">🌙 Dark mode support</li>
@@ -1136,11 +1115,11 @@
     </div>
     <hr style="border-color:#374151;margin-bottom:24px;">
     <div class="display-flex align-center justify-between flex-wrap gap-16">
-      <p class="text-size-13 color-gray-500">© 2026 SantyCSS. Built with plain English.</p>
+      <p class="text-size-13 color-gray-400">© 2026 SantyCSS. Built with plain English.</p>
       <div class="display-flex align-center gap-16">
-        <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">LinkedIn</a>
-        <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">Instagram</a>
-        <span class="text-size-13 color-gray-500">MIT License</span>
+        <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">LinkedIn</a>
+        <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">Instagram</a>
+        <span class="text-size-13 color-gray-400">MIT License</span>
       </div>
     </div>
   </div>
@@ -1152,6 +1131,8 @@
 </button>
 
 <!-- ─── SCRIPTS ───────────────────────────────────────────────────────────────── -->
+<script src="dist/santy-tools.js"></script>
+<script src="class-lookup.js"></script>
 <script>
 // ── Mobile nav ────────────────────────────────────────────────────────────────
 function toggleMobileNav() {
@@ -1231,15 +1212,39 @@ function filterCat(pill) {
   }
 }
 
-// ── Search filter ──────────────────────────────────────────────────────────────
-function filterClasses() {
-  searchTerm = document.getElementById('class-search').value.toLowerCase().trim();
+// ── Search ────────────────────────────────────────────────────────────────────
+// The registry knows every class, old name and variant. The tables below list
+// patterns, so they are filtered as extra context.
+SantyLookup.attach({
+  input: document.getElementById('class-search'),
+  output: document.getElementById('lookup-results'),
+  limit: 12,
+  onResult: function(res) {
+    document.getElementById('lookup').hidden = !res;
+    document.getElementById('result-count').textContent =
+      !res || res.error ? '' : res.total.toLocaleString('en-US') + (res.total === 1 ? ' class' : ' classes') + ' found';
+  }
+});
+document.getElementById('class-search').addEventListener('input', function() {
+  searchTerm = this.value.toLowerCase().trim();
   applyFilters();
+});
+
+/** A padding-{n} row matches a search for padding-24. */
+function rowMatches(row, term) {
+  if (row.textContent.toLowerCase().includes(term)) return true;
+  var name = term.slice(term.lastIndexOf(':') + 1);
+  return row.cells[0].textContent.toLowerCase().split(/\s*[\/,]\s*/).some(function(p) {
+    if (p.indexOf('{') < 0) return false;
+    var re = new RegExp('^' + p.trim().split(/\{[^}]*\}/).map(function(x) {
+      return x.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+    }).join('[a-z0-9-]+') + '$');
+    return re.test(name) || re.test(term);
+  });
 }
 
 // ── Apply both filters ─────────────────────────────────────────────────────────
 function applyFilters() {
-  var totalVisible = 0;
   var sections = document.querySelectorAll('.cat-section');
 
   sections.forEach(function(section) {
@@ -1258,15 +1263,13 @@ function applyFilters() {
       section.querySelectorAll('tbody tr').forEach(function(row) {
         row.classList.remove('row-hidden', 'row-match');
       });
-      totalVisible++;
       return;
     }
 
     // Row-level search within the section
     var sectionHasMatch = false;
     section.querySelectorAll('tbody tr').forEach(function(row) {
-      var text = row.textContent.toLowerCase();
-      if (text.includes(searchTerm)) {
+      if (rowMatches(row, searchTerm)) {
         row.classList.remove('row-hidden');
         row.classList.add('row-match');
         sectionHasMatch = true;
@@ -1278,23 +1281,10 @@ function applyFilters() {
 
     if (sectionHasMatch) {
       section.classList.remove('hidden');
-      totalVisible++;
     } else {
       section.classList.add('hidden');
     }
   });
-
-  // Update count badge
-  var countEl = document.getElementById('result-count');
-  if (searchTerm) {
-    var matchCount = document.querySelectorAll('tbody tr.row-match').length;
-    countEl.textContent = matchCount + ' match' + (matchCount !== 1 ? 'es' : '');
-  } else {
-    countEl.textContent = '';
-  }
-
-  // No results state
-  document.getElementById('no-results').style.display = (totalVisible === 0) ? 'block' : 'none';
 }
 </script>
 </body>

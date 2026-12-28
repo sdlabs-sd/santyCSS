@@ -22,9 +22,10 @@ jobs:
 
       - name: Install test tools (not runtime dependencies)
         # lightningcss parses every dist file, prettier exercises the plugin,
-        # playwright runs the behaviour tests in a real browser.
+        # playwright runs the behaviour and website tests in a real browser,
+        # eslint exercises our rule, axe-core scans the site for accessibility.
         run: |
-          npm install --no-save --no-package-lock lightningcss@1 prettier@3 playwright@1
+          npm install --no-save --no-package-lock lightningcss@1 prettier@3 playwright@1 eslint@9 axe-core@4
           npx playwright install --with-deps chromium
 
       - name: Build CSS
@@ -41,6 +42,18 @@ jobs:
           node test/tooling.js
           node test/jit-merge-prettier.js
           node test/browser-runtime.js
+
+      - name: Class registry, tools and website
+        env:
+          SANTY_REQUIRE_TOOLS: '1'
+        run: |
+          node test/registry.js
+          node test/site.js
+
+      - name: Site figures and CDN versions are in sync
+        run: |
+          node scripts/sync-site-stats.js --check
+          node scripts/sync-cdn-version.js --check
 
       - name: TypeScript declaration check
         # `dom` is required since v2.9.0: the behavior-layer types reference

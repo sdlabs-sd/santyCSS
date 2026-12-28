@@ -11,6 +11,8 @@ declare const santy: {
   css: string;
   /** dist/santy.min.css — minified full bundle */
   min: string;
+  /** dist/santy-next.css: theme, components and every utility. Use this in new projects. */
+  next: string;
   /** dist/santy-start.css — CDN drop-in: base + components */
   start: string;
   /** dist/santy-core.css — utilities only, no extended variants */

@@ -1,0 +1,11 @@
+/* Shared by the documentation pages: colours the pages' own controls need for
+   a 4.5:1 contrast ratio, and a visible keyboard focus ring. */
+.make-button.style-primary { background-color: #2563eb; border-color: #2563eb; }
+.nav-resources-btn-active, .tabs-item.active { color: #2563eb !important; }
+.sidebar-group-label { color: #6b7280 !important; }
+.copy-btn, .section-count { color: #e2e8f0 !important; }
+.section-label { color: #64748b !important; }
+.tpl-filter-btn.active { background: #2563eb !important; }
+:is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.chip-red { color: #b91c1c; }
+.code-block .token-comment { color: #94a3b8; }

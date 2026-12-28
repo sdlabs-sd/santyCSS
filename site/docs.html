@@ -15,13 +15,13 @@
   <meta property="og:title"       content="SantyCSS Docs — npm, PostCSS, Vite, JIT & Purge" />
   <meta property="og:description" content="Full SantyCSS setup guide: npm install, CDN, PostCSS plugin, Vite plugin, JIT mode, and CSS purge for production. All modules documented." />
   <meta property="og:url"         content="https://santycss.com/docs.html" />
-  <meta property="og:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="SantyCSS Docs — Setup, PostCSS, Vite, JIT Guide" />
   <meta name="twitter:description" content="Everything you need to integrate SantyCSS — npm, CDN, PostCSS, Vite, JIT, and purge docs." />
-  <meta name="twitter:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta name="twitter:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -54,7 +54,7 @@
     .c-str  { color: #fcd34d; }
     .c-tag  { color: #f472b6; }
     .c-attr { color: #a5b4fc; }
-    .c-com  { color: #64748b; font-style: italic; }
+    .c-com  { color: #94a3b8; font-style: italic; }
     .c-fn   { color: #c084fc; }
     .c-num  { color: #fb923c; }
 
@@ -190,6 +190,7 @@
       .table-wrap { -webkit-overflow-scrolling: touch; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-white">
 
@@ -199,7 +200,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -221,7 +222,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html" style="color:#2563eb;">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -264,12 +265,12 @@
     <div class="sidebar-group">
       <div class="sidebar-group-label">CSS Modules</div>
       <a href="#modules" class="sidebar-link"><span class="sidebar-dot" style="background:#10b981;"></span>⚡ Granular Imports (v2.6)</a>
-      <a href="#module-full" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>santy.css — Full Bundle</a>
+      <a href="#module-full" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>santy.css — Classic Bundle</a>
       <a href="#module-core" class="sidebar-link"><span class="sidebar-dot" style="background:#3b82f6;"></span>santy-core.css — Utilities</a>
       <a href="#module-components" class="sidebar-link"><span class="sidebar-dot" style="background:#22c55e;"></span>santy-components.css</a>
       <a href="#module-animations" class="sidebar-link"><span class="sidebar-dot" style="background:#f59e0b;"></span>santy-animations.css</a>
       <a href="#v17-features" class="sidebar-link"><span class="sidebar-dot" style="background:#8b5cf6;"></span>v1.7 Features</a>
-      <a href="changelog.html" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>What's New in v2.6.1 ↗</a>
+      <a href="changelog.html" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>What's New in v<span data-stat="version">2.13.1</span> ↗</a>
       <a href="#templates-v261" class="sidebar-link"><span class="sidebar-dot" style="background:#2563eb;"></span>🎨 Templates (v2.6.1)</a>
       <a href="#figma-plugin" class="sidebar-link"><span class="sidebar-dot" style="background:#ec4899;"></span>🎨 Figma Plugin</a>
       <a href="#module-email" class="sidebar-link"><span class="sidebar-dot" style="background:#ec4899;"></span>santy-email.css</a>
@@ -280,6 +281,9 @@
       <a href="#postcss-plugin" class="sidebar-link"><span class="sidebar-dot" style="background:#ef4444;"></span>PostCSS Plugin</a>
       <a href="#vite-plugin" class="sidebar-link"><span class="sidebar-dot" style="background:#646cff;"></span>Vite Plugin</a>
       <a href="#purge-api" class="sidebar-link"><span class="sidebar-dot" style="background:#14b8a6;"></span>Purge / Tree-shake</a>
+      <a href="#check-classes" class="sidebar-link"><span class="sidebar-dot" style="background:#0ea5e9;"></span>Check class names</a>
+      <a href="#ai-tools" class="sidebar-link"><span class="sidebar-dot" style="background:#f97316;"></span>AI tools</a>
+      <a href="#playground-safety" class="sidebar-link"><span class="sidebar-dot" style="background:#64748b;"></span>Playground safety</a>
     </div>
 
     <div class="sidebar-group">
@@ -304,12 +308,12 @@
     <!-- Page title -->
     <div class="margin-bottom-48">
       <div class="display-flex align-center gap-12 margin-bottom-12">
-        <span class="chip chip-blue">v2.8.0</span>
+        <span class="chip chip-blue">v<span data-stat="version">2.13.1</span></span>
         <span class="chip chip-green">MIT License</span>
         <a href="https://www.npmjs.com/package/santycss" target="_blank" class="chip chip-red" style="text-decoration:none;">npm ↗</a>
       </div>
       <h1 class="text-size-40 text-bold color-gray-900 margin-bottom-12" style="letter-spacing:-1px;">Module Documentation</h1>
-      <p class="text-size-18 color-gray-500 line-height-relaxed" style="max-width:640px;">SantyCSS ships as 5 independent CSS modules. Use the full bundle, or load only what you need for optimal performance.</p>
+      <p class="text-size-18 color-gray-500 line-height-relaxed" style="max-width:640px;">New projects need one file, <code class="chip">santy-next.css</code>. The build step shrinks it to the classes you use. Everything else here is optional, or for sites already on a classic file.</p>
     </div>
 
     <!-- ── NAMING RULES (v2.10) ─────────────────────────────────────────── -->
@@ -317,7 +321,7 @@
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Naming rules</h2>
       <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Since v2.10, every utility reads <code class="chip">property-[modifier]-value</code>. Know the CSS property and you can guess the class. The old names (<code class="chip">add-padding-24</code>, <code class="chip">make-flex</code>) still work as deprecated aliases with identical CSS until v3. Why this grammar won: <a href="https://github.com/Santy-Labs/santyCSS/blob/main/NAMING.md">NAMING.md</a>.</p>
       <div class="code-block margin-bottom-24">
-<pre>&lt;!-- before --&gt;
+<pre>&lt;!-- before (deprecated) --&gt;
 &lt;div class="make-flex align-center gap-16 add-padding-24 round-corners-12 add-shadow-md"&gt;
 &lt;!-- after --&gt;
 &lt;div class="display-flex align-center gap-16 padding-24 radius-12 shadow-md"&gt;</pre>
@@ -381,28 +385,28 @@
       <div class="display-grid grid-columns-3 gap-16 margin-bottom-32">
         <div class="background-gray-50 radius-12 padding-20">
           <div class="text-size-24 margin-bottom-8">📦</div>
-          <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">Package size</div>
-          <div class="text-size-20 text-bold color-blue-600">1.7 MB</div>
-          <div class="text-size-12 color-gray-400">compressed tarball</div>
+          <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">Starting file</div>
+          <div class="text-size-20 text-bold color-blue-600"><span data-stat="gz:santy-next.min.css">93 KB</span></div>
+          <div class="text-size-12 color-gray-500">santy-next.min.css, gzipped</div>
         </div>
         <div class="background-gray-50 radius-12 padding-20">
           <div class="text-size-24 margin-bottom-8">🗂️</div>
-          <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">Files included</div>
-          <div class="text-size-20 text-bold color-blue-600">15 files</div>
-          <div class="text-size-12 color-gray-400">CSS + JS tooling</div>
+          <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">After the build step</div>
+          <div class="text-size-20 text-bold color-blue-600"><span data-stat="built-gz">7 KB</span></div>
+          <div class="text-size-12 color-gray-500">a full landing page, gzipped</div>
         </div>
         <div class="background-gray-50 radius-12 padding-20">
           <div class="text-size-24 margin-bottom-8">⚡</div>
           <div class="text-size-13 text-semibold color-gray-800 margin-bottom-4">Dependencies</div>
           <div class="text-size-20 text-bold color-green-600">Zero</div>
-          <div class="text-size-12 color-gray-400">no runtime deps</div>
+          <div class="text-size-12 color-gray-500">no runtime deps</div>
         </div>
       </div>
     </section>
 
     <!-- ── CONFIGURATION ───────────────────────────────────────── -->
     <section id="configuration" class="doc-section">
-      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Configuration — santy.config.json <span class="make-badge style-primary text-size-12">v2.8.0</span></h2>
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Configuration — santy.config.json <span class="badge background-blue-100 color-blue-700 text-size-12">v<span data-stat="version">2.13.1</span></span></h2>
       <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Customize the framework without forking. Create a <code class="chip">santy.config.json</code> in your project root and run <code class="chip">npx santycss build</code> — your customized bundles are generated into <code class="chip">./santy-dist</code> (or the directory set by <code class="chip">output</code>).</p>
 
       <div class="code-block margin-bottom-24">
@@ -422,9 +426,9 @@
           <tbody>
             <tr><td><code class="chip">colors</code></td><td>Add brand colors — a single hex applies to all shades, or pass a <code class="chip">{ 50…900 }</code> shade map. Generates <code class="chip">background-brand-500</code>, <code class="chip">color-brand-500</code>, etc.</td></tr>
             <tr><td><code class="chip">spacing</code></td><td>Extra px values for padding / margin / gap scales</td></tr>
-            <tr><td><code class="chip">fontSizes</code></td><td>Extra px values for <code class="chip">set-text-{n}</code></td></tr>
-            <tr><td><code class="chip">breakpoints</code></td><td>Custom responsive prefixes — <code class="chip">tablet-up:make-flex</code></td></tr>
-            <tr><td><code class="chip">prefix</code></td><td>Prefix every class (<code class="chip">sty-make-flex</code>) to avoid collisions in legacy codebases</td></tr>
+            <tr><td><code class="chip">fontSizes</code></td><td>Extra px values for <code class="chip">text-size-{n}</code></td></tr>
+            <tr><td><code class="chip">breakpoints</code></td><td>Custom responsive prefixes — <code class="chip">tablet-up:display-flex</code></td></tr>
+            <tr><td><code class="chip">prefix</code></td><td>Prefix every class (<code class="chip">sty-display-flex</code>) to avoid collisions in legacy codebases</td></tr>
             <tr><td><code class="chip">output</code></td><td>Output directory for the custom build (default <code class="chip">./santy-dist</code>)</td></tr>
           </tbody>
         </table>
@@ -444,14 +448,14 @@
       <div class="code-block margin-bottom-24">
 <pre><span class="c-com">santycss/</span>
 ├── <span class="c-key">dist/</span>
-│   ├── <span class="c-str">santy-next.css</span>       <span class="c-com">← The starting file: Persimmon theme, components, every utility (870KB, 107KB gz)</span>
-│   ├── <span class="c-str">santy-next.min.css</span>   <span class="c-com">← The same, minified (739KB, 94KB gz)</span>
-│   ├── <span class="c-str">santy.css</span>            <span class="c-com">← Classic bundle, old and new names (2.1MB)</span>
-│   ├── <span class="c-str">santy.min.css</span>        <span class="c-com">← Classic bundle, minified (1.8MB)</span>
-│   ├── <span class="c-str">santy-core.css</span>       <span class="c-com">← Classic utilities only (752KB)</span>
-│   ├── <span class="c-str">santy-components.css</span> <span class="c-com">← Classic components only (382KB)</span>
-│   ├── <span class="c-str">santy-animations.css</span> <span class="c-com">← 120+ animations (78KB)</span>
-│   └── <span class="c-str">santy-email.css</span>      <span class="c-com">← Email template CSS (13KB)</span>
+│   ├── <span class="c-str">santy-next.css</span>       <span class="c-com">← The starting file: Persimmon theme, components, every utility (<span data-stat="size:santy-next.css">870 KB</span>, <span data-stat="gz:santy-next.css">107 KB</span> gz)</span>
+│   ├── <span class="c-str">santy-next.min.css</span>   <span class="c-com">← The same, minified (<span data-stat="size:santy-next.min.css">740 KB</span>, <span data-stat="gz:santy-next.min.css">93 KB</span> gz, <span data-stat="br:santy-next.min.css">55 KB</span> Brotli)</span>
+│   ├── <span class="c-str">santy.css</span>            <span class="c-com">← Classic bundle, old and new names (<span data-stat="size:santy.css">2.07 MB</span>)</span>
+│   ├── <span class="c-str">santy.min.css</span>        <span class="c-com">← Classic bundle, minified (<span data-stat="size:santy.min.css">1.81 MB</span>)</span>
+│   ├── <span class="c-str">santy-core.css</span>       <span class="c-com">← Classic utilities only (<span data-stat="size:santy-core.css">752 KB</span>)</span>
+│   ├── <span class="c-str">santy-components.css</span> <span class="c-com">← Classic components only (<span data-stat="size:santy-components.css">386 KB</span>)</span>
+│   ├── <span class="c-str">santy-animations.css</span> <span class="c-com">← 120+ animations (<span data-stat="size:santy-animations.css">79 KB</span>)</span>
+│   └── <span class="c-str">santy-email.css</span>      <span class="c-com">← Email template CSS (<span data-stat="size:santy-email.css">13 KB</span>)</span>
 ├── <span class="c-key">postcss/</span>
 │   └── <span class="c-str">index.js</span>             <span class="c-com">← PostCSS plugin (tree-shaking)</span>
 ├── <span class="c-key">lib/</span>
@@ -467,10 +471,15 @@
         <table>
           <thead><tr><th>Export</th><th>Resolves to</th><th>Use when</th></tr></thead>
           <tbody>
-            <tr><td>santycss/css</td><td>dist/santy.css</td><td>You want everything in one file</td></tr>
-            <tr><td>santycss/min</td><td>dist/santy.min.css</td><td>Production, CDN, smallest file size</td></tr>
-            <tr><td>santycss/css/core</td><td>dist/santy-core.css</td><td>Only utilities, no components</td></tr>
-            <tr><td>santycss/css/components</td><td>dist/santy-components.css</td><td>Only UI components (.btn, .card…)</td></tr>
+            <tr><td>santycss/css/next</td><td>dist/santy-next.css</td><td><strong>New projects.</strong> Theme, components and every utility</td></tr>
+            <tr><td>santycss/css/next/min</td><td>dist/santy-next.min.css</td><td>The same, minified, when you have no build step</td></tr>
+            <tr><td>santycss/css/ui</td><td>dist/santy-ui.css</td><td>Optional: only the theme and components</td></tr>
+            <tr><td>santycss/tools</td><td>lib/tools.js</td><td>Validate, look up and generate class names (next release)</td></tr>
+            <tr><td>santycss/eslint</td><td>packages/eslint/index.js</td><td>ESLint rule for class names (next release)</td></tr>
+            <tr><td>santycss/css</td><td>dist/santy.css</td><td>Classic: existing projects that use the old names or components</td></tr>
+            <tr><td>santycss/min</td><td>dist/santy.min.css</td><td>Classic, minified</td></tr>
+            <tr><td>santycss/css/core</td><td>dist/santy-core.css</td><td>Classic: utilities without components</td></tr>
+            <tr><td>santycss/css/components</td><td>dist/santy-components.css</td><td>Classic components (.btn, .card…)</td></tr>
             <tr><td>santycss/css/animations</td><td>dist/santy-animations.css</td><td>Only animation classes</td></tr>
             <tr><td>santycss/css/email</td><td>dist/santy-email.css</td><td>HTML email templates</td></tr>
             <tr><td>santycss/postcss</td><td>postcss/index.js</td><td>PostCSS tree-shaking plugin</td></tr>
@@ -484,7 +493,7 @@
     <!-- ── IMPORT OPTIONS ───────────────────────────────────────────────── -->
     <section id="import-options" class="doc-section">
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Import Options</h2>
-      <p class="text-size-15 color-gray-500 margin-bottom-32 line-height-relaxed">4 ways to use SantyCSS depending on your setup.</p>
+      <p class="text-size-15 color-gray-500 margin-bottom-32 line-height-relaxed">The same file, however your project loads CSS.</p>
 
       <div class="display-grid grid-columns-2 gap-24 margin-bottom-0">
 
@@ -494,13 +503,11 @@
             <span class="text-size-15 text-semibold color-gray-800">JS import (React / Vue / Vite)</span>
           </div>
           <div class="code-block margin-bottom-20">
-<pre><span class="c-com">// Full bundle</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;
+<pre><span class="c-com">// New projects</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;
 
-<span class="c-com">// Modular — load only what you need</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css/core'</span>;
-<span class="c-key">import</span> <span class="c-str">'santycss/css/components'</span>;
-<span class="c-key">import</span> <span class="c-str">'santycss/css/animations'</span>;
+<span class="c-com">// Optional extras</span>
+<span class="c-key">import</span> <span class="c-str">'santycss/css/icons'</span>;
 <span class="c-key">import</span> <span class="c-str">'santycss/css/email'</span>;</pre>
           </div>
         </div>
@@ -512,11 +519,9 @@
           </div>
           <div class="code-block margin-bottom-20">
 <pre><span class="c-com">/* In your main.css */</span>
-<span class="c-key">@import</span> <span class="c-str">'santycss/dist/santy.css'</span>;
+<span class="c-key">@import</span> <span class="c-str">'santycss/dist/santy-next.css'</span>;
 
-<span class="c-com">/* Or individual modules */</span>
-<span class="c-key">@import</span> <span class="c-str">'santycss/dist/santy-core.css'</span>;
-<span class="c-key">@import</span> <span class="c-str">'santycss/dist/santy-components.css'</span>;
+<span class="c-com">/* Email templates only */</span>
 <span class="c-key">@import</span> <span class="c-str">'santycss/dist/santy-email.css'</span>;</pre>
           </div>
         </div>
@@ -528,7 +533,7 @@
           </div>
           <div class="code-block margin-bottom-20">
 <pre><span class="c-com">// app/layout.js or pages/_app.js</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;
 
 <span class="c-key">export default function</span> <span class="c-fn">RootLayout</span>({ children }) {
   <span class="c-key">return</span> (
@@ -549,6 +554,7 @@
 <pre><span class="c-com">// Get absolute paths for config files</span>
 <span class="c-key">const</span> santy = <span class="c-fn">require</span>(<span class="c-str">'santycss'</span>);
 
+santy.next       <span class="c-com">// → /path/to/dist/santy-next.css (next release)</span>
 santy.css        <span class="c-com">// → /path/to/dist/santy.css</span>
 santy.min        <span class="c-com">// → /path/to/dist/santy.min.css</span>
 santy.core       <span class="c-com">// → /path/to/dist/santy-core.css</span>
@@ -564,33 +570,24 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
     <!-- ── CDN ──────────────────────────────────────────────────────────── -->
     <section id="cdn" class="doc-section">
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">CDN Links</h2>
-      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Once published on npm, jsDelivr and unpkg serve the files instantly — no setup needed.</p>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">jsDelivr and unpkg serve every release. <code class="chip">@2</code> follows the latest 2.x; pin the full version in production.</p>
 
       <div class="code-block margin-bottom-16">
 <pre><span class="c-com">&lt;!-- The starting file: theme, components and every utility --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Version-pinned --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2.13.0/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@<span data-stat="version">2.13.1</span>/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Other files, for sites already on the classic build --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css"</span><span class="c-tag">&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.min.css"</span><span class="c-tag">&gt;</span>
 
-<span class="c-com">&lt;!-- Utilities only --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-core.css"</span><span class="c-tag">&gt;</span>
-
-<span class="c-com">&lt;!-- Components --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-components.css"</span><span class="c-tag">&gt;</span>
-
-<span class="c-com">&lt;!-- Animations --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-animations.css"</span><span class="c-tag">&gt;</span>
-
 <span class="c-com">&lt;!-- Email module --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-email.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- unpkg alternative --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://unpkg.com/santycss@2/dist/santy.css"</span><span class="c-tag">&gt;</span></pre>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://unpkg.com/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span></pre>
       </div>
     </section>
 
@@ -671,48 +668,48 @@ npx santycss generate src --out=public/santy.css --layer</pre>
         </div>
       </div>
 
-      <p class="text-size-14 color-gray-600 line-height-relaxed margin-bottom-24">Instead of loading the full 1.2 MB bundle, pick only the modules your UI actually uses. Each module is self-contained and can be imported individually in any order.</p>
+      <p class="text-size-14 color-gray-600 line-height-relaxed margin-bottom-24"><strong>For existing projects.</strong> These files split the classic bundle by CSS property, under old and new names. They don’t include the theme or the current components, and the <a href="#postcss-plugin">build step</a> makes a smaller file than any hand-picked set, so new projects should start from <code class="chip">santy-next.css</code>.</p>
 
       <h3 class="text-size-18 text-semibold color-gray-900 margin-bottom-16">Available modules</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px;">
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">reset</code><span style="font-size:11px;color:#64748b;float:right;">1.9 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">reset</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-reset.css">3 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">CSS reset + design tokens (always include this first)</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">layout</code><span style="font-size:11px;color:#64748b;float:right;">86 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">layout</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-layout.css">94 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Display, position, overflow, z-index, object-fit, aspect-ratio, a11y</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">flex</code><span style="font-size:11px;color:#64748b;float:right;">3 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">flex</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-flex.css">3 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Flex direction, wrap, grow, shrink, align, justify</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">grid</code><span style="font-size:11px;color:#64748b;float:right;">2.6 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">grid</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-grid.css">3 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Grid template columns, rows, span, gap</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">spacing</code><span style="font-size:11px;color:#64748b;float:right;">30 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">spacing</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-spacing.css">38 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Padding, margin (all directions, all scale values)</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">sizing</code><span style="font-size:11px;color:#64748b;float:right;">8.3 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">sizing</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-sizing.css">10 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Width, height, min/max dimensions, fractional sizes</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">typography</code><span style="font-size:11px;color:#64748b;float:right;">6.3 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">typography</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-typography.css">8 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Font size, weight, family, line-height, text-align, decoration</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">colors</code><span style="font-size:11px;color:#64748b;float:right;">82 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">colors</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-colors.css">115 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Text color, background color, border color, caret color (full palette)</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">borders</code><span style="font-size:11px;color:#64748b;float:right;">15 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">borders</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-borders.css">19 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Border width, style, radius, side-specific</p>
         </div>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
-          <code style="font-size:12px;font-weight:700;color:#0f172a;">effects</code><span style="font-size:11px;color:#64748b;float:right;">11 KB</span>
+          <code style="font-size:12px;font-weight:700;color:#0f172a;">effects</code><span style="font-size:11px;color:#64748b;float:right;"><span data-stat="size:santy-effects.css">13 KB</span></span>
           <p style="font-size:12px;color:#64748b;margin:6px 0 0;line-height:1.5;">Opacity, shadows, filters, transitions, cursor, pointer-events</p>
         </div>
       </div>
@@ -721,14 +718,14 @@ npx santycss generate src --out=public/santy.css --layer</pre>
 
       <p class="text-size-14 color-gray-700 text-semibold margin-bottom-8">ES module / Vite / Next.js / Vue</p>
       <div class="code-block margin-bottom-20">
-<pre><span class="c-com">// Minimal dashboard UI — ~50 KB total</span>
+<pre><span class="c-com">// Minimal dashboard UI</span>
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/reset'</span>;
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/flex'</span>;
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/grid'</span>;
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/spacing'</span>;
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/typography'</span>;
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/colors'</span>;
-<span class="c-kw">import</span> <span class="c-str">'santycss/css/components'</span>;  <span class="c-com">// pre-built UI components</span>
+<span class="c-kw">import</span> <span class="c-str">'santycss/css/components'</span>;  <span class="c-com">// classic components</span>
 
 <span class="c-com">// Add responsive / hover / dark-mode variants if you use them</span>
 <span class="c-kw">import</span> <span class="c-str">'santycss/css/variants'</span>;</pre>
@@ -767,24 +764,24 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
         <div>
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy.css</h2>
-            <span class="chip chip-purple">Full Bundle</span>
-            <span class="chip chip-gray">718KB</span>
+            <span class="chip chip-purple">Classic bundle</span>
+            <span class="chip chip-gray"><span data-stat="size:santy.css">2.07 MB</span></span>
           </div>
-          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">The complete SantyCSS package — all utilities, components, and animations in a single file. The simplest way to get started.</p>
+          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Every classic utility, component and animation, under old and new names, for projects that already use it. New projects: use <code class="chip">santy-next.css</code>.</p>
         </div>
       </div>
 
       <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-16">What's included</h3>
       <div class="display-grid grid-columns-2 gap-16 margin-bottom-24">
         <div>
-          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">All 10,000+ utility classes (spacing, color, layout, typography…)</div></div>
+          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">All <span data-stat="classes">24,500+</span> current classes (spacing, color, layout, typography…)</div></div>
           <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">20 color families × 10 shades each</div></div>
           <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">Responsive prefixes: <code class="chip">sm: md: lg: xl:</code></div></div>
           <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">State variants: <code class="chip">on-hover: on-focus: dark:</code></div></div>
         </div>
         <div>
-          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">15+ UI components: btn, card, modal, drawer, table…</div></div>
-          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">70+ animations with entrance/exit variants</div></div>
+          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">Classic UI components: btn, card, modal, drawer, table…</div></div>
+          <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700"><span data-stat="animations">130+</span> animations with entrance/exit variants</div></div>
           <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">CSS design tokens (<code class="chip">--santy-primary</code> etc.)</div></div>
           <div class="feature-row"><div class="feature-check">✓</div><div class="text-size-14 color-gray-700">Dark mode, RTL, print, motion-reduce variants</div></div>
         </div>
@@ -792,10 +789,10 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
 
       <div class="code-block">
 <pre><span class="c-com">&lt;!-- HTML --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">// JS</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;</pre>
+<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;</pre>
       </div>
     </section>
 
@@ -809,7 +806,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy-core.css</h2>
             <span class="chip chip-blue">Utilities Only</span>
-            <span class="chip chip-gray">597KB</span>
+            <span class="chip chip-gray"><span data-stat="size:santy-core.css">752 KB</span></span>
           </div>
           <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Pure utility classes only — no components, no animations. Ideal when you want to build your own component styles on top of the utility system.</p>
         </div>
@@ -820,14 +817,14 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
         <table>
           <thead><tr><th>Category</th><th>Example classes</th><th>Count</th></tr></thead>
           <tbody>
-            <tr><td>Spacing</td><td>add-padding-{n}, add-margin-{n}, gap-{n}, space-x-{n}</td><td>~2400 classes</td></tr>
+            <tr><td>Spacing</td><td>padding-{n}, margin-{n}, gap-{n}, space-x-{n}</td><td>~2400 classes</td></tr>
             <tr><td>Colors</td><td>color-blue-500, background-green-100, border-color-red-600</td><td>~1200 classes</td></tr>
-            <tr><td>Typography</td><td>set-text-{n}, text-bold, text-center, font-sans, line-height-relaxed</td><td>~400 classes</td></tr>
-            <tr><td>Layout</td><td>display-flex, display-grid, grid-cols-{1-12}, flex-row, align-center</td><td>~300 classes</td></tr>
-            <tr><td>Sizing</td><td>set-width-{n}, set-height-{n}, max-width-{n}, aspect-16-by-9</td><td>~800 classes</td></tr>
+            <tr><td>Typography</td><td>text-size-{n}, text-bold, text-center, font-sans, line-height-relaxed</td><td>~400 classes</td></tr>
+            <tr><td>Layout</td><td>display-flex, display-grid, grid-columns-{1-12}, flex-row, align-center</td><td>~300 classes</td></tr>
+            <tr><td>Sizing</td><td>width-{n}, height-{n}, max-width-{n}, aspect-16-by-9</td><td>~800 classes</td></tr>
             <tr><td>Position</td><td>position-relative, top-0, z-index-10, z-index-50, inset-0</td><td>~200 classes</td></tr>
             <tr><td>Overflow</td><td>overflow-hidden, overflow-x-auto, overflow-y-scroll</td><td>12 classes</td></tr>
-            <tr><td>Borders</td><td>add-border-{n}, round-corners-{n}, radius-circle, radius-pill</td><td>~300 classes</td></tr>
+            <tr><td>Borders</td><td>border-{n}, radius-{n}, radius-circle, radius-pill</td><td>~300 classes</td></tr>
             <tr><td>Effects</td><td>shadow-md, opacity-50, blur-md, backdrop-blur-lg, ring-2</td><td>~200 classes</td></tr>
             <tr><td>Transforms</td><td>rotate-45, scale-110, flip-horizontal, skew-x-6</td><td>~80 classes</td></tr>
             <tr><td>Gradients</td><td>gradient-to-right, from-blue-500, to-purple-600</td><td>~100 classes</td></tr>
@@ -861,9 +858,9 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy-components.css</h2>
             <span class="chip chip-green">Components</span>
-            <span class="chip chip-gray">62KB</span>
+            <span class="chip chip-gray"><span data-stat="size:santy-components.css">386 KB</span></span>
           </div>
-          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Pre-built UI components with full dark mode support. Load alongside <code class="chip">santy-core.css</code> for the complete design system.</p>
+          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;"><strong>Classic components, for existing projects.</strong> New projects already have <code class="chip">button</code>, <code class="chip">card</code>, <code class="chip">navbar</code>, <code class="chip">modal</code> and more in <code class="chip">santy-next.css</code>: see the <a href="classes.html" class="color-blue-600">class reference</a>.</p>
         </div>
       </div>
 
@@ -968,7 +965,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
       </div>
 
       <div class="code-block">
-<pre><span class="c-com">// Load utilities + components (most common setup)</span>
+<pre><span class="c-com">// The classic setup: utilities + components</span>
 <span class="c-key">import</span> <span class="c-str">'santycss/css/core'</span>;
 <span class="c-key">import</span> <span class="c-str">'santycss/css/components'</span>;
 
@@ -1122,9 +1119,9 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy-animations.css</h2>
             <span class="chip chip-orange">Animations</span>
-            <span class="chip chip-gray">33KB</span>
+            <span class="chip chip-gray"><span data-stat="size:santy-animations.css">79 KB</span></span>
           </div>
-          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">70+ production-ready CSS animations. Entrance, exit, looping, attention-seeker variants — all pure CSS, no JS required.</p>
+          <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;"><span data-stat="animations">130+</span> production-ready CSS animations. Entrance, exit, looping, attention-seeker variants — all pure CSS, no JS required.</p>
         </div>
       </div>
 
@@ -1167,7 +1164,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
   Bounces only if user hasn't requested reduce-motion
 <span class="c-tag">&lt;/div&gt;</span></pre>
       </div>
-      <p class="text-size-13 color-gray-400">→ <a href="animations.html" style="color:#3b82f6;text-decoration:none;font-weight:600;">See all 70+ animations with live previews ↗</a></p>
+      <p class="text-size-13 color-gray-500">→ <a href="animations.html" style="color:#2563eb;text-decoration:none;font-weight:600;">See all <span data-stat="animations">130+</span> animations with live previews ↗</a></p>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════
@@ -1201,9 +1198,9 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
         <table>
           <thead><tr><th>Class</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><code class="chip">.add-padding-block-{4–32}</code></td><td>Logical block padding — adapts to writing direction</td></tr>
-            <tr><td><code class="chip">.add-padding-inline-{4–32}</code></td><td>Logical inline padding</td></tr>
-            <tr><td><code class="chip">.add-margin-block-{n}</code> / <code class="chip">.add-margin-inline-{n}</code></td><td>Logical margins</td></tr>
+            <tr><td><code class="chip">.padding-block-{4–32}</code></td><td>Logical block padding — adapts to writing direction</td></tr>
+            <tr><td><code class="chip">.padding-inline-{4–32}</code></td><td>Logical inline padding</td></tr>
+            <tr><td><code class="chip">.margin-block-{n}</code> / <code class="chip">.margin-inline-{n}</code></td><td>Logical margins</td></tr>
             <tr><td><code class="chip">.inset-block-start-0</code> / <code class="chip">.inset-inline-start-0</code></td><td>Logical positioning</td></tr>
             <tr><td><code class="chip">.border-block-start</code> / <code class="chip">.border-inline-start</code></td><td>Logical borders</td></tr>
             <tr><td><code class="chip">.text-vertical</code></td><td><code>writing-mode: vertical-rl</code> — CJK / Japanese vertical text</td></tr>
@@ -1285,7 +1282,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
       </div>
 
       <!-- AI Generator -->
-      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">AI Class Generator</h3>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Style Generator</h3>
       <div class="background-indigo-50 radius-12 padding-20 margin-bottom-20 border-1 border-color-indigo-200">
         <div class="display-flex align-center gap-12 margin-bottom-8">
           <span style="font-size:22px;">✨</span>
@@ -1456,7 +1453,7 @@ santy.colors     <span class="c-com">// → /path/to/dist/santy-colors.css</span
           <div class="display-flex align-center gap-10 margin-bottom-8">
             <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">santy-email.css</h2>
             <span class="chip" style="background:#fce7f3;color:#be185d;border-color:#fbcfe8;">Email</span>
-            <span class="chip chip-gray">13KB</span>
+            <span class="chip chip-gray"><span data-stat="size:santy-email.css">13 KB</span></span>
           </div>
           <p class="text-size-15 color-gray-600 line-height-relaxed" style="margin:0;">Email-safe CSS for HTML email templates. Compatible with Gmail, Outlook, Apple Mail, Yahoo Mail. Includes responsive layout, dark mode, and all common email patterns.</p>
         </div>
@@ -1893,7 +1890,7 @@ Use the <span class="c-tag">&lt;code</span> <span class="c-attr">class</span>=<s
 npm install santycss
 
 <span class="c-com">// app/layout.tsx  (Next.js App Router)</span>
-<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;
 <span class="c-key">export default function</span> <span class="c-fn">RootLayout</span>({ children }) {
   <span class="c-key">return</span> <span class="c-tag">&lt;html&gt;&lt;body&gt;</span>{children}<span class="c-tag">&lt;/body&gt;&lt;/html&gt;</span>;
 }
@@ -1903,7 +1900,7 @@ npm install santycss
   <span class="c-key">return</span> (
     <span class="c-tag">&lt;div</span> <span class="c-attr">className</span>=<span class="c-str">"background-white radius-16 padding-24 shadow-md"</span><span class="c-tag">&gt;</span>
       <span class="c-tag">&lt;h2</span> <span class="c-attr">className</span>=<span class="c-str">"text-size-20 text-bold color-gray-900"</span><span class="c-tag">&gt;</span>Hello<span class="c-tag">&lt;/h2&gt;</span>
-      <span class="c-tag">&lt;button</span> <span class="c-attr">className</span>=<span class="c-str">"btn btn-primary margin-top-16"</span><span class="c-tag">&gt;</span>Click<span class="c-tag">&lt;/button&gt;</span>
+      <span class="c-tag">&lt;button</span> <span class="c-attr">className</span>=<span class="c-str">"button button-primary margin-top-16"</span><span class="c-tag">&gt;</span>Click<span class="c-tag">&lt;/button&gt;</span>
     <span class="c-tag">&lt;/div&gt;</span>
   );
 }</pre>
@@ -1915,19 +1912,19 @@ npm install santycss
       <div class="code-block margin-bottom-16">
 <pre><span class="c-com">// main.js</span>
 <span class="c-key">import</span> { createApp } <span class="c-key">from</span> <span class="c-str">'vue'</span>;
-<span class="c-key">import</span> <span class="c-str">'santycss/css'</span>;
+<span class="c-key">import</span> <span class="c-str">'santycss/css/next'</span>;
 <span class="c-key">import</span> App <span class="c-key">from</span> <span class="c-str">'./App.vue'</span>;
 <span class="c-fn">createApp</span>(App).<span class="c-fn">mount</span>(<span class="c-str">'#app'</span>);
 
 <span class="c-com">// nuxt.config.ts</span>
 <span class="c-key">export default</span> <span class="c-fn">defineNuxtConfig</span>({
-  css: [<span class="c-str">'santycss/dist/santy.css'</span>],
+  css: [<span class="c-str">'santycss/css/next'</span>],
 });
 
 <span class="c-com">&lt;!-- MyComponent.vue --&gt;</span>
 <span class="c-tag">&lt;template&gt;</span>
   <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"display-flex align-center gap-16"</span><span class="c-tag">&gt;</span>
-    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"btn btn-primary"</span><span class="c-tag">&gt;</span>Save<span class="c-tag">&lt;/button&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"button button-primary"</span><span class="c-tag">&gt;</span>Save<span class="c-tag">&lt;/button&gt;</span>
   <span class="c-tag">&lt;/div&gt;</span>
 <span class="c-tag">&lt;/template&gt;</span></pre>
       </div>
@@ -1950,23 +1947,101 @@ npm install santycss
 <span class="c-tag">&lt;body</span> <span class="c-attr">class</span>=<span class="c-str">"background-gray-50"</span><span class="c-tag">&gt;</span>
   <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"container padding-y-64"</span><span class="c-tag">&gt;</span>
     <span class="c-tag">&lt;h1</span> <span class="c-attr">class</span>=<span class="c-str">"text-size-40 text-bold color-gray-900"</span><span class="c-tag">&gt;</span>Hello, SantyCSS!<span class="c-tag">&lt;/h1&gt;</span>
-    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"btn btn-primary margin-top-24"</span><span class="c-tag">&gt;</span>Get Started<span class="c-tag">&lt;/button&gt;</span>
+    <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"button button-primary margin-top-24"</span><span class="c-tag">&gt;</span>Get Started<span class="c-tag">&lt;/button&gt;</span>
   <span class="c-tag">&lt;/div&gt;</span>
 <span class="c-tag">&lt;/body&gt;</span>
 <span class="c-tag">&lt;/html&gt;</span></pre>
       </div>
     </section>
 
+    <section id="check-classes" class="doc-section">
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Check class names</h2>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">A mistyped class fails silently: the page just looks wrong. These tools read the same class registry as the <a href="classes.html" class="color-blue-600">class reference</a>, so they know every class, its CSS and its replacement. They ship in the release after 2.13.1.</p>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Command line</h3>
+      <div class="code-block margin-bottom-24">
+<pre>npx santycss validate src/            <span class="c-com"># unknown classes, old names, wrong variants; exits 1 if it finds any</span>
+npx santycss validate src/ --strict   <span class="c-com"># also report names that look nothing like SantyCSS</span>
+npx santycss validate src/ --json
+npx santycss lookup padding-24        <span class="c-com"># its CSS, and which file has it</span>
+npx santycss lookup "font-size: 18px" <span class="c-com"># find a class by its CSS</span></pre>
+      </div>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">ESLint</h3>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Checks <code class="chip">className</code>, Vue templates and the strings in <code class="chip">cn()</code>, <code class="chip">clsx()</code>, <code class="chip">cva()</code> and similar helpers. <code class="chip">--fix</code> renames old names that have the same CSS.</p>
+      <div class="code-block margin-bottom-24">
+<pre><span class="c-com">// eslint.config.js</span>
+import santycss from <span class="c-str">'santycss/eslint'</span>;
+
+export default [santycss.configs.recommended];</pre>
+      </div>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Your own scripts</h3>
+      <div class="code-block margin-bottom-24">
+<pre>const tools = require(<span class="c-str">'santycss/tools'</span>);
+
+tools.validate(<span class="c-str">'add-padding-24'</span>);  <span class="c-com">// { status: 'deprecated', replacement: 'padding-24', … }</span>
+tools.css(<span class="c-str">'on-hover:shadow-lg'</span>);    <span class="c-com">// the rule, as CSS</span>
+tools.search(<span class="c-str">'rounded'</span>);</pre>
+      </div>
+    </section>
+
+    <section id="ai-tools" class="doc-section">
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">AI tools</h2>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">AI assistants know the naming rules once they have read them, but they can still guess a class that doesn't exist. Give them the reference, and check what they return.</p>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Instructions for your project</h3>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Paste this into <code class="chip">CLAUDE.md</code>, <code class="chip">AGENTS.md</code> or your editor's rules file.</p>
+      <div class="code-block margin-bottom-24">
+<pre>## Styling
+This project uses SantyCSS (santy-next.css). Classes read property-[modifier]-value
+with literal pixels: padding-24, display-flex, md:grid-columns-3, on-hover:shadow-lg.
+- Read https://santycss.com/llms-full.txt before writing markup.
+- Never use names from before 2.10: make-*, add-*, set-*, round-corners-*.
+- Look a class up instead of guessing: npx santycss lookup &lt;name or CSS&gt;
+- Before you finish, run npx santycss validate src/ and fix what it reports.</pre>
+      </div>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">MCP server</h3>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Runs on your machine and answers from the installed version. Read-only: it opens no files and makes no network calls. Tools: <code class="chip">search_classes</code>, <code class="chip">get_css_rule</code>, <code class="chip">validate_classes</code>, <code class="chip">generate_styles</code>, <code class="chip">convert_tailwind</code>, <code class="chip">get_component</code>, <code class="chip">get_theme_tokens</code>. Ships in the release after 2.13.1.</p>
+      <div class="code-block margin-bottom-24">
+<pre>{ "mcpServers": { "santycss": { "command": "npx", "args": ["-y", "santycss", "mcp"] } } }</pre>
+      </div>
+      <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Files to read</h3>
+      <div class="table-wrap margin-bottom-24">
+        <table>
+          <thead><tr><th>File</th><th>What it has</th></tr></thead>
+          <tbody>
+            <tr><td><a href="llms.txt" class="color-blue-600">llms.txt</a></td><td>A short summary with links</td></tr>
+            <tr><td><a href="llms-full.txt" class="color-blue-600">llms-full.txt</a></td><td>The rules, every current class, theme tokens, component markup and old names</td></tr>
+            <tr><td><a href="santycss.context.md" class="color-blue-600">santycss.context.md</a></td><td>The rules and examples, to paste into a chat</td></tr>
+            <tr><td><a href="dist/santy-registry.json" class="color-blue-600">santy-registry.json</a></td><td>Every class with its CSS, variants and files, as data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="playground-safety" class="doc-section">
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Playground safety</h2>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">A shared <a href="playground.html" class="color-blue-600">playground</a> link can hold anyone's HTML, so the preview runs in a sandboxed frame with <code class="chip">sandbox="allow-scripts"</code> and nothing else.</p>
+      <div class="table-wrap margin-bottom-24">
+        <table>
+          <thead><tr><th>Code in the preview can</th><th>It can't</th></tr></thead>
+          <tbody>
+            <tr><td>Run its own scripts and styles</td><td>Read or change the page around it</td></tr>
+            <tr><td>Load public images, fonts and styles</td><td>Read this site's cookies, <code class="chip">localStorage</code> or <code class="chip">sessionStorage</code></td></tr>
+            <tr><td>Report its height and the element you click</td><td>Submit forms, open windows, show dialogs or navigate your tab</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Share links keep the HTML after the # in the address, which browsers don't send to any server. Anyone with the link can read it, so leave keys and private data out.</p>
+    </section>
+
     <section id="deprecated-names" class="doc-section">
-      <h2 class="set-text-28 text-bold color-gray-900 add-margin-bottom-8">Deprecated names</h2>
-      <p class="set-text-15 color-gray-500 add-margin-bottom-24 line-height-relaxed">Older docs and posts used these spellings. Use the current name in new code. <code class="chip">bg-surface</code>, <code class="chip">text-primary</code> and <code class="chip">text-muted</code> still work; the others were documented but never shipped, and <code class="chip">npx santycss migrate --from=tailwind</code> now emits the current names.</p>
-      <div class="table-wrap add-margin-bottom-24">
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Deprecated names</h2>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Older docs and posts used these spellings. Use the current name in new code. <code class="chip">bg-surface</code>, <code class="chip">text-primary</code> and <code class="chip">text-muted</code> still work; the others were documented but never shipped, and <code class="chip">npx santycss migrate --from=tailwind</code> now emits the current names.</p>
+      <div class="table-wrap margin-bottom-24">
         <table>
           <thead><tr><th>Old</th><th>Current</th></tr></thead>
           <tbody>
-            <tr><td><code class="chip">make-rounded-lg</code>, <code class="chip">make-rounded-*</code></td><td><code class="chip">round-corners-8</code> (Tailwind <code class="chip">rounded-lg</code> = 8px), <code class="chip">round-corners-{n}</code></td></tr>
-            <tr><td><code class="chip">make-rounded-full</code></td><td><code class="chip">make-pill</code></td></tr>
-            <tr><td><code class="chip">tablet:make-block</code></td><td><code class="chip">md:make-block</code> (768px+) or <code class="chip">on-tablet:make-block</code> (640–1023px)</td></tr>
+            <tr><td><code class="chip">make-rounded-lg</code>, <code class="chip">make-rounded-*</code></td><td><code class="chip">radius-8</code> (Tailwind <code class="chip">rounded-lg</code> = 8px), <code class="chip">radius-{n}</code></td></tr>
+            <tr><td><code class="chip">make-rounded-full</code></td><td><code class="chip">radius-pill</code></td></tr>
+            <tr><td><code class="chip">tablet:make-block</code></td><td><code class="chip">md:display-block</code> (768px+) or <code class="chip">on-tablet:display-block</code> (640–1023px)</td></tr>
             <tr><td><code class="chip">bg-surface</code></td><td><code class="chip">background-surface</code></td></tr>
             <tr><td><code class="chip">text-primary</code> (semantic)</td><td><code class="chip">color-text</code></td></tr>
             <tr><td><code class="chip">text-muted</code></td><td><code class="chip">color-text-muted</code></td></tr>
@@ -2006,7 +2081,7 @@ npm install santycss
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:28px;height:28px;border-radius:6px;object-fit:cover;opacity:0.8;" />
       <span class="text-size-16 text-semibold color-white">Santy<span class="color-blue-400">CSS</span></span>
     </div>
-    <p class="text-size-13 color-gray-500 margin-bottom-16">Plain-English utility CSS framework · MIT License</p>
+    <p class="text-size-13 color-gray-400 margin-bottom-16">Plain-English utility CSS framework · MIT License</p>
     <div class="display-flex justify-center gap-20 flex-wrap">
       <a href="index.html" class="text-size-13 color-gray-400 text-no-decoration nav-link">Home</a>
       <a href="docs.html" class="text-size-13 color-gray-400 text-no-decoration nav-link">Docs</a>

@@ -15,13 +15,13 @@
   <meta property="og:title"       content="SantyCSS Animations — 120+ CSS Animation Classes" />
   <meta property="og:description" content="120+ CSS animations: scroll-triggered, hover, 3D, text, stagger, loaders, UI feedback. Add one class — no JavaScript needed." />
   <meta property="og:url"         content="https://santycss.com/animations.html" />
-  <meta property="og:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="SantyCSS Animations — 120+ Pure CSS Animation Classes" />
   <meta name="twitter:description" content="Scroll-triggered, hover, 3D, text, stagger and loader animations. One class, no JS." />
-  <meta name="twitter:image"       content="https://santycss.com/assest/santy_css.png" />
+  <meta name="twitter:image"       content="https://santycss.com/assest/og.png" />
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -106,7 +106,7 @@
     .replay-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── CSS bat component (creature preview) ── */
-    .bat-preview { position:relative; display:inline-block; width:60px; height:26px; color:#a855f7; }
+    .bat-preview { position:relative; display:inline-block; width:60px; height:26px; color:#d8b4fe; }
     .bat-preview .bp-wing-l,
     .bat-preview .bp-wing-r { position:absolute; top:0; width:27px; height:100%; background:currentColor; }
     .bat-preview .bp-wing-l { left:0; border-radius:80% 0 40% 40%; transform-origin:right center; animation:santy-bat-wing-l 0.28s ease-in-out infinite; animation-play-state:inherit; }
@@ -158,6 +158,7 @@
       .container { padding: 0 16px; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -167,7 +168,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -189,7 +190,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -215,8 +216,8 @@
     <span class="badge-pill badge-blue">120+ animations</span>
     <span class="badge-pill badge-purple">animate.css compatible</span>
     <span class="badge-pill badge-green">Scroll-triggered</span>
-    <span class="badge-pill" style="background:rgba(245,158,11,.15);color:#d97706;">Hover-triggered</span>
-    <span class="badge-pill" style="background:rgba(139,92,246,.15);color:#7c3aed;">3D animations</span>
+    <span class="badge-pill" style="background:rgba(245,158,11,.15);color:#fbbf24;">Hover-triggered</span>
+    <span class="badge-pill" style="background:rgba(139,92,246,.15);color:#c4b5fd;">3D animations</span>
   </div>
 </div>
 
@@ -260,7 +261,7 @@
       <a href="#specials">Specials</a>
       <a href="#helpers">Helpers</a>
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:12px 0;">
-      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:4px 0;display:block;">New in v1.2</span>
+      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:4px 0;display:block;">More</span>
       <a href="#scroll-triggered">🖱️ Scroll-Triggered</a>
       <a href="#hover-animated">🎯 Hover Animations</a>
       <a href="#text-animations">✍️ Text Animations</a>
@@ -270,8 +271,8 @@
       <a href="#exit-page">💥 Exit & Page</a>
       <a href="#ui-feedback">🔔 UI Feedback</a>
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:12px 0;">
-      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#a855f7;padding:4px 0;display:block;">⭐ v2.0 Premium Free</span>
-      <a href="#creature-animations" style="color:#a855f7;font-weight:700;">🦇 Creature Animations</a>
+      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#d8b4fe;padding:4px 0;display:block;">⭐ v2.0 Premium Free</span>
+      <a href="#creature-animations" style="color:#d8b4fe;font-weight:700;">🦇 Creature Animations</a>
     </aside>
 
     <!-- Main content -->
@@ -498,7 +499,7 @@
           <div class="section-icon" style="background:rgba(59,130,246,.15);color:#3b82f6;">🖱️</div>
           <h2 class="section-title">Scroll-Triggered Animations</h2>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Elements start invisible and animate in when they enter the viewport. Requires a tiny <strong>IntersectionObserver</strong> script (shown below) to add <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;">.is-visible</code> on scroll.</p>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Elements start invisible and animate in when they enter the viewport. Requires a tiny <strong>IntersectionObserver</strong> script (shown below) to add <code style="background:#f1f5f9;color:#334155;padding:2px 5px;border-radius:4px;">.is-visible</code> on scroll.</p>
         <div class="anim-grid">
           <div class="anim-card" onclick="triggerScrollAnim(this,'animation-on-scroll-fade-in')">
             <div class="anim-box animation-on-scroll-fade-in is-visible">Aa</div>
@@ -526,7 +527,7 @@
           </div>
         </div>
         <div style="background:#0f172a;border-radius:12px;padding:20px 24px;margin-top:20px;">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6366f1;margin-bottom:10px;">Required: IntersectionObserver snippet</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a5b4fc;margin-bottom:10px;">Required: IntersectionObserver snippet</div>
           <code style="display:block;font-family:ui-monospace,monospace;font-size:12px;color:#a78bfa;line-height:1.8;">new IntersectionObserver((entries) => {<br>&nbsp;&nbsp;entries.forEach(e => {<br>&nbsp;&nbsp;&nbsp;&nbsp;if(e.isIntersecting) e.target.classList.add('is-visible');<br>&nbsp;&nbsp;});<br>}, { threshold: 0.15 }).observe(<br>&nbsp;&nbsp;...document.querySelectorAll('[class*="animate-on-scroll"],[class*="scroll-reveal"]')<br>);</code>
         </div>
       </section>
@@ -537,20 +538,20 @@
           <div class="section-icon" style="background:rgba(245,158,11,.15);color:#f59e0b;">🎯</div>
           <h2 class="section-title">Hover-Triggered Animations</h2>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Animations fire on <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;">:hover</code>. Hover over each card to preview.</p>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Animations fire on <code style="background:#f1f5f9;color:#334155;padding:2px 5px;border-radius:4px;">:hover</code>. Hover over each card to preview.</p>
         <div class="anim-grid">
-          <div class="anim-card"><div class="anim-box on-hover:animate-bounce">Aa</div><div class="anim-name">on-hover:animate-bounce</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-pulse">Aa</div><div class="anim-name">on-hover:animate-pulse</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-shake-x">Aa</div><div class="anim-name">on-hover:animate-shake-x</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-rubber-band">Aa</div><div class="anim-name">on-hover:animate-rubber-band</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-tada">Aa</div><div class="anim-name">on-hover:animate-tada</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-wobble">Aa</div><div class="anim-name">on-hover:animate-wobble</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-swing">Aa</div><div class="anim-name">on-hover:animate-swing</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-heartbeat">Aa</div><div class="anim-name">on-hover:animate-heartbeat</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-spin-once">Aa</div><div class="anim-name">on-hover:animate-spin-once</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-flip-once">Aa</div><div class="anim-name">on-hover:animate-flip-once</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-jello">Aa</div><div class="anim-name">on-hover:animate-jello</div></div>
-          <div class="anim-card"><div class="anim-box on-hover:animate-zoom-in">Aa</div><div class="anim-name">on-hover:animate-zoom-in</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-bounce">Aa</div><div class="anim-name">on-hover:animation-bounce</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-pulse">Aa</div><div class="anim-name">on-hover:animation-pulse</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-shake-x">Aa</div><div class="anim-name">on-hover:animation-shake-x</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-rubber-band">Aa</div><div class="anim-name">on-hover:animation-rubber-band</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-tada">Aa</div><div class="anim-name">on-hover:animation-tada</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-wobble">Aa</div><div class="anim-name">on-hover:animation-wobble</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-swing">Aa</div><div class="anim-name">on-hover:animation-swing</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-heartbeat">Aa</div><div class="anim-name">on-hover:animation-heartbeat</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-spin-once">Aa</div><div class="anim-name">on-hover:animation-spin-once</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-flip-once">Aa</div><div class="anim-name">on-hover:animation-flip-once</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-jelly">Aa</div><div class="anim-name">on-hover:animation-jelly</div></div>
+          <div class="anim-card"><div class="anim-box on-hover:animation-zoom-in">Aa</div><div class="anim-name">on-hover:animation-zoom-in</div></div>
         </div>
       </section>
 
@@ -596,7 +597,7 @@
           <div class="section-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6;">🔲</div>
           <h2 class="section-title">Staggered Entrance Sequences</h2>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Apply parent class — each child gets an automatic delay. Combine with an entrance like <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;">animation-stagger-slide-up</code>.</p>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">Apply parent class — each child gets an automatic delay. Combine with an entrance like <code style="background:#f1f5f9;color:#334155;padding:2px 5px;border-radius:4px;">animation-stagger-slide-up</code>.</p>
         <div class="anim-grid">
           <div class="anim-card" onclick="triggerStagger(this,'animation-stagger-fade-in animation-stagger-children-100')">
             <div class="anim-box display-flex gap-4 align-center justify-center animation-stagger-fade-in animation-stagger-children-100">
@@ -730,14 +731,14 @@
       <!-- ── CREATURE ANIMATIONS ── -->
       <section class="section" id="creature-animations">
         <div class="section-header">
-          <div class="section-icon" style="background:rgba(139,92,246,.15);color:#a855f7;">🦇</div>
+          <div class="section-icon" style="background:rgba(139,92,246,.15);color:#d8b4fe;">🦇</div>
           <h2 class="section-title">Creature Animations</h2>
           <span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:9999px;letter-spacing:.06em;margin-left:12px;">⭐ PREMIUM FREE</span>
         </div>
         <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6;">10 hand-crafted creature animations — bat, butterfly, firefly, spider, fish, jellyfish, bird flock, bee, snake & dragon. Premium quality, completely free. Click <strong>▶ Play</strong> to preview each animation.</p>
         <div class="anim-grid" id="creature-grid"></div>
         <div style="background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(168,85,247,.1));border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:20px 24px;margin-top:20px;">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#a855f7;margin-bottom:10px;">⭐ Premium Free — v2.0 Exclusive</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#d8b4fe;margin-bottom:10px;">⭐ Premium Free — v2.0 Exclusive</div>
           <code style="display:block;font-family:ui-monospace,monospace;font-size:12px;color:#c4b5fd;line-height:2;">
 <span style="color:#7dd3fc;"><!-- 🦇 Bat --></span><br>
 &lt;span class="<span style="color:#f9a8d4;">animation-bat-fly animation-bat-wings</span>" style="display:inline-block;font-size:32px;"&gt;🦇&lt;/span&gt;<br><br>

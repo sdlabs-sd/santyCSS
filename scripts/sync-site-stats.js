@@ -14,7 +14,12 @@
  *   animations               animate-* classes (150+)
  *   size:<file>              raw size of dist/<file> (or root) (430 KB)
  *   gz:<file>                gzipped size of dist/<file>    (54 KB)
- *   purged / purged-gz       santy.css purged against template-portfolio.html
+ *   br:<file>                Brotli size of dist/<file>     (45 KB)
+ *   built / built-gz / built-br   what `santycss generate` writes for examples/saas-landing.html
+ *
+ * In classes.html, the CSS column of every row that names one class comes from
+ * the class registry. In README.md and santycss.context.md a figure sits between <!--stat:KEY--> and
+ * <!--/stat-->.
  *
  * It also server-renders the comparison table (FULL in index.html) into
  * <tbody id="full-table-body"> so crawlers see the rows without running JS.
@@ -22,7 +27,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const { purge } = require('../lib/purge-core');
+const { generate } = require('../lib/generate');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -40,26 +45,25 @@ const fmt = (bytes) => bytes >= 1024 * 1024
 const floorPlus = (n, step) => `${(Math.floor(n / step) * step).toLocaleString('en-US')}+`;
 
 const sizes = {};
-const fileSize = (name, gz) => {
+const fileSize = (name, kind) => {
   if (!sizes[name]) {
     // dist/ first; santy-jit.js only ships at the package root.
     const file = fs.existsSync(path.join(DIST, name)) ? path.join(DIST, name) : path.join(ROOT, name);
     const buf = fs.readFileSync(file);
-    sizes[name] = { raw: buf.length, gz: zlib.gzipSync(buf, { level: 9 }).length };
+    sizes[name] = { raw: buf.length, gz: zlib.gzipSync(buf, { level: 9 }).length, br: zlib.brotliCompressSync(buf).length };
   }
-  return fmt(gz ? sizes[name].gz : sizes[name].raw);
+  return fmt(sizes[name][kind]);
 };
 
-let purged;
-const purgedSize = (gz) => {
-  if (!purged) {
-    const { css } = purge({
-      css: fs.readFileSync(path.join(DIST, 'santy.css'), 'utf8'),
-      content: [path.join(ROOT, 'site', 'template-portfolio.html')],
-    });
-    purged = { raw: Buffer.byteLength(css), gz: zlib.gzipSync(css, { level: 9 }).length };
+// What the build step writes for one real page, the SaaS landing example.
+let built;
+const builtSize = (kind) => {
+  if (!built) {
+    const { css } = generate({ content: [path.join(ROOT, 'site', 'examples', 'saas-landing.html')], minify: true });
+    const buf = Buffer.from(css);
+    built = { raw: buf.length, gz: zlib.gzipSync(buf, { level: 9 }).length, br: zlib.brotliCompressSync(buf).length };
   }
-  return fmt(gz ? purged.gz : purged.raw);
+  return fmt(built[kind]);
 };
 
 const animationCss = fs.readFileSync(path.join(DIST, 'santy-animations.css'), 'utf8');
@@ -69,15 +73,16 @@ const STATS = {
   // they are not counted twice.
   classes: () => floorPlus(current.length, 100),
   'base-classes': () => floorPlus(current.filter((c) => !c.includes(':')).length, 100),
-  animations: () => floorPlus(new Set(animationCss.match(/^\.animate-[a-z0-9-]+/gm)).size, 10),
-  purged: () => purgedSize(false),
-  'purged-gz': () => purgedSize(true),
+  animations: () => floorPlus(new Set(animationCss.match(/^\.animation-[a-z0-9-]+(?=[^{]*\{ animation:)/gm)).size, 10),
+  built: () => builtSize('raw'),
+  'built-gz': () => builtSize('gz'),
+  'built-br': () => builtSize('br'),
 };
 
 function stat(key) {
   if (STATS[key]) return STATS[key]();
-  const m = key.match(/^(size|gz):(.+)$/);
-  if (m) return fileSize(m[2], m[1] === 'gz');
+  const m = key.match(/^(size|gz|br):(.+)$/);
+  if (m) return fileSize(m[2], m[1] === 'size' ? 'raw' : m[1]);
   throw new Error(`Unknown data-stat key "${key}"`);
 }
 
@@ -102,6 +107,17 @@ function renderTable(html) {
   return html.replace(/(<tbody id="full-table-body"[^>]*>)[\s\S]*?(<\/tbody>)/, `$1${body}$2`);
 }
 
+// ── Class reference ──────────────────────────────────────────────────────────
+const registry = require(path.join(DIST, 'santy-registry.json')).classes;
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function classRows(html) {
+  return html.replace(/<th>CSS Output[\s\S]*?<\/table>/g, (table) =>
+    table.replace(/(<tr><td>)([a-z][a-z0-9-]*)(<\/td><td>)(.*?)(<\/td>)/g, (m, a, name, b, old, c) => {
+      const e = Object.prototype.hasOwnProperty.call(registry, name) && registry[name];
+      return e && e.css && e.css.length <= 140 ? a + name + b + escapeHtml(e.css) + c : m;
+    }));
+}
+
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === '_site' || e.name === 'site-build') return [];
@@ -112,15 +128,17 @@ function htmlFiles(dir) {
 }
 
 const stale = [];
-for (const file of htmlFiles(ROOT)) {
+for (const file of [...htmlFiles(ROOT), path.join(ROOT, 'README.md'), path.join(ROOT, 'santycss.context.md')]) {
   const src = fs.readFileSync(file, 'utf8');
   let out = src.replace(
     /(<span data-stat="([^"]+)"[^>]*>)[^<]*(<\/span>)/g,
     (m, open, key, close) => `${open}${stat(key)}${close}`
   );
+  out = out.replace(/(<!--stat:([^>]+?)-->)[^<]*(<!--\/stat-->)/g, (m, open, key, close) => `${open}${stat(key)}${close}`);
   // Inside <script> blocks a stat can't be a span; mark it /*stat:KEY*/'value'.
   out = out.replace(/\/\*stat:([^*]+)\*\/'[^']*'/g, (m, key) => `/*stat:${key}*/'${stat(key)}'`);
   out = renderTable(out);
+  if (path.basename(file) === 'classes.html') out = classRows(out);
   if (out === src) continue;
   stale.push(path.relative(ROOT, file));
   if (!check) fs.writeFileSync(file, out);

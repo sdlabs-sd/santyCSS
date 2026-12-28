@@ -88,6 +88,7 @@ function mapList(text, opts, record) {
   }
   return toks.map(t => {
     if (/^\s*$/.test(t)) return t;
+    if (opts.onToken) { opts.onToken(t, record.line); return t; }
     const n = mapToken(t, opts, ctx);
     if (n && n !== t) { record(t, n); return n; }
     return t;
@@ -169,6 +170,7 @@ function migrateSource(src, options = {}) {
   const opts = {
     components: !!options.components,
     exclude: new Set(options.exclude || []),
+    onToken: options.onToken,
   };
   const changes = [];
   const dynamic = new Set();
@@ -183,7 +185,10 @@ function migrateSource(src, options = {}) {
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineStarts[mid] <= idx) lo = mid; else hi = mid - 1; }
     return lo + 1;
   };
-  const rec = base => { const line = lineAt(base); return (from, to) => changes.push({ line, from, to }); };
+  const rec = base => {
+    const line = lineAt(base);
+    return Object.assign((from, to) => changes.push({ line, from, to }), { line });
+  };
   // Characters already handled, so helpers inside attributes are not
   // processed twice. Handled ranges never overlap, so marking costs O(n).
   const takenMask = new Uint8Array(src.length + 1);
@@ -263,6 +268,13 @@ function migrateSource(src, options = {}) {
   return { text, changes, dynamic: legacyDyn };
 }
 
+/** Every static class token in a source file: [{ line, class }]. */
+function classTokens(src) {
+  const out = [];
+  migrateSource(src, { onToken: (cls, line) => out.push({ line, class: cls }) });
+  return out.sort((a, b) => a.line - b.line);
+}
+
 // ─── CLI ─────────────────────────────────────────────────────────────────────
 function walk(target, exts, out) {
   const st = fs.statSync(target);
@@ -333,4 +345,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { migrateSource, mapToken, main };
+module.exports = { migrateSource, classTokens, walk, mapToken, main, DEFAULT_EXTS };

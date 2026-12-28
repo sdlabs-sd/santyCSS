@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SantyCSS JIT Demo</title>
+  <meta name="description" content="Any pixel value, generated in the browser: see santy-jit.js create SantyCSS classes that no stylesheet ships.">
+  <link rel="canonical" href="https://santycss.com/jit-demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SantyCSS JIT Demo">
+  <meta property="og:description" content="Any pixel value, generated in the browser: see santy-jit.js create SantyCSS classes that no stylesheet ships.">
+  <meta property="og:url" content="https://santycss.com/jit-demo.html">
+  <meta property="og:image" content="https://santycss.com/assest/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
   <!-- ✅ No santy.css file needed — JIT generates CSS on demand -->
   <script src="https://cdn.jsdelivr.net/npm/santycss@2.13.1/santy-jit.js"></script>
@@ -39,6 +47,7 @@
       .text-size-48 { font-size: 26px !important; }
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body class="background-gray-50">
 
@@ -47,7 +56,7 @@
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
       <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v2.8.0</span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -68,7 +77,7 @@
           <a href="index.html#ai-generator">✨ AI Generator</a>
           <a href="webflow.html">🌊 Webflow snippets</a>
           <a href="docs.html">📦 npm Docs</a>
-          <a href="docs.html#postcss">🔧 PostCSS Plugin</a>
+          <a href="docs.html#postcss-plugin">🔧 PostCSS Plugin</a>
           <a href="changelog.html">📋 Changelog</a>
           <a href="index.html#feedback">💬 Feedback</a>
         </div>
@@ -148,7 +157,7 @@
           Preview
         </div>
         <div>
-          <p class="text-size-12 color-gray-400 margin-bottom-6">Generated CSS rules:</p>
+          <p class="text-size-12 color-gray-500 margin-bottom-6">Generated CSS rules:</p>
           <pre id="generated-output" style="font-size:11px;padding:12px;margin:0;max-height:160px;overflow-y:auto;"></pre>
         </div>
       </div>
@@ -175,7 +184,7 @@
           <button class="btn btn-sm" style="background:#f8fafc;color:#475569;"
             onclick="applyClass('background-gray-100 color-gray-700 padding-16 radius-8 text-size-14')">Reset</button>
         </div>
-        <p class="text-size-11 color-gray-400">Each click may inject new classes. Watch the stats counter in the header.</p>
+        <p class="text-size-11 color-gray-500">Each click may inject new classes. Watch the stats counter in the header.</p>
       </div>
     </div>
   </div>
@@ -188,14 +197,14 @@
     </div>
     <div class="card-body">
       <div class="display-flex flex-wrap gap-12 margin-bottom-24">
-        <div class="add-padding-7 background-red-100 round-corners-3 text-size-11 color-red-700">add-padding-7<br>round-corners-3</div>
-        <div class="add-padding-13 background-blue-100 round-corners-7 text-size-13 color-blue-700">add-padding-13<br>round-corners-7</div>
-        <div class="add-padding-19 background-green-100 round-corners-11 text-size-14 color-green-700">add-padding-19<br>round-corners-11</div>
-        <div class="add-padding-37 background-purple-100 round-corners-15 text-size-16 color-purple-700">add-padding-37<br>round-corners-15</div>
-        <div class="add-border-left-7 border-color-orange-500 padding-left-20 add-padding-y-13 text-size-15 color-orange-700">add-border-left-7<br>add-padding-y-13</div>
-        <div class="add-padding-22 background-pink-200 round-corners-9 text-size-19 text-semibold color-pink-800">text-size-19 ← any pixel size</div>
+        <div class="padding-7 background-red-100 radius-3 text-size-11 color-red-700">padding-7<br>radius-3</div>
+        <div class="padding-13 background-blue-100 radius-7 text-size-13 color-blue-700">padding-13<br>radius-7</div>
+        <div class="padding-19 background-green-100 radius-11 text-size-14 color-green-700">padding-19<br>radius-11</div>
+        <div class="padding-37 background-purple-100 radius-15 text-size-16 color-purple-700">padding-37<br>radius-15</div>
+        <div class="border-left-7 border-color-orange-500 padding-left-20 padding-y-13 text-size-15 color-orange-700">border-left-7<br>padding-y-13</div>
+        <div class="padding-22 background-pink-200 radius-9 text-size-19 text-semibold color-pink-800">text-size-19 ← any pixel size</div>
       </div>
-      <p class="text-size-13 color-gray-500">These classes (<span class="code">add-padding-7</span>, <span class="code">text-size-19</span>, <span class="code">round-corners-7</span>) don't exist in <span class="code">santy.css</span> — JIT generates them on demand.</p>
+      <p class="text-size-13 color-gray-500">These classes (<span class="code">padding-7</span>, <span class="code">text-size-19</span>, <span class="code">radius-7</span>) don't exist in <span class="code">santy.css</span> — JIT generates them on demand.</p>
     </div>
   </div>
 
@@ -209,15 +218,15 @@
         <thead>
           <tr style="background:#f8fafc;">
             <th style="padding:12px 20px;text-align:left;color:#6b7280;font-weight:600;border-bottom:1px solid #e5e7eb;">Feature</th>
-            <th style="padding:12px 20px;text-align:center;color:#6b7280;font-weight:600;border-bottom:1px solid #e5e7eb;">santy.css</th>
+            <th style="padding:12px 20px;text-align:center;color:#6b7280;font-weight:600;border-bottom:1px solid #e5e7eb;">santy-next.min.css</th>
             <th style="padding:12px 20px;text-align:center;color:#7c3aed;font-weight:600;border-bottom:1px solid #e5e7eb;">santy-jit.js</th>
           </tr>
         </thead>
         <tbody>
           <tr style="border-bottom:1px solid #f1f5f9;">
             <td style="padding:11px 20px;color:#374151;">Initial load size</td>
-            <td style="padding:11px 20px;text-align:center;color:#6b7280;">574 KB (3 KB purged)</td>
-            <td style="padding:11px 20px;text-align:center;font-weight:600;color:#059669;">~35 KB</td>
+            <td style="padding:11px 20px;text-align:center;color:#6b7280;"><span data-stat="size:santy-next.min.css">740 KB</span> (<span data-stat="gz:santy-next.min.css">93 KB</span> gzipped), or <span data-stat="built-gz">7 KB</span> after the build step</td>
+            <td style="padding:11px 20px;text-align:center;font-weight:600;color:#059669;"><span data-stat="size:santy-jit.js">102 KB</span> of JavaScript (<span data-stat="gz:santy-jit.js">25 KB</span> gzipped)</td>
           </tr>
           <tr style="border-bottom:1px solid #f1f5f9;background:#fafafa;">
             <td style="padding:11px 20px;color:#374151;">Arbitrary values (any pixel)</td>
@@ -259,7 +268,7 @@
         <p class="text-size-13 text-semibold color-gray-600 margin-bottom-8">Basic — drop a script tag</p>
         <pre><span style="color:#7dd3fc;">&lt;script</span> <span style="color:#a5b4fc;">src</span>=<span style="color:#fcd34d;">"santy-jit.js"</span><span style="color:#7dd3fc;">&gt;&lt;/script&gt;</span>
 <span style="color:#64748b;">&lt;!-- That's it. Use any SantyCSS class anywhere. --&gt;</span>
-<span style="color:#7dd3fc;">&lt;div</span> <span style="color:#a5b4fc;">class</span>=<span style="color:#fcd34d;">"add-padding-137 background-blue-500 round-corners-7"</span><span style="color:#7dd3fc;">&gt;</span>Works!<span style="color:#7dd3fc;">&lt;/div&gt;</span></pre>
+<span style="color:#7dd3fc;">&lt;div</span> <span style="color:#a5b4fc;">class</span>=<span style="color:#fcd34d;">"padding-137 background-blue-500 radius-7"</span><span style="color:#7dd3fc;">&gt;</span>Works!<span style="color:#7dd3fc;">&lt;/div&gt;</span></pre>
       </div>
       <div>
         <p class="text-size-13 text-semibold color-gray-600 margin-bottom-8">With config (safelist, CSP nonce)</p>
@@ -295,9 +304,9 @@ console.log(SantyJIT.stats());
 <footer class="background-gray-900 padding-y-32 text-center margin-top-64">
   <p class="text-size-14 color-gray-400 margin-bottom-12">SantyCSS JIT — Runtime generation · <a href="index.html" class="color-blue-400 text-no-decoration">Back to Docs</a></p>
   <div class="display-flex justify-center gap-20">
-    <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">LinkedIn</a>
-    <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">Instagram</a>
-    <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="text-size-13 color-gray-500 text-no-decoration nav-link">GitHub</a>
+    <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">LinkedIn</a>
+    <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">Instagram</a>
+    <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">GitHub</a>
   </div>
 </footer>
 

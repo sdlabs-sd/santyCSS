@@ -23,8 +23,11 @@
  *   import 'santycss/css/components'; // pre-built UI components
  *   import 'santycss/css/variants';   // responsive & state variants (hover, dark, md, lg…)
  *
- * Full bundles:
- *   import 'santycss/css';            // everything (1.2MB)
+ * New projects:
+ *   import 'santycss/css/next';       // theme, components and every utility, in one file
+ *
+ * Classic bundles, for projects that already use them:
+ *   import 'santycss/css';            // everything (classic bundle)
  *   import 'santycss/css/core';       // utilities only, no components
  *   import 'santycss/css/start';      // core + components, no extended variants
  *
@@ -37,6 +40,7 @@ const path = require('path');
 const dist = path.join(__dirname, 'dist');
 
 // Full bundle paths
+const next       = path.join(dist, 'santy-next.css');
 const css        = path.join(dist, 'santy.css');
 const min        = path.join(dist, 'santy.min.css');
 const core       = path.join(dist, 'santy-core.css');
@@ -73,7 +77,7 @@ const { generate } = require('./lib/generate');
 
 module.exports = {
   // Full bundles
-  css, min, core, start, components, animations, variants, email,
+  next, css, min, core, start, components, animations, variants, email,
 
   // Granular modules
   reset, layout, flex, grid, spacing, sizing, typography, colors, borders, effects,

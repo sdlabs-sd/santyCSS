@@ -7,6 +7,9 @@
  *   generate [...]  Write only the CSS your content uses (see lib/generate-cli.js)
  *   purge [...]     Strip unused classes (same flags as before — see purge.js)
  *   migrate [...]   Convert Tailwind or Bootstrap classes (see migrate.js)
+ *   validate [...]  Check class names in files or a list (see lib/validate-cli.js)
+ *   lookup <class>  Show the CSS behind a class, or search the classes
+ *   mcp             MCP server over stdio (see lib/mcp-server.js)
  *   classes         Print class count + classmap location
  *   --version, -v   Print the installed version
  *   --help          Show this help
@@ -101,6 +104,13 @@ SantyCSS CLI
   npx santycss migrate --from=tailwind|bootstrap <paths…> [--write] [--report]
                               Convert another framework's classes to SantyCSS.
                               Previews by default; --write applies the changes.
+  npx santycss validate <paths…> [--strict] [--json]
+                              Check the class names in your files: old names, unknown
+                              variants, typos. Exits 1 on problems, for CI.
+                              --class="padding-24 md:display-flex" checks a list instead
+  npx santycss lookup <class> Show the CSS behind a class, or search by words
+                              (lookup padding-24, lookup "font-size: 18px")
+  npx santycss mcp            Start the MCP server for AI coding tools (stdio)
   npx santycss classes        Show class count from the bundled classmap
   npx santycss --version      Print the installed version
   npx santycss --help         This help
@@ -156,6 +166,10 @@ if (cmd === 'init') {
   // migrate.js defaults to the SantyCSS legacy-name rename and handles
   // --from=tailwind / --from=bootstrap itself.
   process.exitCode = require('./migrate.js').main(process.argv.slice(2));
+} else if (cmd === 'validate' || cmd === 'lookup') {
+  process.exitCode = require('./lib/validate-cli')[cmd](args.slice(1));
+} else if (cmd === 'mcp') {
+  require('./lib/mcp-server').serve();
 } else if (cmd === '--version' || cmd === '-v' || cmd === 'version') {
   console.log(require('./package.json').version);
 } else if (cmd === 'purge' || isLegacyPurge(args)) {
