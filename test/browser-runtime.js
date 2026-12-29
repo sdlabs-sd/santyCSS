@@ -297,11 +297,12 @@ test('dragging a selection out of a modal does not close it; a real backdrop cli
   const p = await load(MODAL);
   await p.click('#trig'); await p.waitForTimeout(300);
   const bx = await p.locator('#field').boundingBox();
+  await p.evaluate(() => { window.seen = []; for (const t of ['pointerdown', 'mousedown', 'pointerup', 'pointercancel', 'dragstart', 'dragend', 'mouseup', 'click']) document.addEventListener(t, e => seen.push(t + ':' + (e.target.id || e.target.nodeName)), true); });
   await p.mouse.move(bx.x + 5, bx.y + 5); await p.mouse.down();
   await p.mouse.move(5, 5, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(300);
   eq(await isOpen(p, '#m'), true, 'open after drag-out');
   await p.mouse.click(5, 5); await p.waitForTimeout(300);
-  eq(await isOpen(p, '#m'), false, 'backdrop click closes');
+  eq(await isOpen(p, '#m'), false, 'backdrop click closes (' + (await p.evaluate(() => seen.join(' '))) + ')');
   await p.close();
 });
 
@@ -367,11 +368,15 @@ test('dropdown keeps its placement on scroll; Santy.dropdown.open accepts the to
 });
 
 test('carousel: stops when removed, has a pause button, off-screen slides are inert', async () => {
-  const p = await load(`<div data-santy-carousel-root><div class="carousel" id="c" data-santy-interval="100" style="display:flex;overflow:hidden;width:300px">
+  const html = ms => `<div data-santy-carousel-root><div class="carousel" id="c" data-santy-interval="${ms}" style="display:flex;overflow:hidden;width:300px">
     <div class="carousel-item" style="flex:0 0 300px"><a href="#" id="l1">1</a></div><div class="carousel-item" style="flex:0 0 300px"><a href="#" id="l2">2</a></div></div>
-    <button id="pp" data-santy-carousel-toggle>Pause</button></div>`);
-  const inert = await p.evaluate(() => [...document.querySelectorAll('.carousel-item')].map(i => i.inert));
+    <button id="pp" data-santy-carousel-toggle>Pause</button></div>`;
+  // Slow enough that no browser is asked after the first slide has moved on.
+  const still = await load(html(60000));
+  const inert = await still.evaluate(() => [...document.querySelectorAll('.carousel-item')].map(i => i.inert));
   eq(JSON.stringify(inert), '[false,true]', 'second slide inert while off-screen');
+  await still.close();
+  const p = await load(html(100));
   await p.click('#pp'); await p.mouse.move(600, 600); await p.waitForTimeout(50);
   const paused = await p.evaluate(() => new Promise(r => {
     let n = 0; const c = document.getElementById('c');
