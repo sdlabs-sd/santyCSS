@@ -1927,7 +1927,10 @@
     root = root || document;
 
     if (!wired) {
-      on(document, typeof PointerEvent !== 'undefined' ? 'pointerdown' : 'mousedown', onDocumentPress, true);
+      // Both: after a drag of selected text, WebKit sends the next press as
+      // mousedown only.
+      on(document, 'pointerdown', onDocumentPress, true);
+      on(document, 'mousedown', onDocumentPress, true);
       on(document, 'click', onDocumentClick);
       on(document, 'keydown', onDocumentKeydown);
       // Keep floating elements glued to their anchors.

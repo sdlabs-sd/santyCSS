@@ -19,6 +19,7 @@ Class names, sizes and versions on the website and in the docs now come from the
 - `require('santycss').next`, the path of `santy-next.css`.
 
 ### Fixed
+- **Modals in Safari:** after dragging selected text inside a modal, the first click on the backdrop did nothing.
 - **`santycss.context.md`** gave AI tools wrong breakpoints for `on-mobile:` and `on-tablet:`, gradient names that don't exist, and examples that didn't work with the CDN file it recommends.
 - **NAMING.md and the homepage** showed `npx santycss migrate` commands without `--write`, which has been needed since 2.13.0.
 
