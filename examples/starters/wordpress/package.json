@@ -1,0 +1,11 @@
+{
+  "name": "santycss-starter-wordpress",
+  "private": true,
+  "scripts": {
+    "build": "santycss generate \"./**/*.php\" --out=santycss.css"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "santycss": "^2.13.1"
+  }
+}

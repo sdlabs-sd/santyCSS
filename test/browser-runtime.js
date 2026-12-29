@@ -456,8 +456,9 @@ test('Santy.init(el) wires el itself (React/Vue ripple buttons)', async () => {
     catch (e) { failed++; console.log('  ✗ ' + t.name + '\n      ' + e.message); }
   }
 
+  // SANTY_BROWSER=firefox or webkit runs the same tests in another engine.
   let chromium;
-  try { ({ chromium } = require('playwright')); } catch (e) { chromium = null; }
+  try { chromium = require('playwright')[process.env.SANTY_BROWSER || 'chromium']; } catch (e) { chromium = null; }
   if (chromium) {
     try { browser = await chromium.launch(); }
     catch (e) { console.log('  - Chromium could not start, browser tests skipped: ' + e.message.split('\n')[0]); }

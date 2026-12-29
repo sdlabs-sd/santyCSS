@@ -261,28 +261,32 @@
       <svg id="ham-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg id="ham-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="display:none"><path d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
-    <nav id="main-nav" class="display-flex align-center gap-18">
-      <a href="classes.html"    class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Classes</a>
+    <nav id="main-nav" class="display-flex align-center gap-20" aria-label="Main">
+      <a href="docs.html" class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Docs</a>
+      <a href="classes.html" class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Classes</a>
       <a href="components.html" class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Components</a>
-      <a href="animations.html" class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Animations</a>
-      <a href="icons.html"      class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Icons</a>
-      <a href="templates.html"  class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Templates</a>
-      <a href="snippets.html"   class="nav-link text-size-14 text-bold text-no-decoration" style="color:#4f46e5;">Snippets</a>
+      <a href="templates.html" class="nav-link color-gray-600 text-no-decoration text-size-14 text-semibold">Templates</a>
       <div class="nav-resources" id="navResources">
-        <button class="nav-resources-btn" id="navResBtn" onclick="toggleResources()" aria-expanded="false">
-          Resources <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        <button class="nav-resources-btn nav-resources-btn-active" id="navResBtn" type="button" onclick="toggleResources()" aria-expanded="false" aria-controls="navDropdown">
+          Resources
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="nav-dropdown" id="navDropdown">
-          <a href="index.html#ai-generator">✨ AI Generator</a>
-          <a href="webflow.html">🌊 Webflow</a>
-          <a href="docs.html">📦 npm Docs</a>
-          <a href="changelog.html">📋 Changelog</a>
+          <a href="guides/index.html">Guides</a>
+          <a href="reference.html">Utility reference</a>
+          <a href="index.html#ai-generator">Style generator</a>
+          <a href="guides/ai-benchmark.html">AI benchmark</a>
+          <a href="snippets.html" aria-current="page">Snippets</a>
+          <a href="animations.html">Animations</a>
+          <a href="icons.html">Icons</a>
+          <a href="webflow.html">Webflow</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="guides/roadmap.html">Roadmap</a>
+          <a href="index.html#feedback">Feedback</a>
         </div>
       </div>
-      <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:5px 12px;color:#374151;font-size:13px;font-weight:600;text-decoration:none;" onmouseover="this.style.background='#e5e7eb'" onmouseout="this.style.background='#f3f4f6'">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Star
-      </a>
-      <a href="playground.html" class="make-button style-primary size-small">⚡ Playground →</a>
+      <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;color:#374151;padding:5px 12px;font-size:13px;font-weight:600;text-decoration:none;">GitHub</a>
+      <a href="playground.html" class="make-button style-primary size-small">Playground</a>
     </nav>
   </div>
 </header>

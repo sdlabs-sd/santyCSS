@@ -8,6 +8,9 @@ The full illustrated changelog lives at [santycss.com/changelog.html](https://sa
 Class names, sizes and versions on the website and in the docs now come from the CSS itself, and new tools check yours. No class or CSS changed.
 
 ### Added
+- **Starters** for HTML, React, Next.js, Vue, Nuxt, SvelteKit, Astro and WordPress in [`examples/starters`](examples/starters). CI builds each one from the packed package and checks the page in a browser.
+- **An AI benchmark** in [`bench`](bench): 60 tasks, three models, SantyCSS and Tailwind under the same checks. Models need the reference file: valid class names rose from 64–74% to about 99% with it, and to 100% after one round of validator messages. Tailwind scored 100% without help.
+- `santycss.context.md` covers the names the models got wrong, and the validator suggests the right class for names written as raw CSS (`flex-1`, `white-space-nowrap`, `font-size-18`).
 - **Class registry.** `dist/santy-registry.json` (`santycss/registry`) lists every class with its CSS, variants, files and replacement. The build reads it from the CSS it just wrote.
 - **`npx santycss validate`** reports unknown classes, old names and wrong variants with file and line, and exits 1. **`npx santycss lookup`** finds a class by name, old name or CSS.
 - **`santycss/eslint`**, an ESLint rule for `className`, Vue templates and `cn()` / `clsx()` / `cva()` strings. `--fix` renames old names that have the same CSS.
@@ -20,6 +23,10 @@ Class names, sizes and versions on the website and in the docs now come from the
 - **NAMING.md and the homepage** showed `npx santycss migrate` commands without `--write`, which has been needed since 2.13.0.
 
 ### Website
+- [Guides](https://santycss.com/guides/index.html): a page per framework, production builds, migration, a dashboard tutorial, accessibility, AI tools, a comparison with Tailwind and the roadmap. Their code comes from the tested starters.
+- The homepage is shorter. The utility sections moved to [a reference page](https://santycss.com/reference.html), and old links to them still work.
+- Every page has the same menu.
+- The claim that AI tools need no lookup table is gone, because the benchmark showed they do.
 - Class search finds every class, including concrete numbers, variants, old names and CSS. About 70 rows of the reference named classes that don't exist.
 - The homepage CSS tab shows the real rules and flags unknown classes. The generator uses the registry and says what it left out.
 - The playground preview is cut off from the page, its storage and its cookies. Before, markup in it could run code in the page. Snippets in share links stay after the `#`, out of server logs.

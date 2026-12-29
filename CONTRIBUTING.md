@@ -32,7 +32,10 @@ There are no runtime dependencies; Node 18+ is all you need.
 | `lib/tools.js`, `lib/validate.js`, `lib/style-generator.js` | Validator, search and style generator on top of the registry. `build.js` bundles them for the browser as `dist/santy-tools.js` |
 | `lib/mcp-server.js`, `packages/eslint/`, `lib/llms.js` | MCP server, ESLint rule, and the `llms.txt` files |
 | `test/` | `run-tests.js`, `css.js`, `tooling.js`, `browser-runtime.js`, `registry.js` and `site.js`, all run in CI |
+| `examples/starters/` | One small project per framework, tested by `node test/starters.js [name]` (needs Node 22.24 or later) |
+| `bench/` | The AI benchmark: tasks, answers and `score.js` |
 | `dist/` | Files published to npm — generated, do not hand-edit |
+| `guides/` | The guides on the website, in Markdown. `{{file:path}}` quotes a tested file |
 | `site/` | The website (santycss.com): docs pages, demo sites, images. `node scripts/build-site.js` assembles it with the CSS into `_site/` |
 
 ## Making a change
@@ -46,7 +49,8 @@ There are no runtime dependencies; Node 18+ is all you need.
    docs page, and `CHANGELOG.md`.
 6. Sizes, versions and class counts on the site and in the README are generated: mark
    them with `data-stat` (HTML) or `<!--stat:KEY-->` (Markdown) and run `npm run build`.
-7. Open a pull request describing *what* changed and *why*.
+7. The site menu lives in `scripts/site-nav.js`. After changing it, run `npm run site`.
+8. Open a pull request describing *what* changed and *why*.
 
 ## Naming conventions
 

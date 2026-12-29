@@ -34,6 +34,11 @@ Every class is `property-[modifier]-value`.
 | 3 columns, item spans 2 | `grid-columns-3 grid-column-span-2` |
 | blue background, dark text | `background-blue-500 color-gray-900` |
 | on hover / at 768px+ | `on-hover:…` / `md:…` |
+| fill the remaining space | `flex-equal` (not `flex-1`) |
+| one line, cut off with … | `text-truncate`, or `text-nowrap` / `text-ellipsis` alone (not `white-space-…`) |
+| a 200px column and a flexible one | `grid-columns-[200px_1fr]` (needs the build step) |
+| a 300ms transition on opacity | `transition-opacity transition-duration-300` |
+| shown when a parent is hovered | `group` on the parent, `group-hover:opacity-100` on the child |
 
 **Legacy names.** Code written before v2.10 uses `make-flex`, `add-padding-24`, `set-width-320`, `round-corners-12` and `pin-top-0`. Those still work in `santy-start.css` and `santy.css`, but never generate them in new code. `npx santycss migrate` rewrites them.
 

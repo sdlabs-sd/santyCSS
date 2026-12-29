@@ -1,0 +1,14 @@
+{
+  "name": "santycss-starter-nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate"
+  },
+  "dependencies": {
+    "nuxt": "^4.0.0",
+    "santycss": "^2.13.1",
+    "vue": "^3.5.0"
+  }
+}

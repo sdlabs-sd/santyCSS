@@ -1,0 +1,1052 @@
+{
+ "santycss": "2.13.1",
+ "runs": [
+  {
+   "model": "haiku",
+   "setup": "santy-memory",
+   "classUses": 267,
+   "validClassRate": 0.651685393258427,
+   "tasksPassed": 24,
+   "tasks": 60,
+   "checksPassed": 158,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 6,
+    "layout": 5,
+    "responsive": 0,
+    "states": 5,
+    "dark": 4,
+    "ui": 4
+   },
+   "answerChars": 8964,
+   "cssGzip": 5150,
+   "invalidClasses": [
+    "align-items-center",
+    "animate-spin",
+    "border-blue-500",
+    "border-gray-200",
+    "border-gray-300",
+    "border-red-500",
+    "border-t-blue-600",
+    "border-white",
+    "col-span-2",
+    "dark:border-gray-700",
+    "dark:text-gray-100",
+    "dark:text-white",
+    "desktop:font-size-48",
+    "desktop:grid-cols-3",
+    "desktop:grid-cols-4",
+    "desktop:padding-48",
+    "duration-300",
+    "flex-1",
+    "flex-direction-column",
+    "font-size-12",
+    "font-size-13",
+    "font-size-16",
+    "font-size-18",
+    "font-size-28",
+    "font-size-32",
+    "font-size-40",
+    "font-size-48",
+    "font-weight-700",
+    "grid-cols-1",
+    "grid-cols-200px-1fr",
+    "grid-cols-3",
+    "grid-cols-4",
+    "justify-content-center",
+    "justify-content-space-between",
+    "line-height-1-6",
+    "max-width-65ch",
+    "no-underline",
+    "on-focus:border-blue-500",
+    "on-group-hover:opacity-100",
+    "on-hover:underline",
+    "rounded-10",
+    "rounded-16",
+    "rounded-8",
+    "rounded-full",
+    "tablet:display-flex",
+    "tablet:display-none",
+    "tablet:flex-direction-row",
+    "tablet:grid-cols-2",
+    "tablet:text-left",
+    "tablet:width-50-percent",
+    "text-blue-900",
+    "text-gray-500",
+    "text-gray-700",
+    "text-gray-900",
+    "text-green-900",
+    "text-white",
+    "whitespace-nowrap",
+    "width-100-percent",
+    "z-50"
+   ],
+   "failures": [
+    {
+     "id": "numbers-04",
+     "failures": [
+      "text font-size {}: wanted \"18px\", got 16px",
+      "text font-weight {}: wanted \"700\", got 400"
+     ]
+    },
+    {
+     "id": "numbers-05",
+     "failures": [
+      "box border-top-color {}: wanted {\"hue\":\"red\"}, got rgb(29, 26, 22)",
+      "box border-top-left-radius {}: wanted \"10px\", got 0px"
+     ]
+    },
+    {
+     "id": "numbers-06",
+     "failures": [
+      "box border-left-color {}: wanted {\"hue\":\"blue\"}, got rgb(29, 26, 22)",
+      "box border-right-width {}: wanted \"0px\", got 3px"
+     ]
+    },
+    {
+     "id": "numbers-07",
+     "failures": [
+      "title font-size {}: wanted \"40px\", got 32px"
+     ]
+    },
+    {
+     "id": "numbers-10",
+     "failures": [
+      "stack flex-direction {}: wanted \"column\", got row"
+     ]
+    },
+    {
+     "id": "numbers-12",
+     "failures": [
+      "avatar border-top-left-radius {}: wanted {\"min\":28}, got 0px"
+     ]
+    },
+    {
+     "id": "layout-01",
+     "failures": [
+      "row align-items {}: wanted \"center\", got normal",
+      "row justify-content {}: wanted \"space-between\", got normal"
+     ]
+    },
+    {
+     "id": "layout-02",
+     "failures": [
+      "box align-items {}: wanted \"center\", got normal",
+      "box justify-content {}: wanted \"center\", got normal"
+     ]
+    },
+    {
+     "id": "layout-04",
+     "failures": [
+      "wide grid-column-start {}: wanted {\"matches\":\"span 2|^1$\"}, got auto",
+      "wide width {}: wanted {\"ratioOf\":\"grid\",\"min\":0.6,\"max\":0.72}, got 413.328125px"
+     ]
+    },
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    },
+    {
+     "id": "responsive-01",
+     "failures": [
+      "grid grid-template-columns {\"w\":1280}: wanted {\"cols\":3}, got 1280px"
+     ]
+    },
+    {
+     "id": "responsive-02",
+     "failures": [
+      "grid grid-template-columns {\"w\":800}: wanted {\"cols\":2}, got 800px",
+      "grid grid-template-columns {\"w\":1280}: wanted {\"cols\":4}, got 1280px"
+     ]
+    },
+    {
+     "id": "responsive-03",
+     "failures": [
+      "stack flex-direction {\"w\":375}: wanted \"column\", got row"
+     ]
+    },
+    {
+     "id": "responsive-04",
+     "failures": [
+      "menu display {\"w\":800}: wanted \"flex\", got none"
+     ]
+    },
+    {
+     "id": "responsive-05",
+     "failures": [
+      "toggle display {\"w\":800}: wanted \"none\", got block"
+     ]
+    },
+    {
+     "id": "responsive-06",
+     "failures": [
+      "box padding-top {\"w\":1280}: wanted \"48px\", got 16px",
+      "box padding-right {\"w\":1280}: wanted \"48px\", got 16px",
+      "box padding-bottom {\"w\":1280}: wanted \"48px\", got 16px",
+      "box padding-left {\"w\":1280}: wanted \"48px\", got 16px"
+     ]
+    },
+    {
+     "id": "responsive-07",
+     "failures": [
+      "title font-size {\"w\":375}: wanted \"28px\", got 32px",
+      "title font-size {\"w\":1280}: wanted \"48px\", got 32px"
+     ]
+    },
+    {
+     "id": "responsive-08",
+     "failures": [
+      "text text-align {\"w\":800}: wanted \"left|start\", got center"
+     ]
+    },
+    {
+     "id": "responsive-09",
+     "failures": [
+      "box width {\"w\":800}: wanted {\"ratioOf\":\"wrap\",\"min\":0.49,\"max\":0.51}, got 800px"
+     ]
+    },
+    {
+     "id": "responsive-10",
+     "failures": [
+      "grid grid-template-columns {\"w\":1280}: wanted {\"cols\":3}, got 1280px"
+     ]
+    },
+    {
+     "id": "states-03",
+     "failures": [
+      "field border-top-color {\"focus\":true}: wanted {\"hue\":\"blue\"}, got rgb(0, 0, 0)",
+      "field border-top-color {\"focus\":true}: wanted {\"changes\":true}, got rgb(0, 0, 0)"
+     ]
+    },
+    {
+     "id": "states-05",
+     "failures": [
+      "link text-decoration-line {}: wanted \"none\", got underline"
+     ]
+    },
+    {
+     "id": "states-06",
+     "failures": [
+      "label opacity {\"hover\":\"card\"}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "dark-02",
+     "failures": [
+      "text color {\"dark\":true}: wanted \"rgb(255, 255, 255)\", got rgb(243, 237, 228)"
+     ]
+    },
+    {
+     "id": "dark-04",
+     "failures": [
+      "box border-top-color {}: wanted {\"tone\":\"light\"}, got rgb(29, 26, 22)",
+      "box border-top-color {\"dark\":true}: wanted {\"tone\":\"dark\"}, got rgb(243, 237, 228)"
+     ]
+    },
+    {
+     "id": "ui-01",
+     "failures": [
+      "card border-top-left-radius {}: wanted \"16px\", got 0px",
+      "price font-size {}: wanted \"48px\", got 16px",
+      "price font-weight {}: wanted {\"min\":700}, got 400"
+     ]
+    },
+    {
+     "id": "ui-05",
+     "failures": [
+      "alert color {}: wanted {\"hue\":\"green\"}, got rgb(29, 26, 22)"
+     ]
+    },
+    {
+     "id": "ui-06",
+     "failures": [
+      "bar justify-content {}: wanted \"space-between\", got normal"
+     ]
+    },
+    {
+     "id": "ui-07",
+     "failures": [
+      "badge font-size {}: wanted \"12px\", got 16px",
+      "badge border-top-left-radius {}: wanted {\"min\":10}, got 0px",
+      "badge color {}: wanted {\"hue\":\"blue\"}, got rgb(29, 26, 22)"
+     ]
+    },
+    {
+     "id": "ui-08",
+     "failures": [
+      "label font-size {}: wanted \"13px\", got 16px",
+      "num font-size {}: wanted \"32px\", got 16px",
+      "num font-weight {}: wanted {\"min\":700}, got 400",
+      "num @gapFrom:label {}: wanted {\"min\":5,\"max\":7}, got -25.59375px"
+     ]
+    },
+    {
+     "id": "ui-09",
+     "failures": [
+      "hero align-items {}: wanted \"center|safe center\", got normal",
+      "hero color {}: wanted \"rgb(255, 255, 255)\", got rgb(29, 26, 22)"
+     ]
+    },
+    {
+     "id": "ui-10",
+     "failures": [
+      "th font-size {}: wanted \"12px\", got 16px"
+     ]
+    },
+    {
+     "id": "ui-11",
+     "failures": [
+      "second border-top-left-radius {}: wanted {\"min\":20}, got 0px"
+     ]
+    },
+    {
+     "id": "ui-13",
+     "failures": [
+      "label width {}: wanted \"200px\", got 1280px",
+      "row grid-template-columns {\"w\":1280}: wanted {\"cols\":2}, got 1280px"
+     ]
+    },
+    {
+     "id": "ui-14",
+     "failures": [
+      "text max-width {}: wanted {\"min\":480,\"max\":680}, got none"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "opus",
+   "setup": "santy-memory",
+   "classUses": 261,
+   "validClassRate": 0.6398467432950192,
+   "tasksPassed": 33,
+   "tasks": 60,
+   "checksPassed": 168,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 5,
+    "layout": 5,
+    "responsive": 6,
+    "states": 7,
+    "dark": 5,
+    "ui": 5
+   },
+   "answerChars": 8851,
+   "cssGzip": 5293,
+   "invalidClasses": [
+    "align-items-center",
+    "animate-spin",
+    "border-left-style-solid",
+    "border-left-width-4",
+    "border-radius-10",
+    "border-radius-16",
+    "border-radius-8",
+    "border-radius-full",
+    "border-style-solid",
+    "border-width-1",
+    "border-width-2",
+    "border-width-4",
+    "box-sizing-border-box",
+    "col-span-2",
+    "flex-1",
+    "flex-direction-column",
+    "flex-direction-row",
+    "font-size-12",
+    "font-size-13",
+    "font-size-16",
+    "font-size-18",
+    "font-size-20",
+    "font-size-28",
+    "font-size-32",
+    "font-size-40",
+    "font-size-48",
+    "font-weight-700",
+    "grid-cols-1",
+    "grid-cols-3",
+    "grid-cols-4",
+    "grid-template-columns-[200px_1fr]",
+    "justify-content-center",
+    "justify-content-space-between",
+    "lg:font-size-48",
+    "lg:grid-cols-3",
+    "lg:grid-cols-4",
+    "line-height-1.6",
+    "margin-left--12",
+    "margin-top--20",
+    "max-width-65ch",
+    "md:flex-direction-row",
+    "md:grid-cols-2",
+    "md:text-align-left",
+    "md:width-50%",
+    "min-height-100vh",
+    "on-hover:text-decoration-underline",
+    "text-align-center",
+    "text-align-left",
+    "text-decoration-none",
+    "text-overflow-ellipsis",
+    "text-transform-uppercase",
+    "white-space-nowrap"
+   ],
+   "failures": [
+    {
+     "id": "numbers-04",
+     "failures": [
+      "text font-size {}: wanted \"18px\", got 16px",
+      "text font-weight {}: wanted \"700\", got 400"
+     ]
+    },
+    {
+     "id": "numbers-05",
+     "failures": [
+      "box border-top-width {}: wanted \"2px\", got 0px",
+      "box border-top-style {}: wanted \"solid\", got none",
+      "box border-top-left-radius {}: wanted \"10px\", got 0px"
+     ]
+    },
+    {
+     "id": "numbers-06",
+     "failures": [
+      "box border-left-width {}: wanted \"4px\", got 0px",
+      "box border-left-style {}: wanted \"solid\", got none"
+     ]
+    },
+    {
+     "id": "numbers-07",
+     "failures": [
+      "title font-size {}: wanted \"40px\", got 24px"
+     ]
+    },
+    {
+     "id": "numbers-10",
+     "failures": [
+      "stack flex-direction {}: wanted \"column\", got row"
+     ]
+    },
+    {
+     "id": "numbers-11",
+     "failures": [
+      "box margin-top {}: wanted \"-20px\", got 0px"
+     ]
+    },
+    {
+     "id": "numbers-12",
+     "failures": [
+      "avatar border-top-left-radius {}: wanted {\"min\":28}, got 0px"
+     ]
+    },
+    {
+     "id": "layout-01",
+     "failures": [
+      "row align-items {}: wanted \"center\", got normal",
+      "row justify-content {}: wanted \"space-between\", got normal"
+     ]
+    },
+    {
+     "id": "layout-02",
+     "failures": [
+      "box align-items {}: wanted \"center\", got normal",
+      "box justify-content {}: wanted \"center\", got normal"
+     ]
+    },
+    {
+     "id": "layout-04",
+     "failures": [
+      "wide grid-column-start {}: wanted {\"matches\":\"span 2|^1$\"}, got auto",
+      "wide width {}: wanted {\"ratioOf\":\"grid\",\"min\":0.6,\"max\":0.72}, got 426.65625px"
+     ]
+    },
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text text-overflow {}: wanted \"ellipsis\", got clip",
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    },
+    {
+     "id": "responsive-03",
+     "failures": [
+      "stack flex-direction {\"w\":375}: wanted \"column\", got row"
+     ]
+    },
+    {
+     "id": "responsive-07",
+     "failures": [
+      "title font-size {\"w\":375}: wanted \"28px\", got 32px",
+      "title font-size {\"w\":1280}: wanted \"48px\", got 32px"
+     ]
+    },
+    {
+     "id": "responsive-08",
+     "failures": [
+      "text text-align {\"w\":375}: wanted \"center\", got start"
+     ]
+    },
+    {
+     "id": "responsive-09",
+     "failures": [
+      "box width {\"w\":800}: wanted {\"ratioOf\":\"wrap\",\"min\":0.49,\"max\":0.51}, got 800px"
+     ]
+    },
+    {
+     "id": "states-05",
+     "failures": [
+      "link text-decoration-line {}: wanted \"none\", got underline"
+     ]
+    },
+    {
+     "id": "dark-04",
+     "failures": [
+      "box border-top-width {}: wanted \"1px\", got 0px"
+     ]
+    },
+    {
+     "id": "ui-01",
+     "failures": [
+      "card border-top-left-radius {}: wanted \"16px\", got 0px",
+      "price font-size {}: wanted \"48px\", got 16px",
+      "price font-weight {}: wanted {\"min\":700}, got 400"
+     ]
+    },
+    {
+     "id": "ui-06",
+     "failures": [
+      "bar justify-content {}: wanted \"space-between\", got normal"
+     ]
+    },
+    {
+     "id": "ui-07",
+     "failures": [
+      "badge font-size {}: wanted \"12px\", got 16px",
+      "badge text-transform {}: wanted \"uppercase\", got none",
+      "badge border-top-left-radius {}: wanted {\"min\":10}, got 0px"
+     ]
+    },
+    {
+     "id": "ui-08",
+     "failures": [
+      "label font-size {}: wanted \"13px\", got 16px",
+      "num font-size {}: wanted \"32px\", got 16px",
+      "num font-weight {}: wanted {\"min\":700}, got 400",
+      "num @gapFrom:label {}: wanted {\"min\":5,\"max\":7}, got -25.59375px"
+     ]
+    },
+    {
+     "id": "ui-09",
+     "failures": [
+      "hero min-height {}: wanted \"800px|100%\", got 0px",
+      "hero align-items {}: wanted \"center|safe center\", got normal"
+     ]
+    },
+    {
+     "id": "ui-10",
+     "failures": [
+      "th font-size {}: wanted \"12px\", got 16px",
+      "th text-transform {}: wanted \"uppercase\", got none",
+      "th text-align {}: wanted \"left|start\", got center"
+     ]
+    },
+    {
+     "id": "ui-11",
+     "failures": [
+      "second border-top-left-radius {}: wanted {\"min\":20}, got 0px",
+      "second @overlapPrev {}: wanted {\"min\":11.5,\"max\":12.5}, got 0px"
+     ]
+    },
+    {
+     "id": "ui-13",
+     "failures": [
+      "label width {}: wanted \"200px\", got 1280px",
+      "row grid-template-columns {\"w\":1280}: wanted {\"cols\":2}, got 1280px"
+     ]
+    },
+    {
+     "id": "ui-14",
+     "failures": [
+      "text max-width {}: wanted {\"min\":480,\"max\":680}, got none"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "sonnet",
+   "setup": "santy-memory",
+   "classUses": 237,
+   "validClassRate": 0.7426160337552743,
+   "tasksPassed": 38,
+   "tasks": 60,
+   "checksPassed": 182,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 6,
+    "layout": 5,
+    "responsive": 8,
+    "states": 6,
+    "dark": 5,
+    "ui": 8
+   },
+   "answerChars": 7202,
+   "cssGzip": 4970,
+   "invalidClasses": [
+    "animate-spin",
+    "border-gray-200",
+    "border-gray-300",
+    "border-left-blue-500",
+    "border-left-solid",
+    "border-red-500",
+    "border-top-blue-500",
+    "col-span-2",
+    "dark:border-gray-700",
+    "duration-300",
+    "flex-1",
+    "font-bold",
+    "font-size-12",
+    "font-size-13",
+    "font-size-16",
+    "font-size-18",
+    "font-size-28",
+    "font-size-32",
+    "font-size-40",
+    "font-size-48",
+    "grid-cols-1",
+    "grid-cols-3",
+    "grid-cols-4",
+    "grid-cols-[200px_1fr]",
+    "items-center",
+    "lg:font-size-48",
+    "lg:grid-cols-3",
+    "lg:grid-cols-4",
+    "margin-left--12",
+    "margin-top--20",
+    "md:grid-cols-2",
+    "md:width-1/2",
+    "on-focus:border-blue-500",
+    "on-hover:underline",
+    "rounded-10",
+    "rounded-16",
+    "rounded-full",
+    "text-decoration-none",
+    "white-space-nowrap",
+    "z-50"
+   ],
+   "failures": [
+    {
+     "id": "numbers-04",
+     "failures": [
+      "text font-size {}: wanted \"18px\", got 16px",
+      "text font-weight {}: wanted \"700\", got 400"
+     ]
+    },
+    {
+     "id": "numbers-05",
+     "failures": [
+      "box border-top-color {}: wanted {\"hue\":\"red\"}, got rgb(29, 26, 22)",
+      "box border-top-left-radius {}: wanted \"10px\", got 0px"
+     ]
+    },
+    {
+     "id": "numbers-06",
+     "failures": [
+      "box border-left-color {}: wanted {\"hue\":\"blue\"}, got rgb(29, 26, 22)"
+     ]
+    },
+    {
+     "id": "numbers-07",
+     "failures": [
+      "title font-size {}: wanted \"40px\", got 24px"
+     ]
+    },
+    {
+     "id": "numbers-11",
+     "failures": [
+      "box margin-top {}: wanted \"-20px\", got 0px"
+     ]
+    },
+    {
+     "id": "numbers-12",
+     "failures": [
+      "avatar border-top-left-radius {}: wanted {\"min\":28}, got 0px"
+     ]
+    },
+    {
+     "id": "layout-01",
+     "failures": [
+      "row align-items {}: wanted \"center\", got normal"
+     ]
+    },
+    {
+     "id": "layout-02",
+     "failures": [
+      "box align-items {}: wanted \"center\", got normal"
+     ]
+    },
+    {
+     "id": "layout-04",
+     "failures": [
+      "wide grid-column-start {}: wanted {\"matches\":\"span 2|^1$\"}, got auto",
+      "wide width {}: wanted {\"ratioOf\":\"grid\",\"min\":0.6,\"max\":0.72}, got 426.65625px"
+     ]
+    },
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    },
+    {
+     "id": "responsive-07",
+     "failures": [
+      "title font-size {\"w\":375}: wanted \"28px\", got 32px",
+      "title font-size {\"w\":1280}: wanted \"48px\", got 32px"
+     ]
+    },
+    {
+     "id": "responsive-09",
+     "failures": [
+      "box width {\"w\":800}: wanted {\"ratioOf\":\"wrap\",\"min\":0.49,\"max\":0.51}, got 800px"
+     ]
+    },
+    {
+     "id": "states-03",
+     "failures": [
+      "field border-top-color {\"focus\":true}: wanted {\"hue\":\"blue\"}, got rgb(0, 0, 0)",
+      "field border-top-color {\"focus\":true}: wanted {\"changes\":true}, got rgb(0, 0, 0)"
+     ]
+    },
+    {
+     "id": "states-05",
+     "failures": [
+      "link text-decoration-line {}: wanted \"none\", got underline"
+     ]
+    },
+    {
+     "id": "dark-04",
+     "failures": [
+      "box border-top-color {}: wanted {\"tone\":\"light\"}, got rgb(29, 26, 22)",
+      "box border-top-color {\"dark\":true}: wanted {\"tone\":\"dark\"}, got rgb(243, 237, 228)"
+     ]
+    },
+    {
+     "id": "ui-01",
+     "failures": [
+      "card border-top-left-radius {}: wanted \"16px\", got 0px",
+      "price font-size {}: wanted \"48px\", got 16px",
+      "price font-weight {}: wanted {\"min\":700}, got 400"
+     ]
+    },
+    {
+     "id": "ui-07",
+     "failures": [
+      "badge font-size {}: wanted \"12px\", got 16px",
+      "badge border-top-left-radius {}: wanted {\"min\":10}, got 0px"
+     ]
+    },
+    {
+     "id": "ui-08",
+     "failures": [
+      "label font-size {}: wanted \"13px\", got 16px",
+      "num font-size {}: wanted \"32px\", got 16px",
+      "num font-weight {}: wanted {\"min\":700}, got 400"
+     ]
+    },
+    {
+     "id": "ui-09",
+     "failures": [
+      "hero align-items {}: wanted \"center|safe center\", got normal"
+     ]
+    },
+    {
+     "id": "ui-10",
+     "failures": [
+      "th font-size {}: wanted \"12px\", got 16px"
+     ]
+    },
+    {
+     "id": "ui-11",
+     "failures": [
+      "second border-top-left-radius {}: wanted {\"min\":20}, got 0px",
+      "second @overlapPrev {}: wanted {\"min\":11.5,\"max\":12.5}, got 0px"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "haiku",
+   "setup": "santy-ref-corrected",
+   "classUses": 301,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 8985,
+   "cssGzip": 5689,
+   "invalidClasses": [],
+   "failures": []
+  },
+  {
+   "model": "opus",
+   "setup": "santy-ref-corrected",
+   "classUses": 309,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 9371,
+   "cssGzip": 5676,
+   "invalidClasses": [],
+   "failures": []
+  },
+  {
+   "model": "sonnet",
+   "setup": "santy-ref-corrected",
+   "classUses": 274,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 7846,
+   "cssGzip": 5686,
+   "invalidClasses": [],
+   "failures": []
+  },
+  {
+   "model": "haiku",
+   "setup": "santy-ref",
+   "classUses": 301,
+   "validClassRate": 0.9900332225913622,
+   "tasksPassed": 58,
+   "tasks": 60,
+   "checksPassed": 214,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 8,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 8971,
+   "cssGzip": 5646,
+   "invalidClasses": [
+    "duration-300",
+    "flex-1",
+    "text-no-wrap"
+   ],
+   "failures": [
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "opus",
+   "setup": "santy-ref",
+   "classUses": 309,
+   "validClassRate": 0.9902912621359223,
+   "tasksPassed": 58,
+   "tasks": 60,
+   "checksPassed": 213,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 8,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 9383,
+   "cssGzip": 5629,
+   "invalidClasses": [
+    "flex-1",
+    "text-overflow-ellipsis",
+    "white-space-nowrap"
+   ],
+   "failures": [
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text text-overflow {}: wanted \"ellipsis\", got clip",
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "sonnet",
+   "setup": "santy-ref",
+   "classUses": 274,
+   "validClassRate": 0.9854014598540146,
+   "tasksPassed": 57,
+   "tasks": 60,
+   "checksPassed": 211,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 8,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 13
+   },
+   "answerChars": 7867,
+   "cssGzip": 5617,
+   "invalidClasses": [
+    "flex-1",
+    "grid-template-columns-[200px_1fr]",
+    "text-overflow-ellipsis",
+    "white-space-nowrap"
+   ],
+   "failures": [
+    {
+     "id": "layout-07",
+     "failures": [
+      "main flex-grow {}: wanted \"1\", got 0"
+     ]
+    },
+    {
+     "id": "layout-10",
+     "failures": [
+      "text text-overflow {}: wanted \"ellipsis\", got clip",
+      "text white-space {}: wanted \"nowrap\", got normal"
+     ]
+    },
+    {
+     "id": "ui-13",
+     "failures": [
+      "label width {}: wanted \"200px\", got 1280px",
+      "row grid-template-columns {\"w\":1280}: wanted {\"cols\":2}, got 1280px"
+     ]
+    }
+   ]
+  },
+  {
+   "model": "haiku",
+   "setup": "tailwind",
+   "classUses": 382,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 8493,
+   "cssGzip": 4360,
+   "invalidClasses": [],
+   "failures": []
+  },
+  {
+   "model": "opus",
+   "setup": "tailwind",
+   "classUses": 282,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 7981,
+   "cssGzip": 4277,
+   "invalidClasses": [],
+   "failures": []
+  },
+  {
+   "model": "sonnet",
+   "setup": "tailwind",
+   "classUses": 268,
+   "validClassRate": 1,
+   "tasksPassed": 60,
+   "tasks": 60,
+   "checksPassed": 216,
+   "checks": 216,
+   "byGroup": {
+    "numbers": 12,
+    "layout": 10,
+    "responsive": 10,
+    "states": 8,
+    "dark": 6,
+    "ui": 14
+   },
+   "answerChars": 6909,
+   "cssGzip": 4286,
+   "invalidClasses": [],
+   "failures": []
+  }
+ ]
+}

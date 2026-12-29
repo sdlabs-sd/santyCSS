@@ -1,0 +1,47 @@
+name: Starters and browsers
+
+# Separate from ci.yml, which publish.yml waits for: a new release of a framework
+# or a browser should show up here, not hold back an npm release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  starter:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [html, react-vite, nextjs, vue-vite, nuxt, sveltekit, astro, wordpress]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps chromium
+      - name: Build the starter from the packed package and check it in a browser
+        run: node test/starters.js ${{ matrix.name }}
+
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Behaviour tests in ${{ matrix.engine }}
+        env:
+          SANTY_BROWSER: ${{ matrix.engine }}
+        run: node test/browser-runtime.js

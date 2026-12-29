@@ -1,0 +1,68 @@
+/* Guides (scripts/guides.js) and the utility reference. */
+:root { --g-bg: #fff; --g-soft: #f8fafc; --g-line: #e2e8f0; --g-text: #1f2937; --g-head: #0f172a; --g-mute: #526072; --g-link: #1d4ed8; }
+.dark { --g-bg: #0f172a; --g-soft: #1e293b; --g-line: #334155; --g-text: #dbe3ee; --g-head: #f8fafc; --g-mute: #a3b1c4; --g-link: #93c5fd; }
+body { margin: 0; background: var(--g-bg); color: var(--g-text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.skip { position: absolute; left: -999px; top: 8px; background: #1d4ed8; color: #fff; padding: 8px 16px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--g-bg); border-bottom: 1px solid var(--g-line); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--g-head); text-decoration: none; }
+.brand img { border-radius: 8px; }
+.ver { font-size: 11px; background: #dbeafe; color: #1e40af; border-radius: 99px; padding: 3px 9px; }
+.site-header .nav-link, .site-header .nav-resources-btn { color: var(--g-text) !important; }
+.site-header [aria-current="page"] { color: var(--g-link) !important; }
+.nav-resources { position: relative; }
+.nav-resources-btn { background: none; border: 0; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 5px; padding: 4px 0; }
+.nav-dropdown { display: none; position: absolute; top: calc(100% + 10px); right: 0; min-width: 190px; padding: 6px; background: var(--g-bg); border: 1px solid var(--g-line); border-radius: 14px; box-shadow: 0 8px 30px rgba(0, 0, 0, .14); }
+.nav-dropdown.open { display: block; }
+.nav-dropdown a { display: block; padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--g-text); text-decoration: none; border-radius: 9px; }
+.nav-dropdown a:hover { background: var(--g-soft); }
+.nav-hamburger { display: none; background: none; border: 1px solid var(--g-line); border-radius: 8px; padding: 7px 9px; cursor: pointer; color: var(--g-text); }
+
+.guide { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-top: 36px; padding-bottom: 80px; }
+.guide-list { position: sticky; top: 90px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; font-size: 14px; }
+.guide-list h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--g-mute); margin: 0 0 6px; }
+.guide-list ul { list-style: none; margin: 0 0 20px; padding: 0; }
+.guide-list a { display: block; padding: 5px 10px; margin-left: -10px; border-radius: 7px; color: var(--g-text); text-decoration: none; }
+.guide-list a:hover, .guide-list a[aria-current] { background: var(--g-soft); color: var(--g-link); }
+.guide-list a[aria-current] { font-weight: 600; }
+
+.prose { max-width: 780px; line-height: 1.65; font-size: 16px; }
+.prose h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.02em; color: var(--g-head); margin: 0 0 12px; }
+.prose .lead { font-size: 18px; color: var(--g-mute); margin: 0 0 28px; }
+.prose h2 { font-size: 24px; line-height: 1.3; color: var(--g-head); margin: 44px 0 12px; scroll-margin-top: 90px; }
+.prose h3 { font-size: 18px; color: var(--g-head); margin: 28px 0 8px; scroll-margin-top: 90px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 16px; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+.prose li { margin-bottom: 6px; }
+.prose a:not(.cards a) { color: var(--g-link); text-decoration: underline; text-underline-offset: 2px; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: var(--g-soft); border: 1px solid var(--g-line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.prose .code { position: relative; margin: 0 0 20px; }
+.prose pre { margin: 0; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 12px; padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.prose .copy { position: absolute; top: 8px; right: 8px; background: #334155; color: #e2e8f0; border: 0; border-radius: 6px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.table-scroll { overflow-x: auto; margin: 0 0 20px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--g-line); color: var(--g-text); }
+.prose th { background: var(--g-soft); font-weight: 600; white-space: nowrap; }
+.toc { border: 1px solid var(--g-line); border-radius: 12px; padding: 14px 18px; font-size: 14px; margin-bottom: 28px; }
+.toc ul { margin: 6px 0 0; }
+.toc li { margin: 2px 0; }
+.edit { margin-top: 48px !important; padding-top: 16px; border-top: 1px solid var(--g-line); font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.cards a { display: block; border: 1px solid var(--g-line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--g-text); background: var(--g-bg); }
+.cards a:hover { border-color: var(--g-link); }
+.cards strong { display: block; color: var(--g-head); margin-bottom: 4px; }
+.cards span { font-size: 14px; color: var(--g-mute); line-height: 1.5; display: block; }
+
+@media (max-width: 900px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .guide-list { position: static; max-height: none; order: 2; border-top: 1px solid var(--g-line); padding-top: 24px; }
+}
+@media (max-width: 767px) {
+  .nav-hamburger { display: flex; }
+  .site-header #main-nav { display: none; position: fixed; inset: 65px 0 0; flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; background: var(--g-bg); overflow-y: auto; }
+  .site-header #main-nav.nav-open { display: flex; }
+  .site-header .nav-link { padding: 10px; font-size: 16px; }
+  .nav-dropdown { position: static; box-shadow: none; margin-top: 8px; }
+}

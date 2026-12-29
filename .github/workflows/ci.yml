@@ -50,10 +50,11 @@ jobs:
           node test/registry.js
           node test/site.js
 
-      - name: Site figures and CDN versions are in sync
+      - name: Site figures, CDN versions and menus are in sync
         run: |
           node scripts/sync-site-stats.js --check
           node scripts/sync-cdn-version.js --check
+          node scripts/site-nav.js --check
 
       - name: TypeScript declaration check
         # `dom` is required since v2.9.0: the behavior-layer types reference

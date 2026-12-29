@@ -117,7 +117,7 @@ The number in a class is the pixel value, so there's no scale to memorise and no
 | Components | Button, card, navbar, input, badge, alert, modal, tabs, pricing, plus the classic set |
 | JS behaviour | Optional `santy.js` for focus traps, Esc-to-close and ARIA. The new components need no JS |
 | Icons | 2,100+ included |
-| AI tools | Readable without a lookup table; [`santycss.context.md`](santycss.context.md) is a ready-made prompt |
+| AI tools | Give them [`santycss.context.md`](santycss.context.md): in our [benchmark](https://santycss.com/guides/ai-benchmark.html), valid class names rose from 64–74% to about 99% |
 | CSS shipped | <!--stat:gz:santy-next.min.css-->93 KB<!--/stat--> gz for `santy-next.min.css` from the CDN, a few KB gz built for a real page |
 
 ### Trade-offs
@@ -340,6 +340,7 @@ AI tools can still get a class wrong. Run `npx santycss validate` on what they w
 ## Links
 
 - 📖 [Website](https://santycss.com) · [docs](https://santycss.com/docs.html) · [classes](https://santycss.com/classes.html) · [components](https://santycss.com/components.html) · [icons](https://santycss.com/icons.html) · [browser support](https://santycss.com/docs.html#browser-support)
+- 🧭 [Guides](https://santycss.com/guides/index.html): React, Next.js, Vue, Nuxt, SvelteKit, Astro, WordPress · [starters](examples/starters) · [AI benchmark](https://santycss.com/guides/ai-benchmark.html)
 - 🎮 [Playground](https://santycss.com/playground.html) · [templates](https://santycss.com/templates.html) · [Webflow guide](https://santycss.com/webflow.html)
 - 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md) · 🐛 [Issues](https://github.com/Santy-Labs/santyCSS/issues) · 💬 [Discussions](https://github.com/Santy-Labs/santyCSS/discussions)
 

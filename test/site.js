@@ -28,7 +28,8 @@ process.on('exit', () => fs.rmSync(OUT, { recursive: true, force: true }));
 const built = spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.js'), OUT], { encoding: 'utf8' });
 assert.strictEqual(built.status, 0, built.stderr);
 const PAGES = fs.readdirSync(path.join(ROOT, 'site')).filter(f => f.endsWith('.html'));
-const MAIN = ['index', 'classes', 'components', 'animations', 'icons', 'docs', 'changelog', 'webflow', 'playground', 'snippets', 'templates', 'demo', 'jit-demo'].map(p => p + '.html');
+const MAIN = ['index', 'classes', 'components', 'animations', 'icons', 'docs', 'changelog', 'webflow', 'playground', 'snippets', 'templates', 'demo', 'jit-demo', 'reference'].map(p => p + '.html');
+const GUIDES = fs.readdirSync(path.join(OUT, 'guides')).map(f => `guides/${f}`);
 const read = f => fs.readFileSync(path.join(OUT, f), 'utf8');
 
 let passed = 0, failed = 0;
@@ -70,6 +71,38 @@ plain.push(['pages use no unknown class, and no old name outside a migration exa
   const bad = JSON.parse(r.stdout).problems.filter(p => !classic.test(p.class) && !(/docs\.html$/.test(p.file) && /^(make-flex|add-padding-24|round-corners-12|add-shadow-md)$/.test(p.class)));
   assert.deepStrictEqual(bad.map(p => `${p.file}:${p.line} ${p.class}`), []);
 }]);
+plain.push(['guides: metadata, links and class names are right', () => {
+  assert.ok(GUIDES.length > 15);
+  const ids = {};
+  const idsOf = f => ids[f] || (ids[f] = new Set([...read(f).matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
+  const broken = [];
+  for (const p of [...GUIDES, 'index.html', 'reference.html']) {
+    const html = read(p);
+    if (p.startsWith('guides/')) {
+      assert.match(html, /<meta name="description" content="[^"]{40,}"/, p);
+      assert.ok(html.includes(`<link rel="canonical" href="https://santycss.com/${p}"`), p);
+      assert.strictEqual((html.match(/<h1/g) || []).length, 1, p);
+    }
+    for (const [, href] of html.replace(/<(pre|script|textarea)[\s\S]*?<\/\1>/g, '').matchAll(/href="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|#$)/.test(href)) continue;
+      const [file, hash] = href.split('#');
+      const target = file ? path.join(path.dirname(p), file) : p;
+      if (!fs.existsSync(path.join(OUT, target)) || (hash && !idsOf(target).has(hash))) broken.push(`${p}: ${href}`);
+    }
+  }
+  assert.deepStrictEqual(broken, []);
+  // A valid name isn't enough: the guides load santy-next.css, so the class (without
+  // its variant, which the build adds) must be in that file or be a generated value.
+  const usable = c => { const r = tools.validate(c); const b = tools.validate(c.split(':').pop()).bundles || []; return r.status === 'valid' && (!b.length || b.includes('next')); };
+  // Class names inside the code samples. The Tailwind side of the comparison is not ours.
+  const bad = require('../scripts/guides').load().flatMap(g => [...g.body.replace(/<!-- Tailwind -->[\s\S]*?<!-- SantyCSS -->/g, '').matchAll(/\sclass(?:Name)?="([^"{]*)"/g)]
+    .flatMap(m => m[1].split(/\s+/)).filter(c => c && !usable(c)).map(c => `${g.name}: ${c}`));
+  assert.deepStrictEqual([...new Set(bad)], []);
+}]);
+plain.push(['every page has the shared menu', () => {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/site-nav.js'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, r.stderr);
+}]);
 plain.push(['playground presets and class picker use only santy-next.css classes', () => {
   const html = read('playground.html');
   const lit = name => { const i = html.indexOf(`const ${name} = {`); return Function(`return ${html.slice(html.indexOf('{', i), html.indexOf('\n};', i) + 2)}`)(); };
@@ -83,7 +116,7 @@ const b = (name, fn) => browser.push([name, fn]);
 
 b('no page throws', async ({ open }) => {
   const errors = [];
-  await Promise.all(MAIN.map(async p => { const page = await open(p); errors.push(...page.errors.map(e => `${p}: ${e}`)); await page.close(); }));
+  await Promise.all([...MAIN, ...GUIDES].map(async p => { const page = await open(p); errors.push(...page.errors.map(e => `${p}: ${e}`)); await page.close(); }));
   assert.deepStrictEqual(errors, []);
 });
 
@@ -125,6 +158,43 @@ b('homepage: the generator gives valid classes and names what it left out', asyn
   await page.locator('#ai-generator button', { hasText: /generate/i }).first().click();
   await page.waitForFunction(() => /padding-24/.test(document.querySelector('#ai-generator').innerText));
   assert.match(await page.innerText('#ai-generator'), /kitten/);
+});
+
+b('homepage: quick start tabs work by keyboard, and old section links still lead somewhere', async ({ open }) => {
+  const page = await open('index.html');
+  await page.focus('#start-cdn-tab');
+  await page.keyboard.press('ArrowRight');
+  assert.strictEqual(await page.isVisible('#start-npm'), true);
+  assert.strictEqual(await page.isVisible('#start-cdn'), false);
+  await page.click('#start-npm .start-copy');
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^npm install santycss\nnpx santycss generate/);
+  const old = await open('index.html#roadmap');
+  await old.waitForURL(/guides\/roadmap\.html$/);
+});
+
+b('phone width: no page scrolls sideways, and the menu opens', async ({ open }) => {
+  const bad = [];
+  await Promise.all(['index.html', 'reference.html', 'guides/index.html', 'guides/react.html', 'guides/ai-benchmark.html', 'examples/tutorial-dashboard.html'].map(async p => {
+    const page = await open(p);
+    await page.setViewportSize({ width: 375, height: 740 });
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (wide > 1) bad.push(`${p}: ${wide}px`);
+    if (await page.locator('.nav-hamburger').count()) {
+      await page.click('.nav-hamburger');
+      if (!(await page.isVisible('#main-nav a[href$="docs.html"]'))) bad.push(`${p}: menu`);
+    }
+    await page.close();
+  }));
+  assert.deepStrictEqual(bad, []);
+});
+
+b('dashboard tutorial: the page from the guide works from the CDN files', async ({ open }) => {
+  const page = await open('examples/tutorial-dashboard.html');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('li')).gridTemplateColumns.startsWith('48px'));
+  const cols = () => page.evaluate(() => getComputedStyle(document.querySelector('[aria-label="Key figures"]')).gridTemplateColumns.split(' ').length);
+  assert.strictEqual(await cols(), 3);
+  await page.setViewportSize({ width: 375, height: 740 });
+  assert.strictEqual(await cols(), 1);
 });
 
 b('playground: preview code is cut off from the page, its storage and its cookies', async ({ open }) => {
@@ -195,7 +265,7 @@ b('accessibility: names, labels, frame titles and contrast (axe)', async ({ open
   // The swatches and the classic components show the framework's own frozen
   // 2.x colours; template thumbnails are miniature pictures of other pages.
   const SKIP = ['section#components .shadow-sm', '.tpl-card', '.tpl-thumb', '.anim-box'];
-  await Promise.all(['index', 'classes', 'docs', 'playground', 'webflow', 'snippets', 'changelog', 'animations'].map(p => p + '.html').map(async p => {
+  await Promise.all(['index', 'classes', 'docs', 'playground', 'webflow', 'snippets', 'changelog', 'animations', 'reference', 'guides/index', 'guides/react', 'guides/ai-benchmark', 'examples/tutorial-dashboard'].map(p => p + '.html').map(async p => {
     const page = await open(p);
     await page.addScriptTag({ content: axe.source });
     const v = await page.evaluate(skip => window.axe.run({ exclude: skip.map(x => [x]) }, {
@@ -205,6 +275,22 @@ b('accessibility: names, labels, frame titles and contrast (axe)', async ({ open
     bad.push(...v.map(x => `${p}: ${x}`));
   }));
   assert.deepStrictEqual(bad, []);
+});
+
+b('accessibility: homepage contrast in dark mode, which follows the visitor\'s setting', async ({ open, axe }) => {
+  if (!axe) return 'axe-core is not installed';
+  const page = await open('index.html');
+  const check = async () => {
+    await page.evaluate(() => { document.documentElement.classList.add('dark-mode'); });
+    await page.waitForTimeout(400);
+    return page.evaluate(() => window.axe.run(document, { iframes: false, resultTypes: ['violations'], runOnly: ['color-contrast'] })
+      .then(r => r.violations.flatMap(x => x.nodes.map(n => `${n.target.join(' ')} ${n.any[0].message}`))));
+  };
+  await page.addScriptTag({ content: axe.source });
+  assert.deepStrictEqual(await check(), []);
+  await page.click('#tab-css');
+  await page.click('#start-npm-tab');
+  assert.deepStrictEqual(await check(), []);
 });
 
 (async () => {

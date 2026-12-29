@@ -1,0 +1,11 @@
+{
+  "name": "santycss-starter-html",
+  "private": true,
+  "scripts": {
+    "build": "santycss generate index.html --out=styles.css"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "santycss": "^2.13.1"
+  }
+}

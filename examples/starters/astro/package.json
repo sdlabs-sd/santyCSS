@@ -1,0 +1,13 @@
+{
+  "name": "santycss-starter-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "^7.0.0",
+    "santycss": "^2.13.1"
+  }
+}

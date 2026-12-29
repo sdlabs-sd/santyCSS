@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- The finished page of guides/dashboard-tutorial.md, which quotes the parts between "step" comments. -->
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard tutorial result | SantyCSS</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy-next.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/santycss@2.13.1/santy-jit.js" defer></script>
+</head>
+<body class="background-surface-alt color-text">
+  <!-- step:header -->
+  <header class="navbar navbar-sticky">
+    <a class="navbar-brand" href="#">Orders</a>
+    <div class="navbar-actions">
+      <a class="button button-primary button-sm" href="#">New order</a>
+    </div>
+  </header>
+  <!-- /step -->
+  <!-- step:layout -->
+  <main class="shell padding-y-32 display-grid gap-24">
+    <h1 class="text-size-28 text-bold margin-0">This week</h1>
+    <!-- step:tiles -->
+    <section aria-label="Key figures" class="display-grid grid-columns-1 md:grid-columns-3 gap-16">
+      <div class="card padding-20">
+        <span class="text-size-13 color-text-muted">Orders</span>
+        <strong class="text-size-32">1,284</strong>
+        <span class="badge badge-success">+12%</span>
+      </div>
+      <div class="card padding-20">
+        <span class="text-size-13 color-text-muted">Revenue</span>
+        <strong class="text-size-32">$48,210</strong>
+        <span class="badge badge-success">+8%</span>
+      </div>
+      <div class="card padding-20">
+        <span class="text-size-13 color-text-muted">Returns</span>
+        <strong class="text-size-32">31</strong>
+        <span class="badge badge-warning">+3%</span>
+      </div>
+    </section>
+    <!-- /step -->
+    <!-- step:bars -->
+    <section class="card padding-20" aria-labelledby="days">
+      <h2 class="text-size-18 margin-0" id="days">Orders by day</h2>
+      <ul class="list-none padding-0 margin-top-16 margin-bottom-0 display-grid gap-12">
+        <li class="display-grid grid-columns-[48px_1fr_48px] align-center gap-12 text-size-14">
+          Mon <span class="background-surface-alt radius-pill"><span class="display-block height-8 radius-pill background-primary width-1-of-2"></span></span> 142
+        </li>
+        <li class="display-grid grid-columns-[48px_1fr_48px] align-center gap-12 text-size-14">
+          Tue <span class="background-surface-alt radius-pill"><span class="display-block height-8 radius-pill background-primary width-3-of-4"></span></span> 213
+        </li>
+        <li class="display-grid grid-columns-[48px_1fr_48px] align-center gap-12 text-size-14">
+          Wed <span class="background-surface-alt radius-pill"><span class="display-block height-8 radius-pill background-primary width-full"></span></span> 284
+        </li>
+      </ul>
+    </section>
+    <!-- /step -->
+    <!-- step:table -->
+    <section class="card padding-20" aria-labelledby="recent">
+      <h2 class="text-size-18 margin-0" id="recent">Recent orders</h2>
+      <div class="overflow-x-auto margin-top-12" tabindex="0" role="region" aria-labelledby="recent">
+        <table class="border-collapse width-full text-size-14 text-left">
+          <thead><tr><th class="padding-y-8 padding-right-16 border-bottom-1 border-color-default" scope="col">Order</th><th class="padding-y-8 padding-right-16 border-bottom-1 border-color-default" scope="col">Customer</th><th class="padding-y-8 padding-right-16 border-bottom-1 border-color-default" scope="col">Total</th><th class="padding-y-8 padding-right-16 border-bottom-1 border-color-default" scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="padding-y-8 padding-right-16">#1042</td><td class="padding-y-8 padding-right-16">Asha Rao</td><td class="padding-y-8 padding-right-16">$182.00</td><td class="padding-y-8 padding-right-16"><span class="badge badge-success">Paid</span></td></tr>
+            <tr><td class="padding-y-8 padding-right-16">#1041</td><td class="padding-y-8 padding-right-16">Tom Reed</td><td class="padding-y-8 padding-right-16">$64.50</td><td class="padding-y-8 padding-right-16"><span class="badge badge-warning">Pending</span></td></tr>
+            <tr><td class="padding-y-8 padding-right-16">#1040</td><td class="padding-y-8 padding-right-16">Lena Holm</td><td class="padding-y-8 padding-right-16">$239.99</td><td class="padding-y-8 padding-right-16"><span class="badge badge-danger">Failed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- /step -->
+  </main>
+  <!-- /step -->
+</body>
+</html>

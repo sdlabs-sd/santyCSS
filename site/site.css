@@ -9,3 +9,30 @@
 :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
 .chip-red { color: #b91c1c; }
 .code-block .token-comment { color: #94a3b8; }
+
+/* Shared menu: the current page, and room for the longer Resources list. */
+#main-nav [aria-current="page"] { color: #2563eb !important; }
+.nav-dropdown a[aria-current="page"] { background: #eff6ff; }
+
+/* Homepage */
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.home-card { display: block; transition: border-color .15s; }
+.home-card:hover { border-color: #2563eb; }
+.home-card strong { display: block; margin-bottom: 6px; }
+.home-card span { display: block; line-height: 1.55; }
+.home-ghost { display: inline-flex; align-items: center; padding: 10px 20px; border: 1px solid #94a3b8; border-radius: 8px; color: #1f2937; font-weight: 600; font-size: 15px; text-decoration: none; }
+.start-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.start-tabs button { background: none; border: 1px solid transparent; border-radius: 8px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; }
+.start-tabs button[aria-selected="true"] { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.start-panel { position: relative; }
+.start-panel pre { margin: 0 0 12px; padding-top: 44px; }
+.start-panel .start-copy { position: absolute; z-index: 1; top: 10px; right: 10px; }
+#getting-started p a, #ai-era p a { color: #1d4ed8; }
+.dark-mode .home-card { background: #1e293b !important; border-color: #334155 !important; }
+.dark-mode :is(.home-card strong, h2, caption, td) { color: #f1f5f9 !important; }
+.dark-mode .home-card span, .dark-mode #getting-started p { color: #cbd5e1 !important; }
+.dark-mode :is(#getting-started, #ai-era, #showcase) p a { color: #93c5fd; }
+.dark-mode th { background: #1e293b; color: #e2e8f0; }
+.dark-mode .home-ghost { color: #e2e8f0; }
+#getting-started td, #showcase td, #ai-era td { font-family: inherit; font-size: 14px; color: #374151; }
+.dark-mode :is(#showcase, #ai-era) td { color: #e2e8f0 !important; }

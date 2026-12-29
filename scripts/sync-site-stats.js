@@ -15,6 +15,7 @@
  *   size:<file>              raw size of dist/<file> (or root) (430 KB)
  *   gz:<file>                gzipped size of dist/<file>    (54 KB)
  *   br:<file>                Brotli size of dist/<file>     (45 KB)
+ *   bench:<setup>            share of valid classes per setup in bench/results.json
  *   built / built-gz / built-br   what `santycss generate` writes for examples/saas-landing.html
  *
  * In classes.html, the CSS column of every row that names one class comes from
@@ -81,6 +82,12 @@ const STATS = {
 
 function stat(key) {
   if (STATS[key]) return STATS[key]();
+  if (key.startsWith('bench:')) {
+    const rates = require(path.join(ROOT, 'bench', 'results.json')).runs.filter(r => r.setup === key.slice(6)).map(r => 100 * r.validClassRate);
+    const f = n => (Number.isInteger(n) ? String(n) : n.toFixed(rates.some(r => r < 90) ? 0 : 1));
+    const [lo, hi] = [f(Math.min(...rates)), f(Math.max(...rates))];
+    return lo === hi ? `${lo}%` : `${lo}–${hi}%`;
+  }
   const m = key.match(/^(size|gz|br):(.+)$/);
   if (m) return fileSize(m[2], m[1] === 'size' ? 'raw' : m[1]);
   throw new Error(`Unknown data-stat key "${key}"`);

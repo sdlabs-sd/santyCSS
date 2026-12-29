@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SantyCSS starter</title>
+  <!-- Works as is. For production, run "npm run build" and link styles.css instead. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy-next.min.css">
+</head>
+<body>
+<main class="shell padding-y-48">
+  <h1 class="text-size-32 text-bold color-text">Hello, SantyCSS</h1>
+  <p class="text-size-16 color-text-muted margin-top-8">Edit this page and save to see it change.</p>
+  <div class="display-grid grid-columns-1 md:grid-columns-3 gap-24 margin-top-24">
+    <article class="card padding-24 on-hover:shadow-lg transition-normal">
+      <h2 class="text-size-18 text-semibold color-text">Readable</h2>
+      <p class="text-size-14 color-text-muted margin-top-8">Class names are whole words with pixel values.</p>
+    </article>
+    <article class="card padding-24 on-hover:shadow-lg transition-normal">
+      <h2 class="text-size-18 text-semibold color-text">Small</h2>
+      <p class="text-size-14 color-text-muted margin-top-8">The build keeps only the classes you use.</p>
+    </article>
+    <article class="card padding-24 on-hover:shadow-lg transition-normal">
+      <h2 class="text-size-18 text-semibold color-text">Yours</h2>
+      <p class="text-size-14 color-text-muted margin-top-8">Change the theme with CSS variables.</p>
+    </article>
+  </div>
+  <button class="button button-primary margin-top-37" type="button">Get started</button>
+</main>
+</body>
+</html>
