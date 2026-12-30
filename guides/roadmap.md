@@ -1,7 +1,7 @@
 ---
-title: Roadmap: shipped, next and going away
+title: Roadmap: shipped and going away
 short: Roadmap
-description: What works today, what comes with the next release, and what version 3 removes.
+description: What works today, and what version 3 removes.
 group: Project
 order: 41
 ---
@@ -19,17 +19,10 @@ order: 41
 | Figma plugin | [How to install it](../docs.html#figma-plugin) |
 | Starters for eight setups | [Guides](index.html) |
 | AI benchmark | [Results](ai-benchmark.html) |
-
-## In the next release
-
-Finished and tested, and not on npm yet. They come with the release after 2.13.1.
-
-| What | Use |
-|---|---|
-| `npx santycss validate` | Find class names that don't exist |
-| `npx santycss lookup` | See the CSS behind a class |
-| `npx santycss mcp` | Let AI tools look classes up |
-| `santycss/eslint` | The same check in your editor |
+| `npx santycss validate`, to find class names that don't exist | [Check the classes](ai-coding-tools.html) |
+| `npx santycss lookup`, to see the CSS behind a class | [Docs](../docs.html#check-classes) |
+| `npx santycss mcp`, to let AI tools look classes up | [Docs](../docs.html#ai-tools) |
+| `santycss/eslint`, the same check in your editor | [Docs](../docs.html#check-classes) |
 
 ## Going away in version 3
 

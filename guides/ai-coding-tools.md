@@ -25,8 +25,6 @@ with literal pixels: padding-24, display-flex, md:grid-columns-3, on-hover:shado
 
 ## 2. Check what it writes
 
-These commands ship in the release after 2.13.1.
-
 ```bash
 npx santycss validate src/
 ```

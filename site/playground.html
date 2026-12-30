@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://santycss.com/assest/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assest/santy_css.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -49,7 +49,7 @@
     .nav-logo-name { font-size: 17px; font-weight: 800; color: #f1f5f9; letter-spacing: -.3px; }
     .nav-logo-name span { color: #3b82f6; }
     .nav-sep { width: 1px; height: 18px; background: #334155; }
-    .nav-tag { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
+    .nav-tag { margin: 0; font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
     .nav-badge {
       background: #1e3a5f;
       color: #93c5fd;
@@ -585,6 +585,10 @@
       .split { flex-direction: column; }
       .editor-panel { width: 100%; height: 50%; }
       .resizer { display: none; }
+      .nav { height: auto; min-height: 60px; flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+      .nav-right { margin-left: 0; flex-wrap: wrap; }
+      .editor-toolbar, .preview-toolbar { height: auto; min-height: 48px; flex-wrap: wrap; padding: 8px 12px; }
+      .e-spacer, .p-spacer { display: none; }
     }
     .chip, .inspector-chip { font-family: inherit; }
     .picker-empty { padding: 14px; color: #475569; font-size: 13px; }
@@ -597,12 +601,12 @@
 <!-- Navbar -->
 <nav class="nav">
   <a href="index.html" class="nav-logo">
-    <img src="assest/santy_css.png" alt="SantyCSS">
+    <img src="assest/logo-192.webp" alt="SantyCSS">
     <span class="nav-logo-name">Santy<span>CSS</span></span>
   </a>
   <div class="nav-sep"></div>
-  <span class="nav-tag">Playground</span>
-  <span class="nav-badge">v<span data-stat="version">2.13.1</span></span>
+  <h1 class="nav-tag"><span class="sr-only">SantyCSS </span>Playground</h1>
+  <span class="nav-badge">v<span data-stat="version">2.14.0</span></span>
   <div class="nav-right">
     <a href="classes.html" class="nav-link" target="_blank">📖 Classes</a>
     <a href="animations.html" class="nav-link" target="_blank">🎬 Animations</a>
@@ -718,7 +722,7 @@
       </div>
 
       <!-- Preview frame -->
-      <div class="preview-wrap" id="previewWrap">
+      <div class="preview-wrap" id="previewWrap" tabindex="0" role="region" aria-label="Preview">
         <div class="preview-shell desktop" id="previewShell">
           <div class="browser-chrome">
             <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
@@ -1187,7 +1191,7 @@ let darkPreview = false;
 let debounce;
 
 // Pinned by scripts/sync-cdn-version.js to the version in package.json.
-var SANTY_CDN = 'https://cdn.jsdelivr.net/npm/santycss@2.13.1/';
+var SANTY_CDN = 'https://cdn.jsdelivr.net/npm/santycss@2.14.0/';
 const escAttr = v => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Class count, and how many of them SantyCSS doesn't know or has renamed. */

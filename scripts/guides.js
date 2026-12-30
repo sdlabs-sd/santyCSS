@@ -149,7 +149,7 @@ function page(g, guides, content, toc) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container display-flex align-center justify-between padding-y-14">
-    <a href="../index.html" class="brand"><img src="../assest/santy_css.png" alt="" width="36" height="36">SantyCSS <span class="ver">v${version}</span></a>
+    <a href="../index.html" class="brand"><img src="../assest/logo-192.webp" alt="" width="36" height="36">SantyCSS <span class="ver">v${version}</span></a>
     <button class="nav-hamburger" type="button" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg id="ham-close" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="display:none" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"/></svg>

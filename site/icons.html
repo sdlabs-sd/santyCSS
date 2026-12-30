@@ -40,8 +40,8 @@
   </script>
 
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy-icons.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy-icons.css" />
   <style>
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-x: hidden; }
@@ -114,6 +114,8 @@
       gap: 12px;
     }
     .icon-card {
+      content-visibility: auto; /* 2,000+ masked icons: draw only those near the screen */
+      contain-intrinsic-size: auto 118px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -276,7 +278,7 @@
     }
     .size-label {
       font-size: 11px;
-      color: #94a3b8;
+      color: #64748b;
       font-family: ui-monospace, monospace;
     }
 
@@ -367,9 +369,9 @@
 <header class="position-sticky top-0 z-index-50 background-white shadow-sm" style="border-bottom:1px solid #e5e7eb;">
   <div class="container display-flex align-center justify-between padding-y-14">
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
-      <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+      <img src="assest/logo-192.webp" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.14.0</span></span>
     </a>
 
     <button class="nav-hamburger" id="hamburger-btn" aria-label="Toggle menu">
@@ -414,7 +416,7 @@
 <!-- ─── HERO ────────────────────────────────────────────────────────────────── -->
 <section class="hero-gradient padding-y-80 padding-x-24">
   <div style="max-width:860px;margin:0 auto;text-align:center;">
-    <span class="chip margin-bottom-20" style="display:inline-block;">🎨 Icons v<span data-stat="version">2.13.1</span></span>
+    <span class="chip margin-bottom-20" style="display:inline-block;">🎨 Icons v<span data-stat="version">2.14.0</span></span>
     <h1 class="text-size-56 text-bold margin-bottom-16" style="color:#f8fafc;letter-spacing:-2px;line-height:1.1;">
       SantyCSS Icons
     </h1>
@@ -561,9 +563,9 @@
     <div class="margin-bottom-32" id="section-essential">
       <div class="display-flex align-center justify-between" style="flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <h2 class="text-size-16 text-semibold color-gray-700" style="text-transform:uppercase;letter-spacing:.08em;margin:0;">
-          Essential UI <span style="font-size:12px;font-weight:400;color:#94a3b8;text-transform:none;letter-spacing:0;">(2078 icons)</span>
+          Essential UI <span style="font-size:12px;font-weight:400;color:#64748b;text-transform:none;letter-spacing:0;">(2078 icons)</span>
         </h2>
-        <span style="font-size:12px;color:#94a3b8;">Scroll to explore</span>
+        <span style="font-size:12px;color:#64748b;">Scroll to explore</span>
       </div>
       <!-- Sub-filters -->
       <div class="sub-filter-bar visible" id="essential-sub-filters">
@@ -581,7 +583,7 @@
         <button class="sub-pill" data-sub="shopping">Shopping &amp; Finance</button>
       </div>
       <!-- Scrollable grid -->
-      <div class="essential-scroll-wrap">
+      <div class="essential-scroll-wrap" tabindex="0" role="region" aria-label="Essential icons">
         <div class="icon-grid" id="grid-essential"></div>
       </div>
     </div>
@@ -751,19 +753,19 @@
         <p class="text-semibold color-gray-700 margin-bottom-16">Social links footer</p>
         <!-- Preview -->
         <div class="display-flex gap-12 margin-bottom-16">
-          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1DA1F2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1DA1F2;" aria-label="Twitter">
             <span class="brand-icon brand-icon-twitter" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1877F2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#1877F2;" aria-label="Facebook">
             <span class="brand-icon brand-icon-facebook" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#E4405F;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#E4405F;" aria-label="Instagram">
             <span class="brand-icon brand-icon-instagram" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#0A66C2;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#0A66C2;" aria-label="LinkedIn">
             <span class="brand-icon brand-icon-linkedin" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
-          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#181717;">
+          <a href="#" class="display-flex align-center justify-center radius-circle" style="width:40px;height:40px;background:#181717;" aria-label="GitHub">
             <span class="brand-icon brand-icon-github" style="background-color:#fff;width:18px;height:18px;"></span>
           </a>
         </div>
@@ -897,9 +899,9 @@ GitHub</div>
 
 <!-- ─── FOOTER ────────────────────────────────────────────────────────────────── -->
 <footer class="padding-y-32 padding-x-24 background-gray-900">
-  <div style="max-width:1200px;margin:0 auto;" class="display-flex align-center justify-between" style="flex-wrap:wrap;gap:16px;">
-    <span class="color-gray-400 text-size-14">© 2026 SantyCSS — Icons v<span data-stat="version">2.13.1</span></span>
-    <div class="display-flex gap-20">
+  <div style="max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:16px;" class="display-flex align-center justify-between">
+    <span class="color-gray-400 text-size-14">© 2026 SantyCSS — Icons v<span data-stat="version">2.14.0</span></span>
+    <div class="display-flex flex-wrap gap-20">
       <a href="index.html"    class="color-gray-400 text-no-decoration text-size-14 nav-link">Home</a>
       <a href="classes.html"  class="color-gray-400 text-no-decoration text-size-14 nav-link">Classes</a>
       <a href="animations.html" class="color-gray-400 text-no-decoration text-size-14 nav-link">Animations</a>
@@ -1839,5 +1841,6 @@ function toggleDark() {
   } catch(e){}
 })();
 </script>
+<script src="scroll-focus.js"></script>
 </body>
 </html>

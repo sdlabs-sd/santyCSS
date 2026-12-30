@@ -5,9 +5,9 @@
 [![npm version](https://img.shields.io/npm/v/santycss.svg?style=flat-square)](https://www.npmjs.com/package/santycss)
 [![weekly downloads](https://img.shields.io/npm/dw/santycss.svg?style=flat-square)](https://www.npmjs.com/package/santycss)
 [![size](https://img.shields.io/badge/santy--next-94KB_gzipped,_a_few_KB_built-blue?style=flat-square)](#sizes)
-[![CI](https://img.shields.io/github/actions/workflow/status/Santy-Labs/santyCSS/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Santy-Labs/santyCSS/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/sdlabs-sd/santyCSS/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/sdlabs-sd/santyCSS/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/santycss.svg?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/Santy-Labs/santyCSS?style=flat-square)](https://github.com/Santy-Labs/santyCSS)
+[![GitHub stars](https://img.shields.io/github/stars/sdlabs-sd/santyCSS?style=flat-square)](https://github.com/sdlabs-sd/santyCSS)
 
 **Why SantyCSS:** for people who want to read their markup without a cheat sheet and get a finished design without building one. Every class is whole words and literal pixels (`padding-24` is 24px), and it ships with its own look, Persimmon, plus components that work in plain HTML.
 
@@ -64,7 +64,7 @@ That's it. `npx santycss init` scaffolds a starter page. When the site is ready 
 
 For full pages, see the [SaaS landing](https://santycss.com/examples/saas-landing.html) and [dashboard](https://santycss.com/examples/dashboard.html) examples, which are built with nothing but `santy-next.css`.
 
-![SaaS landing page built with SantyCSS in the Persimmon theme](https://raw.githubusercontent.com/Santy-Labs/santyCSS/main/site/assest/example-saas-landing.jpg)
+![SaaS landing page built with SantyCSS in the Persimmon theme](https://raw.githubusercontent.com/sdlabs-sd/santyCSS/main/site/assest/example-saas-landing.jpg)
 
 *A [SaaS landing page](https://santycss.com/examples/saas-landing.html) built with nothing but `santy-next.css`. See also the [dashboard](https://santycss.com/examples/dashboard.html), [every component](https://santycss.com/examples/components.html) and the [template gallery](https://santycss.com/templates.html).*
 
@@ -244,7 +244,7 @@ Generated from the build by `scripts/sync-site-stats.js`; CI fails when they are
 | File | Raw | Gzipped | Brotli |
 |---|---|---|---|
 | `santy-next.min.css` (the starting file) | <!--stat:size:santy-next.min.css-->740 KB<!--/stat--> | <!--stat:gz:santy-next.min.css-->93 KB<!--/stat--> | <!--stat:br:santy-next.min.css-->55 KB<!--/stat--> |
-| `santy-next.css` (unminified) | <!--stat:size:santy-next.css-->870 KB<!--/stat--> | <!--stat:gz:santy-next.css-->107 KB<!--/stat--> | <!--stat:br:santy-next.css-->65 KB<!--/stat--> |
+| `santy-next.css` (unminified) | <!--stat:size:santy-next.css-->870 KB<!--/stat--> | <!--stat:gz:santy-next.css-->107 KB<!--/stat--> | <!--stat:br:santy-next.css-->64 KB<!--/stat--> |
 | `santy-ui.css` (theme + components only) | <!--stat:size:santy-ui.css-->49 KB<!--/stat--> | <!--stat:gz:santy-ui.css-->10 KB<!--/stat--> | <!--stat:br:santy-ui.css-->9 KB<!--/stat--> |
 | `santy-core.css` | <!--stat:size:santy-core.css-->752 KB<!--/stat--> | <!--stat:gz:santy-core.css-->88 KB<!--/stat--> | <!--stat:br:santy-core.css-->50 KB<!--/stat--> |
 | `santy-start.css` | <!--stat:size:santy-start.css-->1017 KB<!--/stat--> | <!--stat:gz:santy-start.css-->133 KB<!--/stat--> | <!--stat:br:santy-start.css-->82 KB<!--/stat--> |
@@ -304,8 +304,6 @@ Older docs also used these spellings:
 
 ## Check class names
 
-> New in the next release (after 2.13.1).
-
 ```bash
 npx santycss validate src/              # unknown classes, old names, wrong variants (exit 1 if any)
 npx santycss lookup "font-size: 18px"   # find a class by name, old name or CSS
@@ -327,7 +325,7 @@ export default [santycss.configs.recommended];
 - **[`santycss.context.md`](https://cdn.jsdelivr.net/npm/santycss@2/santycss.context.md)** is a ready-made system prompt. Paste it into your AI tool and it writes SantyCSS with the current class names.
 - **[`santy-classmap.json`](https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-classmap.json)** lists every class name. It's also importable as `santycss/classmap`, for linters, autocomplete and validating AI output.
 - **[`llms.txt`](https://santycss.com/llms.txt)** and **[`llms-full.txt`](https://santycss.com/llms-full.txt)** describe the framework and every current class, generated from the CSS on each deploy.
-- **MCP server** (next release): `npx santycss mcp` lets an assistant look classes up and check its own markup. It is read-only and works offline.
+- **MCP server**: `npx santycss mcp` lets an assistant look classes up and check its own markup. It is read-only and works offline.
 
   ```json
   { "mcpServers": { "santycss": { "command": "npx", "args": ["-y", "santycss", "mcp"] } } }
@@ -342,7 +340,7 @@ AI tools can still get a class wrong. Run `npx santycss validate` on what they w
 - 📖 [Website](https://santycss.com) · [docs](https://santycss.com/docs.html) · [classes](https://santycss.com/classes.html) · [components](https://santycss.com/components.html) · [icons](https://santycss.com/icons.html) · [browser support](https://santycss.com/docs.html#browser-support)
 - 🧭 [Guides](https://santycss.com/guides/index.html): React, Next.js, Vue, Nuxt, SvelteKit, Astro, WordPress · [starters](examples/starters) · [AI benchmark](https://santycss.com/guides/ai-benchmark.html)
 - 🎮 [Playground](https://santycss.com/playground.html) · [templates](https://santycss.com/templates.html) · [Webflow guide](https://santycss.com/webflow.html)
-- 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md) · 🐛 [Issues](https://github.com/Santy-Labs/santyCSS/issues) · 💬 [Discussions](https://github.com/Santy-Labs/santyCSS/discussions)
+- 📝 [Changelog](CHANGELOG.md) · 🤝 [Contributing](CONTRIBUTING.md) · 🐛 [Issues](https://github.com/sdlabs-sd/santyCSS/issues) · 💬 [Discussions](https://github.com/sdlabs-sd/santyCSS/discussions)
 
 ---
 

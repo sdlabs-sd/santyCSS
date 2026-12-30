@@ -8,7 +8,7 @@ All CSS is **generated** by `build.js` — never edit the `.css` files in the re
 or `dist/` by hand. Change the generator, rebuild, and commit both together.
 
 ```bash
-git clone https://github.com/Santy-Labs/santyCSS.git
+git clone https://github.com/sdlabs-sd/santyCSS.git
 cd santyCSS
 node build.js          # regenerate every bundle into ./ and ./dist/
 node test/run-tests.js # run the regression suite
@@ -71,7 +71,8 @@ old name goes away in the next major.
 2. Bump `version` in `package.json` and run `npm test`.
 3. Run `npm run baseline` so the new release's class names are protected too,
    and commit `test/baseline/`.
-4. Push to `main`. The publish workflow tests and publishes to npm.
+4. Push to `main`. The publish workflow tests, publishes to npm, and creates a
+   GitHub release from that version's changelog section.
 
 ## Reporting bugs
 

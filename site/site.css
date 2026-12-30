@@ -1,13 +1,14 @@
 /* Shared by the documentation pages: colours the pages' own controls need for
    a 4.5:1 contrast ratio, and a visible keyboard focus ring. */
-.make-button.style-primary { background-color: #2563eb; border-color: #2563eb; }
+body { margin: 0; }
+.make-button.style-primary, .btn-primary { background-color: #2563eb; border-color: #2563eb; }
 .nav-resources-btn-active, .tabs-item.active { color: #2563eb !important; }
 .sidebar-group-label { color: #6b7280 !important; }
 .copy-btn, .section-count { color: #e2e8f0 !important; }
 .section-label { color: #64748b !important; }
 .tpl-filter-btn.active { background: #2563eb !important; }
 :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
-.chip-red { color: #b91c1c; }
+.chip-red { background: #fee2e2; color: #b91c1c; }
 .code-block .token-comment { color: #94a3b8; }
 
 /* Shared menu: the current page, and room for the longer Resources list. */
@@ -36,3 +37,18 @@
 .dark-mode .home-ghost { color: #e2e8f0; }
 #getting-started td, #showcase td, #ai-era td { font-family: inherit; font-size: 14px; color: #374151; }
 .dark-mode :is(#showcase, #ai-era) td { color: #e2e8f0 !important; }
+
+/* Phones: the main column may shrink, long class names may break, and code
+   blocks and tables scroll inside their own box. test/site.js checks 375px. */
+main { min-width: 0; }
+code, .chip { overflow-wrap: anywhere; }
+.code-block > code { display: block; white-space: pre; }
+@media (max-width: 767px) {
+  main { width: 100%; max-width: 100%; }
+  .docs-layout > main { padding-left: 0 !important; }
+  :not(pre):not(.code-block) > code, .chip { white-space: normal; }
+  .display-grid > *, [style*="display:grid"] > * { min-width: 0; }
+  .code-block { max-width: 100%; overflow-x: auto; }
+  .container h1, .container h2, .container h3 { overflow-wrap: anywhere; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}

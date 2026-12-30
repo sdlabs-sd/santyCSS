@@ -36,7 +36,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy.css" />
   <style>
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-x: hidden; }
@@ -198,9 +198,9 @@
 <header class="position-sticky top-0 z-index-50 background-white shadow-sm" style="border-bottom:1px solid #e5e7eb;">
   <div class="container display-flex align-center justify-between padding-y-14">
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
-      <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+      <img src="assest/logo-192.webp" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.14.0</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -270,7 +270,7 @@
       <a href="#module-components" class="sidebar-link"><span class="sidebar-dot" style="background:#22c55e;"></span>santy-components.css</a>
       <a href="#module-animations" class="sidebar-link"><span class="sidebar-dot" style="background:#f59e0b;"></span>santy-animations.css</a>
       <a href="#v17-features" class="sidebar-link"><span class="sidebar-dot" style="background:#8b5cf6;"></span>v1.7 Features</a>
-      <a href="changelog.html" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>What's New in v<span data-stat="version">2.13.1</span> ↗</a>
+      <a href="changelog.html" class="sidebar-link"><span class="sidebar-dot" style="background:#6366f1;"></span>What's New in v<span data-stat="version">2.14.0</span> ↗</a>
       <a href="#templates-v261" class="sidebar-link"><span class="sidebar-dot" style="background:#2563eb;"></span>🎨 Templates (v2.6.1)</a>
       <a href="#figma-plugin" class="sidebar-link"><span class="sidebar-dot" style="background:#ec4899;"></span>🎨 Figma Plugin</a>
       <a href="#module-email" class="sidebar-link"><span class="sidebar-dot" style="background:#ec4899;"></span>santy-email.css</a>
@@ -309,7 +309,7 @@
     <!-- Page title -->
     <div class="margin-bottom-48">
       <div class="display-flex align-center gap-12 margin-bottom-12">
-        <span class="chip chip-blue">v<span data-stat="version">2.13.1</span></span>
+        <span class="chip chip-blue">v<span data-stat="version">2.14.0</span></span>
         <span class="chip chip-green">MIT License</span>
         <a href="https://www.npmjs.com/package/santycss" target="_blank" class="chip chip-red" style="text-decoration:none;">npm ↗</a>
       </div>
@@ -320,7 +320,7 @@
     <!-- ── NAMING RULES (v2.10) ─────────────────────────────────────────── -->
     <section id="naming-rules" class="doc-section">
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Naming rules</h2>
-      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Since v2.10, every utility reads <code class="chip">property-[modifier]-value</code>. Know the CSS property and you can guess the class. The old names (<code class="chip">add-padding-24</code>, <code class="chip">make-flex</code>) still work as deprecated aliases with identical CSS until v3. Why this grammar won: <a href="https://github.com/Santy-Labs/santyCSS/blob/main/NAMING.md">NAMING.md</a>.</p>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Since v2.10, every utility reads <code class="chip">property-[modifier]-value</code>. Know the CSS property and you can guess the class. The old names (<code class="chip">add-padding-24</code>, <code class="chip">make-flex</code>) still work as deprecated aliases with identical CSS until v3. Why this grammar won: <a href="https://github.com/sdlabs-sd/santyCSS/blob/main/NAMING.md">NAMING.md</a>.</p>
       <div class="code-block margin-bottom-24">
 <pre>&lt;!-- before (deprecated) --&gt;
 &lt;div class="make-flex align-center gap-16 add-padding-24 round-corners-12 add-shadow-md"&gt;
@@ -370,7 +370,7 @@
         <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"&gt;</code>
         <button class="copy-btn" onclick="copyText('&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css&quot;&gt;', this)">Copy</button>
       </div>
-      <p class="text-size-13 color-gray-500 line-height-relaxed"><code class="chip">santy-next.css</code> is one file for new projects: theme + components + grammar-only utilities. <code class="chip">santy-ui.css</code> is the theme and components alone, to pair with <code class="chip">santy-core.css</code>. Existing <code class="chip">santy-start.css</code> / <code class="chip">santy.css</code> sites look exactly as before. Every value is a <code class="chip">--santy-*</code> variable; see <a href="https://github.com/Santy-Labs/santyCSS/blob/main/THEME.md">THEME.md</a>. Live examples: <a href="examples/saas-landing.html">SaaS landing</a> · <a href="examples/dashboard.html">dashboard</a> · <a href="examples/components.html">all components</a>.</p>
+      <p class="text-size-13 color-gray-500 line-height-relaxed"><code class="chip">santy-next.css</code> is one file for new projects: theme + components + grammar-only utilities. <code class="chip">santy-ui.css</code> is the theme and components alone, to pair with <code class="chip">santy-core.css</code>. Existing <code class="chip">santy-start.css</code> / <code class="chip">santy.css</code> sites look exactly as before. Every value is a <code class="chip">--santy-*</code> variable; see <a href="https://github.com/sdlabs-sd/santyCSS/blob/main/THEME.md">THEME.md</a>. Live examples: <a href="examples/saas-landing.html">SaaS landing</a> · <a href="examples/dashboard.html">dashboard</a> · <a href="examples/components.html">all components</a>.</p>
     </section>
 
     <!-- ── INSTALLATION ─────────────────────────────────────────────────── -->
@@ -407,7 +407,7 @@
 
     <!-- ── CONFIGURATION ───────────────────────────────────────── -->
     <section id="configuration" class="doc-section">
-      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Configuration — santy.config.json <span class="badge background-blue-100 color-blue-700 text-size-12">v<span data-stat="version">2.13.1</span></span></h2>
+      <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Configuration — santy.config.json <span class="badge background-blue-100 color-blue-700 text-size-12">v<span data-stat="version">2.14.0</span></span></h2>
       <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Customize the framework without forking. Create a <code class="chip">santy.config.json</code> in your project root and run <code class="chip">npx santycss build</code> — your customized bundles are generated into <code class="chip">./santy-dist</code> (or the directory set by <code class="chip">output</code>).</p>
 
       <div class="code-block margin-bottom-24">
@@ -475,8 +475,8 @@
             <tr><td>santycss/css/next</td><td>dist/santy-next.css</td><td><strong>New projects.</strong> Theme, components and every utility</td></tr>
             <tr><td>santycss/css/next/min</td><td>dist/santy-next.min.css</td><td>The same, minified, when you have no build step</td></tr>
             <tr><td>santycss/css/ui</td><td>dist/santy-ui.css</td><td>Optional: only the theme and components</td></tr>
-            <tr><td>santycss/tools</td><td>lib/tools.js</td><td>Validate, look up and generate class names (next release)</td></tr>
-            <tr><td>santycss/eslint</td><td>packages/eslint/index.js</td><td>ESLint rule for class names (next release)</td></tr>
+            <tr><td>santycss/tools</td><td>lib/tools.js</td><td>Validate, look up and generate class names</td></tr>
+            <tr><td>santycss/eslint</td><td>packages/eslint/index.js</td><td>ESLint rule for class names</td></tr>
             <tr><td>santycss/css</td><td>dist/santy.css</td><td>Classic: existing projects that use the old names or components</td></tr>
             <tr><td>santycss/min</td><td>dist/santy.min.css</td><td>Classic, minified</td></tr>
             <tr><td>santycss/css/core</td><td>dist/santy-core.css</td><td>Classic: utilities without components</td></tr>
@@ -555,7 +555,7 @@
 <pre><span class="c-com">// Get absolute paths for config files</span>
 <span class="c-key">const</span> santy = <span class="c-fn">require</span>(<span class="c-str">'santycss'</span>);
 
-santy.next       <span class="c-com">// → /path/to/dist/santy-next.css (next release)</span>
+santy.next       <span class="c-com">// → /path/to/dist/santy-next.css</span>
 santy.css        <span class="c-com">// → /path/to/dist/santy.css</span>
 santy.min        <span class="c-com">// → /path/to/dist/santy.min.css</span>
 santy.core       <span class="c-com">// → /path/to/dist/santy-core.css</span>
@@ -578,7 +578,7 @@ santy.email      <span class="c-com">// → /path/to/dist/santy-email.css</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Version-pinned --&gt;</span>
-<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@<span data-stat="version">2.13.1</span>/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@<span data-stat="version">2.14.0</span>/dist/santy-next.css"</span><span class="c-tag">&gt;</span>
 
 <span class="c-com">&lt;!-- Other files, for sites already on the classic build --&gt;</span>
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-str">"https://cdn.jsdelivr.net/npm/santycss@2/dist/santy-start.css"</span><span class="c-tag">&gt;</span>
@@ -1957,7 +1957,7 @@ npm install santycss
 
     <section id="check-classes" class="doc-section">
       <h2 class="text-size-28 text-bold color-gray-900 margin-bottom-8">Check class names</h2>
-      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">A mistyped class fails silently: the page just looks wrong. These tools read the same class registry as the <a href="classes.html" class="color-blue-600">class reference</a>, so they know every class, its CSS and its replacement. They ship in the release after 2.13.1.</p>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">A mistyped class fails silently: the page just looks wrong. These tools read the same class registry as the <a href="classes.html" class="color-blue-600">class reference</a>, so they know every class, its CSS and its replacement.</p>
       <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">Command line</h3>
       <div class="code-block margin-bottom-24">
 <pre>npx santycss validate src/            <span class="c-com"># unknown classes, old names, wrong variants; exits 1 if it finds any</span>
@@ -1999,7 +1999,7 @@ with literal pixels: padding-24, display-flex, md:grid-columns-3, on-hover:shado
 - Before you finish, run npx santycss validate src/ and fix what it reports.</pre>
       </div>
       <h3 class="text-size-18 text-semibold color-gray-800 margin-bottom-12">MCP server</h3>
-      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Runs on your machine and answers from the installed version. Read-only: it opens no files and makes no network calls. Tools: <code class="chip">search_classes</code>, <code class="chip">get_css_rule</code>, <code class="chip">validate_classes</code>, <code class="chip">generate_styles</code>, <code class="chip">convert_tailwind</code>, <code class="chip">get_component</code>, <code class="chip">get_theme_tokens</code>. Ships in the release after 2.13.1.</p>
+      <p class="text-size-15 color-gray-500 margin-bottom-24 line-height-relaxed">Runs on your machine and answers from the installed version. Read-only: it opens no files and makes no network calls. Tools: <code class="chip">search_classes</code>, <code class="chip">get_css_rule</code>, <code class="chip">validate_classes</code>, <code class="chip">generate_styles</code>, <code class="chip">convert_tailwind</code>, <code class="chip">get_component</code>, <code class="chip">get_theme_tokens</code>.</p>
       <div class="code-block margin-bottom-24">
 <pre>{ "mcpServers": { "santycss": { "command": "npx", "args": ["-y", "santycss", "mcp"] } } }</pre>
       </div>
@@ -2079,7 +2079,7 @@ with literal pixels: padding-24, display-flex, md:grid-columns-3, on-hover:shado
 <footer class="background-gray-900 padding-y-48">
   <div class="container text-center">
     <div class="display-flex justify-center align-center gap-10 margin-bottom-16">
-      <img src="assest/santy_css.png" alt="SantyCSS" style="width:28px;height:28px;border-radius:6px;object-fit:cover;opacity:0.8;" />
+      <img src="assest/logo-192.webp" alt="SantyCSS" style="width:28px;height:28px;border-radius:6px;object-fit:cover;opacity:0.8;" />
       <span class="text-size-16 text-semibold color-white">Santy<span class="color-blue-400">CSS</span></span>
     </div>
     <p class="text-size-13 color-gray-400 margin-bottom-16">Plain-English utility CSS framework · MIT License</p>
@@ -2088,7 +2088,7 @@ with literal pixels: padding-24, display-flex, md:grid-columns-3, on-hover:shado
       <a href="docs.html" class="text-size-13 color-gray-400 text-no-decoration nav-link">Docs</a>
       <a href="demo.html" class="text-size-13 color-gray-400 text-no-decoration nav-link">Demo</a>
       <a href="animations.html" class="text-size-13 color-gray-400 text-no-decoration nav-link">Animations</a>
-      <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" class="text-size-13 color-gray-400 text-no-decoration nav-link">GitHub ↗</a>
+      <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" class="text-size-13 color-gray-400 text-no-decoration nav-link">GitHub ↗</a>
       <a href="https://www.npmjs.com/package/santycss" target="_blank" class="text-size-13 color-gray-400 text-no-decoration nav-link">npm ↗</a>
       <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">LinkedIn ↗</a>
       <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 color-gray-400 text-no-decoration nav-link">Instagram ↗</a>
@@ -2169,5 +2169,6 @@ var observer = new IntersectionObserver(function(entries) {
 }, { rootMargin: '-20% 0px -60% 0px' });
 sections.forEach(function(s) { observer.observe(s); });
 </script>
+<script src="scroll-focus.js"></script>
 </body>
 </html>

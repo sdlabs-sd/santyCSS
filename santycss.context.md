@@ -456,8 +456,8 @@ AI tools guess class names. Check them before you ship:
 - `npx santycss mcp` is an MCP server with the same lookups: `search_classes`, `get_css_rule`, `validate_classes`, `convert_tailwind`, `generate_styles`, `get_component`.
 - `santycss/eslint` is an ESLint rule: `import santycss from 'santycss/eslint'; export default [santycss.configs.recommended];`
 
-These four ship from the release after 2.13.1. If a class isn't found, don't invent one: use another class, a `[…]` value with the build step, or a line of CSS.
+If a class isn't found, don't invent one: use another class, a `[…]` value with the build step, or a line of CSS.
 
 ---
 
-*For SantyCSS v<!--stat:version-->2.13.1<!--/stat--> · https://santycss.com · https://github.com/sdlabs-sd/santyCSS*
+*For SantyCSS v<!--stat:version-->2.14.0<!--/stat--> · https://santycss.com · https://github.com/sdlabs-sd/santyCSS*

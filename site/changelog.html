@@ -17,7 +17,7 @@
   <meta property="og:image"       content="https://santycss.com/assest/og.png" />
 
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy.css" />
   <style>
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
@@ -136,9 +136,7 @@
 
     .change-list { list-style: none; padding: 0; margin: 0; }
     .change-list li {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      overflow-wrap: anywhere;
       padding: 6px 0;
       font-size: 14px;
       color: #374151;
@@ -148,6 +146,7 @@
     .change-list li:last-child { border-bottom: none; }
     .change-tag {
       display: inline-block;
+      margin-right: 8px;
       font-size: 10px;
       font-weight: 700;
       padding: 2px 7px;
@@ -170,9 +169,9 @@
 <header class="position-sticky top-0 z-index-50 background-white shadow-sm" style="border-bottom:1px solid #e5e7eb;">
   <div class="container display-flex align-center justify-between padding-y-14">
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
-      <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+      <img src="assest/logo-192.webp" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.14.0</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -241,13 +240,36 @@
 
   <div class="timeline">
 
-    <!-- v2.13.1 -->
+    <!-- v2.14.0 -->
     <div class="timeline-entry">
       <div class="timeline-dot timeline-dot-latest">★</div>
       <div class="background-white radius-16 padding-32 shadow-sm border-1 border-color-gray-100">
         <div class="display-flex align-center gap-12 margin-bottom-4">
-          <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">v2.13.1</h2>
+          <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">v2.14.0</h2>
           <span class="version-badge version-latest">Latest</span>
+        </div>
+        <p class="text-size-13 color-gray-500 margin-bottom-20">Released 30 December 2026</p>
+        <ul class="change-list margin-bottom-20">
+          <li><span class="change-tag tag-new">New</span><code class="chip">npx santycss validate</code> lists class names that don’t exist, and <code class="chip">npx santycss lookup</code> shows the CSS behind a class</li>
+          <li><span class="change-tag tag-new">New</span><code class="chip">santycss/eslint</code> runs the same check in your editor, and <code class="chip">npx santycss mcp</code> lets AI tools look classes up</li>
+          <li><span class="change-tag tag-new">New</span>Starters for eight setups, guides and an AI benchmark</li>
+          <li><span class="change-tag tag-improve">Improve</span>Classic success, danger, warning and info buttons are darker, so their text is readable. No class name changed</li>
+          <li><span class="change-tag tag-fix">Fix</span>Modals close on the first backdrop click after a text drag in Safari</li>
+        </ul>
+        <div class="display-flex align-center gap-12 flex-wrap">
+          <a href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy-next.min.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="make-button style-outline size-small">Full changelog</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- v2.13.1 -->
+    <div class="timeline-entry">
+      <div class="timeline-dot timeline-dot-stable">★</div>
+      <div class="background-white radius-16 padding-32 shadow-sm border-1 border-color-gray-100">
+        <div class="display-flex align-center gap-12 margin-bottom-4">
+          <h2 class="text-size-24 text-bold color-gray-900" style="margin:0;">v2.13.1</h2>
+          <span class="version-badge version-stable">Stable</span>
         </div>
         <p class="text-size-13 color-gray-500 margin-bottom-20">Released 21 December 2026</p>
         <ul class="change-list margin-bottom-20">
@@ -281,10 +303,10 @@
           <li><span class="change-tag tag-new">New</span><code class="chip">Santy.modal.destroy(el)</code>, carousel pause button, TypeScript types for every export</li>
           <li><span class="change-tag tag-new">New</span>Migrators preview by default (<code class="chip">--write</code> to apply); PostCSS writes the framework once, at <code class="chip">@santycss;</code></li>
         </ul>
-        <p class="text-size-13 color-gray-500 margin-bottom-20" style="line-height:1.6;">Every change, and v2.8 to v2.12, is in the <a href="https://github.com/Santy-Labs/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">full changelog</a>.</p>
+        <p class="text-size-13 color-gray-500 margin-bottom-20" style="line-height:1.6;">Every change, and v2.8 to v2.12, is in the <a href="https://github.com/sdlabs-sd/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">full changelog</a>.</p>
         <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@2.13.0/dist/santy-next.min.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
-          <a href="https://github.com/Santy-Labs/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="make-button style-outline size-small">Full changelog</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="make-button style-outline size-small">Full changelog</a>
         </div>
       </div>
     </div>
@@ -309,7 +331,7 @@
           <li><span class="change-tag tag-fix">Fix</span>Templates page "Copy Code" — copied HTML linked local <code class="chip">santy.css</code> paths that 404'd outside the site; links are now rewritten to CDN URLs on copy, with clipboard fallback and file:// handling</li>
         </ul>
         <div class="display-flex align-center gap-12 flex-wrap">
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="templates.html" class="make-button style-ghost size-small">Browse Templates</a>
         </div>
       </div>
@@ -335,7 +357,7 @@
         </ul>
         <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@2.6.1/dist/santy.min.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="templates.html" class="make-button style-ghost size-small">Browse Templates</a>
         </div>
       </div>
@@ -361,7 +383,7 @@
           <li><span class="change-tag tag-fix">Fix</span>Version consistency — all pages (playground, demo, webflow, jit-demo) updated to v2.6.0</li>
         </ul>
         <div class="display-flex align-center gap-12 flex-wrap">
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="docs.html#modules" class="make-button style-ghost size-small">Module Docs</a>
         </div>
       </div>
@@ -382,8 +404,8 @@
           <li><span class="change-tag tag-new">New</span>Preview tab — clicking any card opens a new tab with live preview pane + syntax-highlighted code + copy button</li>
           <li><span class="change-tag tag-fix">Fix</span>New tab preview images now resolve correctly via <code class="chip">&lt;base href&gt;</code> tag</li>
         </ul>
-        <div class="display-flex align-center gap-12">
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+        <div class="display-flex align-center gap-12 flex-wrap">
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="snippets.html" class="make-button style-ghost size-small">Snippets</a>
         </div>
       </div>
@@ -411,9 +433,9 @@
           <li><span class="change-tag tag-new">New</span>ITSME card components — <code class="chip">.itsme-service-card</code>, <code class="chip">.itsme-testimonial</code>, <code class="chip">.itsme-work-card</code>, <code class="chip">.itsme-blog-card</code>, <code class="chip">.itsme-contact-card</code></li>
           <li><span class="change-tag tag-new">New</span>ITSME utilities — <code class="chip">.itsme-skill-fill</code> (+ blue/purple/green variants), <code class="chip">.itsme-timeline</code>, <code class="chip">.itsme-filter-btn</code>, <code class="chip">.itsme-btn</code>, <code class="chip">.itsme-input</code>, <code class="chip">.itsme-blog-tag</code> variants</li>
         </ul>
-        <div class="display-flex align-center gap-12">
+        <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@2.5.0/dist/santy.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="portfolio-cv.html" class="make-button style-ghost size-small">Sidebar CV</a>
           <a href="itsme.html" class="make-button style-ghost size-small">It's Me</a>
         </div>
@@ -445,8 +467,8 @@
           <li><span class="change-tag tag-new">New</span>Form &amp; button utilities — <code class="chip">.input-dark</code>, <code class="chip">.textarea-dark</code>, <code class="chip">.btn-cyan</code>, <code class="chip">.btn-cyan-outline</code>, <code class="chip">.tag-dark</code>, <code class="chip">.pf-filter-btn</code>, <code class="chip">.pf-active</code></li>
           <li><span class="change-tag tag-new">New</span>Brand color utilities — <code class="chip">.color-brand-cyan</code>, <code class="chip">.background-brand-cyan</code></li>
         </ul>
-        <div class="display-flex align-center gap-12">
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+        <div class="display-flex align-center gap-12 flex-wrap">
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
           <a href="portfolio.html" class="make-button style-ghost size-small">Snap-Scroll</a>
           <a href="portfolio-cv.html" class="make-button style-ghost size-small">Sidebar CV</a>
         </div>
@@ -468,9 +490,9 @@
           <li><span class="change-tag tag-new">New</span>Split CSS build — <code class="chip">santy-start.css</code> + <code class="chip">santy-variants.css</code> for smaller bundles</li>
           <li><span class="change-tag tag-new">New</span>10 creature animations — bat, butterfly, firefly, spider, fish, jellyfish, bird flock, bee, snake, dragon fire</li>
         </ul>
-        <div class="display-flex align-center gap-12">
+        <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@2.3.0/dist/santy.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
         </div>
       </div>
     </div>
@@ -493,7 +515,7 @@
           <li><span class="change-tag tag-new">New</span><code class="chip">animate-pulse-dot</code>, <code class="chip">skill-bar-animated</code></li>
           <li><span class="change-tag tag-new">New</span>Dark portfolio template — <code class="chip">template-portfolio-dark.html</code></li>
         </ul>
-        <div class="display-flex align-center gap-12">
+        <div class="display-flex align-center gap-12 flex-wrap">
         </div>
       </div>
     </div>
@@ -523,9 +545,9 @@
           <li><span class="change-tag tag-fix">Fix</span>Accordion <code class="chip">maxHeight</code> not resetting on sibling close in nested accordions</li>
         </ul>
 
-        <div class="display-flex align-center gap-12">
+        <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@1.8.0/dist/santy.css" target="_blank" rel="noopener" class="make-button style-primary size-small">CDN Link</a>
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button style-outline size-small">View on GitHub</a>
         </div>
       </div>
     </div>
@@ -552,7 +574,7 @@
           <li><span class="change-tag tag-fix">Fix</span>Toggle slider animation jank on iOS Safari</li>
         </ul>
 
-        <div class="display-flex align-center gap-12">
+        <div class="display-flex align-center gap-12 flex-wrap">
           <a href="https://cdn.jsdelivr.net/npm/santycss@1.6.0/dist/santy.css" target="_blank" rel="noopener" class="make-button style-ghost size-small">CDN Link</a>
         </div>
       </div>
@@ -627,7 +649,7 @@
     <h3 class="text-size-24 text-bold color-white margin-bottom-8">Stay updated</h3>
     <p class="text-size-15 color-white margin-bottom-24">Follow the GitHub repo to be notified of new releases.</p>
     <div class="display-flex align-center justify-center gap-12 flex-wrap">
-      <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="make-button size-small" style="background:#fff;color:#2563eb;border:none;font-weight:700;">
+      <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="make-button size-small" style="background:#fff;color:#2563eb;border:none;font-weight:700;">
         Watch on GitHub
       </a>
       <a href="index.html#feedback" class="make-button style-ghost size-small" style="border-color:rgba(255,255,255,.4);color:#fff;">
@@ -640,10 +662,10 @@
 <!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
 <footer class="background-gray-900 color-white padding-y-48 padding-x-16">
   <div class="container">
-    <div class="display-grid grid-columns-4 gap-32 margin-bottom-40">
+    <div class="display-grid grid-columns-4 gap-32 margin-bottom-40 footer-grid">
       <div>
         <div class="display-flex align-center gap-10 margin-bottom-16">
-          <img src="assest/santy_css.png" alt="SantyCSS" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
+          <img src="assest/logo-192.webp" alt="SantyCSS" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
           <span class="text-size-18 text-bold">Santy<span style="color:#7dd3fc;">CSS</span></span>
         </div>
         <p class="text-size-13 margin-bottom-0" style="color:rgba(255,255,255,0.5);line-height:1.6;">CSS that reads like plain English. 8,500+ classes, no build step.</p>
@@ -669,7 +691,7 @@
       <div>
         <p class="text-size-12 text-semibold color-gray-400 text-uppercase margin-bottom-12" style="letter-spacing:.06em;">Community</p>
         <div class="display-flex flex-column gap-8">
-          <a href="https://github.com/Santy-Labs/santyCSS" target="_blank" rel="noopener" class="text-size-13 text-no-decoration" style="color:rgba(255,255,255,0.65);">GitHub</a>
+          <a href="https://github.com/sdlabs-sd/santyCSS" target="_blank" rel="noopener" class="text-size-13 text-no-decoration" style="color:rgba(255,255,255,0.65);">GitHub</a>
           <a href="https://www.npmjs.com/package/santycss"  target="_blank" rel="noopener" class="text-size-13 text-no-decoration" style="color:rgba(255,255,255,0.65);">npm</a>
           <a href="https://www.linkedin.com/in/santhosh-prabakar/" target="_blank" rel="noopener" class="text-size-13 text-no-decoration" style="color:rgba(255,255,255,0.65);">LinkedIn</a>
           <a href="https://instagram.com/santystudio" target="_blank" rel="noopener" class="text-size-13 text-no-decoration" style="color:rgba(255,255,255,0.65);">Instagram</a>
@@ -729,5 +751,6 @@ function toggleDark() {
   } catch(e){}
 })();
 </script>
+<script src="scroll-focus.js"></script>
 </body>
 </html>

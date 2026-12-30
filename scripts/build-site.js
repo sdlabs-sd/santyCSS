@@ -65,12 +65,27 @@ fs.writeFileSync(path.join(OUT, 'llms-full.txt'), llmsFullTxt(registry, fs.readF
 // The guides, from guides/*.md.
 const guides = require('./guides').build(OUT);
 
+// Each documentation page gets only the CSS it uses.
+require('./site-css').build(OUT, guides);
+
+/**
+ * The day a page's source last changed, or null when git can't say. A shallow
+ * clone dates every file to its newest commit, and a wrong date is worse than none.
+ */
+const { spawnSync } = require('child_process');
+const git = (...args) => { const r = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
+const hasHistory = git('rev-parse', '--is-shallow-repository') === 'false';
+const lastmod = f => (hasHistory && git('log', '-1', '--format=%cs', '--',
+  f === 'guides/index.html' ? 'guides' : f.startsWith('guides/') ? f.replace(/html$/, 'md') : `site/${f}`)) || null;
+
 // Every page with a canonical URL, so a new page can't be forgotten.
-const urls = fs.readdirSync(OUT).filter(f => f.endsWith('.html')).concat(guides).map(f =>
-  (fs.readFileSync(path.join(OUT, f), 'utf8').match(/<link rel="canonical" href="([^"]+)"/) || [])[1]).filter(Boolean).sort();
+const urls = fs.readdirSync(OUT).filter(f => f.endsWith('.html')).concat(guides).map(f => {
+  const [, loc] = fs.readFileSync(path.join(OUT, f), 'utf8').match(/<link rel="canonical" href="([^"]+)"/) || [];
+  return loc && { loc, date: lastmod(f) };
+}).filter(Boolean).sort((a, b) => (a.loc < b.loc ? -1 : 1));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${u.loc}</loc>${u.date ? `<lastmod>${u.date}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 console.log(`Site assembled in ${path.relative(process.cwd(), OUT) || '.'}`);

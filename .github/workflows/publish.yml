@@ -28,6 +28,9 @@ jobs:
     permissions:
       contents: read
       id-token: write   # npm provenance
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+      version: ${{ steps.check.outputs.version }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
@@ -75,3 +78,22 @@ jobs:
           for f in santy.min.css santy-start.css santy-next.css santy-next.min.css santy-ui.css; do
             curl -fsS -o /dev/null "https://purge.jsdelivr.net/npm/santycss@2/dist/$f" || true
           done
+
+  # A separate job, so the one that holds the npm token can't write to the repo.
+  github-release:
+    needs: publish
+    if: needs.publish.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Create the GitHub release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.publish.outputs.version }}
+        run: |
+          awk -v v="$VERSION" 'index($0, "## [") == 1 { on = index($0, "## [" v "]") == 1; next } on' CHANGELOG.md > notes.md
+          gh release view "v$VERSION" >/dev/null 2>&1 || \
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md

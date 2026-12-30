@@ -58,4 +58,4 @@ santycss({ content: ['./src/**/*.jsx'], safelist: ['badge-danger', 'badge-succes
 
 1. Run the production build and open it. Development has every class, so a missing one only shows up here.
 2. Check the pages at phone width.
-3. From the release after 2.13.1, `npx santycss validate src` lists class names that don't exist, and exits with an error in CI.
+3. `npx santycss validate src` lists class names that don't exist, and exits with an error in CI.

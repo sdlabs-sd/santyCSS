@@ -9,10 +9,10 @@
   "homepage": "https://santycss.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Santy-Labs/santyCSS.git"
+    "url": "https://github.com/sdlabs-sd/santyCSS.git"
   },
   "bugs": {
-    "url": "https://github.com/Santy-Labs/santyCSS/issues"
+    "url": "https://github.com/sdlabs-sd/santyCSS/issues"
   },
   "engines": {
     "vscode": "^1.75.0"

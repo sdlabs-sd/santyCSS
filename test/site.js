@@ -49,9 +49,32 @@ plain.push(['main pages have a description, a canonical URL, a share image and t
     const html = read(p);
     assert.match(html, /<meta name="description"\s+content="[^"]{40,}"/, p);
     assert.ok(html.includes(`<link rel="canonical" href="https://santycss.com/${p === 'index.html' ? '' : p}"`), `${p} canonical`);
-    if (p !== 'webflow.html') assert.match(html, /og:image"\s+content="https:\/\/santycss\.com\/assest\/og\.png"/, p);
+    assert.match(html, /og:image"\s+content="https:\/\/santycss\.com\/assest\/og\.png"/, p);
     const v = [...html.matchAll(/data-stat="version">([^<]*)</g)].map(m => m[1]);
     assert.ok(v.length && v.every(x => x === version), `${p}: ${v}`);
+  }
+}]);
+plain.push(['documentation pages load their own small stylesheet', () => {
+  for (const p of [...MAIN, ...GUIDES]) {
+    if (p === 'jit-demo.html') continue; // shows the runtime without a stylesheet
+    const head = read(p).split('</head>')[0];
+    assert.ok(!/santycss@[\d.]+\/dist\/santy\.css"/.test(head), `${p} loads all of santy.css`);
+    const [, href] = head.match(/<link rel="stylesheet" href="([^"?]*css\/[\w-]+\.css)\?v=\w{8}">/) || [];
+    assert.ok(href, `${p} has no generated stylesheet`);
+    const css = fs.readFileSync(path.join(OUT, path.dirname(p), href));
+    assert.ok(css.length > 5000 && require('zlib').gzipSync(css).length < 25 * 1024, `${p}: ${css.length} bytes`);
+  }
+}]);
+plain.push(['every page is either a documentation page or marked noindex', () => {
+  const walk = d => fs.readdirSync(path.join(OUT, d), { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []));
+  const bad = walk('').filter(f => /rel="canonical"/.test(read(f)) === /<meta name="robots" content="noindex/.test(read(f).split('</head>')[0]));
+  assert.deepStrictEqual(bad, []);
+}]);
+plain.push(['main pages have one h1, and no page links to the old GitHub organisation', () => {
+  for (const p of MAIN) {
+    const html = read(p).replace(/<(script|textarea|template)[\s\S]*?<\/\1>/g, '');
+    assert.strictEqual((html.match(/<h1[\s>]/g) || []).length, 1, p);
+    assert.ok(!/Santy-Labs/i.test(read(p)), p);
   }
 }]);
 plain.push(['each changelog release links to its own files', () => {
@@ -85,7 +108,7 @@ plain.push(['guides: metadata, links and class names are right', () => {
     }
     for (const [, href] of html.replace(/<(pre|script|textarea)[\s\S]*?<\/\1>/g, '').matchAll(/href="([^"]+)"/g)) {
       if (/^(https?:|mailto:|#$)/.test(href)) continue;
-      const [file, hash] = href.split('#');
+      const [file, hash] = href.replace(/\?[^#]*/, '').split('#');
       const target = file ? path.join(path.dirname(p), file) : p;
       if (!fs.existsSync(path.join(OUT, target)) || (hash && !idsOf(target).has(hash))) broken.push(`${p}: ${href}`);
     }
@@ -188,6 +211,51 @@ b('phone width: no page scrolls sideways, and the menu opens', async ({ open }) 
   assert.deepStrictEqual(bad, []);
 });
 
+b('phone width: no text on a main page runs past the screen edge', async ({ open }) => {
+  const bad = [];
+  // Text inside a box that scrolls is reachable, and .sr-only text and the
+  // shortened CDN link on the homepage (it has a Copy button) are cut on purpose.
+  const past = () => {
+    const out = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) {
+      const el = n.parentElement;
+      if (!n.data.trim() || el.closest('script, style, svg, textarea, .sr-only, #cdn-code') || !el.checkVisibility({ checkVisibilityCSS: true })) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const box = range.getBoundingClientRect();
+      if (!box.width || box.right <= innerWidth + 1) continue;
+      let a = el;
+      while (a && !(/auto|scroll/.test(getComputedStyle(a).overflowX) && a !== document.body && a.getBoundingClientRect().right <= innerWidth + 1)) a = a.parentElement;
+      if (!a) out.push(`${n.data.trim().slice(0, 40)} (${Math.round(box.right)}px)`);
+    }
+    return out;
+  };
+  await Promise.all([...MAIN, 'guides/react.html'].map(async p => {
+    const page = await open(p);
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.waitForTimeout(200);
+    bad.push(...(await page.evaluate(past)).map(x => `${p}: ${x}`));
+    if (await page.evaluate(() => getComputedStyle(document.body).marginLeft) !== '0px') bad.push(`${p}: body margin`);
+    await page.close();
+  }));
+  assert.deepStrictEqual(bad, []);
+});
+
+b('components: code samples keep their line breaks', async ({ open }) => {
+  const page = await open('components.html');
+  assert.ok(await page.locator('#buttons .code-block > code').evaluate(n => n.getBoundingClientRect().height) > 60);
+  assert.strictEqual(await page.locator('#buttons .code-block > code').evaluate(n => getComputedStyle(n).whiteSpace), 'pre');
+});
+
+b('templates: Copy Code leaves out the noindex line', async ({ open }) => {
+  const page = await open('templates.html');
+  await page.click('#copy-btn-brewery');
+  await page.waitForFunction(() => navigator.clipboard.readText().then(t => t.includes('Built with SantyCSS')));
+  const html = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(html.includes('IRONFORGE') && !html.includes('noindex'), html.slice(0, 400));
+});
+
 b('dashboard tutorial: the page from the guide works from the CDN files', async ({ open }) => {
   const page = await open('examples/tutorial-dashboard.html');
   await page.waitForFunction(() => getComputedStyle(document.querySelector('li')).gridTemplateColumns.startsWith('48px'));
@@ -264,13 +332,16 @@ b('accessibility: names, labels, frame titles and contrast (axe)', async ({ open
   const bad = [];
   // The swatches and the classic components show the framework's own frozen
   // 2.x colours; template thumbnails are miniature pictures of other pages.
-  const SKIP = ['section#components .shadow-sm', '.tpl-card', '.tpl-thumb', '.anim-box'];
-  await Promise.all(['index', 'classes', 'docs', 'playground', 'webflow', 'snippets', 'changelog', 'animations', 'reference', 'guides/index', 'guides/react', 'guides/ai-benchmark', 'examples/tutorial-dashboard'].map(p => p + '.html').map(async p => {
+  const SKIP = ['section#components .shadow-sm', '.tpl-card', '.tpl-thumb'];
+  // icons.html draws 2,000+ copies of one card. A few stand for all of them.
+  const REPEATED = ['.icon-card:nth-child(n+6)'];
+  await Promise.all([...MAIN.map(p => p.replace('.html', '')), 'guides/index', 'guides/react', 'guides/ai-benchmark', 'examples/tutorial-dashboard'].map(p => p + '.html').map(async p => {
     const page = await open(p);
     await page.addScriptTag({ content: axe.source });
+    await page.evaluate(repeated => repeated.forEach(x => document.querySelectorAll(x).forEach(n => n.remove())), REPEATED);
     const v = await page.evaluate(skip => window.axe.run({ exclude: skip.map(x => [x]) }, {
       iframes: false, resultTypes: ['violations'],
-      runOnly: ['button-name', 'link-name', 'label', 'select-name', 'frame-title', 'image-alt', 'color-contrast', 'aria-input-field-name', 'aria-valid-attr-value', 'aria-required-children', 'duplicate-id-aria', 'html-has-lang', 'document-title'],
+      runOnly: ['button-name', 'link-name', 'label', 'select-name', 'frame-title', 'image-alt', 'color-contrast', 'aria-input-field-name', 'aria-valid-attr-value', 'aria-required-children', 'duplicate-id-aria', 'scrollable-region-focusable', 'html-has-lang', 'document-title'],
     }).then(r => r.violations.flatMap(x => x.nodes.map(n => `${x.id} ${n.target.join(' ')} ${(n.any[0] || {}).message || ''}`))), SKIP);
     bad.push(...v.map(x => `${p}: ${x}`));
   }));
@@ -303,7 +374,7 @@ b('accessibility: homepage contrast in dark mode, which follows the visitor\'s s
   const pw = optional('playwright');
   if (!pw) console.log('  - browser checks skipped: playwright is not installed');
   else {
-    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
     const server = http.createServer((req, res) => {
       let f = path.join(OUT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
       if (f.endsWith(path.sep)) f += 'index.html';

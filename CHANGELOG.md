@@ -5,7 +5,9 @@ The full illustrated changelog lives at [santycss.com/changelog.html](https://sa
 
 ## [Unreleased]
 
-Class names, sizes and versions on the website and in the docs now come from the CSS itself, and new tools check yours. No class or CSS changed.
+## [2.14.0] — 2026-12-30
+
+Class names, sizes and versions on the website and in the docs now come from the CSS itself, and new tools check yours. No class name changed. Some classic component colours are darker, see Changed.
 
 ### Added
 - **Starters** for HTML, React, Next.js, Vue, Nuxt, SvelteKit, Astro and WordPress in [`examples/starters`](examples/starters). CI builds each one from the packed package and checks the page in a browser.
@@ -18,12 +20,21 @@ Class names, sizes and versions on the website and in the docs now come from the
 - **`santycss/tools`** and `dist/santy-tools.js` (browser): `validate`, `search`, `css`, `generateStyles`.
 - `require('santycss').next`, the path of `santy-next.css`.
 
+### Changed
+- **Classic component colours now meet the 4.5:1 contrast minimum.** White text on `make-button style-success` was 2.27:1. The success, danger and warning colours of `make-button` and `btn`, and `make-button style-info`, are darker. So are breadcrumb links, step labels, input add-ons, the active navbar item and notification descriptions. The primary blue and the Persimmon components are unchanged.
+
 ### Fixed
 - **Modals in Safari:** after dragging selected text inside a modal, the first click on the backdrop did nothing.
 - **`santycss.context.md`** gave AI tools wrong breakpoints for `on-mobile:` and `on-tablet:`, gradient names that don't exist, and examples that didn't work with the CDN file it recommends.
 - **NAMING.md and the homepage** showed `npx santycss migrate` commands without `--write`, which has been needed since 2.13.0.
 
 ### Website
+- Phones: the docs, changelog, components, Webflow, reference, icons, templates and playground pages no longer run past the screen edge.
+- Each documentation page loads its own stylesheet, written by `santycss generate`, instead of all of `santy.css`: about 5 KB gzipped for the homepage instead of 236 KB.
+- The logo is a 13 KB image instead of 545 KB, and the 8px gap around the pages is gone.
+- Demo sites and templates carry `noindex`. The Copy Code button leaves it out.
+- Scrolling code blocks can be reached with the keyboard, and the contrast check covers every main page.
+- The sitemap has dates, the Webflow page has a share image, and links point to the current GitHub organisation.
 - [Guides](https://santycss.com/guides/index.html): a page per framework, production builds, migration, a dashboard tutorial, accessibility, AI tools, a comparison with Tailwind and the roadmap. Their code comes from the tested starters.
 - The homepage is shorter. The utility sections moved to [a reference page](https://santycss.com/reference.html), and old links to them still work.
 - Every page has the same menu.

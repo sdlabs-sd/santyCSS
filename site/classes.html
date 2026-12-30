@@ -36,7 +36,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="assest/santy_css.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.13.1/dist/santy.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/santycss@2.14.0/dist/santy.css" />
   <style>
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-x: hidden; }
@@ -231,9 +231,9 @@
 <header class="position-sticky top-0 z-index-50 background-white shadow-sm" style="border-bottom:1px solid #e5e7eb;">
   <div class="container display-flex align-center justify-between padding-y-14">
     <a href="index.html" class="display-flex align-center gap-10 text-no-decoration">
-      <img src="assest/santy_css.png" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
+      <img src="assest/logo-192.webp" alt="SantyCSS" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" />
       <span class="text-size-20 text-bold color-gray-900">Santy<span class="color-blue-600">CSS</span></span>
-      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.13.1</span></span>
+      <span class="badge background-blue-100 color-blue-700" style="font-size:11px;">v<span data-stat="version">2.14.0</span></span>
     </a>
     <button class="nav-hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
       <svg id="ham-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -1072,7 +1072,7 @@
 <!-- ─── FOOTER ───────────────────────────────────────────────────────────────── -->
 <footer class="background-gray-900 padding-y-56">
   <div class="container">
-    <div class="display-grid grid-columns-4 gap-40 margin-bottom-48">
+    <div class="display-grid footer-grid grid-columns-4 gap-40 margin-bottom-48">
       <div>
         <div class="display-flex align-center gap-10 margin-bottom-16">
           <div class="display-flex align-center justify-center width-32 height-32 background-blue-600 radius-8">
@@ -1088,7 +1088,7 @@
           <li><a href="index.html#getting-started" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Getting Started</a></li>
           <li><a href="classes.html" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Class Reference</a></li>
           <li><a href="components.html" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Components</a></li>
-          <li><a href="index.html#examples" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Examples</a></li>
+          <li><a href="index.html#showcase" class="text-size-14 color-gray-400 text-no-decoration on-hover:color-white transition-colors">Examples</a></li>
         </ul>
       </div>
       <div>
@@ -1287,5 +1287,6 @@ function applyFilters() {
   });
 }
 </script>
+<script src="scroll-focus.js"></script>
 </body>
 </html>

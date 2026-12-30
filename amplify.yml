@@ -4,6 +4,8 @@ frontend:
     preBuild:
       commands:
         - npm install
+        # The sitemap dates come from git history, which a shallow clone lacks.
+        - git fetch --unshallow || true
     build:
       commands:
         - npm run build
